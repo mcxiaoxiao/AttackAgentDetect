@@ -1,145 +1,159 @@
 #!/usr/bin/env python3
-"""One schematic atlas for the 24 defined B/S/T measurements, without results."""
+"""Draw the package dimension atlas from its public-ID registry."""
+
+import sys
 from pathlib import Path
-import numpy as np
+
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
-from paper_style import apply, save, PAGE_WIDTH, INK, BLUE, TEAL, MUTED, GRID
+
+from paper_style import apply, save, PAGE_WIDTH, INK, BLUE, TEAL, MUTED
 
 ROOT = Path(__file__).resolve().parents[3]
-TIME = "#7a8798"
+sys.path.insert(0, str(ROOT))
+
+from attackagent.bst import BST_DIMENSIONS
+from research.experiments.bst_dimension_selection.paper_config import PAPER_OUT
+
+
+BLOCKS = {
+    "B": ("Local behavior", BLUE, "#eef5fc"),
+    "S": ("Sequence organization", TEAL, "#eef8f4"),
+    "T": ("Launch-gap timing", "#718096", "#f0f3f6"),
+}
+
+DEFINITIONS = {
+    "B1": "Distinct command count divided by events.",
+    "B2": "Entropy of command-name frequencies.",
+    "B3": "Largest command-frequency share.",
+    "B4": "Share of adjacent action changes.",
+    "B5": "Conditional entropy of the next action.",
+    "B6": "Longest same-action run divided by events.",
+    "B7": "Repeated mapped action-bigram share.",
+    "B8": "Share of adjacent identical commands.",
+    "B9": "Entropy of action-category frequencies.",
+    "S1": "Share of commands not seen earlier.",
+    "S2": "Long-revisit share among repeated commands.",
+    "S3": "Normalized log revisit span.",
+    "S4": "Three-action A–B–A return share.",
+    "S5": "Four-action first-to-last return share.",
+    "S6": "Share of repeated command bigrams.",
+    "S7": "Share of repeated command trigrams.",
+    "S8": "Action-distribution drift between windows.",
+    "S9": "Share of repeated action trigrams.",
+    "S10": "Pairwise action-trigram TF–IDF cosine.",
+    "S11": "Pairwise command-trigram TF–IDF cosine.",
+    "S12": "Pairwise command-bigram TF–IDF cosine.",
+    "S13": "Pairwise baseline-residualized TF–IDF cosine.",
+    "S14": "Pairwise action-order LCS similarity.",
+    "T1": "Median of log(1 + launch gap).",
+    "T2": "Interquartile range of log launch gaps.",
+    "T3": "Launch-gap burstiness.",
+    "T4": "Share of launch gaps at most one second.",
+    "T5": "Share of launch gaps at least ten seconds.",
+    "T6": "Lag-one correlation of log launch gaps.",
+    "T7": "Median log event duration.",
+    "T8": "Median log idle interval.",
+    "T9": "Repeat-action minus switch-action median log gap.",
+    "T10": "Scale-normalized repeat/switch gap contrast.",
+}
+
+SHORT_NAMES = {
+    "B1": "Distinct-command share",
+    "B2": "Command entropy",
+    "B3": "Dominant-command share",
+    "B4": "Action-switch share",
+    "B5": "Next-action entropy",
+    "B6": "Longest action run",
+    "B7": "Action-bigram repetition",
+    "B8": "Adjacent-command repeats",
+    "B9": "Action-category entropy",
+    "S1": "First-seen command share",
+    "S2": "Long-revisit share",
+    "S3": "Normalized revisit span",
+    "S4": "Three-action A–B–A returns",
+    "S5": "Four-action return share",
+    "S6": "Command-bigram reuse",
+    "S7": "Command-trigram reuse",
+    "S8": "Previous-window action drift",
+    "S9": "Action-trigram reuse",
+    "S10": "Action-trigram TF–IDF",
+    "S11": "Command-trigram TF–IDF",
+    "S12": "Command-bigram TF–IDF",
+    "S13": "Residualized command TF–IDF",
+    "S14": "Action-order signature",
+    "T1": "Median log launch gap",
+    "T2": "Log-gap interquartile range",
+    "T3": "Launch-gap burstiness",
+    "T4": "Fast-gap share (≤1 s)",
+    "T5": "Long-gap share (≥10 s)",
+    "T6": "Lag-one log-gap correlation",
+    "T7": "Median log event duration",
+    "T8": "Median log idle interval",
+    "T9": "Repeat/switch median gap contrast",
+    "T10": "Relative repeat/switch contrast",
+}
+
+
+def draw_card(ax, dimension, color, fill):
+    ax.set(xlim=(0, 1), ylim=(0, 1))
+    ax.axis("off")
+    card_fill = fill if dimension.enabled_by_default else "#fbfcfd"
+    ax.add_patch(Rectangle((0, 0), 1, 1, facecolor=card_fill,
+                           edgecolor="#dce4ea", linewidth=.45))
+    ax.add_patch(Rectangle((0, 0), .012, 1, facecolor=color,
+                           edgecolor="none", alpha=.72))
+
+    short_name = SHORT_NAMES[dimension.legacy_id]
+    ax.text(.045, .69, dimension.id, ha="left", va="center",
+            fontsize=6.5, weight="bold", color=color)
+    ax.text(.18, .69, short_name, ha="left", va="center",
+            fontsize=6.1, weight="medium", color=INK)
+    ax.text(.045, .28, DEFINITIONS[dimension.legacy_id], ha="left", va="center",
+            fontsize=5.7, color=MUTED, wrap=True)
+
+    if dimension.enabled_by_default:
+        ax.plot(.965, .69, marker="o", ms=2.4, color=color, clip_on=False)
+    else:
+        ax.plot(.965, .69, marker="o", ms=2.8, markerfacecolor="none",
+                markeredgecolor=MUTED, markeredgewidth=.55, clip_on=False)
 
 
 def main():
     apply()
-    fig, axes = plt.subplots(8, 3, figsize=(PAGE_WIDTH, 7.35))
-    fig.subplots_adjust(left=.012, right=.995, bottom=.02, top=.945, hspace=.10, wspace=.08)
-    headings = [("B", "Local behavior", BLUE), ("S", "Sequence evolution", TEAL),
-                ("T", "Observed timing", TIME)]
-    titles = [
-        ["Tool diversity", "Command entropy", "Dominant command", "Action switching",
-         "Transition entropy", "Longest action run", "Action-pair reuse", "Adjacent repeats"],
-        ["First-seen tools", "Revisit share", "Revisit lag", "A–B–A returns",
-         "Lag-three returns", "Bigram reuse", "Trigram reuse", "Window distribution drift"],
-        ["Typical log gap", "Gap interquartile range", "Burstiness", "Fast-gap share",
-         "Long-pause share", "Serial gap dependence", "Execution duration", "Idle after completion"],
-    ]
-    formulas = [
-        [r"$|U(C)|/n$", r"$-\sum_c p_c\log_2p_c$", r"$\max_c p_c$",
-         r"$\sum_t\mathbf{1}[a_t\ne a_{t+1}]/m$", r"$H(A_{t+1}\mid A_t)$",
-         r"$L_{\max}/n$", r"$1-|U(P_A)|/|P_A|$",
-         r"$\sum_t\mathbf{1}[c_t=c_{t+1}]/(n-1)$"],
-        [r"$\operatorname{mean}\mathbf{1}[c_t\notin\mathcal{H}_{t-1}]$",
-         r"$\Pr(\Delta_t\geq2\mid\mathrm{repeated})$",
-         r"$\operatorname{mean}\{\log(1+\Delta_t)/\log129\}$",
-         r"$\Pr(a_t=a_{t+2}\mid a_t\ne a_{t+1})$",
-         r"$\Pr(a_t=a_{t+3})$",
-         r"$\operatorname{mean}\mathbf{1}[(c_{t-1},c_t)\in\mathcal{H}_2]$",
-         r"$\operatorname{mean}\mathbf{1}[c_{t-2:t}\in\mathcal{H}_3]$",
-         r"$\mathrm{JSD}(p_j,p_{j-1})$"],
-        [r"$\operatorname{median}(\ell)$", r"$Q_{.75}(\ell)-Q_{.25}(\ell)$",
-         r"$(\sigma_g-\mu_g)/(\sigma_g+\mu_g)$",
-         r"$\operatorname{mean}\mathbf{1}[g\leq1\,\mathrm{s}]$",
-         r"$\operatorname{mean}\mathbf{1}[g\geq10\,\mathrm{s}]$",
-         r"$\operatorname{corr}(\ell_t,\ell_{t+1})$",
-         r"$\operatorname{median}\log(1+d)$",
-         r"$\operatorname{median}\log(1+i)$"],
-    ]
-    fills = [("#eff5fc", "#f5f8fc"), ("#eef8f4", "#f5faf8"), ("#f0f3f6", "#f7f8fa")]
-    for col, (block, heading, color) in enumerate(headings):
-        pos = axes[0, col].get_position()
-        fig.text(pos.x0+.006, .973, f"{block}   {heading}", fontsize=9, weight="bold", color=color)
-        for row in range(8):
-            ax = axes[row, col]
-            ax.set(xlim=(0, 10), ylim=(0, 1));ax.axis("off")
-            group = 0 if row < 3 or row > 5 else 1
-            ax.add_patch(Rectangle((0, 0), 10, 1, facecolor=fills[col][group], edgecolor="none", zorder=-5))
-            ax.plot([0, 0], [0, 1], color=color, lw=1, alpha=.35)
-            ax.text(.25, .87, f"{block}{row+1}  {titles[col][row]}", fontsize=7.1,
-                    color=INK, va="center", weight="medium")
-            ax.text(.25, .64, formulas[col][row], fontsize=6.15, color=color, va="center")
+    grouped = {
+        block: [dimension for dimension in BST_DIMENSIONS
+                if dimension.id.startswith(block)]
+        for block in "BST"
+    }
+    defaults = [dimension for dimensions in grouped.values()
+                for dimension in dimensions if dimension.enabled_by_default]
+    if len(defaults) != 14 or {dimension.id[0] for dimension in defaults} != set("BST"):
+        raise ValueError("The dimension atlas expects the confirmed 14-dimension B/S/T profile.")
 
-    def text(ax, x, y, value, color=INK, size=6.4, ha="center"):
-        ax.text(x, y, value, fontsize=size, color=color, ha=ha, va="center")
+    fig, axes = plt.subplots(14, 3, figsize=(PAGE_WIDTH, 7.1), squeeze=False)
+    fig.subplots_adjust(left=.012, right=.995, bottom=.025, top=.925,
+                        hspace=.075, wspace=.085)
+    for column, block in enumerate("BST"):
+        heading, color, fill = BLOCKS[block]
+        position = axes[0, column].get_position()
+        fig.text(position.x0 + .008, .965, f"{block}   {heading}",
+                 fontsize=8.2, weight="bold", color=color)
+        dimensions = grouped[block]
+        for row in range(14):
+            ax = axes[row, column]
+            if row < len(dimensions):
+                draw_card(ax, dimensions[row], color, fill)
+            else:
+                ax.axis("off")
 
-    def tokens(ax, seq, color, focus=None, y=.28):
-        xx = np.linspace(.8, 9.2, len(seq))
-        for i, (xp, value) in enumerate(zip(xx, seq)):
-            text(ax, xp, y, value, color if focus is None or i in focus else MUTED, size=7.1)
-        return xx
-
-    def arrow(ax, a, b, color, y=.28, style="->", connection=None):
-        options = {"arrowstyle": style, "lw": .75, "color": color}
-        if connection:options["connectionstyle"] = connection
-        ax.annotate("", xy=(b, y), xytext=(a, y), arrowprops=options)
-
-    def bracket(ax, a, b, color, y=.17, label=None):
-        ax.plot([a, a, b, b], [y+.07, y, y, y+.07], color=color, lw=.75)
-        if label:text(ax, (a+b)/2, y-.10, label, color, size=6)
-
-    def hist(ax, values, color, xx=(1.4, 4.7, 8), base=.16):
-        for x, value in zip(xx, values):
-            ax.add_patch(Rectangle((x-.65, base), 1.3, .32*value/max(values), facecolor=color, alpha=.65, linewidth=0))
-        for x, label in zip(xx, "abc"):text(ax, x, .075, label, MUTED, size=6)
-
-    def timeline(ax, points, color=TIME):
-        ax.hlines(.28, .6, 9.4, color=GRID, lw=.6)
-        ax.vlines(points, .18, .38, color=color, lw=.85)
-
-    # B: command distribution, action organization, and local repetition.
-    ax=axes[0,0];xx=tokens(ax,list("abacabbc"),BLUE)
-    for i in (0,1,3):ax.plot(xx[i],.14,"o",ms=2.5,color=BLUE)
-    hist(axes[1,0],[4,2,2],BLUE)
-    ax=axes[2,0]
-    for i,v in enumerate("abacaaac"):
-        ax.add_patch(Rectangle((.6+i*1.1,.20),.9,.29,facecolor=BLUE if v=="a" else GRID,alpha=.7,edgecolor="none"))
-        text(ax,1.05+i*1.1,.345,v,"white" if v=="a" else MUTED,size=6.5)
-    ax=axes[3,0];seq=list("ABAACC");xx=tokens(ax,seq,BLUE)
-    for i in range(len(seq)-1):arrow(ax,xx[i]+.35,xx[i+1]-.35,BLUE if seq[i]!=seq[i+1] else GRID)
-    ax=axes[4,0];text(ax,1,.28,"A",BLUE,size=7.2)
-    for yy,lbl,p in [(.43,"A","¼"),(.28,"B","½"),(.13,"C","¼")]:
-        ax.annotate("",xy=(6.8,yy),xytext=(1.7,.28),arrowprops={"arrowstyle":"->","lw":.65,"color":BLUE})
-        text(ax,7.3,yy,lbl,BLUE,size=6.5);text(ax,8.6,yy,p,MUTED,size=6)
-    ax=axes[5,0];xx=tokens(ax,list("ABAAAC"),BLUE);bracket(ax,xx[2]-.35,xx[4]+.35,BLUE)
-    ax=axes[6,0];tokens(ax,["AB","…","AB"],BLUE);bracket(ax,.8,9.2,BLUE)
-    ax=axes[7,0];seq=list("abbaac");xx=tokens(ax,seq,BLUE)
-    for i in range(len(seq)-1):
-        ax.plot([xx[i]+.35,xx[i+1]-.35],[.14,.14],lw=1.3 if seq[i]==seq[i+1] else .5,
-                color=BLUE if seq[i]==seq[i+1] else GRID)
-
-    # S: patterns span previous events or windows; glyphs do not impose stages.
-    ax=axes[0,1];tokens(ax,["a","b","a","c"],TEAL);ax.plot(9.2,.13,"*",ms=4.5,color=TEAL);text(ax,7.6,.13,"new",TEAL,size=6)
-    ax=axes[1,1];tokens(ax,["a","…","b","a"],TEAL,focus={3},y=.25);arrow(ax,.9,9.0,TEAL,y=.25,connection="arc3,rad=-.12")
-    ax=axes[2,1];tokens(ax,["a","…","…","a"],TEAL);bracket(ax,.8,9.2,TEAL,y=.13,label="revisit lag Δₜ")
-    ax=axes[3,1];tokens(ax,["A","B","A"],TEAL,y=.25);arrow(ax,.9,9.0,TEAL,y=.25,connection="arc3,rad=-.12")
-    ax=axes[4,1];tokens(ax,["A","B","C","A"],TEAL);bracket(ax,.8,9.2,TEAL,y=.13,label="lag 3")
-    ax=axes[5,1];tokens(ax,["ab","…","ab"],TEAL,focus={2});bracket(ax,.8,9.2,TEAL)
-    ax=axes[6,1];tokens(ax,["abc","…","abc"],TEAL,focus={2});bracket(ax,.8,9.2,TEAL)
-    ax=axes[7,1]
-    for offset, vals in [(1,[4,1,2]),(6.3,[1,4,2])]:
-        for j,v in enumerate(vals):ax.add_patch(Rectangle((offset+j*.8,.18),.55,.075*v,facecolor=TEAL,alpha=.65,linewidth=0))
-    arrow(ax,4,5.6,TEAL,y=.33);text(ax,2.1,.08,r"$p_{j-1}$",MUTED,size=6);text(ax,7.4,.08,r"$p_j$",MUTED,size=6)
-
-    # T: real timestamp or duration fields are required to instantiate a glyph.
-    ax=axes[0,2];timeline(ax,[.8,1.7,3.3,5.2,6.4,8.7]);bracket(ax,3.3,5.2,TIME,y=.47,label="gap g")
-    ax=axes[1,2];ax.hlines(.37,1.1,8.9,color=TIME,lw=.7)
-    ax.add_patch(Rectangle((3,.25),3.5,.24,facecolor=TIME,alpha=.25,edgecolor=TIME,lw=.7))
-    ax.vlines([1.1,4.4,8.9],.27,.47,color=TIME,lw=.75);bracket(ax,3,6.5,TIME,y=.15,label="IQR")
-    ax=axes[2,2];timeline(ax,[.9,1.15,1.4,1.7,5,8.4,8.65,8.9])
-    ax=axes[3,2];timeline(ax,[.8,1.3,4.5,4.9,8.5]);bracket(ax,.8,1.3,TIME,y=.45)
-    ax=axes[4,2];timeline(ax,[.8,1.3,7.8,8.4]);bracket(ax,1.3,7.8,TIME,y=.47,label="g ≥ 10 s")
-    ax=axes[5,2]
-    ax.plot([1,1,8.5],[.48,.12,.12],color=GRID,lw=.6)
-    ax.scatter([2,2.5,3.8,4.4,5.8,7.4],[.17,.21,.22,.30,.35,.43],s=5,color=TIME)
-    text(ax,9,.11,r"$\ell_t$",TIME,size=6);text(ax,.55,.45,r"$\ell_{t+1}$",TIME,size=6)
-    ax=axes[6,2]
-    for y,a,b in [(.38,1.0,5.0),(.16,2.6,8.5)]:
-        ax.hlines(y,a,b,color=TIME,lw=4);ax.vlines([a,b],y-.07,y+.07,color=TIME,lw=.7)
-    text(ax,6.5,.46,"d",TIME,size=6.5)
-    ax=axes[7,2];ax.hlines(.28,1,3.1,color=TIME,lw=4);ax.hlines(.28,7.1,9.1,color=TIME,lw=4)
-    ax.hlines(.28,3.1,7.1,color=GRID,lw=.6);bracket(ax,3.1,7.1,TIME,y=.50,label="idle")
-
-    save(fig,"fingerprint-bst-dimensions",(ROOT/"research/paper/figures",ROOT/"site/assets/behavioral-fingerprint-v2"))
+    fig.text(.02, .005,
+             "Filled cards are enabled by default; open circles are package opt-ins. "
+             "Scalar summaries require ordered events; T measurements require the corresponding timing fields.",
+             fontsize=5.8, color=MUTED, ha="left", va="bottom")
+    name = "fingerprint-bst-dimensions-selected" if PAPER_OUT else "fingerprint-bst-dimensions"
+    save(fig, name, (ROOT / "research/paper/figures",))
 
 
-if __name__ == "__main__":main()
+if __name__ == "__main__":
+    main()

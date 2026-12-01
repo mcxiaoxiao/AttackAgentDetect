@@ -1,0 +1,260 @@
+{
+  "feature": "relative_BS_cat_profile",
+  "feature_interpretation": "Expanded B/S fingerprint; the B block includes a fixed 279-slot command-presence repertoire profile.",
+  "classifier": "trees",
+  "parameter": 5,
+  "threshold": 0.5,
+  "training_samples": 315,
+  "selection": {
+    "feature": "relative_BS_cat_profile",
+    "classifier": "trees",
+    "parameter": 5,
+    "inner_domain_task_macro_BA": 0.8811728395061729,
+    "inner_datasets": {
+      "AIT": 0.875,
+      "CTH": 0.8873456790123457
+    }
+  },
+  "candidates": [
+    {
+      "feature": "baseline",
+      "classifier": "LR",
+      "parameter": 0.1,
+      "inner_domain_task_macro_BA": 0.5097993827160493,
+      "inner_datasets": {
+        "AIT": 0.4069444444444444,
+        "CTH": 0.6126543209876543
+      }
+    },
+    {
+      "feature": "baseline",
+      "classifier": "LR",
+      "parameter": 1,
+      "inner_domain_task_macro_BA": 0.5128858024691357,
+      "inner_datasets": {
+        "AIT": 0.39305555555555555,
+        "CTH": 0.6327160493827159
+      }
+    },
+    {
+      "feature": "baseline",
+      "classifier": "trees",
+      "parameter": 3,
+      "inner_domain_task_macro_BA": 0.4858796296296296,
+      "inner_datasets": {
+        "AIT": 0.36527777777777776,
+        "CTH": 0.6064814814814815
+      }
+    },
+    {
+      "feature": "baseline",
+      "classifier": "trees",
+      "parameter": 5,
+      "inner_domain_task_macro_BA": 0.5352623456790123,
+      "inner_datasets": {
+        "AIT": 0.39305555555555555,
+        "CTH": 0.677469135802469
+      }
+    },
+    {
+      "feature": "relative_BS",
+      "classifier": "LR",
+      "parameter": 0.1,
+      "inner_domain_task_macro_BA": 0.5097993827160493,
+      "inner_datasets": {
+        "AIT": 0.4069444444444444,
+        "CTH": 0.6126543209876543
+      }
+    },
+    {
+      "feature": "relative_BS",
+      "classifier": "LR",
+      "parameter": 1,
+      "inner_domain_task_macro_BA": 0.5128858024691357,
+      "inner_datasets": {
+        "AIT": 0.39305555555555555,
+        "CTH": 0.6327160493827159
+      }
+    },
+    {
+      "feature": "relative_BS",
+      "classifier": "trees",
+      "parameter": 3,
+      "inner_domain_task_macro_BA": 0.4858796296296296,
+      "inner_datasets": {
+        "AIT": 0.36527777777777776,
+        "CTH": 0.6064814814814815
+      }
+    },
+    {
+      "feature": "relative_BS",
+      "classifier": "trees",
+      "parameter": 5,
+      "inner_domain_task_macro_BA": 0.5352623456790123,
+      "inner_datasets": {
+        "AIT": 0.39305555555555555,
+        "CTH": 0.677469135802469
+      }
+    },
+    {
+      "feature": "baseline_cat",
+      "classifier": "LR",
+      "parameter": 0.1,
+      "inner_domain_task_macro_BA": 0.6585648148148149,
+      "inner_datasets": {
+        "AIT": 0.5902777777777778,
+        "CTH": 0.7268518518518519
+      }
+    },
+    {
+      "feature": "baseline_cat",
+      "classifier": "LR",
+      "parameter": 1,
+      "inner_domain_task_macro_BA": 0.6652006172839506,
+      "inner_datasets": {
+        "AIT": 0.6375000000000001,
+        "CTH": 0.6929012345679012
+      }
+    },
+    {
+      "feature": "baseline_cat",
+      "classifier": "trees",
+      "parameter": 3,
+      "inner_domain_task_macro_BA": 0.5931327160493827,
+      "inner_datasets": {
+        "AIT": 0.46249999999999997,
+        "CTH": 0.7237654320987654
+      }
+    },
+    {
+      "feature": "baseline_cat",
+      "classifier": "trees",
+      "parameter": 5,
+      "inner_domain_task_macro_BA": 0.567091049382716,
+      "inner_datasets": {
+        "AIT": 0.42430555555555555,
+        "CTH": 0.7098765432098766
+      }
+    },
+    {
+      "feature": "relative_BS_cat",
+      "classifier": "LR",
+      "parameter": 0.1,
+      "inner_domain_task_macro_BA": 0.6585648148148149,
+      "inner_datasets": {
+        "AIT": 0.5902777777777778,
+        "CTH": 0.7268518518518519
+      }
+    },
+    {
+      "feature": "relative_BS_cat",
+      "classifier": "LR",
+      "parameter": 1,
+      "inner_domain_task_macro_BA": 0.6652006172839506,
+      "inner_datasets": {
+        "AIT": 0.6375000000000001,
+        "CTH": 0.6929012345679012
+      }
+    },
+    {
+      "feature": "relative_BS_cat",
+      "classifier": "trees",
+      "parameter": 3,
+      "inner_domain_task_macro_BA": 0.5931327160493827,
+      "inner_datasets": {
+        "AIT": 0.46249999999999997,
+        "CTH": 0.7237654320987654
+      }
+    },
+    {
+      "feature": "relative_BS_cat",
+      "classifier": "trees",
+      "parameter": 5,
+      "inner_domain_task_macro_BA": 0.567091049382716,
+      "inner_datasets": {
+        "AIT": 0.42430555555555555,
+        "CTH": 0.7098765432098766
+      }
+    },
+    {
+      "feature": "relative_BS_profile",
+      "classifier": "LR",
+      "parameter": 0.1,
+      "inner_domain_task_macro_BA": 0.7864583333333333,
+      "inner_datasets": {
+        "AIT": 0.767361111111111,
+        "CTH": 0.8055555555555556
+      }
+    },
+    {
+      "feature": "relative_BS_profile",
+      "classifier": "LR",
+      "parameter": 1,
+      "inner_domain_task_macro_BA": 0.8260030864197531,
+      "inner_datasets": {
+        "AIT": 0.8125,
+        "CTH": 0.8395061728395061
+      }
+    },
+    {
+      "feature": "relative_BS_profile",
+      "classifier": "trees",
+      "parameter": 3,
+      "inner_domain_task_macro_BA": 0.8755787037037037,
+      "inner_datasets": {
+        "AIT": 0.8715277777777777,
+        "CTH": 0.8796296296296297
+      }
+    },
+    {
+      "feature": "relative_BS_profile",
+      "classifier": "trees",
+      "parameter": 5,
+      "inner_domain_task_macro_BA": 0.871141975308642,
+      "inner_datasets": {
+        "AIT": 0.875,
+        "CTH": 0.867283950617284
+      }
+    },
+    {
+      "feature": "relative_BS_cat_profile",
+      "classifier": "LR",
+      "parameter": 0.1,
+      "inner_domain_task_macro_BA": 0.7847222222222223,
+      "inner_datasets": {
+        "AIT": 0.736111111111111,
+        "CTH": 0.8333333333333335
+      }
+    },
+    {
+      "feature": "relative_BS_cat_profile",
+      "classifier": "LR",
+      "parameter": 1,
+      "inner_domain_task_macro_BA": 0.8356481481481481,
+      "inner_datasets": {
+        "AIT": 0.8055555555555555,
+        "CTH": 0.8657407407407407
+      }
+    },
+    {
+      "feature": "relative_BS_cat_profile",
+      "classifier": "trees",
+      "parameter": 3,
+      "inner_domain_task_macro_BA": 0.8469135802469137,
+      "inner_datasets": {
+        "AIT": 0.8250000000000001,
+        "CTH": 0.8688271604938272
+      }
+    },
+    {
+      "feature": "relative_BS_cat_profile",
+      "classifier": "trees",
+      "parameter": 5,
+      "inner_domain_task_macro_BA": 0.8811728395061729,
+      "inner_datasets": {
+        "AIT": 0.875,
+        "CTH": 0.8873456790123457
+      }
+    }
+  ]
+}

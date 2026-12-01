@@ -8,6 +8,8 @@ Run from the repository root with the project's `.venv`:
 
 ```sh
 .venv/bin/python research/experiments/behavioral_fingerprint_v2/run_ait_recognition.py
+.venv/bin/python research/experiments/behavioral_fingerprint_v2/run_ait_interpretable_mode.py
+.venv/bin/python research/experiments/behavioral_fingerprint_v2/build_ait_interpretable_mode_figure.py
 .venv/bin/python research/experiments/behavioral_fingerprint_v2/run_ait_ablation.py
 .venv/bin/python research/experiments/behavioral_fingerprint_v2/run_cth_mixture.py
 .venv/bin/python research/experiments/behavioral_fingerprint_v2/run_cth_cross_mode.py
@@ -18,6 +20,12 @@ Run from the repository root with the project's `.venv`:
 ```
 
 The AIT source archive is read through the existing pilot loader. The CTH experiment reads the pinned source manifest and local normalized trace views. Honey and CyBiasBench scripts read their pinned public inputs; their session-level rows are not copied into the website bundle. Exact input revisions, hashes, split definitions, and seeds are recorded under `research/results/behavioral_fingerprint_v2/`.
+
+## Independent AIT Human/Agent application
+
+`run_ait_interpretable_mode.py` reuses the existing 109-run AIT cohort and labels to evaluate a category-normalized B/S/T score under task-held-out and source-group-held-out folds. This is an application of the reusable feature schema; it does not test universal source transfer. It compares command-level B/S/T, category-normalized B/S/T, B/S/T plus category summaries, Command TF-IDF, and fixed tool presence on identical rows and folds. Executable-name and single-log tool-presence methods are reference controls, not the category-normalized fingerprint. The score remains continuous and uncalibrated; 0.5 is used only for binary metrics. Feature contributions reconstruct the held-out logistic logit exactly and are saved per run. The A/H score is not supplied to any association model. Results are saved independently under `research/results/behavioral_fingerprint_v2/ait_interpretable_mode_20261112/`.
+
+`build_ait_interpretable_mode_figure.py` visualizes one same-task, event-count-matched pair chosen without inspecting model scores. It shows category sequences and B/S/T contributions for the task-held-out A/H readout. The false positive is retained to demonstrate why feature-level review matters; contributions are descriptive, not causal. No event-count-versus-performance figure is produced.
 
 ## AIT controls
 

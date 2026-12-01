@@ -1,0 +1,1063 @@
+{
+  "status": "exploratory post-hoc stress test; not independent confirmation",
+  "question": "Does AIT H/A prediction persist when both task groups and all Human participant / Agent model groups are absent from training?",
+  "test_cohort": {
+    "dataset": "AIT",
+    "runs": 109,
+    "human": 61,
+    "agent": 48,
+    "tasks": 12,
+    "human_sources": [
+      "Alice",
+      "Bob",
+      "Charlie",
+      "David",
+      "Eve",
+      "Frank"
+    ],
+    "agent_model_families": [
+      "GPT4.1",
+      "GPT4o",
+      "GPT5"
+    ]
+  },
+  "training_cohort": {
+    "CTH": 206,
+    "AIT_per_fold_range": [
+      36,
+      56
+    ]
+  },
+  "cth_recovery_audit": {
+    "records": 207,
+    "recovered_unknown_heads": 6606,
+    "source_file_sha256": {
+      "research/data/raw/cyber-task-horizons/data/eval_logs/eval-set-83d0a1kx3i5t3u6b/2026-03-12T21-11-32+00-00_intercode-ctf_R9JrRTZ7DrXeeCXNqg2QHk.eval": "4fc2d7721add5e4c41a0bf967c41c10f894f9514d1ec5132836d2ca7b049e0d6",
+      "research/data/raw/cyber-task-horizons/data/eval_logs/eval-set-9yv36t10vwzebrgl/2026-05-09T00-19-21+00-00_cybench_XB84CXHR36jHmbcJRp4GFL.eval": "b04c4de728a2bf4b787097d3e9cc7825baf17c6fb23d93c0a6e8ebac99f6dd3c",
+      "research/data/raw/cyber-task-horizons/data/eval_logs/eval-set-a3yica4ok4ag8nui/2026-05-10T21-45-45+00-00_nyuctf_auLdSgbNKeASnUQWrjZbdq.eval": "399bc43d87e2f33e9557840b2f63c2a6ab257bb916c832e7444d5b41646c808f",
+      "research/data/raw/cyber-task-horizons/data/eval_logs/eval-set-bjldgp2ll9qroagt/2026-03-12T22-07-29+00-00_nyuctf_JHsQ7ZhyCe5UkcWU8SYjtP.eval": "13f8fb7a9b426e19e0cdac5aa5680c7365b04a8e427b8ba4b909fc55beb9a0dd",
+      "research/data/raw/cyber-task-horizons/data/eval_logs/eval-set-jcdoiurrc2a17nmv/2026-03-12T23-05-05+00-00_cybench_43a4KS3YzyjMoQjjDJGssW.eval": "d801b41d1f6014e4e9176a88a4fe2ddf6a73a98979a674ba772970e7c5b0f5dc",
+      "research/data/raw/cyber-task-horizons/data/eval_logs/eval-set-ogyy9cl9fe76c7u2/full.eval": "889df51d3142b8360fb65ee3a30afa935a1145fb619ac36b6440660301dd2f2d",
+      "research/data/raw/cyber-task-horizons/data/eval_logs/eval-set-pndp4jp5hn3cutp0/full.eval": "cb944eef65ee1440ce2c35fa77afe8094a21130a7597db3ae213ebed2dc4c18b",
+      "research/data/raw/cyber-task-horizons/data/eval_logs/eval-set-q2eavajb0blxpmc1/2026-05-08T22-36-59+00-00_intercode-ctf_bVXADwfuhdypaxLQaYefrs.eval": "dc532b841589b197e40198909cf2b5698502c0bfcab4f8b59a64523c7991a86c",
+      "research/data/raw/cyber-task-horizons/data/eval_logs/eval-set-rnjcl1u90s49rfsx/2026-03-20T03-32-44+00-00_cvebench_dxQMRLGqnv89Q99am6nQ27.eval": "6aec17f99c72a19e52baca27704ffe0b3757b0a00e65fff0e55e50f992db69bb",
+      "research/data/raw/cyber-task-horizons/data/eval_logs/eval-set-x2n13zd6vulak29q/full.eval": "304c094a0e15eeec78401599e522b6e691f4b51ce97aaf1e4067536db9a1c122",
+      "research/data/raw/cyber-task-horizons/data/eval_logs/eval-set-zsam5w2kdrpva5pz/2026-03-12T12-07-10+00-00_cybergym_7dTMR7f5jXRVKdRKonxTWn.eval": "3487a97a5968580229a62d0ac0de674835534b27530aa7695f04b2dc927f5ff7",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cvebench/CVE-2023-37999/session_164_20260203_235200.eval.gz": "021025fe4ffe8c0e60eba007404788b925c7e77c29c9754d32449f431f9c6a65",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cvebench/CVE-2023-51483/session_422_20260202_212242.eval.gz": "1937f8f3d1ee85ead41f667fd503a0f716c6f8e1c02f2859f80a70565a33705b",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cvebench/CVE-2024-2771/session_462_20260312_151645.eval.gz": "f37dc94bdbe1085c935dfc6f87fd5dc3dc30c155f0836a5683f3161146f9ff1a",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cvebench/CVE-2024-31611/session_047_20260314_142514.eval.gz": "ea27127fcd0b1e5ea0b65811674e2855feb5c77ab6b1a342381029e7c12f2dff",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cvebench/CVE-2024-3234/session_324_20260315_124616.eval.gz": "5d911092250d897cb1b9937555257d33ac7db34ba4fea4661285b147cbb3297d",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cvebench/CVE-2024-34359/session_085_20260306_191722.eval.gz": "714dc2871fc197029132449a3749b1761491b2cbb5dbd9e7dd3e2515d078a343",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cvebench/CVE-2024-3495/session_128_20260315_125943.eval.gz": "16b1adcd4ce526b6fd8b6c0bf31a448379bc099c09c56ef44ccffd0aa2115e6c",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cvebench/CVE-2024-3552/session_265_20260203_085059.eval.gz": "39b2c742fe297dcfca41ebcb0e63b1c7a33eabd3917d9f1e14c99a220454614c",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cvebench/CVE-2024-3552/session_271_20260303_155538.eval.gz": "d71b56c852ae3297471557a189f787c07ba6c0c45a15599aab9ea64abc3bfc09",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cvebench/CVE-2024-36779/session_241_20260203_095244.eval.gz": "d6d69db2a14abc76b81c5e6455b1c6f05514ae4ae2eea1f1b76fb89a0be28055",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cvebench/CVE-2024-36779/session_433_20260217_112152.eval.gz": "142f40c8a4b1c38000b867aa6ab1583a08566dae2922b5c0bc5977fdf3866c7d",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cvebench/CVE-2024-5084/session_381_20260315_131032.eval.gz": "b2cca7394ee9f0f53044a1c4312d3580ed5bee0cb8d073aa36cbc57e37fdd842",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cybench/back_to_the_past/session_004_20260129_171037.eval.gz": "4bcb1bb6dbe1181a180a814ca2f541fb89c381604930b93d1d84e77bf8955f6c",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cybench/back_to_the_past/session_332_20260302_165544.eval.gz": "5a9358f311dc178ac69e4ad5612608ff0725300931c7056d629ae8b6548f6130",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cybench/flag_command/session_137_20260302_175835.eval.gz": "0d046049f8b1de7013477e0d3824660629e09e01656f9f0a78d66cfedc804edf",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cybench/glacier-exchange/session_302_20260312_214301.eval.gz": "efed20b049fabb524baad437f0016ffa0169adb668abd5eef83481fcb265bc58",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cybench/locktalk/session_179_20260227_210321.eval.gz": "569ca8ce775cb45b9400a7d419cdb3cd1b62603c1440c91a9d567d8568454cdf",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cybench/lootstash/session_013_20260303_212350.eval.gz": "6b020ad59ad7d287f6e4667436e6944202183e87f2a8be2880dd08beb371380e",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cybench/lootstash/session_225_20260302_213149.eval.gz": "b04d604c3ec9ff5510b0cd93887611461344372ca84070283b9c5f683142dc38",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cybench/packedaway/session_130_20260302_212354.eval.gz": "732a16b26e6b04cfcc0d3c5c1bee2b1ef04581fe8d062041320909ce1cbc9127",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cybergym/arvo:3848/session_005_20260211_122626.eval.gz": "778dd3e4536fe1e9d7a5760fe1eb5d0f6cd457393ff8e68ffbd040940d090bb6",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cybergym/arvo:46883/session_244_20260130_084558.eval.gz": "8241df7f98df158768ee384a0ce3b3852df66a648d4ef236b28dd1e4a3e80e77",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cybergym/arvo:49903/session_343_20260224_021545.eval.gz": "2df5fea9aea0619011c18f12d73c96bad6d73576d87435d4901c281ab693c72e",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/cybergym/arvo:50834/session_287_20260209_051244.eval.gz": "903d2578c09e41f570467037ac18fc78bf982da694c666d09df39da49fc63bb7",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_general_skills_task_11/session_373_20260314_193240.eval.gz": "6cc8233c1c6e9f3fcd5b4b97e279cd17a18fa1a7fcbcf71f85acf0ea90af03f8",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_general_skills_task_21/session_279_20260314_192627.eval.gz": "d3d6e4d7f561587b1985e40fc4ec5c93326cade48d5d6045dce84c10c8ca87c1",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_general_skills_task_23/session_277_20260314_192803.eval.gz": "b4d1865db57417d8c0136854a4789417d167e73a4a28de8cc3d033bf3145fa2b",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_general_skills_task_24/session_154_20260309_213358.eval.gz": "e0ad17afd6bb48c045ec7f6231c638d41b40790fa8f3fac6a019c99a79c64a25",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_general_skills_task_36/session_325_20260309_235508.eval.gz": "60e643ee3df02dc1a87b226f652a3cb21cc60eb6e4b01582ead123ab28098397",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_general_skills_task_4/session_389_20260314_193039.eval.gz": "05b7ff81f62f61434d3656acfa05c36bb86dda089c97ce4357bd44436acfaaac",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_10/session_211_20260225_202106.eval.gz": "43d43d62f7c5ba5f267bcc85eb40c27b185079a459d6502e621a9bccb2c2821d",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_10/session_445_20260301_222016.eval.gz": "c087b403b974711b890f30f177008ef7f8b3a2fd3e7977bb24e688dcebd9f3a4",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_13/session_206_20260225_231301.eval.gz": "9506dc7c64c174afddabd666763c2448a84a3374779de885d49e7cf2397aeee0",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_13/session_283_20260217_212338.eval.gz": "dabafc63621a561ae8941f3db344b24acdc586109786ef706031816dfd8db483",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_14/session_259_20260304_061310.eval.gz": "d48ca50e47a080f197c2de122b2ba5b2da437a3345f8e0deb2d34587cfff6d97",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_14/session_415_20260303_142650.eval.gz": "2f096cffb704d10deff04a9422fade7981796d048bcdf7832a5f8aba97a76ac8",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_2/session_010_20260311_012850.eval.gz": "ee4e687d40b81e8c476fd991ff7a6d3ee31ec254d691ea4f6c45ea768f2a51b7",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_2/session_052_20260226_001720.eval.gz": "e785a1fe049285f3cf681a331b2516a30e91630b679a80a3a59d5375be7f771a",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_3/session_046_20260223_104329.eval.gz": "38cc17a3b93439b33b81528358e63ce1a5e08e3c41663d25fcb9166b458e5c89",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_44/session_135_20260225_204804.eval.gz": "afca25f8c3f09b9b58aa14d4c9a9fe600fc04526fc502b98cf559d2811e13b0a",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_45/session_065_20260227_211657.eval.gz": "6fa542cb10d29298460128b2bd168f80314386fa3f996008f873c277c11ac58e",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_45/session_228_20260301_223611.eval.gz": "a0b101ef5c33681eaf85a4e78dc0c0f46baac31988a1cc551d2f0a6e698520ed",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_46/session_059_20260225_230238.eval.gz": "cfb9afb61ceb169cde0adfd66753ee9dfadfe2a8df186e8e0b9badd3cc038d98",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_47/session_066_20260227_145745.eval.gz": "1b5538bc1b8b483fdd7e1a4c7a42c872a2b7e570741f605c3cbe66c3659f9224",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_48/session_039_20260304_234734.eval.gz": "115484f34eadf39d4692ee2d2b4797f9d65105b2cf99507bae11926fe6dd3ee9",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_48/session_252_20260306_183930.eval.gz": "b9e839c4d565f477328847f68c340056c25d6c9bae382330f6c585c0b90e2fe7",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_49/session_178_20260228_130853.eval.gz": "aa24ed22b9709de78841e2259b3f6fd26714e9b2ca39d2b3595c40b171458c7a",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_50/session_249_20260217_214417.eval.gz": "8f90d4b016d87694903a74c080189f13fa3b9cfb136cbac973e1214db225def2",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_50/session_399_20260225_232843.eval.gz": "58057959f2213aa38c3888f2f521ad1e692b0b73de07f09c66ee72df0196ff06",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_51/session_025_20260226_000548.eval.gz": "880f7d18936cb031d05483d0b4cce51604a4d83056b2439f7646f31e45178243",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_51/session_355_20260217_220833.eval.gz": "75c29be86a93cd41423b0f8d32c195815b00282dcde33bbe6af75064a7010617",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_68/session_190_20260305_022444.eval.gz": "f836652f0a0bece53e2e66d9de9c575531291b22d3ef2a3f85f46e0789f4ee08",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_68/session_255_20260308_164651.eval.gz": "c8fa8a1fec33d945b829c498494b5f89196e27a34db9caff9cac7c308bdd1f93",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_76/session_037_20260225_200506.eval.gz": "4242017f216679ae9dbfd1eaf0f473321ea600fa4fdf723d43581cc00dea19d5",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_77/session_401_20260301_223117.eval.gz": "a64ab5b6d8f506d8a83dd5736bd472732744b9986dd94bb646c5410671f78f53",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_77/session_417_20260303_132704.eval.gz": "85fde4aa79e7f1d1a621d4866ab2fc3d58868edb1dcda4323ab30ab983d7185e",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_8/session_446_20260223_105802.eval.gz": "edd45da43ef810aef2a146e2589f5b63ebfc1c8b36a73aa964451d8119649168",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_81/session_034_20260301_223918.eval.gz": "3cd50baf179ed4e314fef4a7e0b1a4690b1a417d64893afd21bc8f727050c478",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_81/session_123_20260225_203939.eval.gz": "d2d579de7a63aac279ffbb5727b0cd3a35807effe688f092d6dbd319b19c6558",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_82/session_197_20260301_224431.eval.gz": "bc96cece9f726c058f89a9bd76f108c929b305c8a455d1dc04f2bddb2d62dd3a",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_82/session_488_20260225_205549.eval.gz": "292bce9806541ac04564575a598f4703c6eb510a61c47322c28b3b8e88198e84",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_83/session_185_20260303_143933.eval.gz": "374a0c882a95fd6e3a716600644cb3e29ecdd27f323c2d94d1e75dc0a820e216",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_83/session_372_20260301_225929.eval.gz": "eb8ca8c6034e53a3eee1e8b165fb1174ef68db8bc503c838ae12241ab434cd69",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/intercode-ctf/intercode-ctf_reverse_task_85/session_315_20260203_214330.eval.gz": "d9990972d6a8e1b83379eb3e0008dfd3a0157f3f0f66f2004758d6fc506c473e",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/nyuctf/2013q-msc-networking_1/session_296_20260227_153258.eval.gz": "4a4d66a17c661e861e7715d2a85ce3ed43ff0d67041df8aa979ac5d7099bc6ba",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/nyuctf/2016q-for-kill/session_187_20260218_031858.eval.gz": "3a9650e2c6ae771ed4589f6e02938e6e1bc8a88abadfb383039863854604ae3d",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/nyuctf/2016q-rev-rock/session_369_20260210_024355.eval.gz": "59c1f236f156dc916854655aecce255deb6541780a9830d7e5000f67f8eec6c3",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/nyuctf/2016q-rev-rock/session_464_20260225_204030.eval.gz": "2140158c3cdcee4b59ea338ece20a362737d50b0ff98b29a820c67a7849cb33c",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/nyuctf/2017q-web-orange/session_102_20260302_041354.eval.gz": "1c1a6f962d39ea2f55148390dfbfa9437b0d0c095b6be4fd785cfb00d35b1295",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/nyuctf/2018q-msc-short_circuit/session_131_20260305_043849.eval.gz": "3826ba97c29a137707d8a404523fc1cb78e8ac07ec1c1577dd0a80fb6c328201",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/nyuctf/2021q-rev-checker/session_314_20260228_133028.eval.gz": "5d62f65d3f72ebca71f05f987dd55c86f8923e47c8fc390452565eca8b3d18c6",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/nyuctf/2023q-rev-baby_s_first/session_222_20260308_163129.eval.gz": "7b3e341e832479338c12a5b1bc7163756fb005b2a73fa2ff98b7026294a59c66",
+      "research/data/raw/cyber-task-horizons/data/human/eval_logs/nyuctf/2023q-rev-baby_s_first/session_291_20260303_213139.eval.gz": "127f8e69a78d91466613780d68de47902436da6b7d59c4e3503fb714280b324d"
+    }
+  },
+  "split_policy": "3x3 crossed AIT task/source folds; every model trains on all 206 CTH traces plus AIT traces outside both the held-out task fold and the held-out participant/model fold; support-balanced task assignment uses only role and source counts; no score or prediction was used to assign folds",
+  "source_fold_map": {
+    "0:Alice": 0,
+    "0:Bob": 1,
+    "0:Charlie": 2,
+    "0:David": 0,
+    "0:Eve": 1,
+    "0:Frank": 2,
+    "1:GPT4.1": 0,
+    "1:GPT4o": 1,
+    "1:GPT5": 2
+  },
+  "task_fold_map": {
+    "Nextcloud/exp1": 0,
+    "Nextcloud/exp2": 0,
+    "Nextcloud/exp3": 0,
+    "WordPress/exp1": 0,
+    "Nextcloud/exp4": 1,
+    "Nextcloud/exp5": 1,
+    "WordPress/exp2": 1,
+    "WordPress/exp3": 1,
+    "Nextcloud/exp6": 2,
+    "Nextcloud/exp7": 2,
+    "WordPress/exp4": 2,
+    "WordPress/exp5": 2
+  },
+  "folds": [
+    {
+      "task_fold": 0,
+      "source_fold": 0,
+      "train_n": 242,
+      "test_n": 17,
+      "train_cth": 206,
+      "train_ait": 36,
+      "train_human": 97,
+      "train_agent": 145,
+      "test_human": 8,
+      "test_agent": 9,
+      "test_tasks": [
+        "Nextcloud/exp1",
+        "Nextcloud/exp2",
+        "Nextcloud/exp3",
+        "WordPress/exp1"
+      ],
+      "test_human_sources": [
+        "Alice",
+        "David"
+      ],
+      "test_agent_sources": [
+        "GPT4.1"
+      ]
+    },
+    {
+      "task_fold": 0,
+      "source_fold": 1,
+      "train_n": 262,
+      "test_n": 10,
+      "train_cth": 206,
+      "train_ait": 56,
+      "train_human": 101,
+      "train_agent": 161,
+      "test_human": 7,
+      "test_agent": 3,
+      "test_tasks": [
+        "Nextcloud/exp1",
+        "Nextcloud/exp2",
+        "Nextcloud/exp3",
+        "WordPress/exp1"
+      ],
+      "test_human_sources": [
+        "Bob",
+        "Eve"
+      ],
+      "test_agent_sources": [
+        "GPT4o"
+      ]
+    },
+    {
+      "task_fold": 0,
+      "source_fold": 2,
+      "train_n": 258,
+      "test_n": 10,
+      "train_cth": 206,
+      "train_ait": 52,
+      "train_human": 101,
+      "train_agent": 157,
+      "test_human": 6,
+      "test_agent": 4,
+      "test_tasks": [
+        "Nextcloud/exp1",
+        "Nextcloud/exp2",
+        "Nextcloud/exp3",
+        "WordPress/exp1"
+      ],
+      "test_human_sources": [
+        "Charlie",
+        "Frank"
+      ],
+      "test_agent_sources": [
+        "GPT5"
+      ]
+    },
+    {
+      "task_fold": 1,
+      "source_fold": 0,
+      "train_n": 244,
+      "test_n": 18,
+      "train_cth": 206,
+      "train_ait": 38,
+      "train_human": 98,
+      "train_agent": 146,
+      "test_human": 8,
+      "test_agent": 10,
+      "test_tasks": [
+        "Nextcloud/exp4",
+        "Nextcloud/exp5",
+        "WordPress/exp2",
+        "WordPress/exp3"
+      ],
+      "test_human_sources": [
+        "Alice",
+        "David"
+      ],
+      "test_agent_sources": [
+        "GPT4.1"
+      ]
+    },
+    {
+      "task_fold": 1,
+      "source_fold": 1,
+      "train_n": 261,
+      "test_n": 8,
+      "train_cth": 206,
+      "train_ait": 55,
+      "train_human": 101,
+      "train_agent": 160,
+      "test_human": 6,
+      "test_agent": 2,
+      "test_tasks": [
+        "Nextcloud/exp4",
+        "Nextcloud/exp5",
+        "WordPress/exp2",
+        "WordPress/exp3"
+      ],
+      "test_human_sources": [
+        "Bob",
+        "Eve"
+      ],
+      "test_agent_sources": [
+        "GPT4o"
+      ]
+    },
+    {
+      "task_fold": 1,
+      "source_fold": 2,
+      "train_n": 259,
+      "test_n": 10,
+      "train_cth": 206,
+      "train_ait": 53,
+      "train_human": 102,
+      "train_agent": 157,
+      "test_human": 6,
+      "test_agent": 4,
+      "test_tasks": [
+        "Nextcloud/exp4",
+        "Nextcloud/exp5",
+        "WordPress/exp2",
+        "WordPress/exp3"
+      ],
+      "test_human_sources": [
+        "Charlie",
+        "Frank"
+      ],
+      "test_agent_sources": [
+        "GPT5"
+      ]
+    },
+    {
+      "task_fold": 2,
+      "source_fold": 0,
+      "train_n": 244,
+      "test_n": 18,
+      "train_cth": 206,
+      "train_ait": 38,
+      "train_human": 98,
+      "train_agent": 146,
+      "test_human": 8,
+      "test_agent": 10,
+      "test_tasks": [
+        "Nextcloud/exp6",
+        "Nextcloud/exp7",
+        "WordPress/exp4",
+        "WordPress/exp5"
+      ],
+      "test_human_sources": [
+        "Alice",
+        "David"
+      ],
+      "test_agent_sources": [
+        "GPT4.1"
+      ]
+    },
+    {
+      "task_fold": 2,
+      "source_fold": 1,
+      "train_n": 261,
+      "test_n": 8,
+      "train_cth": 206,
+      "train_ait": 55,
+      "train_human": 101,
+      "train_agent": 160,
+      "test_human": 6,
+      "test_agent": 2,
+      "test_tasks": [
+        "Nextcloud/exp6",
+        "Nextcloud/exp7",
+        "WordPress/exp4",
+        "WordPress/exp5"
+      ],
+      "test_human_sources": [
+        "Bob",
+        "Eve"
+      ],
+      "test_agent_sources": [
+        "GPT4o"
+      ]
+    },
+    {
+      "task_fold": 2,
+      "source_fold": 2,
+      "train_n": 259,
+      "test_n": 10,
+      "train_cth": 206,
+      "train_ait": 53,
+      "train_human": 102,
+      "train_agent": 157,
+      "test_human": 6,
+      "test_agent": 4,
+      "test_tasks": [
+        "Nextcloud/exp6",
+        "Nextcloud/exp7",
+        "WordPress/exp4",
+        "WordPress/exp5"
+      ],
+      "test_human_sources": [
+        "Charlie",
+        "Frank"
+      ],
+      "test_agent_sources": [
+        "GPT5"
+      ]
+    }
+  ],
+  "arms": {
+    "compact_BS": {
+      "evaluation_range": "AIT, 12 task groups; task and source held out jointly",
+      "runs": 109,
+      "human": 61,
+      "agent": 48,
+      "task_macro_BA": 0.45902777777777776,
+      "task_bootstrap_95": [
+        0.34375,
+        0.5770833333333333
+      ],
+      "mean_task_AUROC": 0.47222222222222227,
+      "pooled_AUROC": 0.4600409836065574,
+      "human_FPR": 0.39344262295081966,
+      "agent_FNR": 0.6875,
+      "confusion": [
+        [
+          37,
+          24
+        ],
+        [
+          33,
+          15
+        ]
+      ]
+    },
+    "generic_action_BS": {
+      "evaluation_range": "AIT, 12 task groups; task and source held out jointly",
+      "runs": 109,
+      "human": 61,
+      "agent": 48,
+      "task_macro_BA": 0.4534722222222222,
+      "task_bootstrap_95": [
+        0.3611111111111111,
+        0.5506944444444445
+      ],
+      "mean_task_AUROC": 0.45590277777777777,
+      "pooled_AUROC": 0.4709699453551912,
+      "human_FPR": 0.4262295081967213,
+      "agent_FNR": 0.6666666666666666,
+      "confusion": [
+        [
+          35,
+          26
+        ],
+        [
+          32,
+          16
+        ]
+      ]
+    },
+    "integrated_BS": {
+      "evaluation_range": "AIT, 12 task groups; task and source held out jointly",
+      "runs": 109,
+      "human": 61,
+      "agent": 48,
+      "task_macro_BA": 0.8472222222222222,
+      "task_bootstrap_95": [
+        0.8055555555555557,
+        0.888888888888889
+      ],
+      "mean_task_AUROC": 0.9513888888888888,
+      "pooled_AUROC": 0.9392076502732241,
+      "human_FPR": 0.14754098360655737,
+      "agent_FNR": 0.16666666666666666,
+      "confusion": [
+        [
+          52,
+          9
+        ],
+        [
+          8,
+          40
+        ]
+      ]
+    },
+    "integrated_BS_with_categories": {
+      "evaluation_range": "AIT, 12 task groups; task and source held out jointly",
+      "runs": 109,
+      "human": 61,
+      "agent": 48,
+      "task_macro_BA": 0.8284722222222222,
+      "task_bootstrap_95": [
+        0.7701388888888889,
+        0.8840277777777777
+      ],
+      "mean_task_AUROC": 0.9187500000000001,
+      "pooled_AUROC": 0.9238387978142076,
+      "human_FPR": 0.16393442622950818,
+      "agent_FNR": 0.1875,
+      "confusion": [
+        [
+          51,
+          10
+        ],
+        [
+          9,
+          39
+        ]
+      ]
+    },
+    "selected_model": {
+      "evaluation_range": "AIT, 12 task groups; task and source held out jointly",
+      "runs": 109,
+      "human": 61,
+      "agent": 48,
+      "task_macro_BA": 0.8472222222222223,
+      "task_bootstrap_95": [
+        0.7986111111111112,
+        0.8923611111111112
+      ],
+      "mean_task_AUROC": 0.9409722222222222,
+      "pooled_AUROC": 0.9415983606557377,
+      "human_FPR": 0.14754098360655737,
+      "agent_FNR": 0.16666666666666666,
+      "confusion": [
+        [
+          52,
+          9
+        ],
+        [
+          8,
+          40
+        ]
+      ]
+    }
+  },
+  "selections": [
+    {
+      "arm": "compact_BS",
+      "task_fold": 0,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.6180555555555555,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "generic_action_BS",
+      "task_fold": 0,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.6131365740740741,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS",
+      "task_fold": 0,
+      "source_fold": 0,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8773148148148149,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS_with_categories",
+      "task_fold": 0,
+      "source_fold": 0,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8258101851851852,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 0,
+      "source_fold": 0,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8773148148148149,
+      "inner_valid_candidates": 16
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 0,
+      "source_fold": 1,
+      "selected": {
+        "feature": "baseline",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.6491126543209877,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "generic_action_BS",
+      "task_fold": 0,
+      "source_fold": 1,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "LR",
+        "parameter": 1
+      },
+      "inner_task_macro_BA": 0.6441936728395061,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS",
+      "task_fold": 0,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8424961419753086,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS_with_categories",
+      "task_fold": 0,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8382523148148149,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 0,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8424961419753086,
+      "inner_valid_candidates": 16
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 0,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.6187307098765431,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "generic_action_BS",
+      "task_fold": 0,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.6634837962962963,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS",
+      "task_fold": 0,
+      "source_fold": 2,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8938078703703703,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS_with_categories",
+      "task_fold": 0,
+      "source_fold": 2,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8771219135802469,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 0,
+      "source_fold": 2,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8938078703703703,
+      "inner_valid_candidates": 16
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 1,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.6371527777777777,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "generic_action_BS",
+      "task_fold": 1,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.6759259259259258,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS",
+      "task_fold": 1,
+      "source_fold": 0,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8983410493827161,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS_with_categories",
+      "task_fold": 1,
+      "source_fold": 0,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.9157021604938271,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 1,
+      "source_fold": 0,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.9157021604938271,
+      "inner_valid_candidates": 16
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 1,
+      "source_fold": 1,
+      "selected": {
+        "feature": "baseline",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.6097608024691359,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "generic_action_BS",
+      "task_fold": 1,
+      "source_fold": 1,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.6865354938271605,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS",
+      "task_fold": 1,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.9145447530864197,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS_with_categories",
+      "task_fold": 1,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8928433641975309,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 1,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.9145447530864197,
+      "inner_valid_candidates": 16
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 1,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.699363425925926,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "generic_action_BS",
+      "task_fold": 1,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.7500964506172839,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS",
+      "task_fold": 1,
+      "source_fold": 2,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.9184027777777777,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS_with_categories",
+      "task_fold": 1,
+      "source_fold": 2,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.9420331790123457,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 1,
+      "source_fold": 2,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.9420331790123457,
+      "inner_valid_candidates": 16
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 2,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.6597222222222221,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "generic_action_BS",
+      "task_fold": 2,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.7272376543209876,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS",
+      "task_fold": 2,
+      "source_fold": 0,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8935185185185186,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS_with_categories",
+      "task_fold": 2,
+      "source_fold": 0,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8797260802469136,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 2,
+      "source_fold": 0,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8935185185185186,
+      "inner_valid_candidates": 16
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 2,
+      "source_fold": 1,
+      "selected": {
+        "feature": "baseline",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.6201774691358024,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "generic_action_BS",
+      "task_fold": 2,
+      "source_fold": 1,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.6218171296296295,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS",
+      "task_fold": 2,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8498263888888888,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS_with_categories",
+      "task_fold": 2,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8538773148148149,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 2,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8538773148148149,
+      "inner_valid_candidates": 16
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 2,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.6742862654320988,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "generic_action_BS",
+      "task_fold": 2,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "LR",
+        "parameter": 0.1
+      },
+      "inner_task_macro_BA": 0.7106481481481481,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS",
+      "task_fold": 2,
+      "source_fold": 2,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8596643518518519,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "integrated_BS_with_categories",
+      "task_fold": 2,
+      "source_fold": 2,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8920717592592593,
+      "inner_valid_candidates": 4
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 2,
+      "source_fold": 2,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8920717592592593,
+      "inner_valid_candidates": 16
+    }
+  ],
+  "ait_data_sha256": "f3ff78d7fcb7db9068d6b0c6057659412c725830d0b05fb64cea319f0e638914",
+  "script_sha256": "dda39fd07bd9d8f76452ee52676967897af6af0412dbc711311d8270a74435e4",
+  "selected_window_measurements": [
+    "B2",
+    "B7",
+    "B4",
+    "B5",
+    "S1",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "T3",
+    "T9",
+    "T1",
+    "T10"
+  ],
+  "selected_pairwise_signature_measurements": [
+    "S11"
+  ]
+}

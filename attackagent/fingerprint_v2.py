@@ -13,12 +13,12 @@ from collections.abc import Sequence
 import numpy as np
 
 from .traces import ATOM_GROUP
-from research.experiments.behavioral_fingerprint_v2.command_categories import (
+from ._command_categories import (
     categorize_command,
     CATEGORY_LIST,
     NUM_CATEGORIES,
 )
-from research.experiments.behavioral_fingerprint_v2.command_profile import (
+from ._command_profile import (
     canonicalize_command,
     command_profile_vector,
     command_presence_vector,
@@ -26,13 +26,56 @@ from research.experiments.behavioral_fingerprint_v2.command_profile import (
     NUM_PROFILE,
 )
 
-B_NAMES = tuple(f"B{i}" for i in range(1, 9))
-S_NAMES = tuple(f"S{i}" for i in range(1, 9))
-T_NAMES = tuple(f"T{i}" for i in range(1, 9))
+B_NAMES = tuple(f"B{i}" for i in range(1, 10))
+S_NAMES = tuple(f"S{i}" for i in range(1, 10))
+T_NAMES = tuple(f"T{i}" for i in range(1, 11))
 
 
 def terminal_action(command: str) -> str | None:
     return ATOM_GROUP.get(str(command))
+
+
+def action_trigram_tokens(actions: Sequence[str | None]) -> tuple[str, ...]:
+    """Return observed ordered action trigrams as stable signature tokens."""
+    return tuple(
+        "__".join(triplet)
+        for triplet in zip(actions, actions[1:], actions[2:])
+        if all(action is not None for action in triplet)
+    )
+
+
+def action_sequence_tokens(actions: Sequence[str | None]) -> tuple[str, ...]:
+    """Return the observed action-category sequence for order-aware matching."""
+    return tuple(str(action) for action in actions if action is not None)
+
+
+def lcs_similarity(left: Sequence[str | None], right: Sequence[str | None]) -> float:
+    """Order-sensitive Dice similarity from the longest common action subsequence."""
+    a = action_sequence_tokens(left)
+    b = action_sequence_tokens(right)
+    if not a or not b:
+        return float("nan")
+    previous = [0] * (len(b) + 1)
+    for item in a:
+        current = [0]
+        for index, other in enumerate(b, 1):
+            if item == other:
+                current.append(previous[index - 1] + 1)
+            else:
+                current.append(max(previous[index], current[-1]))
+        previous = current
+    return float(2 * previous[-1] / (len(a) + len(b)))
+
+
+def command_trigram_tokens(commands: Sequence[str]) -> tuple[str, ...]:
+    """Return observed ordered command trigrams as stable signature tokens."""
+    return tuple("__".join(trigram)
+                 for trigram in zip(commands, commands[1:], commands[2:]))
+
+
+def command_bigram_tokens(commands: Sequence[str]) -> tuple[str, ...]:
+    """Return observed ordered command bigrams as stable signature tokens."""
+    return tuple("__".join(pair) for pair in zip(commands, commands[1:]))
 
 
 def _entropy(values: Sequence[str]) -> float:
@@ -60,7 +103,7 @@ def local8(symbols: Sequence[str], actions: Sequence[str | None]) -> np.ndarray:
     """B block: local diversity, entropy, action organization and repetition."""
     n = len(symbols)
     if n == 0:
-        return np.full(8, np.nan)
+        return np.full(9, np.nan)
     symbol_counts = Counter(symbols)
     pairs = [(a, b) for a, b in zip(actions, actions[1:]) if a is not None and b is not None]
     pair_counts = Counter(pairs)
@@ -88,12 +131,15 @@ def local8(symbols: Sequence[str], actions: Sequence[str | None]) -> np.ndarray:
         max_run / n if max_run else np.nan,
         1 - len(pair_counts) / len(pairs) if pairs else np.nan,
         sum(a == b for a, b in zip(symbols, symbols[1:])) / (n - 1) if n > 1 else np.nan,
+        _entropy([action for action in actions if action is not None])
+        if any(action is not None for action in actions) else np.nan,
     ], dtype=float)
 
 
 def _sequence8(symbols: Sequence[str], actions: Sequence[str | None], start: int,
                seen_symbols: dict[str, int], seen_bigrams: set[tuple[str, str]],
                seen_trigrams: set[tuple[str, str, str]],
+               seen_action_trigrams: set[tuple[str, str, str]],
                previous_action_counts: Counter | None) -> np.ndarray:
     """S block: prefix novelty, revisits, returns, fragment reuse and drift."""
     n = len(symbols)
@@ -119,6 +165,13 @@ def _sequence8(symbols: Sequence[str], actions: Sequence[str | None], start: int
     action_triplets = [actions[i:i + 3] for i in range(max(0, n - 2))]
     valid_aba = [(a, b, c) for a, b, c in action_triplets
                  if a is not None and b is not None and c is not None and a != b]
+    action_trigram_reuse = []
+    for triplet in action_triplets:
+        if any(action is None for action in triplet):
+            continue
+        key = tuple(triplet)
+        action_trigram_reuse.append(key in seen_action_trigrams)
+        seen_action_trigrams.add(key)
     action_quads = [actions[i:i + 4] for i in range(max(0, n - 3))]
     valid_lag3 = [(seq[0], seq[3]) for seq in action_quads
                   if len(seq) == 4 and seq[0] is not None and seq[3] is not None]
@@ -133,12 +186,14 @@ def _sequence8(symbols: Sequence[str], actions: Sequence[str | None], start: int
         float(np.mean(bigram_reuse)) if bigram_reuse else np.nan,
         float(np.mean(trigram_reuse)) if trigram_reuse else np.nan,
         drift,
+        float(np.mean(action_trigram_reuse)) if action_trigram_reuse else np.nan,
     ], dtype=float)
     return values
 
 
 def _time8(timestamps: Sequence[float | None], durations: Sequence[float | None],
-           start: int, end: int) -> tuple[np.ndarray, dict[str, int]]:
+           start: int, end: int, actions: Sequence[str | None]
+           ) -> tuple[np.ndarray, dict[str, int]]:
     """T block: inter-submission gaps, event durations and observable idle time.
 
     T7/T8 stay missing unless start times and matched nonnegative durations exist.
@@ -183,7 +238,26 @@ def _time8(timestamps: Sequence[float | None], durations: Sequence[float | None]
         elif delta < 0:
             bad += 1
     idle_median = float(np.median(np.log1p(idle))) if idle else np.nan
-    return np.asarray([median_gap, iqr, burst, fast, slow, corr, duration_median, idle_median]), {
+    repeat_gaps, switch_gaps = [], []
+    for offset, (left, right) in enumerate(zip(ts, ts[1:])):
+        if left is None or right is None:
+            continue
+        gap = right - left
+        a, b = actions[start + offset], actions[start + offset + 1]
+        if gap < 0 or a is None or b is None:
+            continue
+        target = repeat_gaps if a == b else switch_gaps
+        target.append(float(np.log1p(gap)))
+    switch_conditioned_gap = (
+        float(np.median(repeat_gaps) - np.median(switch_gaps))
+        if repeat_gaps and switch_gaps else np.nan
+    )
+    relative_switch_conditioned_gap = (
+        float(switch_conditioned_gap / (1.0 + np.median(lg)))
+        if repeat_gaps and switch_gaps and len(lg) else np.nan
+    )
+    return np.asarray([median_gap, iqr, burst, fast, slow, corr, duration_median, idle_median,
+                       switch_conditioned_gap, relative_switch_conditioned_gap]), {
         "timestamps": sum(x is not None for x in ts),
         "durations": len(valid_durations),
         "valid_gaps": len(gaps),
@@ -217,17 +291,19 @@ def fingerprint_matrix(symbols: Sequence[str], actions: Sequence[str | None] | N
     seen_symbols: dict[str, int] = {}
     seen_bigrams: set[tuple[str, str]] = set()
     seen_trigrams: set[tuple[str, str, str]] = set()
+    seen_action_trigrams: set[tuple[str, str, str]] = set()
     prev_counts = None
     time_audit = Counter()
     for start in starts:
         end = min(start + window, len(symbols))
         cs, ac = symbols[start:end], actions[start:end]
         b_rows.append(local8(cs, ac))
-        s_rows.append(_sequence8(cs, ac, start, seen_symbols, seen_bigrams, seen_trigrams, prev_counts))
+        s_rows.append(_sequence8(cs, ac, start, seen_symbols, seen_bigrams, seen_trigrams,
+                                 seen_action_trigrams, prev_counts))
         current_counts = Counter(a for a in ac if a is not None)
         if current_counts:
             prev_counts = current_counts
-        t_row, audit = _time8(timestamps, durations, start, end)
+        t_row, audit = _time8(timestamps, durations, start, end, actions)
         t_rows.append(t_row)
         time_audit.update(audit)
     blocks = {"B": np.vstack(b_rows), "S": np.vstack(s_rows), "T": np.vstack(t_rows)}

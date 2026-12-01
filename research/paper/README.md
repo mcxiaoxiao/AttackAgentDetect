@@ -1,26 +1,25 @@
-# Research papers and notes
+# Research manuscript
 
-## Current short paper
+## Final manuscript
 
-[`same-challenge-retrieval-shortpaper.tex`](same-challenge-retrieval-shortpaper.tex) is the current review-ready short paper. Its compiled PDF is five pages including references, within the eight-page limit. The accompanying [`same-challenge-retrieval-supplement.tex`](same-challenge-retrieval-supplement.tex) compiles to five pages and holds full feature definitions, threshold diagnostics, the five-seed mechanism control, exact-sequence-overlap sensitivity, complete source-specific results, and supplementary AIT/snapshot tests.
+[`human-agent-fingerprint-main.tex`](human-agent-fingerprint-main.tex) is the single final manuscript. The current same-task, same-mode results appear in the main text; the appendix is limited to method-evaluation evidence, ablations and controls, data provenance, measurement definitions, related work, and reproducibility. All manuscript text, tables, references, and appendix content are maintained directly in this one TeX file; figure assets remain external. Create a separate supplementary export only when a submission actually requires one. There is no separate supplementary manuscript or PDF.
 
-The revised study centers on same-task retrieval under changing recorded Human/Agent role composition. It does not treat task identity as actor, activity, or campaign attribution. The new CTH mechanism control finds no stable B/S gain beyond trace-volume and command-sequence controls; the CTH and NYU Agent-only panels show different error trade-offs. The main article therefore presents the evidence as a bounded measurement result.
+The primary retrieval label is positive only when both the benchmark-qualified task and recorded mode match. Every HA pair is negative during fitting, calibration, and held-out evaluation. Historical task-only analyses are kept separate from the current results and are not included as current-condition appendix evidence.
 
 Compile from this directory with:
 
 ```sh
-tectonic --reruns 2 same-challenge-retrieval-shortpaper.tex
-tectonic --reruns 2 same-challenge-retrieval-supplement.tex
+tectonic --reruns 2 human-agent-fingerprint-main.tex
 ```
 
-## Previous drafts and reports
+## Editing rule
 
-[`human-agent-fingerprint-draft.tex`](human-agent-fingerprint-draft.tex) is preserved as the preceding broader draft and is no longer the current short-paper version. Its local PDF and the historical overnight draft are retained. The site-hosted PDF and [source ZIP](../../site/assets/behavioral-fingerprint-v2/human-agent-fingerprint-draft-source.zip) are an older packaged snapshot and were not updated by this review.
+Make every current manuscript change in `human-agent-fingerprint-main.tex`, including updated experimental tables and appendix material. Experiment scripts may produce intermediate tables and results for verification, but their `.tex` output is not a second current manuscript and must not silently supersede the main source. When a reproducible builder updates a marked table in the main file, review and compile that same file. Older manuscripts, generated fragments, and exploratory drafts are retained as history or working evidence; their modification timestamps do not make them current manuscript versions.
 
-The experiment protocol, scripts, manifests, frozen predictions, aggregate summaries, and provenance are under `research/experiments/matched_fingerprint_v2/` and `research/results/matched_fingerprint_v2/`. The two new short-paper analyses write to `shortpaper_frozen_20261105/` and `shortpaper_mechanism_20261105/`. Raw NYU transcripts and raw command content are not included in the local short-paper bundle.
+## Experiment provenance
 
-The clean-extraction-verified local bundle is [`same-challenge-retrieval-20261106.zip`](../reproducibility/same-challenge-retrieval-20261106.zip). It contains frozen pair predictions and a standard-library script that re-aggregates the main reported point estimates without refitting. Full feature extraction and model reproduction still require the upstream source logs and pinned NYU revision. Review findings and evidence limits are in [`same-challenge-retrieval-shortpaper-review-2026-11-05.md`](../reports/same-challenge-retrieval-shortpaper-review-2026-11-05.md).
+The manuscript and Python package share the 14-dimension `bst-3` profile: B2/B7/B4/B5, S1/S6/S7/S8/S9/S11, and T3/T9/T1/T10 (legacy IDs). Table 2 uses compact logistic scoring with $C$ selected inside training folds and a 100-draw confirmation. Every CTH and AIT block arm improves Hit@1 and BA over Baseline. The full profile adds 6.76/4.25 pp on AIT and 3.72/3.78 pp on CTH. The smallest pair-over-single margin is -0.025 pp on AIT; the separate full-versus-pair margin remains negative. The [screening and rerun protocol](../experiments/bst_dimension_selection/README.md) records the search and selected profile. The [fixed-profile outputs](../results/bst_selected_paper/) contain the regenerated table and figure data. Full feature extraction requires the upstream CTH/AIT source logs.
 
-- [`fingerprint-target-and-ranker-2026-11-05.md`](../reports/fingerprint-target-and-ranker-2026-11-05.md) records the earlier ranking and snapshot studies.
-- [`fingerprint-dimension-and-ranking-followup-2026-11-05.md`](../reports/fingerprint-dimension-and-ranking-followup-2026-11-05.md) records feature coverage and dimension-selection diagnostics.
-- [`matched-fingerprint-v2.md`](../reports/matched-fingerprint-v2.md) preserves the broader experimental history and older protocols.
+The older `main.tex`, `mixed-gallery-main.tex`, pairwise-association, overnight, and multidimensional result sources are historical task-only analyses. In those runs same-task HA pairs were positive. Their metrics and thresholds are not current same-mode results.
+
+Cross-dataset results use the common B/S portion of the selected profile. The source-fitted appendix comparison selects the readout on the source dataset.

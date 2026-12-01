@@ -1,0 +1,140 @@
+"""Screen and confirm removal of default dimensions with weak AIT effects."""
+
+from itertools import combinations
+from pathlib import Path
+import hashlib
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+
+from research.experiments.bst_dimension_selection import full_table2_rerun as rerun
+from research.experiments.bst_dimension_selection.ait_s12_followup import factorial_record
+from research.experiments.bst_dimension_selection.paper_config import LEGACY_IDS
+from research.experiments.bst_dimension_selection.run import write_json
+
+
+OUT = ROOT / "research/results/bst_table2_fullrerun_20261130/ait_targeted_pruning"
+LEARNER = "compact-auto"
+ANCHOR = tuple(LEGACY_IDS)
+# The 20-draw leave-one-out screen found these default dimensions had the
+# weakest AIT Hit@1 effects. Evaluate their removals jointly before selection.
+PRUNE_CANDIDATES = ("B4", "B7", "S10")
+
+
+def profiles():
+    available = tuple(rerun.ALL)
+    rows = [(ANCHOR, "control_keep_all")]
+    for size in range(1, len(PRUNE_CANDIDATES) + 1):
+        for removed in combinations(PRUNE_CANDIDATES, size):
+            ids = tuple(item for item in available
+                        if item in set(ANCHOR).difference(removed))
+            if (10 <= len(ids) <= 20
+                    and all(any(item.startswith(block) for item in ids)
+                            for block in "BST")):
+                rows.append((ids, "drop_" + "_".join(removed)))
+    return rows
+
+
+def all_main_effects_positive(row):
+    for dataset in ("cth", "ait"):
+        for arm, result in row["factorial"][dataset].items():
+            if arm == "Baseline":
+                continue
+            if any(result["delta_vs_baseline"][metric] <= 0
+                   for metric in ("hit1", "ba")):
+                return False
+    return True
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    rerun.LEARNER = LEARNER
+    candidates = profiles()
+    runner = rerun.Runner()
+    specs = []
+    for ids, _ in candidates:
+        for dataset, blocks in (("cth", "BS"), ("ait", "BST")):
+            for size in range(len(blocks) + 1):
+                for chosen in combinations(blocks, size):
+                    arm_ids = tuple(item for item in ids
+                                    if any(item.startswith(block) for block in chosen))
+                    specs.append((dataset, arm_ids, "B" in chosen, LEARNER))
+    runner.evaluate_many(specs, draws=rerun.SCREEN_DRAWS,
+                         label="20-draw AIT-targeted pruning screen")
+
+    screened = []
+    for ids, label in candidates:
+        row = factorial_record(runner, ids, LEARNER)
+        row["profile_name"] = label
+        row["all_arms_improve_baseline"] = all_main_effects_positive(row)
+        screened.append(row)
+        print(label, "dims", len(ids), "main effects",
+              row["all_arms_improve_baseline"], "minimum margin",
+              round(row["minimum_factorial_margin"] * 100, 3), flush=True)
+
+    eligible = [row for row in screened if row["all_arms_improve_baseline"]]
+    eligible.sort(key=lambda row: (
+        not row["passes_factorial_gates"]["all"],
+        -row["minimum_factorial_margin"],
+        -sum(row["factorial"]["ait"]["Baseline+B+S+T"]["delta_vs_baseline"][m]
+             for m in ("hit1", "ba")),
+        row["dimension_count"], row["ids"],
+    ))
+    finalists = eligible[:3]
+    write_json(OUT / "screen_20draw.json", {
+        "description": (
+            "The follow-up removes dimensions with non-positive AIT leave-one-out "
+            "Hit@1 effects, evaluates their joint removals, and ranks profiles by "
+            "factorial hierarchy margin subject to every block arm improving both "
+            "datasets over Baseline. The screen uses the existing task folds."
+        ),
+        "anchor_ids": list(ANCHOR),
+        "pruning_candidates": list(PRUNE_CANDIDATES),
+        "screen_draws": rerun.SCREEN_DRAWS,
+        "learner": LEARNER,
+        "all_profiles": screened,
+        "eligible_profile_names": [row["profile_name"] for row in eligible],
+        "confirmed_profile_names": [row["profile_name"] for row in finalists],
+        "provenance_sha256": {
+            relative: hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
+            for relative in (
+                "attackagent/bst.py",
+                "research/experiments/bst_dimension_selection/evaluate.py",
+                "research/experiments/bst_dimension_selection/full_table2_rerun.py",
+                "research/experiments/bst_dimension_selection/ait_targeted_pruning_followup.py",
+            )
+        },
+    })
+
+    confirmed_candidates = [{
+        "ids": row["ids"],
+        "dimension_count": row["dimension_count"],
+        "screening_minimum_gate_margin": row["minimum_factorial_margin"],
+        "block_counts": {block: sum(item.startswith(block) for item in row["ids"])
+                         for block in "BST"},
+        "profile_name": row["profile_name"],
+    } for row in finalists]
+    rerun.CONFIRM_DRAWS = 100
+    confirmed = rerun.confirm(runner, confirmed_candidates)
+    for row, candidate in zip(confirmed, confirmed_candidates):
+        row["learner"] = LEARNER
+        row["profile_name"] = candidate["profile_name"]
+    write_json(OUT / "confirmation_100draw.json", {
+        "description": (
+            "100-draw confirmation of AIT-targeted feature deletions on the same "
+            "task folds. The 100 gallery draws improve sampling precision and are "
+            "not an independent test set."
+        ),
+        "draws": rerun.CONFIRM_DRAWS,
+        "learner": LEARNER,
+        "profiles": confirmed,
+        "provenance_sha256": screened[0].get("provenance_sha256", {}),
+    })
+    print("100-draw gate pass:", ", ".join(
+        row["profile_name"] for row in confirmed
+        if row["passes_factorial_gates"]["all"]) or "none", flush=True)
+
+
+if __name__ == "__main__":
+    main()
