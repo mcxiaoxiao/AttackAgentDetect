@@ -227,6 +227,45 @@ def metric_cells(record, baseline=None, bold_hit=False, ranges=None):
     return " & ".join(values)
 
 
+def directional_effect_color(effect):
+    """Map a baseline-relative, direction-adjusted effect to a readable RYG bin.
+
+    Effects are stored as proportions, so .005, .02, and .04 correspond to
+    0.5, 2, and 4 percentage points. The central yellow bin prevents tiny
+    differences from appearing as strong wins or losses.
+    """
+    if effect <= -.02:
+        return "ScoreRedDeep"
+    if effect < -.005:
+        return "ScoreRed"
+    if effect <= .005:
+        return "ScoreYellow"
+    if effect < .02:
+        return "ScoreYellowGreen"
+    if effect < .04:
+        return "ScoreGreenLight"
+    return "ScoreGreen"
+
+
+def metric_delta_cells(record, baseline, is_baseline=False, bold_hit=False):
+    values = []
+    lower_is_better = {"fmr", "fsr", "no_match_accept", "ha_outrank"}
+    for index, name in enumerate(UNITS):
+        value = record["guarded"][name]
+        if is_baseline:
+            color = "AblNeutral"
+        else:
+            effect = value - baseline["guarded"][name]
+            if name in lower_is_better:
+                effect = -effect
+            color = directional_effect_color(effect)
+        cell = rf"\cellcolor{{{color}}}{{{percent(value)}}}"
+        if bold_hit and index == 0:
+            cell = r"\textbf{" + cell + "}"
+        values.append(cell)
+    return " & ".join(values)
+
+
 def factorial_panel(retrieval, group, label, caption, note):
     baseline = "Baseline+L/P" if group == "length_presence" else "Baseline"
     ranges = {
@@ -246,13 +285,23 @@ def factorial_panel(retrieval, group, label, caption, note):
         reference = data[group]["E"]
         for arm, result in data[group].items():
             complete = arm == ("BS" if name == "cth" else "BST")
-            cells = metric_cells(result, reference, bold_hit=complete, ranges=ranges[name])
+            if group == "length_presence":
+                cells = metric_delta_cells(result, reference, is_baseline=arm == "E",
+                                           bold_hit=complete)
+            else:
+                cells = metric_cells(result, reference, bold_hit=complete, ranges=ranges[name])
             rows.append(f"{name.upper() if arm == 'E' else ''} & {block_name(arm, baseline)} & {cells}")
     reference_name = "Baseline+L/P" if group == "length_presence" else "Baseline"
-    color_note = ("Within each dataset and metric column, red-to-yellow-to-green maps that dataset's observed value range; "
-                  "green is favorable for that metric's direction. Color scales are normalized separately for CTH and AIT, "
-                  "so colors compare rows within a dataset. The table values and Baseline rows preserve the measured changes "
-                  f"relative to {reference_name}.")
+    if group == "length_presence":
+        color_note = ("Colors show direction-adjusted changes relative to Baseline+L/P: the reference row is neutral gray, "
+                      "yellow marks changes within +/-0.5 pp, red marks losses beyond 0.5 pp, and green marks gains "
+                      "beyond 0.5 pp, with stronger shades above 2 and 4 pp. Green is favorable for every metric. "
+                      "Colors describe effect size, not statistical significance.")
+    else:
+        color_note = ("Within each dataset and metric column, red-to-yellow-to-green maps that dataset's observed value range; "
+                      "green is favorable for that metric's direction. Color scales are normalized separately for CTH and AIT, "
+                      "so colors compare rows within a dataset. The table values and Baseline rows preserve the measured changes "
+                      f"relative to {reference_name}.")
     return table(label, caption, r"@{}ll*{6}{>{\raggedleft\arraybackslash}X}@{}", "Data & Scorer & " + HEADERS,
                  rows, note + " " + color_note)
 
