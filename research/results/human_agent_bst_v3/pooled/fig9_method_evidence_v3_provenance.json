@@ -1,0 +1,66 @@
+{
+  "inputs_sha256": {
+    "pooled_results": "c0c492a5dd9a82c6917f1d1f41c4f9a9f1fbf29988cf924b101d130e68a2e7a4",
+    "ait_source_predictions": "474f1b28decbc95d3a3e0cd2d193a059cc278bb502c37aa5d2ecace6c1c6ea42",
+    "traceml_metrics": "81c08dc5c819c65a225d61519b16e61baa330e076135ebe59162c91e76bd8e4a"
+  },
+  "panels": {
+    "A_task_holdout": {
+      "CTH": {
+        "compact_BS": 0.7469135802469135,
+        "B_command_repertoire": 0.8981481481481481,
+        "expanded_BS": 0.896604938271605
+      },
+      "AIT": {
+        "compact_BS": 0.6291666666666667,
+        "B_command_repertoire": 0.8770833333333333,
+        "expanded_BS": 0.8993055555555555
+      }
+    },
+    "B_AIT_source_groups": {
+      "core_source_macro_BA": 0.5540441359406877,
+      "repertoire_source_macro_BA": 0.8350406777130914,
+      "core_group_accuracy": {
+        "H1": 0.4166666666666667,
+        "H2": 1.0,
+        "H3": 0.36363636363636365,
+        "H4": 0.9166666666666666,
+        "H5": 1.0,
+        "H6": 0.5714285714285714,
+        "A1": 0.3448275862068966,
+        "A2": 0.42857142857142855,
+        "A3": 0.4166666666666667
+      },
+      "repertoire_group_accuracy": {
+        "H1": 0.9166666666666666,
+        "H2": 1.0,
+        "H3": 0.18181818181818182,
+        "H4": 1.0,
+        "H5": 1.0,
+        "H6": 0.5714285714285714,
+        "A1": 0.7586206896551724,
+        "A2": 1.0,
+        "A3": 0.9166666666666666
+      },
+      "human_source_groups": 6,
+      "agent_model_groups": 3
+    },
+    "C_strict_transfer": {
+      "AIT_to_CTH": 0.6265432098765432,
+      "CTH_to_AIT": 0.5458333333333333
+    },
+    "D_traceml": {
+      "full trajectory": {
+        "length": 0.8599037468940767,
+        "B": 0.8870457214271619,
+        "B+S": 0.9576341078218473
+      },
+      "fixed 4-version prefix": {
+        "length": 0.5,
+        "B": 0.8105943810264086,
+        "B+S": 0.7730658831063507
+      }
+    }
+  },
+  "interpretation": "Integrated host B/S(/T) improves task-held-out source-label classification within CTH and AIT; AIT participant/model-family holdout is positive but task-overlapping; strict cross-release host-log transfer remains limited. TraceML supports order-aware action-sequence transfer on full trajectories, but the B/S gain is not retained on the fixed four-transition prefix."
+}

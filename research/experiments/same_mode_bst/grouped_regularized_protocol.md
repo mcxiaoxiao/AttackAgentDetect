@@ -1,0 +1,5 @@
+# Regularized group-distance diagnostic
+
+The hypothesis is that a compact representation may generalize better than feeding many sparse per-coordinate differences to a depth-3 tree on a small task cohort. A grouped logistic model receives E plus mean absolute distance for the eight B, S and observed T window statistics, mean absolute distance for each available category vector, and B tool-presence Jaccard. The per-event scalar summaries and category coordinates are fitted and standardized on the inner training traces. Pair-level predictors are standardized on inner training pairs. T7/T8 are excluded.
+
+Compare C values 0.01, 0.1, 1 and 10 and the E XGBoost baseline using only task-held-out inner-gallery Hit@1. The most accurate candidate is refitted on the outer training fold; ties prefer E. Evaluate the same outer galleries, with existing fixed XGBoost E and full-profile comparisons. Thresholds are calibrated using inner out-of-fold pair predictions under the prior 10% FMR rule. Report false splits, false merges and no-match gallery acceptance alongside ranking. This is one bounded, retrospective exploratory batch and does not claim independent confirmation.

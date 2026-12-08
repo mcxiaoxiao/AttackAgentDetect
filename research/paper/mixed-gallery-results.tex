@@ -1,5 +1,7 @@
 \section{Motivation and research question}
 
+This earlier mixed-gallery study uses the task-only label: same-task Human--Agent pairs are positive, while different-task pairs are negative. It is not combined with the current same-task, same-mode evaluation, which treats every HA pair as negative.
+
 AI agents are changing how cyber operations are carried out. AttackAgentDetect brings execution mode into attack-behavior analysis as a new evidence dimension and develops reproducible methods to study how human, scripted, and Agent execution reshapes trace association and AI-era threat characterization.
 
 Behavioral association is an established computational task: HOLMES correlates suspicious information flows in host-audit traces to produce campaign evidence; OSTINATO compares behavior and TTPs across hosts; POIROT and ActMiner align CTI-derived attack graphs with provenance graphs; HERCULE, ATLAS, and FALCON reconstruct multi-stage attack stories from correlated logs \cite{holmes,ostinato,poirot,actminer,hercule,atlas,falcon}. These methods use command or event sequences, TTPs, entity relations, and causal structure as evidence. Their evaluation targets differ, but each demonstrates a concrete role for behavioral association in investigation. Practitioner frameworks likewise track activity clusters before assigning named actors \cite{unit42}.

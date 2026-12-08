@@ -1,0 +1,9 @@
+# CTH-to-AIT fingerprint classifier redesign
+
+Exploratory source-only model-selection protocol, 2026-11-26.
+
+- Reuse the cross-dataset eligibility rule, CTH source view, AIT target view, 128-event cap, B/S windows, and minimum four events. Keep only raw CTH tasks with both labels before event filtering, matching the existing transfer cohort. The fixed target remains the 109 AIT runs and 12 both-role tasks.
+- Compare five behavior-only feature blocks: compact B/S summary, B/S dynamics, B/S plus action-category frequencies/transitions, within-trace relative B/S shape, and compact B/S plus relative shape. Relative shape captures trace-internal novelty, repetition, action changes, and window-scale variation; it does not assign dataset- or actor-specific feature slots.
+- Select one feature/classifier configuration using only five-fold CTH task-grouped out-of-fold task-macro balanced accuracy. Compare class-balanced logistic regression (C = 0.01, 0.1, 1), class-balanced RBF SVM (C = 0.1, 1, 10), and class-balanced ExtraTrees (300 trees, depth 3 or 5, minimum leaf 3). Imputation and scaling are fitted within each source fold. The classification cut is fixed at 0 for decision-score models and 0.5 probability for ExtraTrees; no target threshold is selected.
+- After source-only selection, fit once on all eligible CTH rows and evaluate once on AIT. Report task-macro BA over AIT tasks with both labels, task bootstrap 95% interval, pooled BA/AUROC, confusion counts, and the full source candidate table. Target labels are used only for final scoring.
+- The CTH/AIT corpus and previous transfer results have been inspected, so this is a post-hoc exploratory classifier redesign, not independent confirmation. Do not use the target score to revise features, candidates, cohort, or threshold.

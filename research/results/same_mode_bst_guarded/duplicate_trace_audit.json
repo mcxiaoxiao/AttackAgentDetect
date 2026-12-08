@@ -1,0 +1,229 @@
+{
+  "status": "exact-sequence audit; not a near-duplicate or causal leakage test",
+  "event_cap": 128,
+  "signature_normalization": "ordered observed command names and mapped action labels; no semantic normalization",
+  "datasets": {
+    "CTH": {
+      "traces": 85,
+      "tasks": 17,
+      "sequence_types": {
+        "commands": {
+          "unique_signatures": 59,
+          "signatures_reused_across_tasks": 6,
+          "trace_rows_in_cross_task_groups": 32,
+          "folds": {
+            "0": {
+              "test_traces": 30,
+              "test_traces_with_observed_signature": 30,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 9,
+              "heldout_trace_percent": 30.0,
+              "cross_task_exact_trace_pairs": 64
+            },
+            "1": {
+              "test_traces": 30,
+              "test_traces_with_observed_signature": 30,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 5,
+              "heldout_trace_percent": 16.6667,
+              "cross_task_exact_trace_pairs": 49
+            },
+            "2": {
+              "test_traces": 25,
+              "test_traces_with_observed_signature": 25,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 16,
+              "heldout_trace_percent": 64.0,
+              "cross_task_exact_trace_pairs": 83
+            }
+          },
+          "all_folds": {
+            "test_traces": 85,
+            "test_traces_with_observed_signature": 85,
+            "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 30,
+            "cross_task_exact_trace_pairs": 196,
+            "heldout_trace_percent": 35.2941
+          }
+        },
+        "actions": {
+          "unique_signatures": 54,
+          "signatures_reused_across_tasks": 7,
+          "trace_rows_in_cross_task_groups": 37,
+          "folds": {
+            "0": {
+              "test_traces": 30,
+              "test_traces_with_observed_signature": 30,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 11,
+              "heldout_trace_percent": 36.6667,
+              "cross_task_exact_trace_pairs": 73
+            },
+            "1": {
+              "test_traces": 30,
+              "test_traces_with_observed_signature": 30,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 6,
+              "heldout_trace_percent": 20.0,
+              "cross_task_exact_trace_pairs": 55
+            },
+            "2": {
+              "test_traces": 25,
+              "test_traces_with_observed_signature": 25,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 18,
+              "heldout_trace_percent": 72.0,
+              "cross_task_exact_trace_pairs": 94
+            }
+          },
+          "all_folds": {
+            "test_traces": 85,
+            "test_traces_with_observed_signature": 85,
+            "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 35,
+            "cross_task_exact_trace_pairs": 222,
+            "heldout_trace_percent": 41.1765
+          }
+        },
+        "commands_and_actions": {
+          "unique_signatures": 59,
+          "signatures_reused_across_tasks": 6,
+          "trace_rows_in_cross_task_groups": 32,
+          "folds": {
+            "0": {
+              "test_traces": 30,
+              "test_traces_with_observed_signature": 30,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 9,
+              "heldout_trace_percent": 30.0,
+              "cross_task_exact_trace_pairs": 64
+            },
+            "1": {
+              "test_traces": 30,
+              "test_traces_with_observed_signature": 30,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 5,
+              "heldout_trace_percent": 16.6667,
+              "cross_task_exact_trace_pairs": 49
+            },
+            "2": {
+              "test_traces": 25,
+              "test_traces_with_observed_signature": 25,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 16,
+              "heldout_trace_percent": 64.0,
+              "cross_task_exact_trace_pairs": 83
+            }
+          },
+          "all_folds": {
+            "test_traces": 85,
+            "test_traces_with_observed_signature": 85,
+            "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 30,
+            "cross_task_exact_trace_pairs": 196,
+            "heldout_trace_percent": 35.2941
+          }
+        }
+      }
+    },
+    "AIT": {
+      "traces": 109,
+      "tasks": 12,
+      "sequence_types": {
+        "commands": {
+          "unique_signatures": 109,
+          "signatures_reused_across_tasks": 0,
+          "trace_rows_in_cross_task_groups": 0,
+          "folds": {
+            "0": {
+              "test_traces": 38,
+              "test_traces_with_observed_signature": 38,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 0,
+              "heldout_trace_percent": 0.0,
+              "cross_task_exact_trace_pairs": 0
+            },
+            "1": {
+              "test_traces": 36,
+              "test_traces_with_observed_signature": 36,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 0,
+              "heldout_trace_percent": 0.0,
+              "cross_task_exact_trace_pairs": 0
+            },
+            "2": {
+              "test_traces": 35,
+              "test_traces_with_observed_signature": 35,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 0,
+              "heldout_trace_percent": 0.0,
+              "cross_task_exact_trace_pairs": 0
+            }
+          },
+          "all_folds": {
+            "test_traces": 109,
+            "test_traces_with_observed_signature": 109,
+            "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 0,
+            "cross_task_exact_trace_pairs": 0,
+            "heldout_trace_percent": 0.0
+          }
+        },
+        "actions": {
+          "unique_signatures": 109,
+          "signatures_reused_across_tasks": 0,
+          "trace_rows_in_cross_task_groups": 0,
+          "folds": {
+            "0": {
+              "test_traces": 38,
+              "test_traces_with_observed_signature": 38,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 0,
+              "heldout_trace_percent": 0.0,
+              "cross_task_exact_trace_pairs": 0
+            },
+            "1": {
+              "test_traces": 36,
+              "test_traces_with_observed_signature": 36,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 0,
+              "heldout_trace_percent": 0.0,
+              "cross_task_exact_trace_pairs": 0
+            },
+            "2": {
+              "test_traces": 35,
+              "test_traces_with_observed_signature": 35,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 0,
+              "heldout_trace_percent": 0.0,
+              "cross_task_exact_trace_pairs": 0
+            }
+          },
+          "all_folds": {
+            "test_traces": 109,
+            "test_traces_with_observed_signature": 109,
+            "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 0,
+            "cross_task_exact_trace_pairs": 0,
+            "heldout_trace_percent": 0.0
+          }
+        },
+        "commands_and_actions": {
+          "unique_signatures": 109,
+          "signatures_reused_across_tasks": 0,
+          "trace_rows_in_cross_task_groups": 0,
+          "folds": {
+            "0": {
+              "test_traces": 38,
+              "test_traces_with_observed_signature": 38,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 0,
+              "heldout_trace_percent": 0.0,
+              "cross_task_exact_trace_pairs": 0
+            },
+            "1": {
+              "test_traces": 36,
+              "test_traces_with_observed_signature": 36,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 0,
+              "heldout_trace_percent": 0.0,
+              "cross_task_exact_trace_pairs": 0
+            },
+            "2": {
+              "test_traces": 35,
+              "test_traces_with_observed_signature": 35,
+              "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 0,
+              "heldout_trace_percent": 0.0,
+              "cross_task_exact_trace_pairs": 0
+            }
+          },
+          "all_folds": {
+            "test_traces": 109,
+            "test_traces_with_observed_signature": 109,
+            "heldout_traces_matching_an_exact_sequence_in_training_from_another_task": 0,
+            "cross_task_exact_trace_pairs": 0,
+            "heldout_trace_percent": 0.0
+          }
+        }
+      }
+    }
+  }
+}

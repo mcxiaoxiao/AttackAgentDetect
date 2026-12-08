@@ -1,0 +1,58 @@
+{
+  "AIT_to_CTH": {
+    "selected_feature": {
+      "feature": "BS+categories",
+      "kind": "logistic",
+      "parameter": 1,
+      "source_grouped_task_macro_BA": 0.47986111111111107
+    },
+    "threshold_selected_on_source_oof": 0.1,
+    "source_oof_BA_at_chosen_threshold": 0.5305555555555556,
+    "target_task_macro_BA": 0.6366666666666666,
+    "target_task_bootstrap_ci95": [
+      0.5633333333333334,
+      0.7066666666666666
+    ],
+    "pooled_AUROC": 0.6101058381700238,
+    "human_fpr": 0.3793103448275862,
+    "agent_fnr": 0.45544554455445546,
+    "confusion_HA": [
+      [
+        18,
+        11
+      ],
+      [
+        46,
+        55
+      ]
+    ]
+  },
+  "CTH_to_AIT": {
+    "selected_feature": {
+      "feature": "BS+categories",
+      "kind": "logistic",
+      "parameter": 1,
+      "source_grouped_task_macro_BA": 0.7633333333333333
+    },
+    "threshold_selected_on_source_oof": 0.5,
+    "source_oof_BA_at_chosen_threshold": 0.7633333333333333,
+    "target_task_macro_BA": 0.5986111111111111,
+    "target_task_bootstrap_ci95": [
+      0.5215277777777777,
+      0.6944444444444443
+    ],
+    "pooled_AUROC": 0.6205601092896175,
+    "human_fpr": 0.7377049180327869,
+    "agent_fnr": 0.10416666666666667,
+    "confusion_HA": [
+      [
+        16,
+        45
+      ],
+      [
+        5,
+        43
+      ]
+    ]
+  }
+}

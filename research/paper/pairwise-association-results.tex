@@ -1,6 +1,8 @@
 \section{Experiments}
 \label{sec:experiments}
 
+This is the earlier task-only association study: any pair from the same benchmark-qualified task is positive, including same-task Human--Agent pairs. It is a separate retrieval target from the current same-task, same-mode evaluation and its metrics are not pooled with the HA-negative results.
+
 \subsection{Data and protocol}
 
 The evaluation uses 97 traces from 40 benchmark-qualified task groups across InterCode-CTF, CyBench, and NYU CTF Bench: 57 Human terminal records and 40 Agent tool-call records. It includes 1,558 query--candidate pairs, comprising 148 same-task and 1,410 different-task pairs. A positive label means that both records come from the same benchmark task; it is a retrieval label, not evidence of a shared actor or activity.

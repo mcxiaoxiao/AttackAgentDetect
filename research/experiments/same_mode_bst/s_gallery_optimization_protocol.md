@@ -45,6 +45,24 @@ E 是命令与动作二元组 TF–IDF 相似度。CTH 的基准臂为 E+B，AIT
 
 重复 gallery 抽样不会增加独立任务数。CTH 与 AIT 任务量有限，且特征设计和同类公开队列曾在开发中查看；所有结果均为探索性。配对 FMR 的外折升高或 no-match 接受率升高，均记为校准泛化失败。不得根据外折表现再选臂、改权重或调阈值。模式区分结果不代表共同操作者、攻击活动或组织归因。
 
+## 冻结预测的角色配对分层（2026-11-13）
+
+为回答同模式关联是否在 A--A 与 H--H 查询中表现不同，新增一次冻结输出重汇总，不重新拟合模型、不选择特征、不改候选或阈值。只读取 `same_mode_s_optimized/*_predictions.csv.gz` 中的 `target=mode` 外折结果，并验证各臂的候选身份及标签与 E 完全一致。
+
+- 无序配对类型为 HH、HA、AA。目标标签要求同题且同记录模式；因此同题 HH/AA 可为正例，所有 HA 配对（包括同题跨模式配对）都是负例。HH/AA 报告 false-merge、false-split 和 BA；HA 只报告跨模式 false-link rate，不计算 FSR 或 BA。
+- 配对阈值表比较 E 与 `base`、`fullS` 的 gallery-guard 输出。`base` 在 CTH 为 E+B，在 AIT 为 E+B+T；`fullS` 在相应 Base 上追加 S。阈值仍是冻结外折预测中的既有 gallery guard。
+- Hit@1 按查询模式分层：Human 查询对应 HH 正例，Agent 查询对应 AA 正例。保留全部四个候选，按原 gallery 缺失回退规则打分；并列时对正例给均分。
+- 每个角色分层的点估计先在任务内平均 100 次 gallery 抽样，再对任务做 10,000 次配对百分位 bootstrap。重复 gallery 不是独立样本。本表是开发队列上的事后诊断，不构成独立确认。
+
+从仓库根目录重建 JSON 和 TeX 表：
+
+```bash
+./.venv/bin/python research/experiments/same_mode_bst/summarize_pair_type_strata.py \
+  --input-dir research/results/same_mode_s_optimized \
+  --output-dir research/results/same_mode_s_optimized \
+  --paper-dir research/paper
+```
+
 ## 重跑
 
 从仓库根目录执行：

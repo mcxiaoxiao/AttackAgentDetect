@@ -159,7 +159,7 @@ def matrix_example():
             mean, sd = global_stats[block]
             sd = np.where(sd > 1e-6, sd, 1.)
             z = (blocks[block] - mean) / sd
-            pieces.append(np.clip(z, -2.5, 2.5))
+            pieces.append(np.clip(z[:, :6] if block == "T" else z, -2.5, 2.5))
         z_matrices.append(np.hstack(pieces))
 
     from matplotlib.colors import LinearSegmentedColormap
@@ -167,7 +167,8 @@ def matrix_example():
     from paper_style import apply, save as save_publication, PAGE_WIDTH, MISSING
     apply()
     fig, axes = plt.subplots(2, 1, figsize=(PAGE_WIDTH, 3.15), sharex=True)
-    names = [f"{block}{j}" for block in ("B", "S", "T") for j in range(1, 9)]
+    names = [f"{block}{j}" for block, count in (("B", 8), ("S", 8), ("T", 6))
+             for j in range(1, count + 1)]
     cmap = LinearSegmentedColormap.from_list("fingerprint_cobalt", [BLUE, "#f7fafd", "#c66b38"])
     cmap.set_bad(MISSING)
     last = None
@@ -180,7 +181,7 @@ def matrix_example():
                                    edgecolor="#afbac7", linewidth=0, hatch="///"))
         ax.set_yticks(np.arange(matrix.shape[0]), [str(j+1) for j in range(matrix.shape[0])])
         ax.set_ylabel("Window", fontsize=7)
-        ax.set_xticks(np.arange(24), names, fontsize=6.4)
+        ax.set_xticks(np.arange(len(names)), names, fontsize=6.4)
         ax.tick_params(length=0, labelbottom=(i==1), labelsize=6.4)
         label = "Human" if i == 0 else "Agent"
         ax.set_title(f"{'ab'[i]}  {label} ({raw[i][2]['events']} launches)", loc="left",
@@ -188,7 +189,7 @@ def matrix_example():
         for border in (7.5, 15.5):ax.axvline(border, color="white", linewidth=1.7)
         for side in ax.spines.values():side.set_visible(False)
     for x, label, color in [(3.5, "B  Local behavior", BLUE), (11.5, "S  Sequence evolution", TEAL),
-                             (19.5, "T  Observed timing", ORANGE)]:
+                             (18.5, "T  Observed timing", ORANGE)]:
         axes[1].text(x, -.35, label, ha="center", va="top", color=color, fontsize=7.2,
                      transform=axes[1].get_xaxis_transform())
     cb = fig.colorbar(last, cax=fig.add_axes([.27, .075, .42, .025]), orientation="horizontal",
@@ -198,7 +199,7 @@ def matrix_example():
     fig.legend(handles=[Patch(facecolor=MISSING, edgecolor="#afbac7", hatch="///", label="Missing")],
                loc="lower right", bbox_to_anchor=(.99, .06), fontsize=6.8, frameon=False)
     fig.subplots_adjust(left=.055, right=.99, top=.92, bottom=.30, hspace=.35)
-    save_publication(fig, "fingerprint-v2-matrix-example", (PAPER, SITE))
+    save_publication(fig, "fingerprint-v2-matrix-example", (PAPER,))
 
 
 def mixture_figure():

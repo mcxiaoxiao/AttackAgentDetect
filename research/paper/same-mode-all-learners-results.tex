@@ -1,0 +1,40 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Complete learner comparison for the current same-task, same-mode retrieval target. Each task-held-out gallery has one same-task, same-mode positive and three negatives, including the same-task cross-mode HA hard negative. CTH reports RBF-SVM, decision tree, and XGBoost; AIT reports XGBoost.}
+\label{tab:same-mode-all-learners}
+\begin{tabular}{@{}p{.78in}p{1.03in}rrrrrr@{}}
+\toprule
+Learner & Feature arm & BA & FMR & FSR & Hit@1 & Gallery AUC & Pair AP \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{CTH (17 tasks; 85 traces)}} \\
+RBF-SVM & E (baseline) & \textbf{52.05} & \textbf{3.04} & \textbf{92.85} & \textbf{34.24} & \textbf{57.95} & \textbf{41.19} \\
+ & E+B & \cellcolor{AblGoodLight}54.85{\tiny\, (+2.80)} & \cellcolor{AblBadDeep}13.80{\tiny\, (+10.75)} & \cellcolor{AblGoodDeep}76.49{\tiny\, (-16.35)} & \cellcolor{AblGoodDeep}48.79{\tiny\, (+14.55)} & \cellcolor{AblGoodDeep}71.83{\tiny\, (+13.88)} & \cellcolor{AblGoodDeep}49.51{\tiny\, (+8.32)} \\
+ & E+S & \cellcolor{AblGoodLight}53.94{\tiny\, (+1.88)} & \cellcolor{AblBadDeep}16.99{\tiny\, (+13.95)} & \cellcolor{AblGoodDeep}75.14{\tiny\, (-17.71)} & \cellcolor{AblGoodDeep}42.91{\tiny\, (+8.67)} & \cellcolor{AblGoodMid}64.28{\tiny\, (+6.34)} & \cellcolor{AblGoodLight}43.71{\tiny\, (+2.52)} \\
+ & E+B+S & \cellcolor{AblGoodMid}58.57{\tiny\, (+6.52)} & \cellcolor{AblBadDeep}12.14{\tiny\, (+9.09)} & \cellcolor{AblGoodDeep}70.72{\tiny\, (-22.13)} & \cellcolor{AblGoodDeep}52.82{\tiny\, (+18.58)} & \cellcolor{AblGoodDeep}74.36{\tiny\, (+16.41)} & \cellcolor{AblGoodDeep}51.75{\tiny\, (+10.56)} \\
+\addlinespace[.10em]
+Decision tree & E (baseline) & \textbf{50.92} & \textbf{0.52} & \textbf{97.64} & \textbf{46.32} & \textbf{69.22} & \textbf{42.22} \\
+ & E+B & 50.00{\tiny\, (-0.92)} & 0.00{\tiny\, (-0.52)} & \cellcolor{AblBadLight}100.00{\tiny\, (+2.36)} & \cellcolor{AblBadDeep}28.00{\tiny\, (-18.32)} & \cellcolor{AblBadDeep}53.75{\tiny\, (-15.48)} & \cellcolor{AblBadDeep}27.48{\tiny\, (-14.74)} \\
+ & E+S & 50.00{\tiny\, (-0.92)} & 0.00{\tiny\, (-0.52)} & \cellcolor{AblBadLight}100.00{\tiny\, (+2.36)} & \cellcolor{AblBadDeep}30.17{\tiny\, (-16.15)} & \cellcolor{AblBadDeep}56.54{\tiny\, (-12.68)} & \cellcolor{AblBadDeep}28.42{\tiny\, (-13.79)} \\
+ & E+B+S & 50.00{\tiny\, (-0.92)} & 0.00{\tiny\, (-0.52)} & \cellcolor{AblBadLight}100.00{\tiny\, (+2.36)} & \cellcolor{AblBadDeep}29.20{\tiny\, (-17.11)} & \cellcolor{AblBadDeep}55.30{\tiny\, (-13.92)} & \cellcolor{AblBadDeep}27.93{\tiny\, (-14.29)} \\
+\addlinespace[.10em]
+XGBoost & E (baseline) & \textbf{52.04} & \textbf{6.47} & \textbf{89.46} & \textbf{44.40} & \textbf{67.88} & \textbf{48.00} \\
+ & E+B & \cellcolor{AblGoodLight}53.79{\tiny\, (+1.75)} & \cellcolor{AblBadLight}8.79{\tiny\, (+2.32)} & \cellcolor{AblGoodMid}83.64{\tiny\, (-5.82)} & \cellcolor{AblGoodMid}49.85{\tiny\, (+5.44)} & \cellcolor{AblGoodMid}72.92{\tiny\, (+5.05)} & \cellcolor{AblGoodMid}52.19{\tiny\, (+4.19)} \\
+ & E+S & \cellcolor{AblGoodMid}56.02{\tiny\, (+3.99)} & \cellcolor{AblBadMid}12.69{\tiny\, (+6.23)} & \cellcolor{AblGoodDeep}75.26{\tiny\, (-14.20)} & 44.96{\tiny\, (+0.56)} & 68.61{\tiny\, (+0.74)} & 48.57{\tiny\, (+0.57)} \\
+ & E+B+S & \cellcolor{AblGoodLight}54.87{\tiny\, (+2.83)} & \cellcolor{AblBadLight}7.78{\tiny\, (+1.32)} & \cellcolor{AblGoodMid}82.48{\tiny\, (-6.98)} & \cellcolor{AblGoodMid}47.74{\tiny\, (+3.33)} & \cellcolor{AblGoodMid}72.03{\tiny\, (+4.15)} & \cellcolor{AblGoodMid}51.18{\tiny\, (+3.18)} \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{AIT (12 tasks; 109 traces)}} \\
+XGBoost & E (baseline) & \textbf{57.05} & \textbf{5.69} & \textbf{80.22} & \textbf{49.50} & \textbf{71.94} & \textbf{48.42} \\
+ & E+B & \cellcolor{AblGoodMid}63.84{\tiny\, (+6.79)} & \cellcolor{AblBadMid}10.09{\tiny\, (+4.40)} & \cellcolor{AblGoodDeep}62.23{\tiny\, (-17.99)} & \cellcolor{AblGoodMid}54.90{\tiny\, (+5.40)} & \cellcolor{AblGoodMid}75.42{\tiny\, (+3.48)} & \cellcolor{AblGoodMid}54.46{\tiny\, (+6.04)} \\
+ & E+S & \cellcolor{AblGoodLight}58.06{\tiny\, (+1.01)} & \cellcolor{AblBadLight}6.95{\tiny\, (+1.26)} & \cellcolor{AblGoodMid}76.94{\tiny\, (-3.28)} & \cellcolor{AblBadMid}46.16{\tiny\, (-3.34)} & \cellcolor{AblBadMid}68.88{\tiny\, (-3.06)} & \cellcolor{AblBadLight}46.94{\tiny\, (-1.48)} \\
+ & E+T & \cellcolor{AblGoodLight}59.60{\tiny\, (+2.55)} & 6.55{\tiny\, (+0.86)} & \cellcolor{AblGoodMid}74.26{\tiny\, (-5.96)} & 49.60{\tiny\, (+0.10)} & \cellcolor{AblGoodLight}73.23{\tiny\, (+1.29)} & 48.73{\tiny\, (+0.31)} \\
+ & E+B+S & \cellcolor{AblGoodMid}61.21{\tiny\, (+4.16)} & \cellcolor{AblBadMid}8.74{\tiny\, (+3.05)} & \cellcolor{AblGoodDeep}68.84{\tiny\, (-11.38)} & \cellcolor{AblGoodMid}53.72{\tiny\, (+4.22)} & \cellcolor{AblGoodMid}75.03{\tiny\, (+3.09)} & \cellcolor{AblGoodMid}53.95{\tiny\, (+5.53)} \\
+ & E+B+T & \cellcolor{AblGoodMid}63.82{\tiny\, (+6.77)} & \cellcolor{AblBadMid}9.41{\tiny\, (+3.71)} & \cellcolor{AblGoodDeep}62.96{\tiny\, (-17.26)} & \cellcolor{AblGoodDeep}57.92{\tiny\, (+8.42)} & \cellcolor{AblGoodMid}77.88{\tiny\, (+5.94)} & \cellcolor{AblGoodDeep}56.98{\tiny\, (+8.56)} \\
+ & E+S+T & \cellcolor{AblGoodLight}58.44{\tiny\, (+1.39)} & \cellcolor{AblBadLight}7.70{\tiny\, (+2.01)} & \cellcolor{AblGoodMid}75.42{\tiny\, (-4.79)} & 49.21{\tiny\, (-0.29)} & 72.59{\tiny\, (+0.65)} & 48.63{\tiny\, (+0.21)} \\
+ & E+B+S+T & \cellcolor{AblGoodMid}61.33{\tiny\, (+4.29)} & \cellcolor{AblBadLight}7.93{\tiny\, (+2.24)} & \cellcolor{AblGoodDeep}69.40{\tiny\, (-10.82)} & \cellcolor{AblGoodMid}55.54{\tiny\, (+6.04)} & \cellcolor{AblGoodMid}77.08{\tiny\, (+5.14)} & \cellcolor{AblGoodMid}55.34{\tiny\, (+6.92)} \\
+\bottomrule
+\end{tabular}
+\par\smallskip{\tiny
+Values are task-macro percentages; parentheses show paired percentage-point changes from E within the same dataset and learner. Same-task HA pairs are negative throughout fitting, threshold selection, and evaluation. FMR includes all negative types; FSR uses only same-task, same-mode positives. Gallery AUC is averaged within matched galleries; Pair AP is pooled within task at 25\% positive prevalence. Candidate identities are shared across arms. Whole-gallery E scores are used for ranking when any pair falls back. Paired 95\% task-cluster intervals are recorded in \texttt{research/results/same\_mode\_bst/all\_learner\_mode\_metrics.json}.}
+\end{table}

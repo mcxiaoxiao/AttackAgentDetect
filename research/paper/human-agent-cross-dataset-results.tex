@@ -1,0 +1,23 @@
+% Exploratory draft: generated from human_agent_bst_v3/cross_dataset/metrics.json.
+% Keep separate from main paper pending method selection and independent validation.
+\begin{table}[htbp]
+\centering\small
+\caption{Exploratory bidirectional Human/Agent transfer. Each classifier is trained on one dataset and evaluated on the other, using a fixed 0.5 threshold and training-only preprocessing. Values are target-task macro balanced accuracy in percent [95\% target-task bootstrap interval] / pooled AUROC. AIT has 12 target tasks with both modes; CTH has 25 such tasks after the common minimum-four-event rule. The two datasets and features were previously inspected.}
+\label{tab:human-agent-cross-dataset}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Input & AIT $\to$ CTH & CTH $\to$ AIT \\
+\midrule
+B/S summaries & 55.0 [43.7, 66.0] / .587 & 66.0 [57.6, 75.0] / .627 \\
+B/S window dynamics & 63.7 [51.3, 75.3] / .643 & 50.6 [43.3, 57.5] / .581 \\
+B/S + action categories & 60.3 [54.0, 67.0] / .610 & 59.9 [52.1, 69.2] / .621 \\
+\midrule
+Tool presence & 58.7 [51.3, 67.3] / .672 & 47.6 [35.1, 59.2] / .500 \\
+Command TF--IDF & 50.0 [46.0, 55.3] / .586 & 39.6 [30.6, 48.6] / .399 \\
+\bottomrule
+\end{tabular}
+\par\vspace{.2em}
+\begin{minipage}{\linewidth}\footnotesize
+All rows use class-balanced logistic regression and the same source/target cohorts. CTH contains 130 eligible runs over 39 tasks; all runs contribute to fitting and pooled AUROC, but task-macro BA excludes the 14 target tasks with only one mode. AIT contains 109 runs. Timing is omitted in both directions. Target-task bootstrap intervals do not account for training-source and participant dependencies. Collection interfaces and task domains differ between datasets; transfer alone does not establish collection-invariant Human/Agent identification.
+\end{minipage}
+\end{table}

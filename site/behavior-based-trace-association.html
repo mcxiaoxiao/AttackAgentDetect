@@ -22,10 +22,10 @@
   root.dataset.language = language;
 })();
 </script>
-<meta content="An interpretable B/S/T fingerprint for execution-mode analysis and trace retrieval across multiple public log sources." name="description"/>
+<meta content="Research on Agent behavior profiles and security trace association, with collection-aware evaluation across public log sources." name="description"/>
 <meta content="#f7fafd" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title data-en="AttackAgent Detect | Fingerprint-guided trace association">AttackAgent Detect | 行为指纹引导的轨迹关联</title>
+<title data-en="Agent Behavior Profiles and Trace Association | AttackAgent Detect">Agent 行为画像与轨迹关联 | AttackAgent Detect</title>
 <link href="assets/openmoji-owl.png" rel="icon" sizes="240x240" type="image/png"/>
 <link href="assets/openmoji-owl.png" rel="apple-touch-icon"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -55,11 +55,11 @@
 </aside>
 <main id="main">
 <header class="docs-page-header association-hero">
-<div class="docs-breadcrumb"><a data-en="Home" href="index.html">首页</a><span>/</span><a data-en="Research" href="research.html">研究</a><span>/</span><span aria-current="page" data-en="Fingerprint-guided trace association">行为指纹引导的轨迹关联</span></div>
+<div class="docs-breadcrumb"><a data-en="Home" href="index.html">首页</a><span>/</span><a data-en="Research" href="research.html">研究</a><span>/</span><span aria-current="page" data-en="Agent behavior profiles and trace association">Agent 行为画像与轨迹关联</span></div>
 <div class="association-hero-grid">
 <div class="association-hero-copy">
-<h1 class="association-title"><span class="association-title-line" data-en="Behavioral fingerprints">行为指纹</span><span class="association-title-line" data-en="for trace association">引导的轨迹关联</span></h1>
-<p class="association-lede" data-en="Cyber Task Horizons (CTH) records Human and Agent runs on capture-the-flag (CTF) challenges. We use those traces to test how Agent participation changes association errors and whether behavioral fingerprints help.">Cyber Task Horizons（CTH）记录了人和 Agent 解夺旗赛（CTF）题时的操作轨迹。我们用这些轨迹检验 Agent 参与后关联错误如何变化，以及行为指纹能否帮上忙。</p>
+<h1 class="association-title"><span class="association-title-line" data-en="Agent behavior profiles">Agent 行为画像</span><span class="association-title-line" data-en="and trace association">与轨迹关联</span></h1>
+<p class="association-lede" data-en="Cyber Task Horizons (CTH) records Human and Agent runs on capture-the-flag (CTF) challenges. We compare logged behavior profiles and test how execution mode affects candidate-trace ranking and association errors. Same-task labels serve as a retrieval proxy in these experiments.">Cyber Task Horizons（CTH）记录了人和 Agent 完成夺旗赛（CTF）任务时的操作轨迹。我们比较日志行为画像，并评估执行方式对候选轨迹排序与关联错误的影响。实验中的同题标签仅作为检索代理。</p>
 <nav aria-label="页面内容" class="association-anchor-nav" data-en-aria-label="Page contents">
 <a data-en="Association task" href="#association-task">关联任务</a>
 <a data-en="Fingerprint matrix" href="#fingerprint-matrix">行为指纹</a>
@@ -85,8 +85,8 @@
 
 <section class="section association-section" id="association-task">
 <div class="association-section-head">
-<h2 data-en="Why introduce behavioral fingerprints?">为什么引入行为指纹</h2>
-<p data-en="Some trace-association methods use tool choice and action order as evidence. Agent execution adds model, framework, prompt, and tool effects: different tasks may develop similar actions, while Human and Agent execution of the same task may follow different paths. We test how these differences affect false merges and missed links.">部分轨迹关联方法把工具选择、操作顺序等行为相似性作为关联线索。Agent 参与后，模型、框架、提示和工具配置也会影响操作：不同任务可能呈现相似行为，同一任务由人和 Agent 执行时也可能形成不同路径。我们检验这些差异是否改变误合并与漏关联。</p>
+<h2 data-en="How behavior profiles enter trace association">行为画像如何用于轨迹关联</h2>
+<p data-en="Trace association can use tool choice and action order as evidence. Logged behavior also varies with the task, model, framework, prompt, and collection interface. We measure how these factors relate to false merges and missed links, then evaluate whether profile-based features add value to candidate ranking under the tested data splits.">轨迹关联可将工具选择、操作顺序等作为证据。日志行为也会随任务、模型、框架、提示和采集接口变化。我们测量这些因素与误合并、漏关联的关系，并在当前数据划分下评估画像特征能否改善候选排序。</p>
 </div>
 <p class="association-motivation" data-en="In the controlled CTH task-proxy allocation, higher Agent-role shares make the fixed threshold accept fewer links. False merges fall, but missed same-task links rise enough to lower BA. This motivates checking how execution composition changes the decision meaning of a similarity score, and adding explicit behavioral measurements to the association scorer.">在 CTH 的受控同题代理实验中，Agent 角色占比越高，固定阈值接受的关联越少：误合并下降，但漏掉的同题关联增加，最终 BA 下降。这提示执行组成会改变相似度与判定阈值的对应关系，也构成将行为指纹直接纳入关联打分的动机。</p>
 <p class="association-motivation" data-en="Model-identity studies fit or enroll evaluated candidates, and some require active probes. Our relation-trained scorer uses differences between retained traces directly, so a named model or Agent product is not required at inference. Pairwise training and compatible log fields remain necessary.">模型身份识别通常围绕已标注或已登记的候选系统建立参考，部分方法还需要主动探针。我们的关联模型直接使用留存轨迹之间的行为差异，推断时无需先判定具体模型或 Agent 产品；训练仍需关联标签与兼容的日志字段。</p>
@@ -147,7 +147,7 @@
 
 <div class="association-dimensions">
 <h3 data-en="All 24 B/S/T measurements">B／S／T 的 24 项测量</h3>
-<figure class="association-wide-figure scientific-evidence-figure"><div class="scientific-figure-viewport" tabindex="0" role="region" aria-label="B/S/T三块各八项特征的语义示意" data-en-aria-label="An eight-row atlas of all B/S/T feature definitions"><a class="scientific-figure-source" href="assets/behavioral-fingerprint-v2/fingerprint-bst-dimensions.svg"><img src="assets/behavioral-fingerprint-v2/fingerprint-bst-dimensions.png?v=20261103-paper-v4" alt="淡蓝、淡绿、淡灰三列分别展示B、S、T各八项特征，使用分布、动作箭头、历史片段和真实时间语义示意。" data-en-alt="Pale blue, green and gray columns illustrate the eight B, S and T definitions using distributions, action links, sequence history and timing glyphs." loading="lazy"/></a></div><figcaption data-en="The 24 glyphs illustrate definitions rather than measured results. Lowercase symbols denote commands and uppercase symbols denote coarse actions; S refers to prefix history. T uses observed gaps g, log gaps ℓ = log(1 + g), durations d and idle times i.">24 个小图解释特征定义。小写字母表示命令，大写字母表示粗粒度动作；S 的重访与复用涉及前缀历史，T 使用实测间隔 g、对数间隔 ℓ = log(1 + g)、耗时 d 和空闲时间 i。</figcaption><a class="scientific-figure-open" href="assets/behavioral-fingerprint-v2/fingerprint-bst-dimensions.svg" data-en="Open vector original">打开矢量原图</a></figure>
+<figure class="association-wide-figure scientific-evidence-figure"><div class="scientific-figure-viewport" tabindex="0" role="region" aria-label="B/S/T三块各八项标量特征与每块一个向量要素的语义示意" data-en-aria-label="An eight-row atlas of the B/S/T scalar definitions plus one vector-valued element per block"><a class="scientific-figure-source" href="assets/behavioral-fingerprint-v2/fingerprint-bst-dimensions.svg"><img src="assets/behavioral-fingerprint-v2/fingerprint-bst-dimensions.png?v=20261111-sym-v7" alt="淡蓝、淡绿、淡灰三列分别展示B、S、T各八项特征，使用分布、动作箭头、历史片段和真实时间语义示意；底部三列紧凑带分别示意各块的向量要素：B 工具存在画像、S 类别转移、T 类别中位间隔。" data-en-alt="Pale blue, green and gray columns illustrate the eight B, S and T definitions using distributions, action links, sequence history and timing glyphs; a compact band under each column illustrates that block's vector element: B's tool repertoire, S's category transitions, and T's per-category median gaps." loading="lazy"/></a></div><figcaption data-en="The 24 glyphs illustrate definitions rather than measured results. Lowercase symbols denote commands and uppercase symbols denote coarse actions; S refers to prefix history. T uses observed gaps g, log gaps ℓ = log(1 + g), durations d and idle times i. The bands below the scalar slots show each block's vector-valued element, all computable from a single log: B's tool repertoire (one binary coordinate per canonical command, plus category mix), S's 64 category-transition frequencies, and T's eight per-category median gaps.">24 个小图解释特征定义。小写字母表示命令，大写字母表示粗粒度动作；S 的重访与复用涉及前缀历史，T 使用实测间隔 g、对数间隔 ℓ = log(1 + g)、耗时 d 和空闲时间 i。底部三列的紧凑带示意各块的向量要素，均单日志即可计算：B 的工具画像（每个规范命令一个二元存在坐标，另加类别构成）、S 的 64 项类别转移频率、T 的 8 项类别中位间隔。</figcaption><a class="scientific-figure-open" href="assets/behavioral-fingerprint-v2/fingerprint-bst-dimensions.svg" data-en="Open vector original">打开矢量原图</a></figure>
 </div>
 <div class="association-mechanism" id="conditioned-scoring">
 <h3 data-en="How the fingerprint enters the association score">指纹怎样参与关联分数</h3>

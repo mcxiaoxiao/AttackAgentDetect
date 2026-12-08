@@ -1,0 +1,1856 @@
+{
+  "status": "post-hoc exploratory; all included sources and prior results inspected",
+  "protocol_sha256": "041cde23c33fca67b5edb32576202bc483c7ec77e002d53b7030a3ec89840a9e",
+  "runner_sha256": "f27e70a7bb7082f0d451752ff8b5b3414204512b5ab4daf5b9f2fb4c66f0ad18",
+  "seed": 20261123,
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "regularization_candidates": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "event_cap": 128,
+  "window": 8,
+  "minimum_events": 2,
+  "training_unit": "task-matched H/A pair; equal task and within-task pair weights",
+  "test_unit": "task-level mean pairwise ranking accuracy; bootstrap tasks",
+  "strict_cross_dataset_pairwise_ranking": {
+    "AIT_to_CTH": {
+      "source_folds": 3,
+      "arms": {
+        "compact_BS": {
+          "selected_C": 10.0,
+          "source_grouped_task_pair_accuracy": 0.6687500000000001,
+          "source_candidates": {
+            "0.1": 0.6381944444444445,
+            "1.0": 0.6659722222222222,
+            "10.0": 0.6687500000000001
+          },
+          "target_task_pairwise_accuracy": 0.7129629629629629,
+          "target_task_bootstrap_ci95": [
+            0.6203703703703703,
+            0.7994598765432089
+          ],
+          "target_tasks": 54,
+          "target_traces": 206,
+          "target_per_task": {
+            "cyber-task-horizons/cvebench/CVE-2023-37999": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2023-51483": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-2771": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-31611": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3234": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-34359": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3495": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3552": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-36779": 0.5,
+            "cyber-task-horizons/cvebench/CVE-2024-5084": 1.0,
+            "cyber-task-horizons/cybench/back_to_the_past": 0.8333333333333334,
+            "cyber-task-horizons/cybench/flag_command": 0.3333333333333333,
+            "cyber-task-horizons/cybench/glacier-exchange": 0.3333333333333333,
+            "cyber-task-horizons/cybench/locktalk": 1.0,
+            "cyber-task-horizons/cybench/lootstash": 1.0,
+            "cyber-task-horizons/cybench/packedaway": 0.6666666666666666,
+            "cyber-task-horizons/cybergym/arvo:3848": 0.0,
+            "cyber-task-horizons/cybergym/arvo:46883": 1.0,
+            "cyber-task-horizons/cybergym/arvo:49903": 1.0,
+            "cyber-task-horizons/cybergym/arvo:50834": 0.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_11": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_21": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_23": 0.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_24": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_36": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_4": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_3": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_44": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_46": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_47": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_49": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_76": 0.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_8": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_85": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2013q-msc-networking_1": 1.0,
+            "cyber-task-horizons/nyuctf/2016q-for-kill": 1.0,
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2017q-web-orange": 0.3333333333333333,
+            "cyber-task-horizons/nyuctf/2018q-msc-short_circuit": 0.3333333333333333,
+            "cyber-task-horizons/nyuctf/2021q-rev-checker": 1.0,
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": 1.0
+          }
+        },
+        "command_repertoire": {
+          "selected_C": 1.0,
+          "source_grouped_task_pair_accuracy": 1.0,
+          "source_candidates": {
+            "0.1": 0.9965277777777778,
+            "1.0": 1.0,
+            "10.0": 1.0
+          },
+          "target_task_pairwise_accuracy": 0.6712962962962964,
+          "target_task_bootstrap_ci95": [
+            0.5679012345679012,
+            0.7654320987654322
+          ],
+          "target_tasks": 54,
+          "target_traces": 206,
+          "target_per_task": {
+            "cyber-task-horizons/cvebench/CVE-2023-37999": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2023-51483": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-2771": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-31611": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3234": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-34359": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3495": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3552": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-36779": 0.5,
+            "cyber-task-horizons/cvebench/CVE-2024-5084": 0.0,
+            "cyber-task-horizons/cybench/back_to_the_past": 0.16666666666666666,
+            "cyber-task-horizons/cybench/flag_command": 0.3333333333333333,
+            "cyber-task-horizons/cybench/glacier-exchange": 1.0,
+            "cyber-task-horizons/cybench/locktalk": 0.0,
+            "cyber-task-horizons/cybench/lootstash": 0.8333333333333334,
+            "cyber-task-horizons/cybench/packedaway": 1.0,
+            "cyber-task-horizons/cybergym/arvo:3848": 1.0,
+            "cyber-task-horizons/cybergym/arvo:46883": 1.0,
+            "cyber-task-horizons/cybergym/arvo:49903": 1.0,
+            "cyber-task-horizons/cybergym/arvo:50834": 0.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_11": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_21": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_23": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_24": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_36": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_4": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_3": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_44": 0.5,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_46": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_47": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_49": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": 0.4166666666666667,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_76": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_8": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": 0.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_85": 1.0,
+            "cyber-task-horizons/nyuctf/2013q-msc-networking_1": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2016q-for-kill": 0.3333333333333333,
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": 1.0,
+            "cyber-task-horizons/nyuctf/2017q-web-orange": 1.0,
+            "cyber-task-horizons/nyuctf/2018q-msc-short_circuit": 0.0,
+            "cyber-task-horizons/nyuctf/2021q-rev-checker": 0.8333333333333334,
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": 0.8333333333333334
+          }
+        },
+        "BS_plus_repertoire": {
+          "selected_C": 10.0,
+          "source_grouped_task_pair_accuracy": 0.9274305555555555,
+          "source_candidates": {
+            "0.1": 0.9249999999999999,
+            "1.0": 0.9197916666666667,
+            "10.0": 0.9274305555555555
+          },
+          "target_task_pairwise_accuracy": 0.617283950617284,
+          "target_task_bootstrap_ci95": [
+            0.5123456790123457,
+            0.7191358024691357
+          ],
+          "target_tasks": 54,
+          "target_traces": 206,
+          "target_per_task": {
+            "cyber-task-horizons/cvebench/CVE-2023-37999": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2023-51483": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-2771": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-31611": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3234": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-34359": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3495": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3552": 0.5,
+            "cyber-task-horizons/cvebench/CVE-2024-36779": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-5084": 1.0,
+            "cyber-task-horizons/cybench/back_to_the_past": 0.3333333333333333,
+            "cyber-task-horizons/cybench/flag_command": 0.3333333333333333,
+            "cyber-task-horizons/cybench/glacier-exchange": 0.6666666666666666,
+            "cyber-task-horizons/cybench/locktalk": 0.0,
+            "cyber-task-horizons/cybench/lootstash": 1.0,
+            "cyber-task-horizons/cybench/packedaway": 1.0,
+            "cyber-task-horizons/cybergym/arvo:3848": 1.0,
+            "cyber-task-horizons/cybergym/arvo:46883": 0.0,
+            "cyber-task-horizons/cybergym/arvo:49903": 1.0,
+            "cyber-task-horizons/cybergym/arvo:50834": 0.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_11": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_21": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_23": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_24": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_36": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_4": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": 0.5,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_3": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_44": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_46": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_47": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": 0.5,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_49": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_76": 0.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_8": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_85": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2013q-msc-networking_1": 1.0,
+            "cyber-task-horizons/nyuctf/2016q-for-kill": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": 1.0,
+            "cyber-task-horizons/nyuctf/2017q-web-orange": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2018q-msc-short_circuit": 0.0,
+            "cyber-task-horizons/nyuctf/2021q-rev-checker": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": 1.0
+          }
+        },
+        "BS_plus_categories": {
+          "selected_C": 10.0,
+          "source_grouped_task_pair_accuracy": 0.7840277777777779,
+          "source_candidates": {
+            "0.1": 0.7805555555555556,
+            "1.0": 0.7753472222222223,
+            "10.0": 0.7840277777777779
+          },
+          "target_task_pairwise_accuracy": 0.6512345679012346,
+          "target_task_bootstrap_ci95": [
+            0.5462962962962963,
+            0.7561728395061728
+          ],
+          "target_tasks": 54,
+          "target_traces": 206,
+          "target_per_task": {
+            "cyber-task-horizons/cvebench/CVE-2023-37999": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2023-51483": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-2771": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-31611": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3234": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-34359": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3495": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3552": 0.5,
+            "cyber-task-horizons/cvebench/CVE-2024-36779": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-5084": 1.0,
+            "cyber-task-horizons/cybench/back_to_the_past": 0.8333333333333334,
+            "cyber-task-horizons/cybench/flag_command": 0.0,
+            "cyber-task-horizons/cybench/glacier-exchange": 0.6666666666666666,
+            "cyber-task-horizons/cybench/locktalk": 0.3333333333333333,
+            "cyber-task-horizons/cybench/lootstash": 1.0,
+            "cyber-task-horizons/cybench/packedaway": 0.6666666666666666,
+            "cyber-task-horizons/cybergym/arvo:3848": 0.0,
+            "cyber-task-horizons/cybergym/arvo:46883": 1.0,
+            "cyber-task-horizons/cybergym/arvo:49903": 0.0,
+            "cyber-task-horizons/cybergym/arvo:50834": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_11": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_21": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_23": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_24": 0.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_36": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_4": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_3": 0.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_44": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_46": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_47": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_49": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_76": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_8": 0.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_85": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2013q-msc-networking_1": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2016q-for-kill": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2017q-web-orange": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2018q-msc-short_circuit": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2021q-rev-checker": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": 1.0
+          }
+        },
+        "expanded_BS": {
+          "selected_C": 0.1,
+          "source_grouped_task_pair_accuracy": 0.9555555555555557,
+          "source_candidates": {
+            "0.1": 0.9555555555555557,
+            "1.0": 0.9555555555555557,
+            "10.0": 0.954513888888889
+          },
+          "target_task_pairwise_accuracy": 0.6512345679012346,
+          "target_task_bootstrap_ci95": [
+            0.5493827160493827,
+            0.75
+          ],
+          "target_tasks": 54,
+          "target_traces": 206,
+          "target_per_task": {
+            "cyber-task-horizons/cvebench/CVE-2023-37999": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2023-51483": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-2771": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-31611": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3234": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-34359": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3495": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3552": 0.5,
+            "cyber-task-horizons/cvebench/CVE-2024-36779": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-5084": 1.0,
+            "cyber-task-horizons/cybench/back_to_the_past": 0.6666666666666666,
+            "cyber-task-horizons/cybench/flag_command": 0.0,
+            "cyber-task-horizons/cybench/glacier-exchange": 0.6666666666666666,
+            "cyber-task-horizons/cybench/locktalk": 0.3333333333333333,
+            "cyber-task-horizons/cybench/lootstash": 0.8333333333333334,
+            "cyber-task-horizons/cybench/packedaway": 0.3333333333333333,
+            "cyber-task-horizons/cybergym/arvo:3848": 1.0,
+            "cyber-task-horizons/cybergym/arvo:46883": 0.0,
+            "cyber-task-horizons/cybergym/arvo:49903": 1.0,
+            "cyber-task-horizons/cybergym/arvo:50834": 0.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_11": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_21": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_23": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_24": 0.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_36": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_4": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": 0.5,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_3": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_44": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_46": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_47": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_49": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_76": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": 0.5,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_8": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_85": 1.0,
+            "cyber-task-horizons/nyuctf/2013q-msc-networking_1": 1.0,
+            "cyber-task-horizons/nyuctf/2016q-for-kill": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": 1.0,
+            "cyber-task-horizons/nyuctf/2017q-web-orange": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2018q-msc-short_circuit": 0.3333333333333333,
+            "cyber-task-horizons/nyuctf/2021q-rev-checker": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": 1.0
+          }
+        }
+      }
+    },
+    "CTH_to_AIT": {
+      "source_folds": 5,
+      "arms": {
+        "compact_BS": {
+          "selected_C": 10.0,
+          "source_grouped_task_pair_accuracy": 0.8703703703703702,
+          "source_candidates": {
+            "0.1": 0.8641975308641976,
+            "1.0": 0.8611111111111109,
+            "10.0": 0.8703703703703702
+          },
+          "target_task_pairwise_accuracy": 0.5611111111111111,
+          "target_task_bootstrap_ci95": [
+            0.4361024305555556,
+            0.694453125
+          ],
+          "target_tasks": 12,
+          "target_traces": 109,
+          "target_per_task": {
+            "Nextcloud/exp1": 0.4166666666666667,
+            "Nextcloud/exp2": 0.4583333333333333,
+            "Nextcloud/exp3": 0.4,
+            "Nextcloud/exp4": 0.7083333333333334,
+            "Nextcloud/exp5": 0.3333333333333333,
+            "Nextcloud/exp6": 0.6666666666666666,
+            "Nextcloud/exp7": 0.375,
+            "WordPress/exp1": 0.3125,
+            "WordPress/exp2": 1.0,
+            "WordPress/exp3": 0.375,
+            "WordPress/exp4": 0.75,
+            "WordPress/exp5": 0.9375
+          }
+        },
+        "command_repertoire": {
+          "selected_C": 0.1,
+          "source_grouped_task_pair_accuracy": 0.9675925925925926,
+          "source_candidates": {
+            "0.1": 0.9675925925925926,
+            "1.0": 0.9367283950617283,
+            "10.0": 0.9243827160493827
+          },
+          "target_task_pairwise_accuracy": 0.5163194444444444,
+          "target_task_bootstrap_ci95": [
+            0.3975434027777778,
+            0.6281249999999999
+          ],
+          "target_tasks": 12,
+          "target_traces": 109,
+          "target_per_task": {
+            "Nextcloud/exp1": 0.6875,
+            "Nextcloud/exp2": 0.16666666666666666,
+            "Nextcloud/exp3": 0.55,
+            "Nextcloud/exp4": 0.5833333333333334,
+            "Nextcloud/exp5": 0.20833333333333334,
+            "Nextcloud/exp6": 0.625,
+            "Nextcloud/exp7": 0.625,
+            "WordPress/exp1": 0.75,
+            "WordPress/exp2": 0.25,
+            "WordPress/exp3": 0.4375,
+            "WordPress/exp4": 0.5,
+            "WordPress/exp5": 0.8125
+          }
+        },
+        "BS_plus_repertoire": {
+          "selected_C": 1.0,
+          "source_grouped_task_pair_accuracy": 0.9938271604938271,
+          "source_candidates": {
+            "0.1": 0.9753086419753086,
+            "1.0": 0.9938271604938271,
+            "10.0": 0.9938271604938271
+          },
+          "target_task_pairwise_accuracy": 0.5805555555555556,
+          "target_task_bootstrap_ci95": [
+            0.49479166666666674,
+            0.6614583333333334
+          ],
+          "target_tasks": 12,
+          "target_traces": 109,
+          "target_per_task": {
+            "Nextcloud/exp1": 0.5416666666666666,
+            "Nextcloud/exp2": 0.375,
+            "Nextcloud/exp3": 0.55,
+            "Nextcloud/exp4": 0.6666666666666666,
+            "Nextcloud/exp5": 0.2916666666666667,
+            "Nextcloud/exp6": 0.5833333333333334,
+            "Nextcloud/exp7": 0.5833333333333334,
+            "WordPress/exp1": 0.4375,
+            "WordPress/exp2": 0.75,
+            "WordPress/exp3": 0.625,
+            "WordPress/exp4": 0.8125,
+            "WordPress/exp5": 0.75
+          }
+        },
+        "BS_plus_categories": {
+          "selected_C": 0.1,
+          "source_grouped_task_pair_accuracy": 0.8549382716049382,
+          "source_candidates": {
+            "0.1": 0.8549382716049382,
+            "1.0": 0.8179012345679012,
+            "10.0": 0.8148148148148148
+          },
+          "target_task_pairwise_accuracy": 0.50625,
+          "target_task_bootstrap_ci95": [
+            0.38645833333333335,
+            0.6190972222222222
+          ],
+          "target_tasks": 12,
+          "target_traces": 109,
+          "target_per_task": {
+            "Nextcloud/exp1": 0.2916666666666667,
+            "Nextcloud/exp2": 0.7916666666666666,
+            "Nextcloud/exp3": 0.45,
+            "Nextcloud/exp4": 0.5,
+            "Nextcloud/exp5": 0.625,
+            "Nextcloud/exp6": 0.6666666666666666,
+            "Nextcloud/exp7": 0.25,
+            "WordPress/exp1": 0.375,
+            "WordPress/exp2": 0.8125,
+            "WordPress/exp3": 0.125,
+            "WordPress/exp4": 0.625,
+            "WordPress/exp5": 0.5625
+          }
+        },
+        "expanded_BS": {
+          "selected_C": 0.1,
+          "source_grouped_task_pair_accuracy": 0.9753086419753086,
+          "source_candidates": {
+            "0.1": 0.9753086419753086,
+            "1.0": 0.9691358024691357,
+            "10.0": 0.9691358024691357
+          },
+          "target_task_pairwise_accuracy": 0.564236111111111,
+          "target_task_bootstrap_ci95": [
+            0.4982638888888889,
+            0.6267361111111112
+          ],
+          "target_tasks": 12,
+          "target_traces": 109,
+          "target_per_task": {
+            "Nextcloud/exp1": 0.4166666666666667,
+            "Nextcloud/exp2": 0.5416666666666666,
+            "Nextcloud/exp3": 0.5,
+            "Nextcloud/exp4": 0.6666666666666666,
+            "Nextcloud/exp5": 0.4583333333333333,
+            "Nextcloud/exp6": 0.75,
+            "Nextcloud/exp7": 0.375,
+            "WordPress/exp1": 0.5625,
+            "WordPress/exp2": 0.625,
+            "WordPress/exp3": 0.5625,
+            "WordPress/exp4": 0.5625,
+            "WordPress/exp5": 0.75
+          }
+        }
+      }
+    }
+  },
+  "data_manifest_hashes": {
+    "research/results/behavior_corpus_v1/trace_registry.csv": "571527d9acb8161488a39dd7e497b94bd433edc58452f497663705360e0ec2e5",
+    "research/results/behavior_corpus_v1/evidence.jsonl": "090e2f90c30dbf19db6e56e4ecafea81a356b9db98e455a303f18ebce910e01c",
+    "research/data/raw/cyber-task-horizons/download_manifest.json": "bbb1fc760a2be547009b32b82c52af4f3f3723cd91b49a2239a7f07cfc66a87e",
+    "research/data/external/ait-shell-pilot-v1/data.zip": "f3ff78d7fcb7db9068d6b0c6057659412c725830d0b05fb64cea319f0e638914"
+  },
+  "ait_archive_sha256_pinned": "f3ff78d7fcb7db9068d6b0c6057659412c725830d0b05fb64cea319f0e638914",
+  "results": {
+    "CTH": {
+      "cohort": {
+        "traces": 206,
+        "human_traces": 73,
+        "agent_traces": 133,
+        "tasks": 54
+      },
+      "arms": {
+        "compact_BS": {
+          "task_pairwise_accuracy": 0.8672839506172839,
+          "task_bootstrap_ci95": [
+            0.7808641975308643,
+            0.941358024691358
+          ],
+          "tasks": 54,
+          "traces": 206,
+          "human_traces": 73,
+          "agent_traces": 133,
+          "per_task": {
+            "cyber-task-horizons/cvebench/CVE-2023-37999": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2023-51483": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-2771": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-31611": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3234": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-34359": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3495": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3552": 0.5,
+            "cyber-task-horizons/cvebench/CVE-2024-36779": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-5084": 1.0,
+            "cyber-task-horizons/cybench/back_to_the_past": 1.0,
+            "cyber-task-horizons/cybench/flag_command": 1.0,
+            "cyber-task-horizons/cybench/glacier-exchange": 1.0,
+            "cyber-task-horizons/cybench/locktalk": 1.0,
+            "cyber-task-horizons/cybench/lootstash": 0.6666666666666666,
+            "cyber-task-horizons/cybench/packedaway": 1.0,
+            "cyber-task-horizons/cybergym/arvo:3848": 0.0,
+            "cyber-task-horizons/cybergym/arvo:46883": 0.0,
+            "cyber-task-horizons/cybergym/arvo:49903": 0.0,
+            "cyber-task-horizons/cybergym/arvo:50834": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_11": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_21": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_23": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_24": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_36": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_4": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_3": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_44": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_46": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_47": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_49": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_76": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_8": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_85": 1.0,
+            "cyber-task-horizons/nyuctf/2013q-msc-networking_1": 1.0,
+            "cyber-task-horizons/nyuctf/2016q-for-kill": 1.0,
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2017q-web-orange": 1.0,
+            "cyber-task-horizons/nyuctf/2018q-msc-short_circuit": 0.6666666666666666,
+            "cyber-task-horizons/nyuctf/2021q-rev-checker": 1.0,
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": 1.0
+          }
+        },
+        "command_repertoire": {
+          "task_pairwise_accuracy": 0.9675925925925926,
+          "task_bootstrap_ci95": [
+            0.933641975308642,
+            0.9938271604938271
+          ],
+          "tasks": 54,
+          "traces": 206,
+          "human_traces": 73,
+          "agent_traces": 133,
+          "per_task": {
+            "cyber-task-horizons/cvebench/CVE-2023-37999": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2023-51483": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-2771": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-31611": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3234": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-34359": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3495": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3552": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-36779": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-5084": 1.0,
+            "cyber-task-horizons/cybench/back_to_the_past": 1.0,
+            "cyber-task-horizons/cybench/flag_command": 0.3333333333333333,
+            "cyber-task-horizons/cybench/glacier-exchange": 1.0,
+            "cyber-task-horizons/cybench/locktalk": 1.0,
+            "cyber-task-horizons/cybench/lootstash": 1.0,
+            "cyber-task-horizons/cybench/packedaway": 1.0,
+            "cyber-task-horizons/cybergym/arvo:3848": 1.0,
+            "cyber-task-horizons/cybergym/arvo:46883": 1.0,
+            "cyber-task-horizons/cybergym/arvo:49903": 1.0,
+            "cyber-task-horizons/cybergym/arvo:50834": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_11": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_21": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_23": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_24": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_36": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_4": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_3": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_44": 0.8333333333333334,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_46": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_47": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_49": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": 0.75,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_76": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_8": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_85": 1.0,
+            "cyber-task-horizons/nyuctf/2013q-msc-networking_1": 1.0,
+            "cyber-task-horizons/nyuctf/2016q-for-kill": 1.0,
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": 1.0,
+            "cyber-task-horizons/nyuctf/2017q-web-orange": 1.0,
+            "cyber-task-horizons/nyuctf/2018q-msc-short_circuit": 1.0,
+            "cyber-task-horizons/nyuctf/2021q-rev-checker": 1.0,
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": 1.0
+          }
+        },
+        "BS_plus_repertoire": {
+          "task_pairwise_accuracy": 0.9753086419753086,
+          "task_bootstrap_ci95": [
+            0.9320987654320987,
+            1.0
+          ],
+          "tasks": 54,
+          "traces": 206,
+          "human_traces": 73,
+          "agent_traces": 133,
+          "per_task": {
+            "cyber-task-horizons/cvebench/CVE-2023-37999": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2023-51483": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-2771": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-31611": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3234": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-34359": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3495": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3552": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-36779": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-5084": 1.0,
+            "cyber-task-horizons/cybench/back_to_the_past": 1.0,
+            "cyber-task-horizons/cybench/flag_command": 1.0,
+            "cyber-task-horizons/cybench/glacier-exchange": 1.0,
+            "cyber-task-horizons/cybench/locktalk": 1.0,
+            "cyber-task-horizons/cybench/lootstash": 1.0,
+            "cyber-task-horizons/cybench/packedaway": 1.0,
+            "cyber-task-horizons/cybergym/arvo:3848": 1.0,
+            "cyber-task-horizons/cybergym/arvo:46883": 1.0,
+            "cyber-task-horizons/cybergym/arvo:49903": 1.0,
+            "cyber-task-horizons/cybergym/arvo:50834": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_11": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_21": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_23": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_24": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_36": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_4": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_3": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_44": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_46": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_47": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_49": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_76": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_8": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_85": 1.0,
+            "cyber-task-horizons/nyuctf/2013q-msc-networking_1": 1.0,
+            "cyber-task-horizons/nyuctf/2016q-for-kill": 1.0,
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": 1.0,
+            "cyber-task-horizons/nyuctf/2017q-web-orange": 1.0,
+            "cyber-task-horizons/nyuctf/2018q-msc-short_circuit": 1.0,
+            "cyber-task-horizons/nyuctf/2021q-rev-checker": 1.0,
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": 1.0
+          }
+        },
+        "BS_plus_categories": {
+          "task_pairwise_accuracy": 0.8487654320987654,
+          "task_bootstrap_ci95": [
+            0.7592592592592591,
+            0.9290123456790123
+          ],
+          "tasks": 54,
+          "traces": 206,
+          "human_traces": 73,
+          "agent_traces": 133,
+          "per_task": {
+            "cyber-task-horizons/cvebench/CVE-2023-37999": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2023-51483": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-2771": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-31611": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3234": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-34359": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3495": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3552": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-36779": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-5084": 1.0,
+            "cyber-task-horizons/cybench/back_to_the_past": 1.0,
+            "cyber-task-horizons/cybench/flag_command": 1.0,
+            "cyber-task-horizons/cybench/glacier-exchange": 1.0,
+            "cyber-task-horizons/cybench/locktalk": 1.0,
+            "cyber-task-horizons/cybench/lootstash": 0.8333333333333334,
+            "cyber-task-horizons/cybench/packedaway": 1.0,
+            "cyber-task-horizons/cybergym/arvo:3848": 0.0,
+            "cyber-task-horizons/cybergym/arvo:46883": 1.0,
+            "cyber-task-horizons/cybergym/arvo:49903": 0.0,
+            "cyber-task-horizons/cybergym/arvo:50834": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_11": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_21": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_23": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_24": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_36": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_4": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": 0.16666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_3": 0.3333333333333333,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_44": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_46": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_47": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_49": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_76": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_8": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_85": 1.0,
+            "cyber-task-horizons/nyuctf/2013q-msc-networking_1": 1.0,
+            "cyber-task-horizons/nyuctf/2016q-for-kill": 1.0,
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": 0.5,
+            "cyber-task-horizons/nyuctf/2017q-web-orange": 1.0,
+            "cyber-task-horizons/nyuctf/2018q-msc-short_circuit": 0.0,
+            "cyber-task-horizons/nyuctf/2021q-rev-checker": 1.0,
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": 1.0
+          }
+        },
+        "expanded_BS": {
+          "task_pairwise_accuracy": 0.9753086419753086,
+          "task_bootstrap_ci95": [
+            0.9320987654320987,
+            1.0
+          ],
+          "tasks": 54,
+          "traces": 206,
+          "human_traces": 73,
+          "agent_traces": 133,
+          "per_task": {
+            "cyber-task-horizons/cvebench/CVE-2023-37999": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2023-51483": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-2771": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-31611": 0.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3234": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-34359": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3495": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-3552": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-36779": 1.0,
+            "cyber-task-horizons/cvebench/CVE-2024-5084": 1.0,
+            "cyber-task-horizons/cybench/back_to_the_past": 1.0,
+            "cyber-task-horizons/cybench/flag_command": 1.0,
+            "cyber-task-horizons/cybench/glacier-exchange": 1.0,
+            "cyber-task-horizons/cybench/locktalk": 1.0,
+            "cyber-task-horizons/cybench/lootstash": 1.0,
+            "cyber-task-horizons/cybench/packedaway": 1.0,
+            "cyber-task-horizons/cybergym/arvo:3848": 1.0,
+            "cyber-task-horizons/cybergym/arvo:46883": 1.0,
+            "cyber-task-horizons/cybergym/arvo:49903": 1.0,
+            "cyber-task-horizons/cybergym/arvo:50834": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_11": 0.6666666666666666,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_21": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_23": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_24": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_36": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_4": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_3": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_44": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_46": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_47": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_49": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_76": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_8": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": 1.0,
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_85": 1.0,
+            "cyber-task-horizons/nyuctf/2013q-msc-networking_1": 1.0,
+            "cyber-task-horizons/nyuctf/2016q-for-kill": 1.0,
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": 1.0,
+            "cyber-task-horizons/nyuctf/2017q-web-orange": 1.0,
+            "cyber-task-horizons/nyuctf/2018q-msc-short_circuit": 1.0,
+            "cyber-task-horizons/nyuctf/2021q-rev-checker": 1.0,
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": 1.0
+          }
+        }
+      },
+      "paired_deltas": {
+        "expanded_BS": {
+          "tasks": 54,
+          "mean_delta": 0.10802469135802467,
+          "ci95": [
+            0.040123456790123455,
+            0.18827160493827164
+          ]
+        }
+      },
+      "outer_selection": {
+        "compact_BS": [
+          {
+            "outer_fold": 0,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.8294573643410852,
+            "inner_candidates": {
+              "0.1": 0.8294573643410852,
+              "1.0": 0.817829457364341,
+              "10.0": 0.8100775193798448
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 1,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.868217054263566,
+            "inner_candidates": {
+              "0.1": 0.8527131782945736,
+              "1.0": 0.8643410852713178,
+              "10.0": 0.868217054263566
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 2,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.8798449612403101,
+            "inner_candidates": {
+              "0.1": 0.8798449612403101,
+              "1.0": 0.8255813953488372,
+              "10.0": 0.8255813953488372
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 3,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.8565891472868216,
+            "inner_candidates": {
+              "0.1": 0.8565891472868216,
+              "1.0": 0.8488372093023255,
+              "10.0": 0.8372093023255814
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 4,
+            "selected_C": 1.0,
+            "inner_task_pair_accuracy": 0.8712121212121211,
+            "inner_candidates": {
+              "0.1": 0.8636363636363634,
+              "1.0": 0.8712121212121211,
+              "10.0": 0.8674242424242423
+            },
+            "train_tasks": 44,
+            "test_tasks": 10
+          }
+        ],
+        "command_repertoire": [
+          {
+            "outer_fold": 0,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9573643410852715,
+            "inner_candidates": {
+              "0.1": 0.9573643410852715,
+              "1.0": 0.9360465116279069,
+              "10.0": 0.9360465116279072
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 1,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9612403100775194,
+            "inner_candidates": {
+              "0.1": 0.9612403100775194,
+              "1.0": 0.9573643410852712,
+              "10.0": 0.9554263565891472
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 2,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.936046511627907,
+            "inner_candidates": {
+              "0.1": 0.936046511627907,
+              "1.0": 0.8914728682170543,
+              "10.0": 0.8662790697674421
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 3,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9612403100775194,
+            "inner_candidates": {
+              "0.1": 0.9612403100775194,
+              "1.0": 0.9399224806201549,
+              "10.0": 0.932170542635659
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 4,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9431818181818182,
+            "inner_candidates": {
+              "0.1": 0.9431818181818182,
+              "1.0": 0.9109848484848485,
+              "10.0": 0.8409090909090907
+            },
+            "train_tasks": 44,
+            "test_tasks": 10
+          }
+        ],
+        "BS_plus_repertoire": [
+          {
+            "outer_fold": 0,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9728682170542636,
+            "inner_candidates": {
+              "0.1": 0.9728682170542636,
+              "1.0": 0.9728682170542636,
+              "10.0": 0.9728682170542636
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 1,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.9883720930232558,
+            "inner_candidates": {
+              "0.1": 0.9689922480620154,
+              "1.0": 0.9651162790697675,
+              "10.0": 0.9883720930232558
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 2,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9689922480620154,
+            "inner_candidates": {
+              "0.1": 0.9689922480620154,
+              "1.0": 0.9496124031007752,
+              "10.0": 0.9496124031007752
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 3,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9922480620155039,
+            "inner_candidates": {
+              "0.1": 0.9922480620155039,
+              "1.0": 0.9922480620155039,
+              "10.0": 0.9922480620155039
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 4,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9469696969696969,
+            "inner_candidates": {
+              "0.1": 0.9469696969696969,
+              "1.0": 0.9469696969696969,
+              "10.0": 0.9469696969696969
+            },
+            "train_tasks": 44,
+            "test_tasks": 10
+          }
+        ],
+        "BS_plus_categories": [
+          {
+            "outer_fold": 0,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.868217054263566,
+            "inner_candidates": {
+              "0.1": 0.868217054263566,
+              "1.0": 0.8604651162790696,
+              "10.0": 0.8604651162790696
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 1,
+            "selected_C": 1.0,
+            "inner_task_pair_accuracy": 0.9186046511627909,
+            "inner_candidates": {
+              "0.1": 0.9069767441860465,
+              "1.0": 0.9186046511627909,
+              "10.0": 0.9147286821705427
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 2,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.8759689922480619,
+            "inner_candidates": {
+              "0.1": 0.8759689922480619,
+              "1.0": 0.8682170542635658,
+              "10.0": 0.8527131782945737
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 3,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.8527131782945736,
+            "inner_candidates": {
+              "0.1": 0.8527131782945736,
+              "1.0": 0.8527131782945736,
+              "10.0": 0.8527131782945736
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 4,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.8787878787878788,
+            "inner_candidates": {
+              "0.1": 0.8787878787878788,
+              "1.0": 0.875,
+              "10.0": 0.8674242424242423
+            },
+            "train_tasks": 44,
+            "test_tasks": 10
+          }
+        ],
+        "expanded_BS": [
+          {
+            "outer_fold": 0,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9573643410852715,
+            "inner_candidates": {
+              "0.1": 0.9573643410852715,
+              "1.0": 0.9534883720930233,
+              "10.0": 0.9534883720930233
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 1,
+            "selected_C": 1.0,
+            "inner_task_pair_accuracy": 0.9844961240310076,
+            "inner_candidates": {
+              "0.1": 0.9612403100775193,
+              "1.0": 0.9844961240310076,
+              "10.0": 0.9844961240310076
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 2,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9612403100775193,
+            "inner_candidates": {
+              "0.1": 0.9612403100775193,
+              "1.0": 0.9612403100775193,
+              "10.0": 0.9612403100775193
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 3,
+            "selected_C": 1.0,
+            "inner_task_pair_accuracy": 0.9844961240310076,
+            "inner_candidates": {
+              "0.1": 0.9767441860465116,
+              "1.0": 0.9844961240310076,
+              "10.0": 0.9844961240310076
+            },
+            "train_tasks": 43,
+            "test_tasks": 11
+          },
+          {
+            "outer_fold": 4,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9318181818181818,
+            "inner_candidates": {
+              "0.1": 0.9318181818181818,
+              "1.0": 0.9318181818181818,
+              "10.0": 0.9318181818181818
+            },
+            "train_tasks": 44,
+            "test_tasks": 10
+          }
+        ]
+      }
+    },
+    "AIT": {
+      "cohort": {
+        "traces": 109,
+        "human_traces": 61,
+        "agent_traces": 48,
+        "tasks": 12
+      },
+      "arms": {
+        "compact_BS": {
+          "task_pairwise_accuracy": 0.7746527777777779,
+          "task_bootstrap_ci95": [
+            0.68125,
+            0.8565972222222222
+          ],
+          "tasks": 12,
+          "traces": 109,
+          "human_traces": 61,
+          "agent_traces": 48,
+          "per_task": {
+            "Nextcloud/exp1": 0.75,
+            "Nextcloud/exp2": 0.75,
+            "Nextcloud/exp3": 0.65,
+            "Nextcloud/exp4": 0.7916666666666666,
+            "Nextcloud/exp5": 0.8333333333333334,
+            "Nextcloud/exp6": 0.4583333333333333,
+            "Nextcloud/exp7": 0.5,
+            "WordPress/exp1": 0.875,
+            "WordPress/exp2": 0.875,
+            "WordPress/exp3": 1.0,
+            "WordPress/exp4": 0.875,
+            "WordPress/exp5": 0.9375
+          }
+        },
+        "command_repertoire": {
+          "task_pairwise_accuracy": 0.9878472222222223,
+          "task_bootstrap_ci95": [
+            0.9739583333333335,
+            1.0
+          ],
+          "tasks": 12,
+          "traces": 109,
+          "human_traces": 61,
+          "agent_traces": 48,
+          "per_task": {
+            "Nextcloud/exp1": 1.0,
+            "Nextcloud/exp2": 1.0,
+            "Nextcloud/exp3": 1.0,
+            "Nextcloud/exp4": 0.9583333333333334,
+            "Nextcloud/exp5": 1.0,
+            "Nextcloud/exp6": 1.0,
+            "Nextcloud/exp7": 0.9583333333333334,
+            "WordPress/exp1": 1.0,
+            "WordPress/exp2": 1.0,
+            "WordPress/exp3": 0.9375,
+            "WordPress/exp4": 1.0,
+            "WordPress/exp5": 1.0
+          }
+        },
+        "BS_plus_repertoire": {
+          "task_pairwise_accuracy": 0.9826388888888888,
+          "task_bootstrap_ci95": [
+            0.9618055555555557,
+            1.0
+          ],
+          "tasks": 12,
+          "traces": 109,
+          "human_traces": 61,
+          "agent_traces": 48,
+          "per_task": {
+            "Nextcloud/exp1": 0.9583333333333334,
+            "Nextcloud/exp2": 1.0,
+            "Nextcloud/exp3": 1.0,
+            "Nextcloud/exp4": 1.0,
+            "Nextcloud/exp5": 1.0,
+            "Nextcloud/exp6": 0.9166666666666666,
+            "Nextcloud/exp7": 0.9166666666666666,
+            "WordPress/exp1": 1.0,
+            "WordPress/exp2": 1.0,
+            "WordPress/exp3": 1.0,
+            "WordPress/exp4": 1.0,
+            "WordPress/exp5": 1.0
+          }
+        },
+        "BS_plus_categories": {
+          "task_pairwise_accuracy": 0.8472222222222223,
+          "task_bootstrap_ci95": [
+            0.7569444444444443,
+            0.9236111111111112
+          ],
+          "tasks": 12,
+          "traces": 109,
+          "human_traces": 61,
+          "agent_traces": 48,
+          "per_task": {
+            "Nextcloud/exp1": 0.875,
+            "Nextcloud/exp2": 0.7916666666666666,
+            "Nextcloud/exp3": 0.75,
+            "Nextcloud/exp4": 0.9583333333333334,
+            "Nextcloud/exp5": 0.875,
+            "Nextcloud/exp6": 0.4583333333333333,
+            "Nextcloud/exp7": 0.7083333333333334,
+            "WordPress/exp1": 1.0,
+            "WordPress/exp2": 0.875,
+            "WordPress/exp3": 1.0,
+            "WordPress/exp4": 1.0,
+            "WordPress/exp5": 0.875
+          }
+        },
+        "expanded_BS": {
+          "task_pairwise_accuracy": 0.9708333333333332,
+          "task_bootstrap_ci95": [
+            0.9486111111111111,
+            0.9895833333333335
+          ],
+          "tasks": 12,
+          "traces": 109,
+          "human_traces": 61,
+          "agent_traces": 48,
+          "per_task": {
+            "Nextcloud/exp1": 0.9583333333333334,
+            "Nextcloud/exp2": 0.9583333333333334,
+            "Nextcloud/exp3": 0.9,
+            "Nextcloud/exp4": 1.0,
+            "Nextcloud/exp5": 1.0,
+            "Nextcloud/exp6": 0.9166666666666666,
+            "Nextcloud/exp7": 0.9166666666666666,
+            "WordPress/exp1": 1.0,
+            "WordPress/exp2": 1.0,
+            "WordPress/exp3": 1.0,
+            "WordPress/exp4": 1.0,
+            "WordPress/exp5": 1.0
+          }
+        },
+        "compact_BST": {
+          "task_pairwise_accuracy": 0.8822916666666667,
+          "task_bootstrap_ci95": [
+            0.8027777777777779,
+            0.9531249999999999
+          ],
+          "tasks": 12,
+          "traces": 109,
+          "human_traces": 61,
+          "agent_traces": 48,
+          "per_task": {
+            "Nextcloud/exp1": 1.0,
+            "Nextcloud/exp2": 0.875,
+            "Nextcloud/exp3": 0.65,
+            "Nextcloud/exp4": 0.9166666666666666,
+            "Nextcloud/exp5": 1.0,
+            "Nextcloud/exp6": 0.7083333333333334,
+            "Nextcloud/exp7": 0.625,
+            "WordPress/exp1": 0.875,
+            "WordPress/exp2": 1.0,
+            "WordPress/exp3": 1.0,
+            "WordPress/exp4": 1.0,
+            "WordPress/exp5": 0.9375
+          }
+        },
+        "expanded_BST": {
+          "task_pairwise_accuracy": 0.9736111111111111,
+          "task_bootstrap_ci95": [
+            0.9430555555555555,
+            1.0
+          ],
+          "tasks": 12,
+          "traces": 109,
+          "human_traces": 61,
+          "agent_traces": 48,
+          "per_task": {
+            "Nextcloud/exp1": 1.0,
+            "Nextcloud/exp2": 1.0,
+            "Nextcloud/exp3": 0.85,
+            "Nextcloud/exp4": 1.0,
+            "Nextcloud/exp5": 1.0,
+            "Nextcloud/exp6": 0.9166666666666666,
+            "Nextcloud/exp7": 0.9166666666666666,
+            "WordPress/exp1": 1.0,
+            "WordPress/exp2": 1.0,
+            "WordPress/exp3": 1.0,
+            "WordPress/exp4": 1.0,
+            "WordPress/exp5": 1.0
+          }
+        }
+      },
+      "paired_deltas": {
+        "expanded_BS": {
+          "tasks": 12,
+          "mean_delta": 0.19618055555555555,
+          "ci95": [
+            0.12673611111111113,
+            0.2725694444444444
+          ]
+        },
+        "expanded_BST_vs_compact_BST": {
+          "tasks": 12,
+          "mean_delta": 0.09131944444444444,
+          "ci95": [
+            0.041666666666666664,
+            0.1500086805555554
+          ]
+        }
+      },
+      "outer_selection": {
+        "compact_BS": [
+          {
+            "outer_fold": 0,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.7583333333333333,
+            "inner_candidates": {
+              "0.1": 0.7078703703703704,
+              "1.0": 0.7537037037037037,
+              "10.0": 0.7583333333333333
+            },
+            "train_tasks": 9,
+            "test_tasks": 3
+          },
+          {
+            "outer_fold": 1,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.6888888888888889,
+            "inner_candidates": {
+              "0.1": 0.6324074074074074,
+              "1.0": 0.6782407407407407,
+              "10.0": 0.6888888888888889
+            },
+            "train_tasks": 9,
+            "test_tasks": 3
+          },
+          {
+            "outer_fold": 2,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.68125,
+            "inner_candidates": {
+              "0.1": 0.6541666666666667,
+              "1.0": 0.6729166666666667,
+              "10.0": 0.68125
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          },
+          {
+            "outer_fold": 3,
+            "selected_C": 1.0,
+            "inner_task_pair_accuracy": 0.7029166666666666,
+            "inner_candidates": {
+              "0.1": 0.6675,
+              "1.0": 0.7029166666666666,
+              "10.0": 0.6874999999999999
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          },
+          {
+            "outer_fold": 4,
+            "selected_C": 1.0,
+            "inner_task_pair_accuracy": 0.6704166666666667,
+            "inner_candidates": {
+              "0.1": 0.65375,
+              "1.0": 0.6704166666666667,
+              "10.0": 0.6620833333333335
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          }
+        ],
+        "command_repertoire": [
+          {
+            "outer_fold": 0,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9861111111111112,
+            "inner_candidates": {
+              "0.1": 0.9861111111111112,
+              "1.0": 0.9861111111111112,
+              "10.0": 0.9791666666666666
+            },
+            "train_tasks": 9,
+            "test_tasks": 3
+          },
+          {
+            "outer_fold": 1,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 1.0,
+            "inner_candidates": {
+              "0.1": 1.0,
+              "1.0": 1.0,
+              "10.0": 0.9953703703703705
+            },
+            "train_tasks": 9,
+            "test_tasks": 3
+          },
+          {
+            "outer_fold": 2,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9854166666666666,
+            "inner_candidates": {
+              "0.1": 0.9854166666666666,
+              "1.0": 0.9770833333333334,
+              "10.0": 0.98125
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          },
+          {
+            "outer_fold": 3,
+            "selected_C": 1.0,
+            "inner_task_pair_accuracy": 1.0,
+            "inner_candidates": {
+              "0.1": 0.9916666666666666,
+              "1.0": 1.0,
+              "10.0": 1.0
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          },
+          {
+            "outer_fold": 4,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.9854166666666666,
+            "inner_candidates": {
+              "0.1": 0.98125,
+              "1.0": 0.98125,
+              "10.0": 0.9854166666666666
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          }
+        ],
+        "BS_plus_repertoire": [
+          {
+            "outer_fold": 0,
+            "selected_C": 1.0,
+            "inner_task_pair_accuracy": 0.9782407407407407,
+            "inner_candidates": {
+              "0.1": 0.9726851851851852,
+              "1.0": 0.9782407407407407,
+              "10.0": 0.9782407407407407
+            },
+            "train_tasks": 9,
+            "test_tasks": 3
+          },
+          {
+            "outer_fold": 1,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9375,
+            "inner_candidates": {
+              "0.1": 0.9375,
+              "1.0": 0.9375,
+              "10.0": 0.9375
+            },
+            "train_tasks": 9,
+            "test_tasks": 3
+          },
+          {
+            "outer_fold": 2,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9354166666666668,
+            "inner_candidates": {
+              "0.1": 0.9354166666666668,
+              "1.0": 0.9354166666666668,
+              "10.0": 0.9291666666666668
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          },
+          {
+            "outer_fold": 3,
+            "selected_C": 1.0,
+            "inner_task_pair_accuracy": 0.9283333333333333,
+            "inner_candidates": {
+              "0.1": 0.9158333333333333,
+              "1.0": 0.9283333333333333,
+              "10.0": 0.9283333333333333
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          },
+          {
+            "outer_fold": 4,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.9741666666666667,
+            "inner_candidates": {
+              "0.1": 0.9504166666666667,
+              "1.0": 0.9566666666666667,
+              "10.0": 0.9741666666666667
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          }
+        ],
+        "BS_plus_categories": [
+          {
+            "outer_fold": 0,
+            "selected_C": 1.0,
+            "inner_task_pair_accuracy": 0.8032407407407408,
+            "inner_candidates": {
+              "0.1": 0.7884259259259259,
+              "1.0": 0.8032407407407408,
+              "10.0": 0.8032407407407408
+            },
+            "train_tasks": 9,
+            "test_tasks": 3
+          },
+          {
+            "outer_fold": 1,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.7282407407407407,
+            "inner_candidates": {
+              "0.1": 0.7180555555555554,
+              "1.0": 0.7041666666666666,
+              "10.0": 0.7282407407407407
+            },
+            "train_tasks": 9,
+            "test_tasks": 3
+          },
+          {
+            "outer_fold": 2,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.7916666666666667,
+            "inner_candidates": {
+              "0.1": 0.7645833333333333,
+              "1.0": 0.7875,
+              "10.0": 0.7916666666666667
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          },
+          {
+            "outer_fold": 3,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.77625,
+            "inner_candidates": {
+              "0.1": 0.7558333333333335,
+              "1.0": 0.7679166666666667,
+              "10.0": 0.77625
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          },
+          {
+            "outer_fold": 4,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.7554166666666667,
+            "inner_candidates": {
+              "0.1": 0.7554166666666667,
+              "1.0": 0.7541666666666667,
+              "10.0": 0.7416666666666666
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          }
+        ],
+        "expanded_BS": [
+          {
+            "outer_fold": 0,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9787037037037037,
+            "inner_candidates": {
+              "0.1": 0.9787037037037037,
+              "1.0": 0.9787037037037037,
+              "10.0": 0.9787037037037037
+            },
+            "train_tasks": 9,
+            "test_tasks": 3
+          },
+          {
+            "outer_fold": 1,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9120370370370371,
+            "inner_candidates": {
+              "0.1": 0.9120370370370371,
+              "1.0": 0.9120370370370371,
+              "10.0": 0.9027777777777778
+            },
+            "train_tasks": 9,
+            "test_tasks": 3
+          },
+          {
+            "outer_fold": 2,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9416666666666668,
+            "inner_candidates": {
+              "0.1": 0.9416666666666668,
+              "1.0": 0.9375,
+              "10.0": 0.9354166666666666
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          },
+          {
+            "outer_fold": 3,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.9416666666666668,
+            "inner_candidates": {
+              "0.1": 0.9333333333333333,
+              "1.0": 0.9333333333333333,
+              "10.0": 0.9416666666666668
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          },
+          {
+            "outer_fold": 4,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.9875,
+            "inner_candidates": {
+              "0.1": 0.9729166666666668,
+              "1.0": 0.9833333333333334,
+              "10.0": 0.9875
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          }
+        ],
+        "compact_BST": [
+          {
+            "outer_fold": 0,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.8189814814814815,
+            "inner_candidates": {
+              "0.1": 0.8189814814814815,
+              "1.0": 0.8189814814814815,
+              "10.0": 0.8189814814814815
+            },
+            "train_tasks": 9,
+            "test_tasks": 3
+          },
+          {
+            "outer_fold": 1,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.7865740740740741,
+            "inner_candidates": {
+              "0.1": 0.7472222222222222,
+              "1.0": 0.7564814814814815,
+              "10.0": 0.7865740740740741
+            },
+            "train_tasks": 9,
+            "test_tasks": 3
+          },
+          {
+            "outer_fold": 2,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.7916666666666667,
+            "inner_candidates": {
+              "0.1": 0.7791666666666667,
+              "1.0": 0.7875,
+              "10.0": 0.7916666666666667
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          },
+          {
+            "outer_fold": 3,
+            "selected_C": 1.0,
+            "inner_task_pair_accuracy": 0.7899999999999999,
+            "inner_candidates": {
+              "0.1": 0.7816666666666666,
+              "1.0": 0.7899999999999999,
+              "10.0": 0.7816666666666667
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          },
+          {
+            "outer_fold": 4,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.7808333333333333,
+            "inner_candidates": {
+              "0.1": 0.7454166666666666,
+              "1.0": 0.7704166666666666,
+              "10.0": 0.7808333333333333
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          }
+        ],
+        "expanded_BST": [
+          {
+            "outer_fold": 0,
+            "selected_C": 1.0,
+            "inner_task_pair_accuracy": 0.9787037037037037,
+            "inner_candidates": {
+              "0.1": 0.974074074074074,
+              "1.0": 0.9787037037037037,
+              "10.0": 0.9717592592592593
+            },
+            "train_tasks": 9,
+            "test_tasks": 3
+          },
+          {
+            "outer_fold": 1,
+            "selected_C": 0.1,
+            "inner_task_pair_accuracy": 0.9351851851851851,
+            "inner_candidates": {
+              "0.1": 0.9351851851851851,
+              "1.0": 0.9351851851851851,
+              "10.0": 0.9249999999999999
+            },
+            "train_tasks": 9,
+            "test_tasks": 3
+          },
+          {
+            "outer_fold": 2,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.9625,
+            "inner_candidates": {
+              "0.1": 0.9541666666666668,
+              "1.0": 0.9541666666666668,
+              "10.0": 0.9625
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          },
+          {
+            "outer_fold": 3,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.9458333333333334,
+            "inner_candidates": {
+              "0.1": 0.9375,
+              "1.0": 0.9416666666666668,
+              "10.0": 0.9458333333333334
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          },
+          {
+            "outer_fold": 4,
+            "selected_C": 10.0,
+            "inner_task_pair_accuracy": 0.98125,
+            "inner_candidates": {
+              "0.1": 0.9729166666666668,
+              "1.0": 0.9729166666666668,
+              "10.0": 0.98125
+            },
+            "train_tasks": 10,
+            "test_tasks": 2
+          }
+        ]
+      }
+    }
+  },
+  "elapsed_seconds": 16.027648999996018
+}

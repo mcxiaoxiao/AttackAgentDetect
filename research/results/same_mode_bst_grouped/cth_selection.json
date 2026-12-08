@@ -1,0 +1,85 @@
+{
+  "status": "retrospective exploratory; outer tasks previously examined",
+  "dataset": "cth",
+  "target": "task and mode",
+  "inner_repetitions": 20,
+  "outer_repetitions": 100,
+  "selection": [
+    {
+      "fold": 0,
+      "target": "task",
+      "inner_hit1": {
+        "": 0.48375,
+        "G0.01": 0.4125833333333333,
+        "G0.1": 0.4120833333333333,
+        "G1": 0.40366666666666673,
+        "G10": 0.4078333333333334
+      },
+      "selected": "E"
+    },
+    {
+      "fold": 0,
+      "target": "mode",
+      "inner_hit1": {
+        "": 0.2990277777777778,
+        "G0.01": 0.34325,
+        "G0.1": 0.35683333333333334,
+        "G1": 0.3244166666666667,
+        "G10": 0.3165833333333333
+      },
+      "selected": "G0.1"
+    },
+    {
+      "fold": 1,
+      "target": "task",
+      "inner_hit1": {
+        "": 0.5634444444444444,
+        "G0.01": 0.4556388888888888,
+        "G0.1": 0.47405555555555556,
+        "G1": 0.47072222222222226,
+        "G10": 0.48072222222222216
+      },
+      "selected": "E"
+    },
+    {
+      "fold": 1,
+      "target": "mode",
+      "inner_hit1": {
+        "": 0.29899999999999993,
+        "G0.01": 0.2886944444444444,
+        "G0.1": 0.28686111111111107,
+        "G1": 0.3307777777777777,
+        "G10": 0.31452777777777774
+      },
+      "selected": "G1"
+    },
+    {
+      "fold": 2,
+      "target": "task",
+      "inner_hit1": {
+        "": 0.63375,
+        "G0.01": 0.7375,
+        "G0.1": 0.7220833333333333,
+        "G1": 0.7241666666666667,
+        "G10": 0.7250000000000001
+      },
+      "selected": "G0.01"
+    },
+    {
+      "fold": 2,
+      "target": "mode",
+      "inner_hit1": {
+        "": 0.51,
+        "G0.01": 0.5911111111111111,
+        "G0.1": 0.5969444444444444,
+        "G1": 0.5952777777777778,
+        "G10": 0.5944444444444446
+      },
+      "selected": "G0.1"
+    }
+  ],
+  "method": "grouped mean absolute distances with regularized logistic regression; C selected by inner task-held-out Hit@1",
+  "runner_sha256": "6be41fbf83bbc3aad8a9c5a366884978b9b8bc0a1e9e0de0f29475aab01b8c15",
+  "base_runner_sha256": "4f4a1a8c8322765babe9f2b36d9e3335062854dc8d7cb13385d9d7c5e0de884b",
+  "fingerprint_sha256": "033727830e46ea755e49281851d642c2daede1023a243acbbd3e92a4a2f72c1d"
+}

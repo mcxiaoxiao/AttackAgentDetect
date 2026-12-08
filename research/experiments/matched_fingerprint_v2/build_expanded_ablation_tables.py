@@ -64,7 +64,7 @@ def feature_table(data: dict) -> str:
         r"\small",
         r"\setlength{\tabcolsep}{4pt}",
         r"\renewcommand{\arraystretch}{1.10}",
-        r"\caption{Full feature-block ablation for same-challenge association.}",
+        r"\caption{Full feature-block ablation for same-challenge association under the historical same-task-only label.}",
         r"\label{tab:feature-block-ablation}",
         r"\begin{tabularx}{\linewidth}{@{}p{.88in}Yrrr@{}}",
         r"\toprule",
@@ -73,14 +73,23 @@ def feature_table(data: dict) -> str:
         r"\multicolumn{5}{@{}l}{\textbf{CTH mixed roles (17 tasks; 54,400 pair decisions per arm)}} \\",
     ]
     cth_arms = ["E", "E+B", "E+S", "E+B+S"]
+    metric_directions = {"ba": True, "fmr": False, "fsr": False}
     for learner, display in (("svm", "RBF-SVM"), ("tree", "Decision tree"), ("xgb", "XGBoost")):
+        best = {
+            metric: (max if higher else min)(
+                pct(arm_result(data, "cth", learner, arm), metric)
+                for arm in cth_arms
+            )
+            for metric, higher in metric_directions.items()
+        }
         for i, arm in enumerate(cth_arms):
             r = arm_result(data, "cth", learner, arm)
             values = []
             for metric in ("ba", "fmr", "fsr"):
                 change = None if arm == "E" else delta_pp(data, "cth", learner, arm, metric)
-                higher = metric == "ba"
-                values.append(cell(pct(r, metric), change, higher, bold=arm == "E"))
+                higher = metric_directions[metric]
+                is_best = abs(pct(r, metric) - best[metric]) < 1e-12
+                values.append(cell(pct(r, metric), change, higher, bold=is_best))
             name = rf"\textbf{{{display}}}" if i == 0 else ""
             feature = r"\textbf{E (baseline)}" if arm == "E" else rf"\quad {arm}"
             lines.append(" & ".join([name, feature, *values]) + r" \\")
@@ -91,14 +100,22 @@ def feature_table(data: dict) -> str:
         r"\multicolumn{5}{@{}l}{\textbf{AIT audit logs (12 tasks; XGBoost; 43,600 pair decisions per arm)}} \\",
     ])
     ait_arms = ["E", "E+B", "E+S", "E+T", "E+B+S", "E+B+T", "E+S+T", "E+B+S+T1--T6"]
-    labels = {"E+T": r"\quad E+T1--T6", "E+B+T": r"\quad E+B+T1--T6",
-              "E+S+T": r"\quad E+S+T1--T6", "E+B+S+T1--T6": r"\quad E+B+S+T1--T6$^{\dagger}$"}
+    labels = {"E+T": r"\quad E+T", "E+B+T": r"\quad E+B+T",
+              "E+S+T": r"\quad E+S+T", "E+B+S+T1--T6": r"\quad E+B+S+T"}
+    best = {
+        metric: (max if higher else min)(
+            pct(arm_result(data, "ait", "xgb", arm), metric)
+            for arm in ait_arms
+        )
+        for metric, higher in metric_directions.items()
+    }
     for i, arm in enumerate(ait_arms):
         r = arm_result(data, "ait", "xgb", arm)
         values = []
         for metric in ("ba", "fmr", "fsr"):
             change = None if arm == "E" else delta_pp(data, "ait", "xgb", arm, metric)
-            values.append(cell(pct(r, metric), change, metric == "ba", bold=arm == "E"))
+            is_best = abs(pct(r, metric) - best[metric]) < 1e-12
+            values.append(cell(pct(r, metric), change, metric_directions[metric], bold=is_best))
         learner = r"\textbf{XGBoost}" if i == 0 else ""
         feature = r"\textbf{E (baseline)}" if arm == "E" else labels.get(arm, rf"\quad {arm}")
         lines.append(" & ".join([learner, feature, *values]) + r" \\")
@@ -107,7 +124,7 @@ def feature_table(data: dict) -> str:
         r"\end{tabularx}",
         r"\par\vspace{.16em}",
         r"\begin{minipage}{\linewidth}\footnotesize",
-        r"Each nonbaseline cell gives the absolute task-macro percentage followed by its signed percentage-point change from E. BA is higher-is-better; lower FMR/FSR is favorable. Changes smaller than 1 point remain unshaded; teal marks favorable and red unfavorable changes, with darker fills for larger changes. Shading is descriptive and does not encode significance. AIT measures only launch-gap T1--T6; $\dagger$ marks the full arm whose incremental contrast is E+B+S+T1--T6 versus E+B+S (BA +0.98, FMR +0.09, FSR $-2.05$ points; paired task intervals are in the experiment record). CTH and AIT retain their original fold-specific representations, learners, thresholds, and candidate pairs. Full intervals, denominators, thresholds, fallback counts, and fold settings are in the experiment record.",
+        r"Cells show task-macro percentages and changes from E in parentheses. Bold marks the best value per learner and metric within each dataset. Teal and red indicate favorable and unfavorable changes; unshaded changes are below one point. T denotes measured AIT launch gaps T1--T6. Same-task cross-mode HA pairs are positive under this historical retrieval label; the role-stratified decision and ranking results are in Tables~\ref{tab:expanded-historical-pair-types} and~\ref{tab:expanded-historical-ranking-by-type}.",
         r"\end{minipage}",
         r"\end{table}",
     ])

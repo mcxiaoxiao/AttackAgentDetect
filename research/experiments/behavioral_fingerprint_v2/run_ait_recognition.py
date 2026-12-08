@@ -29,7 +29,10 @@ from sklearn.preprocessing import StandardScaler
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from attackagent.fingerprint_v2 import combine_summary, fingerprint_matrix, summarize  # noqa: E402
+from attackagent.fingerprint_v2 import (  # noqa: E402
+    combine_summary, combine_category_summary, category_features, fingerprint_matrix, summarize,
+    command_composition_profile,
+)
 
 PILOT_PATH = ROOT / "research/experiments/log_fingerprint_pilot_v1/run.py"
 V1_PREDICTIONS = ROOT / "research/results/overnight_fingerprint_v1/recognition/predictions.csv"
@@ -37,7 +40,11 @@ OUT = ROOT / "research/results/behavioral_fingerprint_v2/ait_recognition"
 SEED = 20261103
 MIN_EVENTS = 4
 MAX_EVENTS = 128
-FEATURES = ("core8", "B", "B_plus_S", "B_plus_S_plus_T", "command_tfidf", "length")
+FEATURES = ("core8", "B", "B_plus_S", "B_plus_S_plus_T", "B_plus_S_plus_T_plus_Cat",
+            "command_profile", "fingerprint_full", "command_tfidf", "length")
+K_CMD = 32
+K_BIGRAM = 16
+PROFILE_C = 0.1
 
 
 def sha256(path):
@@ -96,6 +103,10 @@ def load_rows(pilot):
                      "B": summarize(blocks["B"]),
                      "B_plus_S": combine_summary(blocks, ("B", "S")),
                      "B_plus_S_plus_T": combine_summary(blocks, ("B", "S", "T")),
+                     "B_plus_S_plus_T_plus_Cat": np.concatenate([
+                         combine_summary(blocks, ("B", "S", "T")),
+                         combine_category_summary(category_features(commands, timestamps)),
+                     ]),
                      "quality": quality, "audit": audit})
     return raw, rows
 
@@ -153,6 +164,29 @@ def predict_fold(rows, train, test, method):
         xtest = vec.transform([" ".join(rows[i]["commands"]) for i in test])
         model = LogisticRegression(C=1.0, class_weight="balanced", solver="liblinear",
                                    max_iter=2000, random_state=SEED)
+        model.fit(xtrain, ytrain)
+        return model.predict_proba(xtest)[:, 1]
+    if method in ("command_profile", "fingerprint_full"):
+        prof_train = np.asarray([command_composition_profile(rows[i]["commands"]) for i in train], float)
+        prof_test = np.asarray([command_composition_profile(rows[i]["commands"]) for i in test], float)
+        if method == "fingerprint_full":
+            xtrain = np.hstack([feature_matrix(rows, train, "B_plus_S_plus_T_plus_Cat"), prof_train])
+            xtest = np.hstack([feature_matrix(rows, test, "B_plus_S_plus_T_plus_Cat"), prof_test])
+            c = 1.0
+        else:
+            xtrain, xtest = prof_train, prof_test
+            c = PROFILE_C
+        # Binary presence indicators are deliberately NOT variance-scaled:
+        # StandardScaler would amplify rare (low-variance) tools, which are
+        # actor-specific noise and hurt source-group transfer. The mixed
+        # behavioral+profile comparator keeps scaling for its continuous blocks.
+        steps = [SimpleImputer(strategy="median", keep_empty_features=True)]
+        if method == "fingerprint_full":
+            steps.append(StandardScaler())
+        steps.append(LogisticRegression(C=c, class_weight="balanced",
+                                        solver="liblinear", max_iter=2000,
+                                        random_state=SEED))
+        model = make_pipeline(*steps)
         model.fit(xtrain, ytrain)
         return model.predict_proba(xtest)[:, 1]
     xtrain, xtest = feature_matrix(rows, train, method), feature_matrix(rows, test, method)
@@ -292,6 +326,10 @@ def main():
                 ("B_plus_S_plus_T", "core8"),
                 ("B_plus_S_plus_T", "B_plus_S"),
                 ("extra_trees_B_plus_S_plus_T", "core8"),
+                ("command_profile", "B_plus_S_plus_T"),
+                ("command_profile", "B_plus_S_plus_T_plus_Cat"),
+                ("command_profile", "command_tfidf"),
+                ("fingerprint_full", "command_profile"),
             )
             for method, base_method in comparisons:
                 per_task = collections.defaultdict(lambda: {"base": [], "comparison": []})
@@ -327,6 +365,9 @@ def main():
     write_json(OUT / "provenance.json", {"protocol": "ait-execution-fingerprint-v2",
                 "seed": SEED, "min_events": MIN_EVENTS, "max_events": MAX_EVENTS,
                 "feature_sets": {"core8": 8, "B": 24, "B_plus_S": 48, "B_plus_S_plus_T": 72,
+                                 "B_plus_S_plus_T_plus_Cat": "72 B/S/T + 80 category (B_cat 8, S_cat 64, T_cat 8)",
+                                 "command_profile": "B-block vector-valued tool-repertoire element (279-dim fixed-taxonomy binary presence, single-log, within B/S/T not external); read raw, no variance scaling; C=0.1",
+                                 "fingerprint_full": "B/S/T + category + command_profile",
                                  "command_tfidf": "unigrams+bigrams", "length": 1,
                                  "extra_trees_B_plus_S_plus_T": "max_depth=4, min_samples_leaf=3, n_estimators=300"},
                 "classifier": "task/source grouped fold; StandardScaler and median imputation fit on training only; balanced logistic regression C=1; fixed probability cutoff=0.5",

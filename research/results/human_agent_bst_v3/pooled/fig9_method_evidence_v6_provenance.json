@@ -1,0 +1,161 @@
+{
+  "inputs_sha256": {
+    "pooled_results": "c0c492a5dd9a82c6917f1d1f41c4f9a9f1fbf29988cf924b101d130e68a2e7a4",
+    "ait_source_predictions": "474f1b28decbc95d3a3e0cd2d193a059cc278bb502c37aa5d2ecace6c1c6ea42",
+    "traceml_metrics": "7dc413b5c90f1827062ff69ee8ffd2025f4e168d5fc94b2d762a8d330317b2ce",
+    "arc3_metrics": "68a2cbc33484fce50878f2d3b6a439a59d9d84576cb14b81cdb46784e7d11718"
+  },
+  "panels": {
+    "A_task_holdout": {
+      "CTH": {
+        "compact_BS": 0.7469135802469135,
+        "B_command_repertoire": 0.8981481481481481,
+        "expanded_BS": 0.896604938271605
+      },
+      "AIT": {
+        "compact_BS": 0.6291666666666667,
+        "B_command_repertoire": 0.8770833333333333,
+        "expanded_BS": 0.8993055555555555
+      }
+    },
+    "B_AIT_source_groups": {
+      "core_source_macro_BA": 0.5540441359406877,
+      "repertoire_source_macro_BA": 0.8350406777130914,
+      "core_group_accuracy": {
+        "H1": 0.4166666666666667,
+        "H2": 1.0,
+        "H3": 0.36363636363636365,
+        "H4": 0.9166666666666666,
+        "H5": 1.0,
+        "H6": 0.5714285714285714,
+        "A1": 0.3448275862068966,
+        "A2": 0.42857142857142855,
+        "A3": 0.4166666666666667
+      },
+      "repertoire_group_accuracy": {
+        "H1": 0.9166666666666666,
+        "H2": 1.0,
+        "H3": 0.18181818181818182,
+        "H4": 1.0,
+        "H5": 1.0,
+        "H6": 0.5714285714285714,
+        "A1": 0.7586206896551724,
+        "A2": 1.0,
+        "A3": 0.9166666666666666
+      },
+      "human_source_groups": 6,
+      "agent_model_groups": 3
+    },
+    "C_strict_transfer": {
+      "AIT_to_CTH": 0.6265432098765432,
+      "CTH_to_AIT": 0.5458333333333333
+    },
+    "D_traceml": {
+      "full trajectory": {
+        "length": 0.8599037468940767,
+        "B_composition": 0.8870457214271619,
+        "B": 0.9194209114961207,
+        "B_composition+S": 0.9576341078218473,
+        "B/S": 0.965473549167838
+      },
+      "fixed 4-version prefix": {
+        "length": 0.5,
+        "B_composition": 0.8105943810264086,
+        "B": 0.8105943810264086,
+        "B_composition+S": 0.7730658831063507,
+        "B/S": 0.7730658831063507
+      }
+    },
+    "E_arc3": {
+      "leave_one_game_out": {
+        "B/S": {
+          "task_macro_BA": 0.7418095238095239,
+          "task_ci95": [
+            0.6896642857142857,
+            0.7914285714285714
+          ]
+        },
+        "B": {
+          "task_macro_BA": 0.7144285714285714,
+          "task_ci95": [
+            0.6749523809523807,
+            0.7567630952380952
+          ]
+        },
+        "B_composition+S": {
+          "task_macro_BA": 0.7119047619047619,
+          "task_ci95": [
+            0.6589511904761903,
+            0.7632392857142857
+          ]
+        },
+        "B_composition": {
+          "task_macro_BA": 0.6862857142857142,
+          "task_ci95": [
+            0.6498559523809524,
+            0.7238119047619048
+          ]
+        },
+        "S": {
+          "task_macro_BA": 0.6142857142857142,
+          "task_ci95": [
+            0.5682857142857143,
+            0.6642857142857143
+          ]
+        },
+        "length": {
+          "task_macro_BA": 0.6886666666666668,
+          "task_ci95": [
+            0.6361904761904762,
+            0.743904761904762
+          ]
+        }
+      },
+      "joint_game_source_holdout": {
+        "B/S": {
+          "task_macro_BA": 0.7461904761904762,
+          "task_ci95": [
+            0.6972369047619047,
+            0.792525
+          ]
+        },
+        "B": {
+          "task_macro_BA": 0.7204285714285714,
+          "task_ci95": [
+            0.6824285714285715,
+            0.7609999999999999
+          ]
+        },
+        "B_composition+S": {
+          "task_macro_BA": 0.6983809523809522,
+          "task_ci95": [
+            0.6477595238095238,
+            0.7484773809523809
+          ]
+        },
+        "B_composition": {
+          "task_macro_BA": 0.6858095238095239,
+          "task_ci95": [
+            0.6509523809523811,
+            0.7228095238095239
+          ]
+        },
+        "S": {
+          "task_macro_BA": 0.607095238095238,
+          "task_ci95": [
+            0.5640000000000001,
+            0.6507619047619048
+          ]
+        },
+        "length": {
+          "task_macro_BA": 0.6935238095238095,
+          "task_ci95": [
+            0.6384761904761905,
+            0.7510500000000001
+          ]
+        }
+      }
+    }
+  },
+  "interpretation": "Integrated host B/S(/T) improves task-held-out source-label classification within CTH and AIT; AIT participant/model-family holdout is positive but task-overlapping; strict cross-release host-log transfer remains limited. TraceML supports order-aware action-sequence transfer on full trajectories, but the gain is not retained on the fixed four-transition prefix. ARC3 provides a separate paired-game action-sequence test: full B/S adds 2.7 points over B in leave-one-game-out and 2.6 points in joint game/source-group holdout; the paired interval for the latter includes zero. The joint split prevents task and source-group overlap but retains the Human UI versus Agent replay difference."
+}

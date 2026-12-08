@@ -1,0 +1,38 @@
+{
+  "experiment": "ait-interpretable-category-normalized-bst-mode-readout",
+  "seed": 20261112,
+  "threshold": 0.5,
+  "cohort": "existing AIT 109-run cohort; no new labels or samples",
+  "feature_methods": [
+    {
+      "name": "B/S/T, command-level",
+      "key": "B_plus_S_plus_T"
+    },
+    {
+      "name": "B/S/T, category-normalized",
+      "key": "category_normalized"
+    },
+    {
+      "name": "B/S/T + category summaries",
+      "key": "B_plus_S_plus_T_plus_Cat"
+    },
+    {
+      "name": "Command TF-IDF reference",
+      "key": "command_tfidf"
+    },
+    {
+      "name": "Fixed tool-presence reference",
+      "key": "command_profile"
+    }
+  ],
+  "category_normalization": "Each executable is mapped with the fixed eight-category taxonomy; unknown commands collapse to one unknown symbol and are excluded from semantic action labels.",
+  "model": "median imputation and standardization fit on the training fold only; balanced logistic regression C=1; continuous score, uncalibrated; 0.5 fixed cutoff only for binary metrics",
+  "folding": "one task held out per task fold; three source-group folds; all methods use identical rows and folds",
+  "explanation": "For the category-normalized B/S/T logistic readout, standardized feature contributions sum exactly to the fold-specific logit. Contributions are model descriptions, not causal effects.",
+  "association_boundary": "No mode score is an input to any association experiment.",
+  "input_sha256": "f3ff78d7fcb7db9068d6b0c6057659412c725830d0b05fb64cea319f0e638914",
+  "recognition_runner_sha256": "b4c1b4a6a147a32b88b8f8035f3556318d585de82f2c0f2737a262dd308c45a9",
+  "fingerprint_sha256": "033727830e46ea755e49281851d642c2daede1023a243acbbd3e92a4a2f72c1d",
+  "category_taxonomy_sha256": "64eb717a1773050ddee212c700d4b8f52e587dcf94dedf89ddddcfb3cad7ec46",
+  "experiment_sha256": "9109b075854fad3c190d61759b1f78c3a27db86585e31731d2a21ad3ac9b95ca"
+}

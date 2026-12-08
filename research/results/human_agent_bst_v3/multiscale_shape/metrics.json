@@ -1,0 +1,4773 @@
+{
+  "status": "exploratory; both releases and earlier transfer results were inspected before this protocol",
+  "protocol": "multiscale_shape_protocol.md",
+  "event_policy": "existing CTH/AIT views; retain startup events; no comparable T in CTH",
+  "cohorts": {
+    "CTH": {
+      "n": 206,
+      "human": 73,
+      "agent": 133,
+      "tasks": 54,
+      "traces_min_events": 2,
+      "traces_max_events": 128
+    },
+    "AIT": {
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "tasks": 12,
+      "traces_min_events": 7,
+      "traces_max_events": 128
+    }
+  },
+  "cth_recovery_audit": {
+    "records": 207,
+    "agent_records": 134,
+    "restored_unknown_heads": 6606,
+    "filtered_under_two_events": 1,
+    "human_records": 73
+  },
+  "features": {
+    "compact_BS": "8-event B/S mean, standard deviation, normalized-position slope",
+    "multiscale_shape_BS": "B/S morphology at 4, 8, 16 events per window",
+    "compact_repertoire_B": "compact B/S summaries with fixed command presence integrated in B",
+    "compact_expanded_B": "compact B/S plus fixed B presence and generic action-family frequencies/transitions",
+    "expanded_multiscale_B": "multi-scale B/S shape plus fixed B presence and generic action-family summaries",
+    "AIT_timing": "same-scale T1-T6, launch times only; T7-T8 omitted"
+  },
+  "task_holdout": {
+    "summary": {
+      "compact_BS": {
+        "CTH": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.7330246913580247,
+              "task_bootstrap_95CI": [
+                0.6604938271604938,
+                0.8009259259259259
+              ],
+              "pooled_BA": 0.7710371819960861,
+              "AUROC": 0.8052322587290144,
+              "human_FPR": 0.3150684931506849,
+              "agent_FNR": 0.14285714285714285
+            }
+          },
+          "confusion_HA": [
+            [
+              50,
+              23
+            ],
+            [
+              19,
+              114
+            ]
+          ]
+        },
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.5909722222222222,
+              "task_bootstrap_95CI": [
+                0.5104166666666666,
+                0.6875
+              ],
+              "pooled_BA": 0.5911885245901639,
+              "AUROC": 0.6280737704918034,
+              "human_FPR": 0.4426229508196721,
+              "agent_FNR": 0.375
+            }
+          },
+          "confusion_HA": [
+            [
+              34,
+              27
+            ],
+            [
+              18,
+              30
+            ]
+          ]
+        }
+      },
+      "multiscale_shape_BS": {
+        "CTH": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.7453703703703703,
+              "task_bootstrap_95CI": [
+                0.6851851851851852,
+                0.8040123456790125
+              ],
+              "pooled_BA": 0.7758780512926151,
+              "AUROC": 0.8261406942012566,
+              "human_FPR": 0.2602739726027397,
+              "agent_FNR": 0.18796992481203006
+            }
+          },
+          "confusion_HA": [
+            [
+              54,
+              19
+            ],
+            [
+              25,
+              108
+            ]
+          ]
+        },
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.5770833333333334,
+              "task_bootstrap_95CI": [
+                0.5020833333333334,
+                0.673611111111111
+              ],
+              "pooled_BA": 0.5785519125683061,
+              "AUROC": 0.5857240437158471,
+              "human_FPR": 0.4262295081967213,
+              "agent_FNR": 0.4166666666666667
+            }
+          },
+          "confusion_HA": [
+            [
+              35,
+              26
+            ],
+            [
+              20,
+              28
+            ]
+          ]
+        }
+      },
+      "compact_repertoire_B": {
+        "CTH": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.9012345679012347,
+              "task_bootstrap_95CI": [
+                0.8549382716049382,
+                0.9429012345679012
+              ],
+              "pooled_BA": 0.9038520959934082,
+              "AUROC": 0.9407765990318261,
+              "human_FPR": 0.1095890410958904,
+              "agent_FNR": 0.08270676691729323
+            }
+          },
+          "confusion_HA": [
+            [
+              65,
+              8
+            ],
+            [
+              11,
+              122
+            ]
+          ]
+        },
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.8979166666666667,
+              "task_bootstrap_95CI": [
+                0.8360937500000001,
+                0.9506944444444444
+              ],
+              "pooled_BA": 0.8949795081967213,
+              "AUROC": 0.9682377049180327,
+              "human_FPR": 0.14754098360655737,
+              "agent_FNR": 0.0625
+            }
+          },
+          "confusion_HA": [
+            [
+              52,
+              9
+            ],
+            [
+              3,
+              45
+            ]
+          ]
+        }
+      },
+      "compact_expanded_B": {
+        "CTH": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.9012345679012347,
+              "task_bootstrap_95CI": [
+                0.8549382716049382,
+                0.9429012345679012
+              ],
+              "pooled_BA": 0.9038520959934082,
+              "AUROC": 0.9399526212792255,
+              "human_FPR": 0.1095890410958904,
+              "agent_FNR": 0.08270676691729323
+            }
+          },
+          "confusion_HA": [
+            [
+              65,
+              8
+            ],
+            [
+              11,
+              122
+            ]
+          ]
+        },
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.8701388888888889,
+              "task_bootstrap_95CI": [
+                0.7937500000000001,
+                0.9375
+              ],
+              "pooled_BA": 0.8703893442622951,
+              "AUROC": 0.9706284153005464,
+              "human_FPR": 0.19672131147540983,
+              "agent_FNR": 0.0625
+            }
+          },
+          "confusion_HA": [
+            [
+              49,
+              12
+            ],
+            [
+              3,
+              45
+            ]
+          ]
+        }
+      },
+      "expanded_multiscale_B": {
+        "CTH": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.8626543209876543,
+              "task_bootstrap_95CI": [
+                0.8070987654320987,
+                0.9135802469135803
+              ],
+              "pooled_BA": 0.8740344010711711,
+              "AUROC": 0.9524152847873107,
+              "human_FPR": 0.1917808219178082,
+              "agent_FNR": 0.06015037593984962
+            }
+          },
+          "confusion_HA": [
+            [
+              59,
+              14
+            ],
+            [
+              8,
+              125
+            ]
+          ]
+        },
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.8131944444444444,
+              "task_bootstrap_95CI": [
+                0.7201388888888888,
+                0.9034722222222222
+              ],
+              "pooled_BA": 0.8145491803278688,
+              "AUROC": 0.9036885245901639,
+              "human_FPR": 0.2459016393442623,
+              "agent_FNR": 0.125
+            }
+          },
+          "confusion_HA": [
+            [
+              46,
+              15
+            ],
+            [
+              6,
+              42
+            ]
+          ]
+        }
+      }
+    },
+    "fold_selection": [
+      {
+        "fold": 0,
+        "arm": "compact_BS",
+        "selected": [
+          "compact_BS",
+          "trees",
+          3
+        ],
+        "candidates": [
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6110357450473729,
+            "by_dataset": {
+              "AIT": 0.537962962962963,
+              "CTH": 0.6841085271317829
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6070413436692506,
+            "by_dataset": {
+              "AIT": 0.5222222222222223,
+              "CTH": 0.691860465116279
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.6541559000861326,
+            "by_dataset": {
+              "AIT": 0.5796296296296296,
+              "CTH": 0.7286821705426356
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.6458656330749353,
+            "by_dataset": {
+              "AIT": 0.5611111111111111,
+              "CTH": 0.7306201550387595
+            }
+          }
+        ]
+      },
+      {
+        "fold": 0,
+        "arm": "multiscale_shape_BS",
+        "selected": [
+          "multiscale_shape_BS",
+          "LR",
+          0.1
+        ],
+        "candidates": [
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6999677002583979,
+            "by_dataset": {
+              "AIT": 0.6305555555555555,
+              "CTH": 0.7693798449612403
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.684140826873385,
+            "by_dataset": {
+              "AIT": 0.6027777777777777,
+              "CTH": 0.7655038759689922
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.6381675279931094,
+            "by_dataset": {
+              "AIT": 0.537962962962963,
+              "CTH": 0.7383720930232557
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.6505490956072351,
+            "by_dataset": {
+              "AIT": 0.5472222222222222,
+              "CTH": 0.753875968992248
+            }
+          }
+        ]
+      },
+      {
+        "fold": 0,
+        "arm": "compact_repertoire_B",
+        "selected": [
+          "compact_repertoire_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.77599052540913,
+            "by_dataset": {
+              "AIT": 0.7574074074074074,
+              "CTH": 0.7945736434108527
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8090977605512489,
+            "by_dataset": {
+              "AIT": 0.7712962962962964,
+              "CTH": 0.8468992248062015
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8314384151593455,
+            "by_dataset": {
+              "AIT": 0.8314814814814815,
+              "CTH": 0.8313953488372093
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8564168819982774,
+            "by_dataset": {
+              "AIT": 0.8407407407407407,
+              "CTH": 0.872093023255814
+            }
+          }
+        ]
+      },
+      {
+        "fold": 0,
+        "arm": "compact_expanded_B",
+        "selected": [
+          "compact_expanded_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6954565030146425,
+            "by_dataset": {
+              "AIT": 0.6370370370370371,
+              "CTH": 0.753875968992248
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7161283376399656,
+            "by_dataset": {
+              "AIT": 0.664814814814815,
+              "CTH": 0.7674418604651163
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8239018087855298,
+            "by_dataset": {
+              "AIT": 0.8222222222222223,
+              "CTH": 0.8255813953488372
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8390288544358312,
+            "by_dataset": {
+              "AIT": 0.8175925925925926,
+              "CTH": 0.8604651162790697
+            }
+          }
+        ]
+      },
+      {
+        "fold": 0,
+        "arm": "expanded_multiscale_B",
+        "selected": [
+          "expanded_multiscale_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.694207579672696,
+            "by_dataset": {
+              "AIT": 0.6074074074074074,
+              "CTH": 0.7810077519379846
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.695671834625323,
+            "by_dataset": {
+              "AIT": 0.6277777777777778,
+              "CTH": 0.7635658914728682
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8016580534022395,
+            "by_dataset": {
+              "AIT": 0.737037037037037,
+              "CTH": 0.8662790697674418
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8068260120585702,
+            "by_dataset": {
+              "AIT": 0.7648148148148148,
+              "CTH": 0.8488372093023255
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "compact_BS",
+        "selected": [
+          "compact_BS",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.67026270456503,
+            "by_dataset": {
+              "AIT": 0.637037037037037,
+              "CTH": 0.7034883720930232
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.68948105081826,
+            "by_dataset": {
+              "AIT": 0.6231481481481481,
+              "CTH": 0.7558139534883721
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.696210163652024,
+            "by_dataset": {
+              "AIT": 0.6462962962962963,
+              "CTH": 0.7461240310077518
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.7103574504737296,
+            "by_dataset": {
+              "AIT": 0.662962962962963,
+              "CTH": 0.757751937984496
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "multiscale_shape_BS",
+        "selected": [
+          "multiscale_shape_BS",
+          "trees",
+          3
+        ],
+        "candidates": [
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6395133505598622,
+            "by_dataset": {
+              "AIT": 0.5425925925925926,
+              "CTH": 0.7364341085271318
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6290697674418604,
+            "by_dataset": {
+              "AIT": 0.5333333333333333,
+              "CTH": 0.7248062015503876
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.6729328165374677,
+            "by_dataset": {
+              "AIT": 0.6055555555555556,
+              "CTH": 0.7403100775193797
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.6690568475452197,
+            "by_dataset": {
+              "AIT": 0.6055555555555556,
+              "CTH": 0.7325581395348837
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "compact_repertoire_B",
+        "selected": [
+          "compact_repertoire_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7574181739879413,
+            "by_dataset": {
+              "AIT": 0.7435185185185185,
+              "CTH": 0.7713178294573643
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7854651162790697,
+            "by_dataset": {
+              "AIT": 0.7666666666666666,
+              "CTH": 0.8042635658914727
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8742355727820844,
+            "by_dataset": {
+              "AIT": 0.8453703703703703,
+              "CTH": 0.9031007751937985
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8896856158484066,
+            "by_dataset": {
+              "AIT": 0.8685185185185185,
+              "CTH": 0.9108527131782946
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "compact_expanded_B",
+        "selected": [
+          "compact_expanded_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7033161068044789,
+            "by_dataset": {
+              "AIT": 0.674074074074074,
+              "CTH": 0.7325581395348837
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.736584840654608,
+            "by_dataset": {
+              "AIT": 0.7018518518518518,
+              "CTH": 0.7713178294573642
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.85765503875969,
+            "by_dataset": {
+              "AIT": 0.8083333333333333,
+              "CTH": 0.9069767441860465
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.871167097329888,
+            "by_dataset": {
+              "AIT": 0.8314814814814814,
+              "CTH": 0.9108527131782946
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "expanded_multiscale_B",
+        "selected": [
+          "expanded_multiscale_B",
+          "trees",
+          3
+        ],
+        "candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6700366063738157,
+            "by_dataset": {
+              "AIT": 0.5842592592592593,
+              "CTH": 0.7558139534883721
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.674031007751938,
+            "by_dataset": {
+              "AIT": 0.6000000000000001,
+              "CTH": 0.748062015503876
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7996662360034453,
+            "by_dataset": {
+              "AIT": 0.7601851851851852,
+              "CTH": 0.8391472868217055
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.798105081826012,
+            "by_dataset": {
+              "AIT": 0.7648148148148148,
+              "CTH": 0.8313953488372093
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "compact_BS",
+        "selected": [
+          "compact_BS",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6264050387596898,
+            "by_dataset": {
+              "AIT": 0.5958333333333333,
+              "CTH": 0.6569767441860463
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6180717054263565,
+            "by_dataset": {
+              "AIT": 0.5791666666666666,
+              "CTH": 0.6569767441860463
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.6093023255813954,
+            "by_dataset": {
+              "AIT": 0.55,
+              "CTH": 0.6686046511627907
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.6285368217054262,
+            "by_dataset": {
+              "AIT": 0.5458333333333333,
+              "CTH": 0.7112403100775192
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "multiscale_shape_BS",
+        "selected": [
+          "multiscale_shape_BS",
+          "LR",
+          0.1
+        ],
+        "candidates": [
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.684593023255814,
+            "by_dataset": {
+              "AIT": 0.625,
+              "CTH": 0.7441860465116278
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6729166666666666,
+            "by_dataset": {
+              "AIT": 0.5958333333333333,
+              "CTH": 0.75
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.6147286821705427,
+            "by_dataset": {
+              "AIT": 0.5666666666666667,
+              "CTH": 0.6627906976744186
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.6420542635658915,
+            "by_dataset": {
+              "AIT": 0.6,
+              "CTH": 0.6841085271317829
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "compact_repertoire_B",
+        "selected": [
+          "compact_repertoire_B",
+          "trees",
+          3
+        ],
+        "candidates": [
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7580426356589147,
+            "by_dataset": {
+              "AIT": 0.7583333333333334,
+              "CTH": 0.757751937984496
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7695736434108528,
+            "by_dataset": {
+              "AIT": 0.7833333333333334,
+              "CTH": 0.7558139534883721
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8921511627906975,
+            "by_dataset": {
+              "AIT": 0.9083333333333332,
+              "CTH": 0.8759689922480619
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.885610465116279,
+            "by_dataset": {
+              "AIT": 0.8875,
+              "CTH": 0.8837209302325582
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "compact_expanded_B",
+        "selected": [
+          "compact_expanded_B",
+          "trees",
+          3
+        ],
+        "candidates": [
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6853682170542635,
+            "by_dataset": {
+              "AIT": 0.675,
+              "CTH": 0.695736434108527
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.727955426356589,
+            "by_dataset": {
+              "AIT": 0.7291666666666667,
+              "CTH": 0.7267441860465115
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8857558139534883,
+            "by_dataset": {
+              "AIT": 0.8916666666666666,
+              "CTH": 0.8798449612403101
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8757267441860466,
+            "by_dataset": {
+              "AIT": 0.8541666666666666,
+              "CTH": 0.8972868217054264
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "expanded_multiscale_B",
+        "selected": [
+          "expanded_multiscale_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7142926356589147,
+            "by_dataset": {
+              "AIT": 0.6708333333333333,
+              "CTH": 0.757751937984496
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7007267441860465,
+            "by_dataset": {
+              "AIT": 0.6708333333333333,
+              "CTH": 0.7306201550387598
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8232073643410852,
+            "by_dataset": {
+              "AIT": 0.8208333333333334,
+              "CTH": 0.825581395348837
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8340116279069767,
+            "by_dataset": {
+              "AIT": 0.825,
+              "CTH": 0.8430232558139535
+            }
+          }
+        ]
+      },
+      {
+        "fold": 3,
+        "arm": "compact_BS",
+        "selected": [
+          "compact_BS",
+          "LR",
+          1.0
+        ],
+        "candidates": [
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6702422480620154,
+            "by_dataset": {
+              "AIT": 0.5691666666666666,
+              "CTH": 0.7713178294573643
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6907848837209303,
+            "by_dataset": {
+              "AIT": 0.6025,
+              "CTH": 0.7790697674418605
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.658187984496124,
+            "by_dataset": {
+              "AIT": 0.6458333333333333,
+              "CTH": 0.6705426356589147
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.685610465116279,
+            "by_dataset": {
+              "AIT": 0.6541666666666666,
+              "CTH": 0.7170542635658914
+            }
+          }
+        ]
+      },
+      {
+        "fold": 3,
+        "arm": "multiscale_shape_BS",
+        "selected": [
+          "multiscale_shape_BS",
+          "LR",
+          0.1
+        ],
+        "candidates": [
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6942538759689922,
+            "by_dataset": {
+              "AIT": 0.6074999999999999,
+              "CTH": 0.7810077519379846
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6610174418604651,
+            "by_dataset": {
+              "AIT": 0.5991666666666666,
+              "CTH": 0.7228682170542634
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.670232558139535,
+            "by_dataset": {
+              "AIT": 0.6466666666666667,
+              "CTH": 0.6937984496124031
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.6754651162790697,
+            "by_dataset": {
+              "AIT": 0.63,
+              "CTH": 0.7209302325581395
+            }
+          }
+        ]
+      },
+      {
+        "fold": 3,
+        "arm": "compact_repertoire_B",
+        "selected": [
+          "compact_repertoire_B",
+          "trees",
+          3
+        ],
+        "candidates": [
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7952906976744186,
+            "by_dataset": {
+              "AIT": 0.765,
+              "CTH": 0.8255813953488372
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.826201550387597,
+            "by_dataset": {
+              "AIT": 0.79,
+              "CTH": 0.8624031007751939
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.9104651162790698,
+            "by_dataset": {
+              "AIT": 0.9333333333333333,
+              "CTH": 0.8875968992248061
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.9061531007751937,
+            "by_dataset": {
+              "AIT": 0.9208333333333332,
+              "CTH": 0.8914728682170543
+            }
+          }
+        ]
+      },
+      {
+        "fold": 3,
+        "arm": "compact_expanded_B",
+        "selected": [
+          "compact_expanded_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7345348837209302,
+            "by_dataset": {
+              "AIT": 0.6900000000000001,
+              "CTH": 0.7790697674418605
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7563372093023256,
+            "by_dataset": {
+              "AIT": 0.7316666666666667,
+              "CTH": 0.7810077519379846
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8818701550387598,
+            "by_dataset": {
+              "AIT": 0.8858333333333335,
+              "CTH": 0.877906976744186
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.9148740310077519,
+            "by_dataset": {
+              "AIT": 0.9208333333333332,
+              "CTH": 0.9089147286821706
+            }
+          }
+        ]
+      },
+      {
+        "fold": 3,
+        "arm": "expanded_multiscale_B",
+        "selected": [
+          "expanded_multiscale_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7280717054263566,
+            "by_dataset": {
+              "AIT": 0.6325000000000001,
+              "CTH": 0.8236434108527131
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7079651162790697,
+            "by_dataset": {
+              "AIT": 0.6116666666666666,
+              "CTH": 0.8042635658914727
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8052228682170542,
+            "by_dataset": {
+              "AIT": 0.8275,
+              "CTH": 0.7829457364341085
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8168507751937985,
+            "by_dataset": {
+              "AIT": 0.8275,
+              "CTH": 0.8062015503875969
+            }
+          }
+        ]
+      },
+      {
+        "fold": 4,
+        "arm": "compact_BS",
+        "selected": [
+          "compact_BS",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6383712121212121,
+            "by_dataset": {
+              "AIT": 0.5608333333333333,
+              "CTH": 0.7159090909090908
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6233333333333333,
+            "by_dataset": {
+              "AIT": 0.5175,
+              "CTH": 0.7291666666666665
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.6403787878787879,
+            "by_dataset": {
+              "AIT": 0.5591666666666667,
+              "CTH": 0.7215909090909091
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.6646969696969698,
+            "by_dataset": {
+              "AIT": 0.5775,
+              "CTH": 0.7518939393939394
+            }
+          }
+        ]
+      },
+      {
+        "fold": 4,
+        "arm": "multiscale_shape_BS",
+        "selected": [
+          "multiscale_shape_BS",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6137878787878788,
+            "by_dataset": {
+              "AIT": 0.5116666666666666,
+              "CTH": 0.7159090909090908
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6213636363636363,
+            "by_dataset": {
+              "AIT": 0.5116666666666667,
+              "CTH": 0.731060606060606
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.6199242424242424,
+            "by_dataset": {
+              "AIT": 0.5258333333333333,
+              "CTH": 0.7140151515151515
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.639810606060606,
+            "by_dataset": {
+              "AIT": 0.5258333333333333,
+              "CTH": 0.7537878787878788
+            }
+          }
+        ]
+      },
+      {
+        "fold": 4,
+        "arm": "compact_repertoire_B",
+        "selected": [
+          "compact_repertoire_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7817424242424242,
+            "by_dataset": {
+              "AIT": 0.7775000000000001,
+              "CTH": 0.7859848484848484
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8249242424242424,
+            "by_dataset": {
+              "AIT": 0.8108333333333333,
+              "CTH": 0.8390151515151515
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8631818181818183,
+            "by_dataset": {
+              "AIT": 0.8608333333333335,
+              "CTH": 0.8655303030303031
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8817424242424243,
+            "by_dataset": {
+              "AIT": 0.8733333333333334,
+              "CTH": 0.8901515151515152
+            }
+          }
+        ]
+      },
+      {
+        "fold": 4,
+        "arm": "compact_expanded_B",
+        "selected": [
+          "compact_expanded_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7592045454545455,
+            "by_dataset": {
+              "AIT": 0.7608333333333334,
+              "CTH": 0.7575757575757577
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7718939393939394,
+            "by_dataset": {
+              "AIT": 0.7691666666666667,
+              "CTH": 0.774621212121212
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8654545454545455,
+            "by_dataset": {
+              "AIT": 0.8691666666666666,
+              "CTH": 0.8617424242424243
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8902651515151515,
+            "by_dataset": {
+              "AIT": 0.8941666666666667,
+              "CTH": 0.8863636363636364
+            }
+          }
+        ]
+      },
+      {
+        "fold": 4,
+        "arm": "expanded_multiscale_B",
+        "selected": [
+          "expanded_multiscale_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7204924242424243,
+            "by_dataset": {
+              "AIT": 0.6341666666666667,
+              "CTH": 0.806818181818182
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.683939393939394,
+            "by_dataset": {
+              "AIT": 0.58,
+              "CTH": 0.787878787878788
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8261742424242424,
+            "by_dataset": {
+              "AIT": 0.7925,
+              "CTH": 0.8598484848484849
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8507954545454545,
+            "by_dataset": {
+              "AIT": 0.8133333333333332,
+              "CTH": 0.8882575757575757
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "source_holdout": {
+    "summary": {
+      "compact_BS": {
+        "CTH": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.70679012345679,
+              "task_bootstrap_95CI": [
+                0.6358024691358024,
+                0.7746913580246914
+              ],
+              "pooled_BA": 0.732773715109692,
+              "AUROC": 0.7845298176949222,
+              "human_FPR": 0.3013698630136986,
+              "agent_FNR": 0.23308270676691728
+            }
+          },
+          "confusion_HA": [
+            [
+              51,
+              22
+            ],
+            [
+              31,
+              102
+            ]
+          ]
+        },
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.47222222222222215,
+              "task_bootstrap_95CI": [
+                0.3541666666666667,
+                0.5902777777777777
+              ],
+              "pooled_BA": 0.47660519125683054,
+              "AUROC": 0.47336065573770486,
+              "human_FPR": 0.4426229508196721,
+              "agent_FNR": 0.6041666666666666
+            }
+          },
+          "confusion_HA": [
+            [
+              34,
+              27
+            ],
+            [
+              29,
+              19
+            ]
+          ]
+        }
+      },
+      "multiscale_shape_BS": {
+        "CTH": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.7546296296296298,
+              "task_bootstrap_95CI": [
+                0.6851851851851853,
+                0.8194444444444444
+              ],
+              "pooled_BA": 0.7727881347203626,
+              "AUROC": 0.8200638582758266,
+              "human_FPR": 0.273972602739726,
+              "agent_FNR": 0.18045112781954886
+            }
+          },
+          "confusion_HA": [
+            [
+              53,
+              20
+            ],
+            [
+              24,
+              109
+            ]
+          ]
+        },
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.3986111111111111,
+              "task_bootstrap_95CI": [
+                0.3354166666666667,
+                0.47152777777777777
+              ],
+              "pooled_BA": 0.40146857923497264,
+              "AUROC": 0.33640710382513656,
+              "human_FPR": 0.4262295081967213,
+              "agent_FNR": 0.7708333333333334
+            }
+          },
+          "confusion_HA": [
+            [
+              35,
+              26
+            ],
+            [
+              37,
+              11
+            ]
+          ]
+        }
+      },
+      "compact_repertoire_B": {
+        "CTH": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.8904320987654322,
+              "task_bootstrap_95CI": [
+                0.8425925925925926,
+                0.9351851851851852
+              ],
+              "pooled_BA": 0.8894839839324338,
+              "AUROC": 0.9279019466474405,
+              "human_FPR": 0.1232876712328767,
+              "agent_FNR": 0.09774436090225563
+            }
+          },
+          "confusion_HA": [
+            [
+              64,
+              9
+            ],
+            [
+              13,
+              120
+            ]
+          ]
+        },
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.8215277777777779,
+              "task_bootstrap_95CI": [
+                0.7555555555555555,
+                0.8854166666666666
+              ],
+              "pooled_BA": 0.8160860655737705,
+              "AUROC": 0.9419398907103825,
+              "human_FPR": 0.18032786885245902,
+              "agent_FNR": 0.1875
+            }
+          },
+          "confusion_HA": [
+            [
+              50,
+              11
+            ],
+            [
+              9,
+              39
+            ]
+          ]
+        }
+      },
+      "compact_expanded_B": {
+        "CTH": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.8796296296296298,
+              "task_bootstrap_95CI": [
+                0.8256172839506173,
+                0.9290123456790123
+              ],
+              "pooled_BA": 0.8826346688639406,
+              "AUROC": 0.9034916057266454,
+              "human_FPR": 0.136986301369863,
+              "agent_FNR": 0.09774436090225563
+            }
+          },
+          "confusion_HA": [
+            [
+              63,
+              10
+            ],
+            [
+              13,
+              120
+            ]
+          ]
+        },
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.8611111111111112,
+              "task_bootstrap_95CI": [
+                0.78125,
+                0.9305555555555555
+              ],
+              "pooled_BA": 0.8592896174863388,
+              "AUROC": 0.8924180327868854,
+              "human_FPR": 0.11475409836065574,
+              "agent_FNR": 0.16666666666666666
+            }
+          },
+          "confusion_HA": [
+            [
+              54,
+              7
+            ],
+            [
+              8,
+              40
+            ]
+          ]
+        }
+      },
+      "expanded_multiscale_B": {
+        "CTH": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.8364197530864198,
+              "task_bootstrap_95CI": [
+                0.7777777777777777,
+                0.8919753086419753
+              ],
+              "pooled_BA": 0.8452981769492224,
+              "AUROC": 0.927386960552065,
+              "human_FPR": 0.2191780821917808,
+              "agent_FNR": 0.09022556390977443
+            }
+          },
+          "confusion_HA": [
+            [
+              57,
+              16
+            ],
+            [
+              12,
+              121
+            ]
+          ]
+        },
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.6756944444444445,
+              "task_bootstrap_95CI": [
+                0.5659722222222222,
+                0.7743055555555555
+              ],
+              "pooled_BA": 0.6746926229508197,
+              "AUROC": 0.783811475409836,
+              "human_FPR": 0.21311475409836064,
+              "agent_FNR": 0.4375
+            }
+          },
+          "confusion_HA": [
+            [
+              48,
+              13
+            ],
+            [
+              21,
+              27
+            ]
+          ]
+        }
+      }
+    },
+    "fold_selection": [
+      {
+        "fold": 0,
+        "arm": "compact_BS",
+        "selected": [
+          "compact_BS",
+          "LR",
+          0.1
+        ],
+        "candidates": [
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.603587962962963,
+            "by_dataset": {
+              "AIT": 0.5520833333333334,
+              "CTH": 0.6550925925925926
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.5474537037037037,
+            "by_dataset": {
+              "AIT": 0.4375,
+              "CTH": 0.6574074074074073
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.5642361111111112,
+            "by_dataset": {
+              "AIT": 0.4756944444444444,
+              "CTH": 0.6527777777777778
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.5815972222222222,
+            "by_dataset": {
+              "AIT": 0.4548611111111111,
+              "CTH": 0.7083333333333334
+            }
+          }
+        ]
+      },
+      {
+        "fold": 0,
+        "arm": "multiscale_shape_BS",
+        "selected": [
+          "multiscale_shape_BS",
+          "LR",
+          0.1
+        ],
+        "candidates": [
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6140046296296295,
+            "by_dataset": {
+              "AIT": 0.5104166666666666,
+              "CTH": 0.7175925925925924
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6105324074074074,
+            "by_dataset": {
+              "AIT": 0.5104166666666666,
+              "CTH": 0.7106481481481481
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.5706018518518519,
+            "by_dataset": {
+              "AIT": 0.5,
+              "CTH": 0.6412037037037037
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.5810185185185185,
+            "by_dataset": {
+              "AIT": 0.4791666666666667,
+              "CTH": 0.6828703703703703
+            }
+          }
+        ]
+      },
+      {
+        "fold": 0,
+        "arm": "compact_repertoire_B",
+        "selected": [
+          "compact_repertoire_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.689236111111111,
+            "by_dataset": {
+              "AIT": 0.6354166666666666,
+              "CTH": 0.7430555555555555
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7199074074074074,
+            "by_dataset": {
+              "AIT": 0.6458333333333334,
+              "CTH": 0.7939814814814814
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.861111111111111,
+            "by_dataset": {
+              "AIT": 0.875,
+              "CTH": 0.8472222222222221
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.886574074074074,
+            "by_dataset": {
+              "AIT": 0.9166666666666666,
+              "CTH": 0.8564814814814814
+            }
+          }
+        ]
+      },
+      {
+        "fold": 0,
+        "arm": "compact_expanded_B",
+        "selected": [
+          "compact_expanded_B",
+          "trees",
+          3
+        ],
+        "candidates": [
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6238425925925926,
+            "by_dataset": {
+              "AIT": 0.5069444444444444,
+              "CTH": 0.7407407407407407
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6331018518518519,
+            "by_dataset": {
+              "AIT": 0.5208333333333334,
+              "CTH": 0.7453703703703703
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8969907407407407,
+            "by_dataset": {
+              "AIT": 0.9166666666666666,
+              "CTH": 0.8773148148148147
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.880787037037037,
+            "by_dataset": {
+              "AIT": 0.8958333333333334,
+              "CTH": 0.8657407407407407
+            }
+          }
+        ]
+      },
+      {
+        "fold": 0,
+        "arm": "expanded_multiscale_B",
+        "selected": [
+          "expanded_multiscale_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6093749999999999,
+            "by_dataset": {
+              "AIT": 0.4895833333333333,
+              "CTH": 0.7291666666666665
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6302083333333333,
+            "by_dataset": {
+              "AIT": 0.53125,
+              "CTH": 0.7291666666666665
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.740162037037037,
+            "by_dataset": {
+              "AIT": 0.6770833333333334,
+              "CTH": 0.8032407407407407
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.7592592592592593,
+            "by_dataset": {
+              "AIT": 0.6458333333333334,
+              "CTH": 0.8726851851851851
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "compact_BS",
+        "selected": [
+          "compact_BS",
+          "LR",
+          1.0
+        ],
+        "candidates": [
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.5555555555555555,
+            "by_dataset": {
+              "AIT": 0.40972222222222215,
+              "CTH": 0.7013888888888888
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6082175925925926,
+            "by_dataset": {
+              "AIT": 0.46875,
+              "CTH": 0.7476851851851851
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.5410879629629629,
+            "by_dataset": {
+              "AIT": 0.37847222222222215,
+              "CTH": 0.7037037037037036
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.5538194444444444,
+            "by_dataset": {
+              "AIT": 0.3229166666666667,
+              "CTH": 0.7847222222222221
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "multiscale_shape_BS",
+        "selected": [
+          "multiscale_shape_BS",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.5792824074074073,
+            "by_dataset": {
+              "AIT": 0.3854166666666666,
+              "CTH": 0.7731481481481481
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.5885416666666666,
+            "by_dataset": {
+              "AIT": 0.3993055555555555,
+              "CTH": 0.7777777777777778
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.5746527777777777,
+            "by_dataset": {
+              "AIT": 0.3923611111111111,
+              "CTH": 0.7569444444444443
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.5949074074074073,
+            "by_dataset": {
+              "AIT": 0.40972222222222215,
+              "CTH": 0.7800925925925926
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "compact_repertoire_B",
+        "selected": [
+          "compact_repertoire_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6747685185185185,
+            "by_dataset": {
+              "AIT": 0.5416666666666666,
+              "CTH": 0.8078703703703703
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7540509259259258,
+            "by_dataset": {
+              "AIT": 0.6284722222222222,
+              "CTH": 0.8796296296296295
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7986111111111109,
+            "by_dataset": {
+              "AIT": 0.7152777777777777,
+              "CTH": 0.8819444444444443
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8113425925925926,
+            "by_dataset": {
+              "AIT": 0.7152777777777777,
+              "CTH": 0.9074074074074073
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "compact_expanded_B",
+        "selected": [
+          "compact_expanded_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6371527777777777,
+            "by_dataset": {
+              "AIT": 0.5104166666666666,
+              "CTH": 0.7638888888888888
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6938657407407407,
+            "by_dataset": {
+              "AIT": 0.5659722222222222,
+              "CTH": 0.8217592592592592
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7991898148148147,
+            "by_dataset": {
+              "AIT": 0.7118055555555555,
+              "CTH": 0.886574074074074
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8032407407407407,
+            "by_dataset": {
+              "AIT": 0.7013888888888888,
+              "CTH": 0.9050925925925927
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "expanded_multiscale_B",
+        "selected": [
+          "expanded_multiscale_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.5989583333333333,
+            "by_dataset": {
+              "AIT": 0.4131944444444444,
+              "CTH": 0.7847222222222222
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.5844907407407407,
+            "by_dataset": {
+              "AIT": 0.38888888888888884,
+              "CTH": 0.7800925925925926
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.6684027777777778,
+            "by_dataset": {
+              "AIT": 0.4618055555555555,
+              "CTH": 0.875
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.6770833333333333,
+            "by_dataset": {
+              "AIT": 0.46527777777777773,
+              "CTH": 0.8888888888888888
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "compact_BS",
+        "selected": [
+          "compact_BS",
+          "LR",
+          1.0
+        ],
+        "candidates": [
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.5532407407407407,
+            "by_dataset": {
+              "AIT": 0.4513888888888889,
+              "CTH": 0.6550925925925926
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.5815972222222221,
+            "by_dataset": {
+              "AIT": 0.5104166666666666,
+              "CTH": 0.6527777777777777
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.5538194444444444,
+            "by_dataset": {
+              "AIT": 0.3993055555555555,
+              "CTH": 0.7083333333333334
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.5480324074074073,
+            "by_dataset": {
+              "AIT": 0.3993055555555555,
+              "CTH": 0.6967592592592592
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "multiscale_shape_BS",
+        "selected": [
+          "multiscale_shape_BS",
+          "LR",
+          1.0
+        ],
+        "candidates": [
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6342592592592593,
+            "by_dataset": {
+              "AIT": 0.4930555555555556,
+              "CTH": 0.7754629629629629
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6539351851851851,
+            "by_dataset": {
+              "AIT": 0.548611111111111,
+              "CTH": 0.7592592592592591
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.5405092592592593,
+            "by_dataset": {
+              "AIT": 0.3541666666666667,
+              "CTH": 0.7268518518518519
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.568287037037037,
+            "by_dataset": {
+              "AIT": 0.3819444444444444,
+              "CTH": 0.7546296296296297
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "compact_repertoire_B",
+        "selected": [
+          "compact_repertoire_B",
+          "trees",
+          3
+        ],
+        "candidates": [
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6585648148148148,
+            "by_dataset": {
+              "AIT": 0.548611111111111,
+              "CTH": 0.7685185185185185
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7644675925925926,
+            "by_dataset": {
+              "AIT": 0.7118055555555555,
+              "CTH": 0.8171296296296295
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7725694444444444,
+            "by_dataset": {
+              "AIT": 0.7118055555555555,
+              "CTH": 0.8333333333333333
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.7459490740740741,
+            "by_dataset": {
+              "AIT": 0.6493055555555556,
+              "CTH": 0.8425925925925926
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "compact_expanded_B",
+        "selected": [
+          "compact_expanded_B",
+          "LR",
+          1.0
+        ],
+        "candidates": [
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.652199074074074,
+            "by_dataset": {
+              "AIT": 0.5590277777777778,
+              "CTH": 0.7453703703703702
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7303240740740742,
+            "by_dataset": {
+              "AIT": 0.6944444444444445,
+              "CTH": 0.7662037037037037
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7187499999999999,
+            "by_dataset": {
+              "AIT": 0.6180555555555555,
+              "CTH": 0.8194444444444443
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.7071759259259258,
+            "by_dataset": {
+              "AIT": 0.548611111111111,
+              "CTH": 0.8657407407407407
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "expanded_multiscale_B",
+        "selected": [
+          "expanded_multiscale_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6145833333333333,
+            "by_dataset": {
+              "AIT": 0.46527777777777773,
+              "CTH": 0.7638888888888888
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6226851851851851,
+            "by_dataset": {
+              "AIT": 0.4930555555555556,
+              "CTH": 0.7523148148148148
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.6313657407407407,
+            "by_dataset": {
+              "AIT": 0.454861111111111,
+              "CTH": 0.8078703703703703
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.6394675925925926,
+            "by_dataset": {
+              "AIT": 0.44097222222222215,
+              "CTH": 0.8379629629629629
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "AIT_timed_task_holdout": {
+    "summary": {
+      "compact_BST": {
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.8340277777777777,
+              "task_bootstrap_95CI": [
+                0.767361111111111,
+                0.9027777777777777
+              ],
+              "pooled_BA": 0.8287226775956285,
+              "AUROC": 0.846653005464481,
+              "human_FPR": 0.19672131147540983,
+              "agent_FNR": 0.14583333333333334
+            }
+          },
+          "confusion_HA": [
+            [
+              49,
+              12
+            ],
+            [
+              7,
+              41
+            ]
+          ]
+        }
+      },
+      "multiscale_shape_BST": {
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.7611111111111111,
+              "task_bootstrap_95CI": [
+                0.6576388888888889,
+                0.8645833333333334
+              ],
+              "pooled_BA": 0.7624658469945356,
+              "AUROC": 0.8176229508196722,
+              "human_FPR": 0.2459016393442623,
+              "agent_FNR": 0.22916666666666666
+            }
+          },
+          "confusion_HA": [
+            [
+              46,
+              15
+            ],
+            [
+              11,
+              37
+            ]
+          ]
+        }
+      },
+      "compact_repertoire_BST": {
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.9097222222222222,
+              "task_bootstrap_95CI": [
+                0.8715277777777778,
+                0.9479166666666669
+              ],
+              "pooled_BA": 0.9031762295081966,
+              "AUROC": 0.9665300546448088,
+              "human_FPR": 0.13114754098360656,
+              "agent_FNR": 0.0625
+            }
+          },
+          "confusion_HA": [
+            [
+              53,
+              8
+            ],
+            [
+              3,
+              45
+            ]
+          ]
+        }
+      },
+      "compact_expanded_BST": {
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.8958333333333334,
+              "task_bootstrap_95CI": [
+                0.8541666666666666,
+                0.9375
+              ],
+              "pooled_BA": 0.8905396174863388,
+              "AUROC": 0.9699453551912568,
+              "human_FPR": 0.11475409836065574,
+              "agent_FNR": 0.10416666666666667
+            }
+          },
+          "confusion_HA": [
+            [
+              54,
+              7
+            ],
+            [
+              5,
+              43
+            ]
+          ]
+        }
+      },
+      "expanded_multiscale_B": {
+        "AIT": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.8548611111111111,
+              "task_bootstrap_95CI": [
+                0.7583333333333334,
+                0.9409722222222223
+              ],
+              "pooled_BA": 0.8473360655737705,
+              "AUROC": 0.8954918032786885,
+              "human_FPR": 0.18032786885245902,
+              "agent_FNR": 0.125
+            }
+          },
+          "confusion_HA": [
+            [
+              50,
+              11
+            ],
+            [
+              6,
+              42
+            ]
+          ]
+        }
+      }
+    },
+    "fold_selection": [
+      {
+        "fold": 0,
+        "arm": "compact_BST",
+        "selected": [
+          "compact_BST",
+          "LR",
+          0.1
+        ],
+        "candidates": [
+          {
+            "arm": "compact_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7000000000000001,
+            "by_dataset": {
+              "AIT": 0.7000000000000001
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7,
+            "by_dataset": {
+              "AIT": 0.7
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.6583333333333334,
+            "by_dataset": {
+              "AIT": 0.6583333333333334
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.6814814814814816,
+            "by_dataset": {
+              "AIT": 0.6814814814814816
+            }
+          }
+        ]
+      },
+      {
+        "fold": 0,
+        "arm": "multiscale_shape_BST",
+        "selected": [
+          "multiscale_shape_BST",
+          "LR",
+          1.0
+        ],
+        "candidates": [
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7787037037037037,
+            "by_dataset": {
+              "AIT": 0.7787037037037037
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7972222222222222,
+            "by_dataset": {
+              "AIT": 0.7972222222222222
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7185185185185186,
+            "by_dataset": {
+              "AIT": 0.7185185185185186
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.7555555555555556,
+            "by_dataset": {
+              "AIT": 0.7555555555555556
+            }
+          }
+        ]
+      },
+      {
+        "fold": 0,
+        "arm": "compact_repertoire_BST",
+        "selected": [
+          "compact_repertoire_BST",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7740740740740741,
+            "by_dataset": {
+              "AIT": 0.7740740740740741
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7972222222222223,
+            "by_dataset": {
+              "AIT": 0.7972222222222223
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8425925925925927,
+            "by_dataset": {
+              "AIT": 0.8425925925925927
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8981481481481483,
+            "by_dataset": {
+              "AIT": 0.8981481481481483
+            }
+          }
+        ]
+      },
+      {
+        "fold": 0,
+        "arm": "compact_expanded_BST",
+        "selected": [
+          "compact_expanded_BST",
+          "trees",
+          3
+        ],
+        "candidates": [
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.838888888888889,
+            "by_dataset": {
+              "AIT": 0.838888888888889
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8527777777777779,
+            "by_dataset": {
+              "AIT": 0.8527777777777779
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8796296296296297,
+            "by_dataset": {
+              "AIT": 0.8796296296296297
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8657407407407408,
+            "by_dataset": {
+              "AIT": 0.8657407407407408
+            }
+          }
+        ]
+      },
+      {
+        "fold": 0,
+        "arm": "expanded_multiscale_B",
+        "selected": [
+          "expanded_multiscale_B",
+          "LR",
+          0.1
+        ],
+        "candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.8620370370370369,
+            "by_dataset": {
+              "AIT": 0.8620370370370369
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8620370370370369,
+            "by_dataset": {
+              "AIT": 0.8620370370370369
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8388888888888889,
+            "by_dataset": {
+              "AIT": 0.8388888888888889
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8435185185185186,
+            "by_dataset": {
+              "AIT": 0.8435185185185186
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "compact_BST",
+        "selected": [
+          "compact_BST",
+          "LR",
+          0.1
+        ],
+        "candidates": [
+          {
+            "arm": "compact_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.8018518518518518,
+            "by_dataset": {
+              "AIT": 0.8018518518518518
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8018518518518518,
+            "by_dataset": {
+              "AIT": 0.8018518518518518
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7370370370370369,
+            "by_dataset": {
+              "AIT": 0.7370370370370369
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.7370370370370369,
+            "by_dataset": {
+              "AIT": 0.7370370370370369
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "multiscale_shape_BST",
+        "selected": [
+          "multiscale_shape_BST",
+          "LR",
+          0.1
+        ],
+        "candidates": [
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.787962962962963,
+            "by_dataset": {
+              "AIT": 0.787962962962963
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7740740740740741,
+            "by_dataset": {
+              "AIT": 0.7740740740740741
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7000000000000001,
+            "by_dataset": {
+              "AIT": 0.7000000000000001
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.7416666666666667,
+            "by_dataset": {
+              "AIT": 0.7416666666666667
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "compact_repertoire_BST",
+        "selected": [
+          "compact_repertoire_BST",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.8574074074074074,
+            "by_dataset": {
+              "AIT": 0.8574074074074074
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8481481481481482,
+            "by_dataset": {
+              "AIT": 0.8481481481481482
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8222222222222222,
+            "by_dataset": {
+              "AIT": 0.8222222222222222
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8611111111111112,
+            "by_dataset": {
+              "AIT": 0.8611111111111112
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "compact_expanded_BST",
+        "selected": [
+          "compact_expanded_BST",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7851851851851852,
+            "by_dataset": {
+              "AIT": 0.7851851851851852
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7805555555555556,
+            "by_dataset": {
+              "AIT": 0.7805555555555556
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8222222222222222,
+            "by_dataset": {
+              "AIT": 0.8222222222222222
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8564814814814814,
+            "by_dataset": {
+              "AIT": 0.8564814814814814
+            }
+          }
+        ]
+      },
+      {
+        "fold": 1,
+        "arm": "expanded_multiscale_B",
+        "selected": [
+          "expanded_multiscale_B",
+          "LR",
+          0.1
+        ],
+        "candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.8388888888888889,
+            "by_dataset": {
+              "AIT": 0.8388888888888889
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8388888888888889,
+            "by_dataset": {
+              "AIT": 0.8388888888888889
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8064814814814816,
+            "by_dataset": {
+              "AIT": 0.8064814814814816
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8157407407407408,
+            "by_dataset": {
+              "AIT": 0.8157407407407408
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "compact_BST",
+        "selected": [
+          "compact_BST",
+          "LR",
+          0.1
+        ],
+        "candidates": [
+          {
+            "arm": "compact_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7541666666666667,
+            "by_dataset": {
+              "AIT": 0.7541666666666667
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7291666666666666,
+            "by_dataset": {
+              "AIT": 0.7291666666666666
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7125,
+            "by_dataset": {
+              "AIT": 0.7125
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.7541666666666667,
+            "by_dataset": {
+              "AIT": 0.7541666666666667
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "multiscale_shape_BST",
+        "selected": [
+          "multiscale_shape_BST",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7625,
+            "by_dataset": {
+              "AIT": 0.7625
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7625,
+            "by_dataset": {
+              "AIT": 0.7625
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7958333333333333,
+            "by_dataset": {
+              "AIT": 0.7958333333333333
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8,
+            "by_dataset": {
+              "AIT": 0.8
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "compact_repertoire_BST",
+        "selected": [
+          "compact_repertoire_BST",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.825,
+            "by_dataset": {
+              "AIT": 0.825
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8,
+            "by_dataset": {
+              "AIT": 0.8
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.9041666666666666,
+            "by_dataset": {
+              "AIT": 0.9041666666666666
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.9208333333333334,
+            "by_dataset": {
+              "AIT": 0.9208333333333334
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "compact_expanded_BST",
+        "selected": [
+          "compact_expanded_BST",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7583333333333333,
+            "by_dataset": {
+              "AIT": 0.7583333333333333
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8041666666666666,
+            "by_dataset": {
+              "AIT": 0.8041666666666666
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8958333333333333,
+            "by_dataset": {
+              "AIT": 0.8958333333333333
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.9125,
+            "by_dataset": {
+              "AIT": 0.9125
+            }
+          }
+        ]
+      },
+      {
+        "fold": 2,
+        "arm": "expanded_multiscale_B",
+        "selected": [
+          "expanded_multiscale_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7833333333333333,
+            "by_dataset": {
+              "AIT": 0.7833333333333333
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8041666666666666,
+            "by_dataset": {
+              "AIT": 0.8041666666666666
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8291666666666666,
+            "by_dataset": {
+              "AIT": 0.8291666666666666
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8333333333333334,
+            "by_dataset": {
+              "AIT": 0.8333333333333334
+            }
+          }
+        ]
+      },
+      {
+        "fold": 3,
+        "arm": "compact_BST",
+        "selected": [
+          "compact_BST",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7258333333333333,
+            "by_dataset": {
+              "AIT": 0.7258333333333333
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7108333333333332,
+            "by_dataset": {
+              "AIT": 0.7108333333333332
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7525000000000001,
+            "by_dataset": {
+              "AIT": 0.7525000000000001
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.7816666666666666,
+            "by_dataset": {
+              "AIT": 0.7816666666666666
+            }
+          }
+        ]
+      },
+      {
+        "fold": 3,
+        "arm": "multiscale_shape_BST",
+        "selected": [
+          "multiscale_shape_BST",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6925,
+            "by_dataset": {
+              "AIT": 0.6925
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6925,
+            "by_dataset": {
+              "AIT": 0.6925
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7758333333333334,
+            "by_dataset": {
+              "AIT": 0.7758333333333334
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.7841666666666667,
+            "by_dataset": {
+              "AIT": 0.7841666666666667
+            }
+          }
+        ]
+      },
+      {
+        "fold": 3,
+        "arm": "compact_repertoire_BST",
+        "selected": [
+          "compact_repertoire_BST",
+          "trees",
+          3
+        ],
+        "candidates": [
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.8358333333333332,
+            "by_dataset": {
+              "AIT": 0.8358333333333332
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8233333333333335,
+            "by_dataset": {
+              "AIT": 0.8233333333333335
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8833333333333332,
+            "by_dataset": {
+              "AIT": 0.8833333333333332
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8833333333333332,
+            "by_dataset": {
+              "AIT": 0.8833333333333332
+            }
+          }
+        ]
+      },
+      {
+        "fold": 3,
+        "arm": "compact_expanded_BST",
+        "selected": [
+          "compact_expanded_BST",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.8125,
+            "by_dataset": {
+              "AIT": 0.8125
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8458333333333334,
+            "by_dataset": {
+              "AIT": 0.8458333333333334
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8833333333333332,
+            "by_dataset": {
+              "AIT": 0.8833333333333332
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8958333333333333,
+            "by_dataset": {
+              "AIT": 0.8958333333333333
+            }
+          }
+        ]
+      },
+      {
+        "fold": 3,
+        "arm": "expanded_multiscale_B",
+        "selected": [
+          "expanded_multiscale_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7424999999999999,
+            "by_dataset": {
+              "AIT": 0.7424999999999999
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7175,
+            "by_dataset": {
+              "AIT": 0.7175
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8525,
+            "by_dataset": {
+              "AIT": 0.8525
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8708333333333333,
+            "by_dataset": {
+              "AIT": 0.8708333333333333
+            }
+          }
+        ]
+      },
+      {
+        "fold": 4,
+        "arm": "compact_BST",
+        "selected": [
+          "compact_BST",
+          "LR",
+          0.1
+        ],
+        "candidates": [
+          {
+            "arm": "compact_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7008333333333333,
+            "by_dataset": {
+              "AIT": 0.7008333333333333
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6966666666666667,
+            "by_dataset": {
+              "AIT": 0.6966666666666667
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.6716666666666666,
+            "by_dataset": {
+              "AIT": 0.6716666666666666
+            }
+          },
+          {
+            "arm": "compact_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.6983333333333333,
+            "by_dataset": {
+              "AIT": 0.6983333333333333
+            }
+          }
+        ]
+      },
+      {
+        "fold": 4,
+        "arm": "multiscale_shape_BST",
+        "selected": [
+          "multiscale_shape_BST",
+          "LR",
+          0.1
+        ],
+        "candidates": [
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7675,
+            "by_dataset": {
+              "AIT": 0.7675
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.755,
+            "by_dataset": {
+              "AIT": 0.755
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7258333333333333,
+            "by_dataset": {
+              "AIT": 0.7258333333333333
+            }
+          },
+          {
+            "arm": "multiscale_shape_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.7425,
+            "by_dataset": {
+              "AIT": 0.7425
+            }
+          }
+        ]
+      },
+      {
+        "fold": 4,
+        "arm": "compact_repertoire_BST",
+        "selected": [
+          "compact_repertoire_BST",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.8316666666666667,
+            "by_dataset": {
+              "AIT": 0.8316666666666667
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8525,
+            "by_dataset": {
+              "AIT": 0.8525
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.875,
+            "by_dataset": {
+              "AIT": 0.875
+            }
+          },
+          {
+            "arm": "compact_repertoire_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8916666666666668,
+            "by_dataset": {
+              "AIT": 0.8916666666666668
+            }
+          }
+        ]
+      },
+      {
+        "fold": 4,
+        "arm": "compact_expanded_BST",
+        "selected": [
+          "compact_expanded_BST",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7941666666666667,
+            "by_dataset": {
+              "AIT": 0.7941666666666667
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8358333333333334,
+            "by_dataset": {
+              "AIT": 0.8358333333333334
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8525,
+            "by_dataset": {
+              "AIT": 0.8525
+            }
+          },
+          {
+            "arm": "compact_expanded_BST",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.9191666666666667,
+            "by_dataset": {
+              "AIT": 0.9191666666666667
+            }
+          }
+        ]
+      },
+      {
+        "fold": 4,
+        "arm": "expanded_multiscale_B",
+        "selected": [
+          "expanded_multiscale_B",
+          "trees",
+          5
+        ],
+        "candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.8091666666666667,
+            "by_dataset": {
+              "AIT": 0.8091666666666667
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7841666666666667,
+            "by_dataset": {
+              "AIT": 0.7841666666666667
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7883333333333333,
+            "by_dataset": {
+              "AIT": 0.7883333333333333
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8216666666666667,
+            "by_dataset": {
+              "AIT": 0.8216666666666667
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "strict_transfer": {
+    "AIT_to_CTH": {
+      "compact_BS": {
+        "selected": [
+          "compact_BS",
+          "LR",
+          0.1
+        ],
+        "source_candidates": [
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.4131944444444444,
+            "by_dataset": {
+              "AIT": 0.4131944444444444
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.3680555555555556,
+            "by_dataset": {
+              "AIT": 0.3680555555555556
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.37013888888888885,
+            "by_dataset": {
+              "AIT": 0.37013888888888885
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.37013888888888885,
+            "by_dataset": {
+              "AIT": 0.37013888888888885
+            }
+          }
+        ],
+        "target_metrics": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.4475308641975309,
+              "task_bootstrap_95CI": [
+                0.3888888888888889,
+                0.5030864197530864
+              ],
+              "pooled_BA": 0.4336182923061077,
+              "AUROC": 0.4447419919662169,
+              "human_FPR": 0.410958904109589,
+              "agent_FNR": 0.7218045112781954
+            }
+          },
+          "confusion_HA": [
+            [
+              43,
+              30
+            ],
+            [
+              96,
+              37
+            ]
+          ]
+        }
+      },
+      "multiscale_shape_BS": {
+        "selected": [
+          "multiscale_shape_BS",
+          "trees",
+          5
+        ],
+        "source_candidates": [
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.32916666666666666,
+            "by_dataset": {
+              "AIT": 0.32916666666666666
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.33958333333333335,
+            "by_dataset": {
+              "AIT": 0.33958333333333335
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.36180555555555555,
+            "by_dataset": {
+              "AIT": 0.36180555555555555
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.37916666666666665,
+            "by_dataset": {
+              "AIT": 0.37916666666666665
+            }
+          }
+        ],
+        "target_metrics": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.5478395061728394,
+              "task_bootstrap_95CI": [
+                0.5015432098765432,
+                0.595679012345679
+              ],
+              "pooled_BA": 0.5182305077762901,
+              "AUROC": 0.5170460397569265,
+              "human_FPR": 0.2191780821917808,
+              "agent_FNR": 0.7443609022556391
+            }
+          },
+          "confusion_HA": [
+            [
+              57,
+              16
+            ],
+            [
+              99,
+              34
+            ]
+          ]
+        }
+      },
+      "compact_repertoire_B": {
+        "selected": [
+          "compact_repertoire_B",
+          "trees",
+          3
+        ],
+        "source_candidates": [
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.6354166666666666,
+            "by_dataset": {
+              "AIT": 0.6354166666666666
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6770833333333334,
+            "by_dataset": {
+              "AIT": 0.6770833333333334
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8368055555555557,
+            "by_dataset": {
+              "AIT": 0.8368055555555557
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8368055555555557,
+            "by_dataset": {
+              "AIT": 0.8368055555555557
+            }
+          }
+        ],
+        "target_metrics": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.625,
+              "task_bootstrap_95CI": [
+                0.5817901234567902,
+                0.6712962962962963
+              ],
+              "pooled_BA": 0.6057781439901122,
+              "AUROC": 0.6514574106499124,
+              "human_FPR": 0.1643835616438356,
+              "agent_FNR": 0.6240601503759399
+            }
+          },
+          "confusion_HA": [
+            [
+              61,
+              12
+            ],
+            [
+              83,
+              50
+            ]
+          ]
+        }
+      },
+      "compact_expanded_B": {
+        "selected": [
+          "compact_expanded_B",
+          "trees",
+          3
+        ],
+        "source_candidates": [
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.5680555555555555,
+            "by_dataset": {
+              "AIT": 0.5680555555555555
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.6583333333333333,
+            "by_dataset": {
+              "AIT": 0.6583333333333333
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8006944444444445,
+            "by_dataset": {
+              "AIT": 0.8006944444444445
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.7833333333333333,
+            "by_dataset": {
+              "AIT": 0.7833333333333333
+            }
+          }
+        ],
+        "target_metrics": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.574074074074074,
+              "task_bootstrap_95CI": [
+                0.5385802469135803,
+                0.6095679012345678
+              ],
+              "pooled_BA": 0.564270264702853,
+              "AUROC": 0.5581419301678855,
+              "human_FPR": 0.3150684931506849,
+              "agent_FNR": 0.556390977443609
+            }
+          },
+          "confusion_HA": [
+            [
+              50,
+              23
+            ],
+            [
+              74,
+              59
+            ]
+          ]
+        }
+      },
+      "expanded_multiscale_B": {
+        "selected": [
+          "expanded_multiscale_B",
+          "trees",
+          3
+        ],
+        "source_candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.3951388888888889,
+            "by_dataset": {
+              "AIT": 0.3951388888888889
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.3916666666666666,
+            "by_dataset": {
+              "AIT": 0.3916666666666666
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.6652777777777777,
+            "by_dataset": {
+              "AIT": 0.6652777777777777
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.5923611111111111,
+            "by_dataset": {
+              "AIT": 0.5923611111111111
+            }
+          }
+        ],
+        "target_metrics": {
+          "per_dataset": {
+            "CTH": {
+              "n": 206,
+              "human": 73,
+              "agent": 133,
+              "both_role_tasks": 54,
+              "task_macro_BA": 0.5401234567901235,
+              "task_bootstrap_95CI": [
+                0.5061728395061729,
+                0.5740740740740741
+              ],
+              "pooled_BA": 0.5184880008239777,
+              "AUROC": 0.5063343289731177,
+              "human_FPR": 0.3013698630136986,
+              "agent_FNR": 0.6616541353383458
+            }
+          },
+          "confusion_HA": [
+            [
+              51,
+              22
+            ],
+            [
+              88,
+              45
+            ]
+          ]
+        }
+      }
+    },
+    "CTH_to_AIT": {
+      "compact_BS": {
+        "selected": [
+          "compact_BS",
+          "LR",
+          0.1
+        ],
+        "source_candidates": [
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.7515432098765431,
+            "by_dataset": {
+              "CTH": 0.7515432098765431
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.7438271604938272,
+            "by_dataset": {
+              "CTH": 0.7438271604938272
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7037037037037037,
+            "by_dataset": {
+              "CTH": 0.7037037037037037
+            }
+          },
+          {
+            "arm": "compact_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.7299382716049382,
+            "by_dataset": {
+              "CTH": 0.7299382716049382
+            }
+          }
+        ],
+        "target_metrics": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.5645833333333333,
+              "task_bootstrap_95CI": [
+                0.48819444444444443,
+                0.6326388888888889
+              ],
+              "pooled_BA": 0.5659153005464481,
+              "AUROC": 0.5864071038251366,
+              "human_FPR": 0.4098360655737705,
+              "agent_FNR": 0.4583333333333333
+            }
+          },
+          "confusion_HA": [
+            [
+              36,
+              25
+            ],
+            [
+              22,
+              26
+            ]
+          ]
+        }
+      },
+      "multiscale_shape_BS": {
+        "selected": [
+          "multiscale_shape_BS",
+          "LR",
+          1.0
+        ],
+        "source_candidates": [
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.802469135802469,
+            "by_dataset": {
+              "CTH": 0.802469135802469
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8040123456790123,
+            "by_dataset": {
+              "CTH": 0.8040123456790123
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.7422839506172839,
+            "by_dataset": {
+              "CTH": 0.7422839506172839
+            }
+          },
+          {
+            "arm": "multiscale_shape_BS",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.7762345679012347,
+            "by_dataset": {
+              "CTH": 0.7762345679012347
+            }
+          }
+        ],
+        "target_metrics": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.5215277777777777,
+              "task_bootstrap_95CI": [
+                0.4444444444444444,
+                0.6090277777777777
+              ],
+              "pooled_BA": 0.5271516393442623,
+              "AUROC": 0.5174180327868853,
+              "human_FPR": 0.5081967213114754,
+              "agent_FNR": 0.4375
+            }
+          },
+          "confusion_HA": [
+            [
+              30,
+              31
+            ],
+            [
+              21,
+              27
+            ]
+          ]
+        }
+      },
+      "compact_repertoire_B": {
+        "selected": [
+          "compact_repertoire_B",
+          "trees",
+          3
+        ],
+        "source_candidates": [
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.8364197530864197,
+            "by_dataset": {
+              "CTH": 0.8364197530864197
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8518518518518519,
+            "by_dataset": {
+              "CTH": 0.8518518518518519
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8950617283950618,
+            "by_dataset": {
+              "CTH": 0.8950617283950618
+            }
+          },
+          {
+            "arm": "compact_repertoire_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8935185185185186,
+            "by_dataset": {
+              "CTH": 0.8935185185185186
+            }
+          }
+        ],
+        "target_metrics": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.5909722222222222,
+              "task_bootstrap_95CI": [
+                0.4895833333333333,
+                0.6889062499999998
+              ],
+              "pooled_BA": 0.5957991803278688,
+              "AUROC": 0.6048497267759563,
+              "human_FPR": 0.2459016393442623,
+              "agent_FNR": 0.5625
+            }
+          },
+          "confusion_HA": [
+            [
+              46,
+              15
+            ],
+            [
+              27,
+              21
+            ]
+          ]
+        }
+      },
+      "compact_expanded_B": {
+        "selected": [
+          "compact_expanded_B",
+          "trees",
+          3
+        ],
+        "source_candidates": [
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.8487654320987654,
+            "by_dataset": {
+              "CTH": 0.8487654320987654
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8503086419753089,
+            "by_dataset": {
+              "CTH": 0.8503086419753089
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8981481481481483,
+            "by_dataset": {
+              "CTH": 0.8981481481481483
+            }
+          },
+          {
+            "arm": "compact_expanded_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.8919753086419754,
+            "by_dataset": {
+              "CTH": 0.8919753086419754
+            }
+          }
+        ],
+        "target_metrics": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.5875,
+              "task_bootstrap_95CI": [
+                0.4444444444444445,
+                0.71875
+              ],
+              "pooled_BA": 0.5927254098360656,
+              "AUROC": 0.5601092896174863,
+              "human_FPR": 0.3770491803278688,
+              "agent_FNR": 0.4375
+            }
+          },
+          "confusion_HA": [
+            [
+              38,
+              23
+            ],
+            [
+              21,
+              27
+            ]
+          ]
+        }
+      },
+      "expanded_multiscale_B": {
+        "selected": [
+          "expanded_multiscale_B",
+          "trees",
+          3
+        ],
+        "source_candidates": [
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 0.1,
+            "source_inner_macro_BA": 0.8348765432098766,
+            "by_dataset": {
+              "CTH": 0.8348765432098766
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "LR",
+            "parameter": 1.0,
+            "source_inner_macro_BA": 0.8179012345679013,
+            "by_dataset": {
+              "CTH": 0.8179012345679013
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 3,
+            "source_inner_macro_BA": 0.8904320987654322,
+            "by_dataset": {
+              "CTH": 0.8904320987654322
+            }
+          },
+          {
+            "arm": "expanded_multiscale_B",
+            "classifier": "trees",
+            "parameter": 5,
+            "source_inner_macro_BA": 0.882716049382716,
+            "by_dataset": {
+              "CTH": 0.882716049382716
+            }
+          }
+        ],
+        "target_metrics": {
+          "per_dataset": {
+            "AIT": {
+              "n": 109,
+              "human": 61,
+              "agent": 48,
+              "both_role_tasks": 12,
+              "task_macro_BA": 0.5819444444444445,
+              "task_bootstrap_95CI": [
+                0.4847222222222223,
+                0.6756944444444445
+              ],
+              "pooled_BA": 0.5935792349726776,
+              "AUROC": 0.6147540983606558,
+              "human_FPR": 0.22950819672131148,
+              "agent_FNR": 0.5833333333333334
+            }
+          },
+          "confusion_HA": [
+            [
+              47,
+              14
+            ],
+            [
+              28,
+              20
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 64.52384541700303
+}

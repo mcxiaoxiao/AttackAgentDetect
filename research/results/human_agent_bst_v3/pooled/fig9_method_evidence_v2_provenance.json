@@ -1,0 +1,56 @@
+{
+  "results_sha256": "b8b58311d0a33051058295a6b75a7ec09ee6f001ecc8ffa66581b10eb27855a7",
+  "source_predictions_sha256": "53726b4280bc061792319dd70a87bde57fa429d5d1b67ae75cec831d3580b822",
+  "source_holdout": {
+    "n_runs": 109,
+    "human_groups": 6,
+    "agent_groups": 3,
+    "core_BST_source_macro_BA": 0.5540441359406877,
+    "repertoire_BST_source_macro_BA": 0.8350406777130914,
+    "core_BST_group_rates": {
+      "H1": 0.4166666666666667,
+      "H2": 1.0,
+      "H3": 0.36363636363636365,
+      "H4": 0.9166666666666666,
+      "H5": 1.0,
+      "H6": 0.5714285714285714,
+      "A1": 0.3448275862068966,
+      "A2": 0.42857142857142855,
+      "A3": 0.4166666666666667
+    },
+    "repertoire_BST_group_rates": {
+      "H1": 0.9166666666666666,
+      "H2": 1.0,
+      "H3": 0.18181818181818182,
+      "H4": 1.0,
+      "H5": 1.0,
+      "H6": 0.5714285714285714,
+      "A1": 0.7586206896551724,
+      "A2": 1.0,
+      "A3": 0.9166666666666666
+    }
+  },
+  "task_holdout_ablation": {
+    "CTH": {
+      "compact_BS": 0.7469135802469135,
+      "B_command_repertoire": 0.8981481481481481,
+      "expanded_BS": 0.896604938271605
+    },
+    "AIT": {
+      "compact_BS": 0.6291666666666667,
+      "B_command_repertoire": 0.8770833333333333,
+      "expanded_BS": 0.8993055555555555
+    }
+  },
+  "strict_transfer": {
+    "AIT_to_CTH": {
+      "core_BS": 0.595679012345679,
+      "source_selected_BS": 0.6265432098765432
+    },
+    "CTH_to_AIT": {
+      "core_BS": 0.5111111111111112,
+      "source_selected_BS": 0.5458333333333333
+    }
+  },
+  "interpretation": "Within-release task and source-group holdouts support bounded H/A source-label utility; strict cross-dataset transfer remains limited."
+}

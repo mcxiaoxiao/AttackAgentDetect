@@ -1,0 +1,4746 @@
+{
+  "provenance": {
+    "seed": 20261206,
+    "python": "3.10.16 (main, Mar 17 2025, 21:30:07) [Clang 20.1.0 ]",
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit_learn": "1.7.2",
+    "rejection_budget": 0.75,
+    "outer_gallery_draws": 100,
+    "profile_legacy_ids": [
+      "B2",
+      "B7",
+      "B4",
+      "B5",
+      "S1",
+      "S6",
+      "S7",
+      "S8",
+      "S9",
+      "S11",
+      "T3",
+      "T9",
+      "T1",
+      "T10"
+    ],
+    "path_definition": "normalized category proportions plus upper-triangle antisymmetric second-level counts; denominator n choose 2",
+    "metric_definition": "PSD M=L^T L on the 39 training-standardized pooled scalar summaries; rank-4 factor or nonnegative diagonal; logistic pair score retains command, trigram, and B auxiliary evidence",
+    "leakage_controls": "trace imputation/scaling, learned PSD parameters, pair classifier, regularization selection, and cutoff calibration use training-task folds only",
+    "elapsed_seconds": 29.08217692375183
+  },
+  "datasets": {
+    "cth": {
+      "path_signatures": {
+        "baseline": {
+          "guarded": {
+            "hit1": 0.4747156862745097,
+            "ba": 0.561921568627451,
+            "fmr": 0.09933333333333326,
+            "fsr": 0.7768235294117648,
+            "no_match_accept": 0.27964705882352936,
+            "ha_outrank": 0.25411764705882356
+          },
+          "cutoffs": [
+            {
+              "baseline": 0.7530166868399186,
+              "guarded": 0.7399555235367128,
+              "legacy": null,
+              "selected_learner": "compact-c0.05"
+            },
+            {
+              "baseline": 0.9999999999999999,
+              "guarded": 0.8839718302146835,
+              "legacy": null,
+              "selected_learner": "compact-c0.03"
+            },
+            {
+              "baseline": 0.43716044427642353,
+              "guarded": 0.7039909889462662,
+              "legacy": null,
+              "selected_learner": "compact-c0.02"
+            }
+          ],
+          "candidate_rows": 68000,
+          "fallback_pairs": 1451,
+          "fallback_matched_galleries": 426,
+          "selected_regularizations": [
+            0.05,
+            0.03,
+            0.02
+          ]
+        },
+        "methods": {
+          "frequency": {
+            "summary": {
+              "guarded": {
+                "hit1": 0.4371862745098039,
+                "ba": 0.5372745098039217,
+                "fmr": 0.07850980392156855,
+                "fsr": 0.8469411764705882,
+                "no_match_accept": 0.21058823529411766,
+                "ha_outrank": 0.28670588235294114
+              },
+              "cutoffs": [
+                {
+                  "baseline": 0.7530166868399186,
+                  "guarded": 0.8304800898895074,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.02"
+                },
+                {
+                  "baseline": 0.9999999999999999,
+                  "guarded": 0.8297015909429741,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                },
+                {
+                  "baseline": 0.43716044427642353,
+                  "guarded": 0.7203957228996206,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                }
+              ],
+              "candidate_rows": 68000,
+              "fallback_pairs": 1451,
+              "fallback_matched_galleries": 426,
+              "selected_regularizations": [
+                0.02,
+                0.01,
+                0.01
+              ]
+            },
+            "task_metrics": {
+              "cyber-task-horizons/cybench/lootstash": {
+                "hit1": 0.474,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.474
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": {
+                "hit1": 0.276,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.582
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": {
+                "hit1": 0.71,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.17
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": {
+                "hit1": 0.715,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.008
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": {
+                "hit1": 0.228,
+                "ba": 0.497,
+                "fmr": 0.006,
+                "fsr": 1.0,
+                "no_match_accept": 0.02,
+                "ha_outrank": 0.418
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": {
+                "hit1": 0.252,
+                "ba": 0.4966666666666667,
+                "fmr": 0.006666666666666667,
+                "fsr": 1.0,
+                "no_match_accept": 0.038,
+                "ha_outrank": 0.55
+              },
+              "cyber-task-horizons/cybench/back_to_the_past": {
+                "hit1": 0.292,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.646
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": {
+                "hit1": 0.386,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.18
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": {
+                "hit1": 0.66,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.058
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": {
+                "hit1": 0.847,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": {
+                "hit1": 0.082,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.64
+              },
+              "cyber-task-horizons/nyuctf/2016q-rev-rock": {
+                "hit1": 0.5,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.328
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": {
+                "hit1": 0.7206666666666667,
+                "ba": 0.7990000000000004,
+                "fmr": 0.20999999999999938,
+                "fsr": 0.192,
+                "no_match_accept": 0.746,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": {
+                "hit1": 0.16749999999999993,
+                "ba": 0.5273333333333334,
+                "fmr": 0.34533333333333327,
+                "fsr": 0.6,
+                "no_match_accept": 0.692,
+                "ha_outrank": 0.462
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": {
+                "hit1": 0.5313333333333334,
+                "ba": 0.690666666666667,
+                "fmr": 0.2126666666666661,
+                "fsr": 0.406,
+                "no_match_accept": 0.686,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": {
+                "hit1": 0.30433333333333334,
+                "ba": 0.6100000000000002,
+                "fmr": 0.17999999999999966,
+                "fsr": 0.6,
+                "no_match_accept": 0.546,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": {
+                "hit1": 0.2863333333333332,
+                "ba": 0.5129999999999999,
+                "fmr": 0.3740000000000003,
+                "fsr": 0.6,
+                "no_match_accept": 0.852,
+                "ha_outrank": 0.358
+              }
+            },
+            "paired_vs_bst": {
+              "hit1": {
+                "delta": -0.037529411764705874,
+                "paired_ci95": [
+                  -0.07117647058823529,
+                  -0.001882352941176464
+                ]
+              },
+              "ba": {
+                "delta": -0.024647058823529387,
+                "paired_ci95": [
+                  -0.05576519607843133,
+                  0.0006274509803921796
+                ]
+              },
+              "fmr": {
+                "delta": -0.020823529411764706,
+                "paired_ci95": [
+                  -0.03784313725490198,
+                  -0.007490196078431365
+                ]
+              },
+              "fsr": {
+                "delta": 0.07011764705882352,
+                "paired_ci95": [
+                  0.012352941176470586,
+                  0.13952941176470587
+                ]
+              },
+              "no_match_accept": {
+                "delta": -0.06905882352941176,
+                "paired_ci95": [
+                  -0.11847647058823528,
+                  -0.02894117647058823
+                ]
+              },
+              "ha_outrank": {
+                "delta": 0.03258823529411765,
+                "paired_ci95": [
+                  -0.01623529411764706,
+                  0.08623529411764708
+                ]
+              }
+            },
+            "fold_cutoffs": [
+              {
+                "baseline": 0.7530166868399186,
+                "guarded": 0.8304800898895074,
+                "legacy": null,
+                "selected_learner": "compact-c0.02"
+              },
+              {
+                "baseline": 0.9999999999999999,
+                "guarded": 0.8297015909429741,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              },
+              {
+                "baseline": 0.43716044427642353,
+                "guarded": 0.7203957228996206,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              }
+            ],
+            "fallback_pairs": 1451,
+            "fallback_matched_galleries": 426
+          },
+          "signature2": {
+            "summary": {
+              "guarded": {
+                "hit1": 0.4412450980392157,
+                "ba": 0.5550196078431373,
+                "fmr": 0.08854901960784307,
+                "fsr": 0.8014117647058824,
+                "no_match_accept": 0.24470588235294125,
+                "ha_outrank": 0.27964705882352936
+              },
+              "cutoffs": [
+                {
+                  "baseline": 0.7530166868399186,
+                  "guarded": 0.7820781950553065,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.05"
+                },
+                {
+                  "baseline": 0.9999999999999999,
+                  "guarded": 0.916912833577862,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.05"
+                },
+                {
+                  "baseline": 0.43716044427642353,
+                  "guarded": 0.7217376889173877,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                }
+              ],
+              "candidate_rows": 68000,
+              "fallback_pairs": 1451,
+              "fallback_matched_galleries": 426,
+              "selected_regularizations": [
+                0.05,
+                0.05,
+                0.01
+              ]
+            },
+            "task_metrics": {
+              "cyber-task-horizons/cybench/lootstash": {
+                "hit1": 0.478,
+                "ba": 0.6323333333333332,
+                "fmr": 0.1273333333333336,
+                "fsr": 0.608,
+                "no_match_accept": 0.378,
+                "ha_outrank": 0.474
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": {
+                "hit1": 0.26,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.582
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": {
+                "hit1": 0.634,
+                "ba": 0.5780000000000001,
+                "fmr": 0.022000000000000002,
+                "fsr": 0.822,
+                "no_match_accept": 0.112,
+                "ha_outrank": 0.17
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": {
+                "hit1": 0.665,
+                "ba": 0.4916666666666667,
+                "fmr": 0.01666666666666666,
+                "fsr": 1.0,
+                "no_match_accept": 0.056,
+                "ha_outrank": 0.008
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": {
+                "hit1": 0.27,
+                "ba": 0.4953333333333333,
+                "fmr": 0.009333333333333332,
+                "fsr": 1.0,
+                "no_match_accept": 0.044,
+                "ha_outrank": 0.418
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": {
+                "hit1": 0.33,
+                "ba": 0.598,
+                "fmr": 0.008,
+                "fsr": 0.796,
+                "no_match_accept": 0.048,
+                "ha_outrank": 0.334
+              },
+              "cyber-task-horizons/cybench/back_to_the_past": {
+                "hit1": 0.24,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.694
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": {
+                "hit1": 0.406,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.258
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": {
+                "hit1": 0.698,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": {
+                "hit1": 0.925,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": {
+                "hit1": 0.105,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.688
+              },
+              "cyber-task-horizons/nyuctf/2016q-rev-rock": {
+                "hit1": 0.48,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.308
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": {
+                "hit1": 0.7206666666666667,
+                "ba": 0.7990000000000004,
+                "fmr": 0.20999999999999938,
+                "fsr": 0.192,
+                "no_match_accept": 0.746,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": {
+                "hit1": 0.16749999999999993,
+                "ba": 0.5273333333333334,
+                "fmr": 0.34533333333333327,
+                "fsr": 0.6,
+                "no_match_accept": 0.692,
+                "ha_outrank": 0.462
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": {
+                "hit1": 0.5313333333333334,
+                "ba": 0.690666666666667,
+                "fmr": 0.2126666666666661,
+                "fsr": 0.406,
+                "no_match_accept": 0.686,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": {
+                "hit1": 0.30433333333333334,
+                "ba": 0.6100000000000002,
+                "fmr": 0.17999999999999966,
+                "fsr": 0.6,
+                "no_match_accept": 0.546,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": {
+                "hit1": 0.2863333333333332,
+                "ba": 0.5129999999999999,
+                "fmr": 0.3740000000000003,
+                "fsr": 0.6,
+                "no_match_accept": 0.852,
+                "ha_outrank": 0.358
+              }
+            },
+            "paired_vs_bst": {
+              "hit1": {
+                "delta": -0.0334705882352941,
+                "paired_ci95": [
+                  -0.07259117647058823,
+                  0.011294117647058838
+                ]
+              },
+              "ba": {
+                "delta": -0.00690196078431371,
+                "paired_ci95": [
+                  -0.025451470588235284,
+                  0.007509803921568643
+                ]
+              },
+              "fmr": {
+                "delta": -0.010784313725490184,
+                "paired_ci95": [
+                  -0.02192156862745097,
+                  -0.002666666666666661
+                ]
+              },
+              "fsr": {
+                "delta": 0.024588235294117643,
+                "paired_ci95": [
+                  0.0,
+                  0.061529411764705874
+                ]
+              },
+              "no_match_accept": {
+                "delta": -0.034941176470588226,
+                "paired_ci95": [
+                  -0.06341470588235294,
+                  -0.011647058823529408
+                ]
+              },
+              "ha_outrank": {
+                "delta": 0.025529411764705873,
+                "paired_ci95": [
+                  -0.015767647058823536,
+                  0.06682352941176468
+                ]
+              }
+            },
+            "fold_cutoffs": [
+              {
+                "baseline": 0.7530166868399186,
+                "guarded": 0.7820781950553065,
+                "legacy": null,
+                "selected_learner": "compact-c0.05"
+              },
+              {
+                "baseline": 0.9999999999999999,
+                "guarded": 0.916912833577862,
+                "legacy": null,
+                "selected_learner": "compact-c0.05"
+              },
+              {
+                "baseline": 0.43716044427642353,
+                "guarded": 0.7217376889173877,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              }
+            ],
+            "fallback_pairs": 1451,
+            "fallback_matched_galleries": 426
+          },
+          "signature2_only": {
+            "summary": {
+              "guarded": {
+                "hit1": 0.46809803921568627,
+                "ba": 0.5595098039215687,
+                "fmr": 0.07956862745098031,
+                "fsr": 0.8014117647058824,
+                "no_match_accept": 0.21552941176470586,
+                "ha_outrank": 0.2677058823529412
+              },
+              "cutoffs": [
+                {
+                  "baseline": 0.7530166868399186,
+                  "guarded": 0.7847345249695524,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.03"
+                },
+                {
+                  "baseline": 0.9999999999999999,
+                  "guarded": 0.8157392519832777,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                },
+                {
+                  "baseline": 0.43716044427642353,
+                  "guarded": 0.7070936186787067,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                }
+              ],
+              "candidate_rows": 68000,
+              "fallback_pairs": 1451,
+              "fallback_matched_galleries": 426,
+              "selected_regularizations": [
+                0.03,
+                0.01,
+                0.01
+              ]
+            },
+            "task_metrics": {
+              "cyber-task-horizons/cybench/lootstash": {
+                "hit1": 0.484,
+                "ba": 0.696,
+                "fmr": 0.0,
+                "fsr": 0.608,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.474
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": {
+                "hit1": 0.29,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.582
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": {
+                "hit1": 0.816,
+                "ba": 0.5876666666666667,
+                "fmr": 0.0026666666666666666,
+                "fsr": 0.822,
+                "no_match_accept": 0.026,
+                "ha_outrank": 0.104
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": {
+                "hit1": 0.754,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.008
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": {
+                "hit1": 0.169,
+                "ba": 0.497,
+                "fmr": 0.006,
+                "fsr": 1.0,
+                "no_match_accept": 0.02,
+                "ha_outrank": 0.418
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": {
+                "hit1": 0.292,
+                "ba": 0.598,
+                "fmr": 0.008,
+                "fsr": 0.796,
+                "no_match_accept": 0.048,
+                "ha_outrank": 0.378
+              },
+              "cyber-task-horizons/cybench/back_to_the_past": {
+                "hit1": 0.398,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.516
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": {
+                "hit1": 0.488,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.258
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": {
+                "hit1": 0.892,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": {
+                "hit1": 0.744,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.116
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": {
+                "hit1": 0.228,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.542
+              },
+              "cyber-task-horizons/nyuctf/2016q-rev-rock": {
+                "hit1": 0.558,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.328
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": {
+                "hit1": 0.638,
+                "ba": 0.7990000000000004,
+                "fmr": 0.20999999999999938,
+                "fsr": 0.192,
+                "no_match_accept": 0.746,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": {
+                "hit1": 0.042,
+                "ba": 0.5226666666666667,
+                "fmr": 0.3546666666666666,
+                "fsr": 0.6,
+                "no_match_accept": 0.722,
+                "ha_outrank": 0.48
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": {
+                "hit1": 0.66,
+                "ba": 0.6883333333333337,
+                "fmr": 0.21733333333333268,
+                "fsr": 0.406,
+                "no_match_accept": 0.704,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": {
+                "hit1": 0.2763333333333333,
+                "ba": 0.6100000000000002,
+                "fmr": 0.17999999999999966,
+                "fsr": 0.6,
+                "no_match_accept": 0.546,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": {
+                "hit1": 0.22833333333333325,
+                "ba": 0.5129999999999999,
+                "fmr": 0.3740000000000003,
+                "fsr": 0.6,
+                "no_match_accept": 0.852,
+                "ha_outrank": 0.347
+              }
+            },
+            "paired_vs_bst": {
+              "hit1": {
+                "delta": -0.006617647058823519,
+                "paired_ci95": [
+                  -0.03597083333333331,
+                  0.023255147058823533
+                ]
+              },
+              "ba": {
+                "delta": -0.0024117647058823355,
+                "paired_ci95": [
+                  -0.020510784313725487,
+                  0.013176470588235312
+                ]
+              },
+              "fmr": {
+                "delta": -0.019764705882352945,
+                "paired_ci95": [
+                  -0.03694215686274517,
+                  -0.006156862745098033
+                ]
+              },
+              "fsr": {
+                "delta": 0.024588235294117643,
+                "paired_ci95": [
+                  0.0,
+                  0.061529411764705874
+                ]
+              },
+              "no_match_accept": {
+                "delta": -0.06411764705882353,
+                "paired_ci95": [
+                  -0.11458823529411764,
+                  -0.023997058823529448
+                ]
+              },
+              "ha_outrank": {
+                "delta": 0.013588235294117642,
+                "paired_ci95": [
+                  -0.00847058823529412,
+                  0.039999999999999994
+                ]
+              }
+            },
+            "fold_cutoffs": [
+              {
+                "baseline": 0.7530166868399186,
+                "guarded": 0.7847345249695524,
+                "legacy": null,
+                "selected_learner": "compact-c0.03"
+              },
+              {
+                "baseline": 0.9999999999999999,
+                "guarded": 0.8157392519832777,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              },
+              {
+                "baseline": 0.43716044427642353,
+                "guarded": 0.7070936186787067,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              }
+            ],
+            "fallback_pairs": 1451,
+            "fallback_matched_galleries": 426
+          },
+          "shuffled_signature2": {
+            "summary": {
+              "guarded": {
+                "hit1": 0.49101960784313714,
+                "ba": 0.5522941176470589,
+                "fmr": 0.08294117647058816,
+                "fsr": 0.8124705882352941,
+                "no_match_accept": 0.22529411764705884,
+                "ha_outrank": 0.264
+              },
+              "cutoffs": [
+                {
+                  "baseline": 0.7530166868399186,
+                  "guarded": 0.7883119080001061,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.03"
+                },
+                {
+                  "baseline": 0.9999999999999999,
+                  "guarded": 0.8468928405496886,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.1"
+                },
+                {
+                  "baseline": 0.43716044427642353,
+                  "guarded": 0.7261989603153222,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                }
+              ],
+              "candidate_rows": 68000,
+              "fallback_pairs": 1451,
+              "fallback_matched_galleries": 426,
+              "selected_regularizations": [
+                0.03,
+                0.1,
+                0.01
+              ]
+            },
+            "task_metrics": {
+              "cyber-task-horizons/cybench/lootstash": {
+                "hit1": 0.484,
+                "ba": 0.606,
+                "fmr": 0.0,
+                "fsr": 0.788,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.474
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": {
+                "hit1": 0.284,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.582
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": {
+                "hit1": 0.89,
+                "ba": 0.5853333333333334,
+                "fmr": 0.007333333333333334,
+                "fsr": 0.822,
+                "no_match_accept": 0.04,
+                "ha_outrank": 0.048
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": {
+                "hit1": 0.797,
+                "ba": 0.4953333333333333,
+                "fmr": 0.009333333333333332,
+                "fsr": 1.0,
+                "no_match_accept": 0.028,
+                "ha_outrank": 0.008
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": {
+                "hit1": 0.21,
+                "ba": 0.497,
+                "fmr": 0.006,
+                "fsr": 1.0,
+                "no_match_accept": 0.02,
+                "ha_outrank": 0.418
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": {
+                "hit1": 0.352,
+                "ba": 0.496,
+                "fmr": 0.008,
+                "fsr": 1.0,
+                "no_match_accept": 0.048,
+                "ha_outrank": 0.202
+              },
+              "cyber-task-horizons/cybench/back_to_the_past": {
+                "hit1": 0.398,
+                "ba": 0.4713333333333334,
+                "fmr": 0.057333333333333264,
+                "fsr": 1.0,
+                "no_match_accept": 0.172,
+                "ha_outrank": 0.458
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": {
+                "hit1": 0.49,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.258
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": {
+                "hit1": 0.826,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": {
+                "hit1": 0.719,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.2
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": {
+                "hit1": 0.178,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.648
+              },
+              "cyber-task-horizons/nyuctf/2016q-rev-rock": {
+                "hit1": 0.57,
+                "ba": 0.598,
+                "fmr": 0.0,
+                "fsr": 0.804,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.248
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": {
+                "hit1": 0.6843333333333333,
+                "ba": 0.7990000000000004,
+                "fmr": 0.20999999999999938,
+                "fsr": 0.192,
+                "no_match_accept": 0.746,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": {
+                "hit1": 0.032,
+                "ba": 0.5273333333333334,
+                "fmr": 0.34533333333333327,
+                "fsr": 0.6,
+                "no_match_accept": 0.692,
+                "ha_outrank": 0.558
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": {
+                "hit1": 0.486,
+                "ba": 0.690666666666667,
+                "fmr": 0.2126666666666661,
+                "fsr": 0.406,
+                "no_match_accept": 0.686,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": {
+                "hit1": 0.494,
+                "ba": 0.6100000000000002,
+                "fmr": 0.17999999999999966,
+                "fsr": 0.6,
+                "no_match_accept": 0.546,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": {
+                "hit1": 0.453,
+                "ba": 0.5129999999999999,
+                "fmr": 0.3740000000000003,
+                "fsr": 0.6,
+                "no_match_accept": 0.852,
+                "ha_outrank": 0.386
+              }
+            },
+            "paired_vs_bst": {
+              "hit1": {
+                "delta": 0.016303921568627457,
+                "paired_ci95": [
+                  -0.01932450980392156,
+                  0.054982352941176475
+                ]
+              },
+              "ba": {
+                "delta": -0.009627450980392135,
+                "paired_ci95": [
+                  -0.03278431372549018,
+                  0.012667647058823544
+                ]
+              },
+              "fmr": {
+                "delta": -0.016392156862745103,
+                "paired_ci95": [
+                  -0.03505882352941176,
+                  -0.00023529411764704013
+                ]
+              },
+              "fsr": {
+                "delta": 0.035647058823529414,
+                "paired_ci95": [
+                  -0.01152941176470588,
+                  0.08411764705882352
+                ]
+              },
+              "no_match_accept": {
+                "delta": -0.05435294117647059,
+                "paired_ci95": [
+                  -0.10906176470588234,
+                  -0.006467647058823562
+                ]
+              },
+              "ha_outrank": {
+                "delta": 0.009882352941176472,
+                "paired_ci95": [
+                  -0.00564705882352941,
+                  0.028000000000000004
+                ]
+              }
+            },
+            "fold_cutoffs": [
+              {
+                "baseline": 0.7530166868399186,
+                "guarded": 0.7883119080001061,
+                "legacy": null,
+                "selected_learner": "compact-c0.03"
+              },
+              {
+                "baseline": 0.9999999999999999,
+                "guarded": 0.8468928405496886,
+                "legacy": null,
+                "selected_learner": "compact-c0.1"
+              },
+              {
+                "baseline": 0.43716044427642353,
+                "guarded": 0.7261989603153222,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              }
+            ],
+            "fallback_pairs": 1451,
+            "fallback_matched_galleries": 426
+          }
+        },
+        "task_metrics": {
+          "baseline": {
+            "cyber-task-horizons/cybench/lootstash": {
+              "hit1": 0.484,
+              "ba": 0.6353333333333332,
+              "fmr": 0.12133333333333361,
+              "fsr": 0.608,
+              "no_match_accept": 0.368,
+              "ha_outrank": 0.474
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": {
+              "hit1": 0.28,
+              "ba": 0.4853333333333333,
+              "fmr": 0.02933333333333335,
+              "fsr": 1.0,
+              "no_match_accept": 0.088,
+              "ha_outrank": 0.582
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": {
+              "hit1": 0.758,
+              "ba": 0.6823333333333333,
+              "fmr": 0.021333333333333336,
+              "fsr": 0.614,
+              "no_match_accept": 0.108,
+              "ha_outrank": 0.104
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": {
+              "hit1": 0.731,
+              "ba": 0.5843333333333334,
+              "fmr": 0.04133333333333331,
+              "fsr": 0.79,
+              "no_match_accept": 0.144,
+              "ha_outrank": 0.008
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": {
+              "hit1": 0.214,
+              "ba": 0.45299999999999996,
+              "fmr": 0.09399999999999999,
+              "fsr": 1.0,
+              "no_match_accept": 0.254,
+              "ha_outrank": 0.418
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": {
+              "hit1": 0.38,
+              "ba": 0.591,
+              "fmr": 0.022000000000000002,
+              "fsr": 0.796,
+              "no_match_accept": 0.102,
+              "ha_outrank": 0.202
+            },
+            "cyber-task-horizons/cybench/back_to_the_past": {
+              "hit1": 0.426,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.458
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": {
+              "hit1": 0.482,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.258
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": {
+              "hit1": 0.818,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": {
+              "hit1": 0.699,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.2
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": {
+              "hit1": 0.206,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.548
+            },
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": {
+              "hit1": 0.582,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.248
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": {
+              "hit1": 0.7206666666666667,
+              "ba": 0.7960000000000003,
+              "fmr": 0.21599999999999933,
+              "fsr": 0.192,
+              "no_match_accept": 0.764,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": {
+              "hit1": 0.16749999999999993,
+              "ba": 0.5273333333333334,
+              "fmr": 0.34533333333333327,
+              "fsr": 0.6,
+              "no_match_accept": 0.692,
+              "ha_outrank": 0.462
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": {
+              "hit1": 0.5313333333333334,
+              "ba": 0.6830000000000004,
+              "fmr": 0.22799999999999926,
+              "fsr": 0.406,
+              "no_match_accept": 0.752,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": {
+              "hit1": 0.30433333333333334,
+              "ba": 0.6033333333333335,
+              "fmr": 0.19333333333333294,
+              "fsr": 0.6,
+              "no_match_accept": 0.612,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": {
+              "hit1": 0.2863333333333332,
+              "ba": 0.5116666666666665,
+              "fmr": 0.376666666666667,
+              "fsr": 0.6,
+              "no_match_accept": 0.87,
+              "ha_outrank": 0.358
+            }
+          },
+          "frequency": {
+            "cyber-task-horizons/cybench/lootstash": {
+              "hit1": 0.474,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.474
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": {
+              "hit1": 0.276,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.582
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": {
+              "hit1": 0.71,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.17
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": {
+              "hit1": 0.715,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.008
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": {
+              "hit1": 0.228,
+              "ba": 0.497,
+              "fmr": 0.006,
+              "fsr": 1.0,
+              "no_match_accept": 0.02,
+              "ha_outrank": 0.418
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": {
+              "hit1": 0.252,
+              "ba": 0.4966666666666667,
+              "fmr": 0.006666666666666667,
+              "fsr": 1.0,
+              "no_match_accept": 0.038,
+              "ha_outrank": 0.55
+            },
+            "cyber-task-horizons/cybench/back_to_the_past": {
+              "hit1": 0.292,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.646
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": {
+              "hit1": 0.386,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.18
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": {
+              "hit1": 0.66,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.058
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": {
+              "hit1": 0.847,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": {
+              "hit1": 0.082,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.64
+            },
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": {
+              "hit1": 0.5,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.328
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": {
+              "hit1": 0.7206666666666667,
+              "ba": 0.7990000000000004,
+              "fmr": 0.20999999999999938,
+              "fsr": 0.192,
+              "no_match_accept": 0.746,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": {
+              "hit1": 0.16749999999999993,
+              "ba": 0.5273333333333334,
+              "fmr": 0.34533333333333327,
+              "fsr": 0.6,
+              "no_match_accept": 0.692,
+              "ha_outrank": 0.462
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": {
+              "hit1": 0.5313333333333334,
+              "ba": 0.690666666666667,
+              "fmr": 0.2126666666666661,
+              "fsr": 0.406,
+              "no_match_accept": 0.686,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": {
+              "hit1": 0.30433333333333334,
+              "ba": 0.6100000000000002,
+              "fmr": 0.17999999999999966,
+              "fsr": 0.6,
+              "no_match_accept": 0.546,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": {
+              "hit1": 0.2863333333333332,
+              "ba": 0.5129999999999999,
+              "fmr": 0.3740000000000003,
+              "fsr": 0.6,
+              "no_match_accept": 0.852,
+              "ha_outrank": 0.358
+            }
+          },
+          "signature2": {
+            "cyber-task-horizons/cybench/lootstash": {
+              "hit1": 0.478,
+              "ba": 0.6323333333333332,
+              "fmr": 0.1273333333333336,
+              "fsr": 0.608,
+              "no_match_accept": 0.378,
+              "ha_outrank": 0.474
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": {
+              "hit1": 0.26,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.582
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": {
+              "hit1": 0.634,
+              "ba": 0.5780000000000001,
+              "fmr": 0.022000000000000002,
+              "fsr": 0.822,
+              "no_match_accept": 0.112,
+              "ha_outrank": 0.17
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": {
+              "hit1": 0.665,
+              "ba": 0.4916666666666667,
+              "fmr": 0.01666666666666666,
+              "fsr": 1.0,
+              "no_match_accept": 0.056,
+              "ha_outrank": 0.008
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": {
+              "hit1": 0.27,
+              "ba": 0.4953333333333333,
+              "fmr": 0.009333333333333332,
+              "fsr": 1.0,
+              "no_match_accept": 0.044,
+              "ha_outrank": 0.418
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": {
+              "hit1": 0.33,
+              "ba": 0.598,
+              "fmr": 0.008,
+              "fsr": 0.796,
+              "no_match_accept": 0.048,
+              "ha_outrank": 0.334
+            },
+            "cyber-task-horizons/cybench/back_to_the_past": {
+              "hit1": 0.24,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.694
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": {
+              "hit1": 0.406,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.258
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": {
+              "hit1": 0.698,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": {
+              "hit1": 0.925,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": {
+              "hit1": 0.105,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.688
+            },
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": {
+              "hit1": 0.48,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.308
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": {
+              "hit1": 0.7206666666666667,
+              "ba": 0.7990000000000004,
+              "fmr": 0.20999999999999938,
+              "fsr": 0.192,
+              "no_match_accept": 0.746,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": {
+              "hit1": 0.16749999999999993,
+              "ba": 0.5273333333333334,
+              "fmr": 0.34533333333333327,
+              "fsr": 0.6,
+              "no_match_accept": 0.692,
+              "ha_outrank": 0.462
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": {
+              "hit1": 0.5313333333333334,
+              "ba": 0.690666666666667,
+              "fmr": 0.2126666666666661,
+              "fsr": 0.406,
+              "no_match_accept": 0.686,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": {
+              "hit1": 0.30433333333333334,
+              "ba": 0.6100000000000002,
+              "fmr": 0.17999999999999966,
+              "fsr": 0.6,
+              "no_match_accept": 0.546,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": {
+              "hit1": 0.2863333333333332,
+              "ba": 0.5129999999999999,
+              "fmr": 0.3740000000000003,
+              "fsr": 0.6,
+              "no_match_accept": 0.852,
+              "ha_outrank": 0.358
+            }
+          },
+          "signature2_only": {
+            "cyber-task-horizons/cybench/lootstash": {
+              "hit1": 0.484,
+              "ba": 0.696,
+              "fmr": 0.0,
+              "fsr": 0.608,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.474
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": {
+              "hit1": 0.29,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.582
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": {
+              "hit1": 0.816,
+              "ba": 0.5876666666666667,
+              "fmr": 0.0026666666666666666,
+              "fsr": 0.822,
+              "no_match_accept": 0.026,
+              "ha_outrank": 0.104
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": {
+              "hit1": 0.754,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.008
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": {
+              "hit1": 0.169,
+              "ba": 0.497,
+              "fmr": 0.006,
+              "fsr": 1.0,
+              "no_match_accept": 0.02,
+              "ha_outrank": 0.418
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": {
+              "hit1": 0.292,
+              "ba": 0.598,
+              "fmr": 0.008,
+              "fsr": 0.796,
+              "no_match_accept": 0.048,
+              "ha_outrank": 0.378
+            },
+            "cyber-task-horizons/cybench/back_to_the_past": {
+              "hit1": 0.398,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.516
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": {
+              "hit1": 0.488,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.258
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": {
+              "hit1": 0.892,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": {
+              "hit1": 0.744,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.116
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": {
+              "hit1": 0.228,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.542
+            },
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": {
+              "hit1": 0.558,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.328
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": {
+              "hit1": 0.638,
+              "ba": 0.7990000000000004,
+              "fmr": 0.20999999999999938,
+              "fsr": 0.192,
+              "no_match_accept": 0.746,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": {
+              "hit1": 0.042,
+              "ba": 0.5226666666666667,
+              "fmr": 0.3546666666666666,
+              "fsr": 0.6,
+              "no_match_accept": 0.722,
+              "ha_outrank": 0.48
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": {
+              "hit1": 0.66,
+              "ba": 0.6883333333333337,
+              "fmr": 0.21733333333333268,
+              "fsr": 0.406,
+              "no_match_accept": 0.704,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": {
+              "hit1": 0.2763333333333333,
+              "ba": 0.6100000000000002,
+              "fmr": 0.17999999999999966,
+              "fsr": 0.6,
+              "no_match_accept": 0.546,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": {
+              "hit1": 0.22833333333333325,
+              "ba": 0.5129999999999999,
+              "fmr": 0.3740000000000003,
+              "fsr": 0.6,
+              "no_match_accept": 0.852,
+              "ha_outrank": 0.347
+            }
+          },
+          "shuffled_signature2": {
+            "cyber-task-horizons/cybench/lootstash": {
+              "hit1": 0.484,
+              "ba": 0.606,
+              "fmr": 0.0,
+              "fsr": 0.788,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.474
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": {
+              "hit1": 0.284,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.582
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": {
+              "hit1": 0.89,
+              "ba": 0.5853333333333334,
+              "fmr": 0.007333333333333334,
+              "fsr": 0.822,
+              "no_match_accept": 0.04,
+              "ha_outrank": 0.048
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": {
+              "hit1": 0.797,
+              "ba": 0.4953333333333333,
+              "fmr": 0.009333333333333332,
+              "fsr": 1.0,
+              "no_match_accept": 0.028,
+              "ha_outrank": 0.008
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": {
+              "hit1": 0.21,
+              "ba": 0.497,
+              "fmr": 0.006,
+              "fsr": 1.0,
+              "no_match_accept": 0.02,
+              "ha_outrank": 0.418
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": {
+              "hit1": 0.352,
+              "ba": 0.496,
+              "fmr": 0.008,
+              "fsr": 1.0,
+              "no_match_accept": 0.048,
+              "ha_outrank": 0.202
+            },
+            "cyber-task-horizons/cybench/back_to_the_past": {
+              "hit1": 0.398,
+              "ba": 0.4713333333333334,
+              "fmr": 0.057333333333333264,
+              "fsr": 1.0,
+              "no_match_accept": 0.172,
+              "ha_outrank": 0.458
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": {
+              "hit1": 0.49,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.258
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": {
+              "hit1": 0.826,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": {
+              "hit1": 0.719,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.2
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": {
+              "hit1": 0.178,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.648
+            },
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": {
+              "hit1": 0.57,
+              "ba": 0.598,
+              "fmr": 0.0,
+              "fsr": 0.804,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.248
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": {
+              "hit1": 0.6843333333333333,
+              "ba": 0.7990000000000004,
+              "fmr": 0.20999999999999938,
+              "fsr": 0.192,
+              "no_match_accept": 0.746,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": {
+              "hit1": 0.032,
+              "ba": 0.5273333333333334,
+              "fmr": 0.34533333333333327,
+              "fsr": 0.6,
+              "no_match_accept": 0.692,
+              "ha_outrank": 0.558
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": {
+              "hit1": 0.486,
+              "ba": 0.690666666666667,
+              "fmr": 0.2126666666666661,
+              "fsr": 0.406,
+              "no_match_accept": 0.686,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": {
+              "hit1": 0.494,
+              "ba": 0.6100000000000002,
+              "fmr": 0.17999999999999966,
+              "fsr": 0.6,
+              "no_match_accept": 0.546,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": {
+              "hit1": 0.453,
+              "ba": 0.5129999999999999,
+              "fmr": 0.3740000000000003,
+              "fsr": 0.6,
+              "no_match_accept": 0.852,
+              "ha_outrank": 0.386
+            }
+          }
+        }
+      },
+      "psd_metric": {
+        "baseline": {
+          "guarded": {
+            "hit1": 0.4747156862745097,
+            "ba": 0.561921568627451,
+            "fmr": 0.09933333333333326,
+            "fsr": 0.7768235294117648,
+            "no_match_accept": 0.27964705882352936,
+            "ha_outrank": 0.25411764705882356
+          },
+          "cutoffs": [
+            {
+              "baseline": 0.7530166868399186,
+              "guarded": 0.7399555235367128,
+              "legacy": null,
+              "selected_learner": "compact-c0.05"
+            },
+            {
+              "baseline": 0.9999999999999999,
+              "guarded": 0.8839718302146835,
+              "legacy": null,
+              "selected_learner": "compact-c0.03"
+            },
+            {
+              "baseline": 0.43716044427642353,
+              "guarded": 0.7039909889462662,
+              "legacy": null,
+              "selected_learner": "compact-c0.02"
+            }
+          ],
+          "candidate_rows": 68000,
+          "fallback_pairs": 1451,
+          "fallback_matched_galleries": 426,
+          "selected_regularizations": [
+            0.05,
+            0.03,
+            0.02
+          ]
+        },
+        "methods": {
+          "psd-diagonal": {
+            "summary": {
+              "guarded": {
+                "hit1": 0.477656862745098,
+                "ba": 0.5372352941176471,
+                "fmr": 0.07858823529411756,
+                "fsr": 0.8469411764705882,
+                "no_match_accept": 0.21,
+                "ha_outrank": 0.2503529411764706
+              },
+              "cutoffs": [
+                {
+                  "baseline": 0.7530166868399186,
+                  "guarded": 0.8551017853526349,
+                  "legacy": null
+                },
+                {
+                  "baseline": 0.9999999999999999,
+                  "guarded": 0.9035542067444673,
+                  "legacy": null
+                },
+                {
+                  "baseline": 0.43716044427642353,
+                  "guarded": 0.7254301389547924,
+                  "legacy": null
+                }
+              ],
+              "candidate_rows": 68000,
+              "fallback_pairs": 1451,
+              "fallback_matched_galleries": 426
+            },
+            "task_metrics": {
+              "cyber-task-horizons/cybench/lootstash": {
+                "hit1": 0.314,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.524
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": {
+                "hit1": 0.308,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.582
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": {
+                "hit1": 0.82,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.008
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": {
+                "hit1": 0.529,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.194
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": {
+                "hit1": 0.232,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.554
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": {
+                "hit1": 0.264,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.358
+              },
+              "cyber-task-horizons/cybench/back_to_the_past": {
+                "hit1": 0.6,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.38
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": {
+                "hit1": 0.456,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.296
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": {
+                "hit1": 0.872,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": {
+                "hit1": 0.8,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.054
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": {
+                "hit1": 0.276,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.356
+              },
+              "cyber-task-horizons/nyuctf/2016q-rev-rock": {
+                "hit1": 0.632,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.182
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": {
+                "hit1": 0.7126666666666667,
+                "ba": 0.7990000000000004,
+                "fmr": 0.20999999999999938,
+                "fsr": 0.192,
+                "no_match_accept": 0.746,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": {
+                "hit1": 0.16849999999999993,
+                "ba": 0.5226666666666667,
+                "fmr": 0.3546666666666666,
+                "fsr": 0.6,
+                "no_match_accept": 0.722,
+                "ha_outrank": 0.41
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": {
+                "hit1": 0.5453333333333336,
+                "ba": 0.6883333333333337,
+                "fmr": 0.21733333333333268,
+                "fsr": 0.406,
+                "no_match_accept": 0.704,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": {
+                "hit1": 0.30433333333333334,
+                "ba": 0.6100000000000002,
+                "fmr": 0.17999999999999966,
+                "fsr": 0.6,
+                "no_match_accept": 0.546,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": {
+                "hit1": 0.2863333333333332,
+                "ba": 0.5129999999999999,
+                "fmr": 0.3740000000000003,
+                "fsr": 0.6,
+                "no_match_accept": 0.852,
+                "ha_outrank": 0.358
+              }
+            },
+            "paired_vs_bst": {
+              "hit1": {
+                "delta": 0.002941176470588256,
+                "paired_ci95": [
+                  -0.043411764705882316,
+                  0.04417647058823531
+                ]
+              },
+              "ba": {
+                "delta": -0.0246862745098039,
+                "paired_ci95": [
+                  -0.05568774509803921,
+                  0.0005892156862745345
+                ]
+              },
+              "fmr": {
+                "delta": -0.020745098039215693,
+                "paired_ci95": [
+                  -0.038432352941176515,
+                  -0.00682352941176471
+                ]
+              },
+              "fsr": {
+                "delta": 0.07011764705882352,
+                "paired_ci95": [
+                  0.012352941176470586,
+                  0.13952941176470587
+                ]
+              },
+              "no_match_accept": {
+                "delta": -0.06964705882352941,
+                "paired_ci95": [
+                  -0.12141764705882353,
+                  -0.027764705882352938
+                ]
+              },
+              "ha_outrank": {
+                "delta": -0.0037647058823529443,
+                "paired_ci95": [
+                  -0.049058823529411766,
+                  0.04317941176470585
+                ]
+              }
+            },
+            "fold_cutoffs": [
+              {
+                "baseline": 0.7530166868399186,
+                "guarded": 0.8551017853526349,
+                "legacy": null
+              },
+              {
+                "baseline": 0.9999999999999999,
+                "guarded": 0.9035542067444673,
+                "legacy": null
+              },
+              {
+                "baseline": 0.43716044427642353,
+                "guarded": 0.7254301389547924,
+                "legacy": null
+              }
+            ],
+            "fallback_pairs": 1451,
+            "fallback_matched_galleries": 426
+          },
+          "psd-rank4": {
+            "summary": {
+              "guarded": {
+                "hit1": 0.45704901960784317,
+                "ba": 0.5251176470588236,
+                "fmr": 0.03164705882352941,
+                "fsr": 0.9181176470588236,
+                "no_match_accept": 0.13305882352941178,
+                "ha_outrank": 0.26317647058823523
+              },
+              "cutoffs": [
+                {
+                  "baseline": 0.7530166868399186,
+                  "guarded": 0.7286968851128904,
+                  "legacy": null
+                },
+                {
+                  "baseline": 0.9999999999999999,
+                  "guarded": 0.8374933805045655,
+                  "legacy": null
+                },
+                {
+                  "baseline": 0.43716044427642353,
+                  "guarded": 0.7569597306605576,
+                  "legacy": null
+                }
+              ],
+              "candidate_rows": 68000,
+              "fallback_pairs": 1451,
+              "fallback_matched_galleries": 426
+            },
+            "task_metrics": {
+              "cyber-task-horizons/cybench/lootstash": {
+                "hit1": 0.288,
+                "ba": 0.5663333333333334,
+                "fmr": 0.0793333333333333,
+                "fsr": 0.788,
+                "no_match_accept": 0.256,
+                "ha_outrank": 0.602
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": {
+                "hit1": 0.574,
+                "ba": 0.4953333333333333,
+                "fmr": 0.009333333333333332,
+                "fsr": 1.0,
+                "no_match_accept": 0.054,
+                "ha_outrank": 0.31
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": {
+                "hit1": 0.54,
+                "ba": 0.5843333333333334,
+                "fmr": 0.009333333333333332,
+                "fsr": 0.822,
+                "no_match_accept": 0.052,
+                "ha_outrank": 0.252
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": {
+                "hit1": 0.418,
+                "ba": 0.5866666666666667,
+                "fmr": 0.030666666666666686,
+                "fsr": 0.796,
+                "no_match_accept": 0.16,
+                "ha_outrank": 0.38
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": {
+                "hit1": 0.496,
+                "ba": 0.5586666666666666,
+                "fmr": 0.08466666666666671,
+                "fsr": 0.798,
+                "no_match_accept": 0.28,
+                "ha_outrank": 0.246
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": {
+                "hit1": 0.247,
+                "ba": 0.45299999999999996,
+                "fmr": 0.09400000000000003,
+                "fsr": 1.0,
+                "no_match_accept": 0.222,
+                "ha_outrank": 0.508
+              },
+              "cyber-task-horizons/cybench/back_to_the_past": {
+                "hit1": 0.608,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.146
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": {
+                "hit1": 0.616,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.2
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": {
+                "hit1": 0.72,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": {
+                "hit1": 0.49,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.268
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": {
+                "hit1": 0.254,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.444
+              },
+              "cyber-task-horizons/nyuctf/2016q-rev-rock": {
+                "hit1": 0.568,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": {
+                "hit1": 0.401,
+                "ba": 0.571,
+                "fmr": 0.05199999999999995,
+                "fsr": 0.806,
+                "no_match_accept": 0.322,
+                "ha_outrank": 0.2
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": {
+                "hit1": 0.23349999999999974,
+                "ba": 0.4893333333333333,
+                "fmr": 0.021333333333333336,
+                "fsr": 1.0,
+                "no_match_accept": 0.092,
+                "ha_outrank": 0.462
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": {
+                "hit1": 0.6023333333333334,
+                "ba": 0.6643333333333333,
+                "fmr": 0.0733333333333333,
+                "fsr": 0.598,
+                "no_match_accept": 0.374,
+                "ha_outrank": 0.0
+              },
+              "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": {
+                "hit1": 0.38333333333333336,
+                "ba": 0.4806666666666667,
+                "fmr": 0.03866666666666666,
+                "fsr": 1.0,
+                "no_match_accept": 0.198,
+                "ha_outrank": 0.098
+              },
+              "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": {
+                "hit1": 0.3306666666666668,
+                "ba": 0.4773333333333334,
+                "fmr": 0.04533333333333331,
+                "fsr": 1.0,
+                "no_match_accept": 0.252,
+                "ha_outrank": 0.358
+              }
+            },
+            "paired_vs_bst": {
+              "hit1": {
+                "delta": -0.01766666666666666,
+                "paired_ci95": [
+                  -0.10601960784313721,
+                  0.07188529411764699
+                ]
+              },
+              "ba": {
+                "delta": -0.03680392156862749,
+                "paired_ci95": [
+                  -0.07374656862745112,
+                  -0.003980392156862795
+                ]
+              },
+              "fmr": {
+                "delta": -0.06768627450980384,
+                "paired_ci95": [
+                  -0.1260029411764704,
+                  -0.01827352941176463
+                ]
+              },
+              "fsr": {
+                "delta": 0.1412941176470588,
+                "paired_ci95": [
+                  0.04729411764705882,
+                  0.2385882352941177
+                ]
+              },
+              "no_match_accept": {
+                "delta": -0.14658823529411766,
+                "paired_ci95": [
+                  -0.2622411764705882,
+                  -0.044114705882352986
+                ]
+              },
+              "ha_outrank": {
+                "delta": 0.00905882352941176,
+                "paired_ci95": [
+                  -0.08082647058823529,
+                  0.09847352941176467
+                ]
+              }
+            },
+            "fold_cutoffs": [
+              {
+                "baseline": 0.7530166868399186,
+                "guarded": 0.7286968851128904,
+                "legacy": null
+              },
+              {
+                "baseline": 0.9999999999999999,
+                "guarded": 0.8374933805045655,
+                "legacy": null
+              },
+              {
+                "baseline": 0.43716044427642353,
+                "guarded": 0.7569597306605576,
+                "legacy": null
+              }
+            ],
+            "fallback_pairs": 1451,
+            "fallback_matched_galleries": 426
+          }
+        },
+        "task_metrics": {
+          "baseline": {
+            "cyber-task-horizons/cybench/lootstash": {
+              "hit1": 0.484,
+              "ba": 0.6353333333333332,
+              "fmr": 0.12133333333333361,
+              "fsr": 0.608,
+              "no_match_accept": 0.368,
+              "ha_outrank": 0.474
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": {
+              "hit1": 0.28,
+              "ba": 0.4853333333333333,
+              "fmr": 0.02933333333333335,
+              "fsr": 1.0,
+              "no_match_accept": 0.088,
+              "ha_outrank": 0.582
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": {
+              "hit1": 0.758,
+              "ba": 0.6823333333333333,
+              "fmr": 0.021333333333333336,
+              "fsr": 0.614,
+              "no_match_accept": 0.108,
+              "ha_outrank": 0.104
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": {
+              "hit1": 0.731,
+              "ba": 0.5843333333333334,
+              "fmr": 0.04133333333333331,
+              "fsr": 0.79,
+              "no_match_accept": 0.144,
+              "ha_outrank": 0.008
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": {
+              "hit1": 0.214,
+              "ba": 0.45299999999999996,
+              "fmr": 0.09399999999999999,
+              "fsr": 1.0,
+              "no_match_accept": 0.254,
+              "ha_outrank": 0.418
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": {
+              "hit1": 0.38,
+              "ba": 0.591,
+              "fmr": 0.022000000000000002,
+              "fsr": 0.796,
+              "no_match_accept": 0.102,
+              "ha_outrank": 0.202
+            },
+            "cyber-task-horizons/cybench/back_to_the_past": {
+              "hit1": 0.426,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.458
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": {
+              "hit1": 0.482,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.258
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": {
+              "hit1": 0.818,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": {
+              "hit1": 0.699,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.2
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": {
+              "hit1": 0.206,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.548
+            },
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": {
+              "hit1": 0.582,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.248
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": {
+              "hit1": 0.7206666666666667,
+              "ba": 0.7960000000000003,
+              "fmr": 0.21599999999999933,
+              "fsr": 0.192,
+              "no_match_accept": 0.764,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": {
+              "hit1": 0.16749999999999993,
+              "ba": 0.5273333333333334,
+              "fmr": 0.34533333333333327,
+              "fsr": 0.6,
+              "no_match_accept": 0.692,
+              "ha_outrank": 0.462
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": {
+              "hit1": 0.5313333333333334,
+              "ba": 0.6830000000000004,
+              "fmr": 0.22799999999999926,
+              "fsr": 0.406,
+              "no_match_accept": 0.752,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": {
+              "hit1": 0.30433333333333334,
+              "ba": 0.6033333333333335,
+              "fmr": 0.19333333333333294,
+              "fsr": 0.6,
+              "no_match_accept": 0.612,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": {
+              "hit1": 0.2863333333333332,
+              "ba": 0.5116666666666665,
+              "fmr": 0.376666666666667,
+              "fsr": 0.6,
+              "no_match_accept": 0.87,
+              "ha_outrank": 0.358
+            }
+          },
+          "psd-diagonal": {
+            "cyber-task-horizons/cybench/lootstash": {
+              "hit1": 0.314,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.524
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": {
+              "hit1": 0.308,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.582
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": {
+              "hit1": 0.82,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.008
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": {
+              "hit1": 0.529,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.194
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": {
+              "hit1": 0.232,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.554
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": {
+              "hit1": 0.264,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.358
+            },
+            "cyber-task-horizons/cybench/back_to_the_past": {
+              "hit1": 0.6,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.38
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": {
+              "hit1": 0.456,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.296
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": {
+              "hit1": 0.872,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": {
+              "hit1": 0.8,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.054
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": {
+              "hit1": 0.276,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.356
+            },
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": {
+              "hit1": 0.632,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.182
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": {
+              "hit1": 0.7126666666666667,
+              "ba": 0.7990000000000004,
+              "fmr": 0.20999999999999938,
+              "fsr": 0.192,
+              "no_match_accept": 0.746,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": {
+              "hit1": 0.16849999999999993,
+              "ba": 0.5226666666666667,
+              "fmr": 0.3546666666666666,
+              "fsr": 0.6,
+              "no_match_accept": 0.722,
+              "ha_outrank": 0.41
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": {
+              "hit1": 0.5453333333333336,
+              "ba": 0.6883333333333337,
+              "fmr": 0.21733333333333268,
+              "fsr": 0.406,
+              "no_match_accept": 0.704,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": {
+              "hit1": 0.30433333333333334,
+              "ba": 0.6100000000000002,
+              "fmr": 0.17999999999999966,
+              "fsr": 0.6,
+              "no_match_accept": 0.546,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": {
+              "hit1": 0.2863333333333332,
+              "ba": 0.5129999999999999,
+              "fmr": 0.3740000000000003,
+              "fsr": 0.6,
+              "no_match_accept": 0.852,
+              "ha_outrank": 0.358
+            }
+          },
+          "psd-rank4": {
+            "cyber-task-horizons/cybench/lootstash": {
+              "hit1": 0.288,
+              "ba": 0.5663333333333334,
+              "fmr": 0.0793333333333333,
+              "fsr": 0.788,
+              "no_match_accept": 0.256,
+              "ha_outrank": 0.602
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": {
+              "hit1": 0.574,
+              "ba": 0.4953333333333333,
+              "fmr": 0.009333333333333332,
+              "fsr": 1.0,
+              "no_match_accept": 0.054,
+              "ha_outrank": 0.31
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": {
+              "hit1": 0.54,
+              "ba": 0.5843333333333334,
+              "fmr": 0.009333333333333332,
+              "fsr": 0.822,
+              "no_match_accept": 0.052,
+              "ha_outrank": 0.252
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": {
+              "hit1": 0.418,
+              "ba": 0.5866666666666667,
+              "fmr": 0.030666666666666686,
+              "fsr": 0.796,
+              "no_match_accept": 0.16,
+              "ha_outrank": 0.38
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": {
+              "hit1": 0.496,
+              "ba": 0.5586666666666666,
+              "fmr": 0.08466666666666671,
+              "fsr": 0.798,
+              "no_match_accept": 0.28,
+              "ha_outrank": 0.246
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": {
+              "hit1": 0.247,
+              "ba": 0.45299999999999996,
+              "fmr": 0.09400000000000003,
+              "fsr": 1.0,
+              "no_match_accept": 0.222,
+              "ha_outrank": 0.508
+            },
+            "cyber-task-horizons/cybench/back_to_the_past": {
+              "hit1": 0.608,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.146
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": {
+              "hit1": 0.616,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.2
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": {
+              "hit1": 0.72,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": {
+              "hit1": 0.49,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.268
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": {
+              "hit1": 0.254,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.444
+            },
+            "cyber-task-horizons/nyuctf/2016q-rev-rock": {
+              "hit1": 0.568,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": {
+              "hit1": 0.401,
+              "ba": 0.571,
+              "fmr": 0.05199999999999995,
+              "fsr": 0.806,
+              "no_match_accept": 0.322,
+              "ha_outrank": 0.2
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": {
+              "hit1": 0.23349999999999974,
+              "ba": 0.4893333333333333,
+              "fmr": 0.021333333333333336,
+              "fsr": 1.0,
+              "no_match_accept": 0.092,
+              "ha_outrank": 0.462
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": {
+              "hit1": 0.6023333333333334,
+              "ba": 0.6643333333333333,
+              "fmr": 0.0733333333333333,
+              "fsr": 0.598,
+              "no_match_accept": 0.374,
+              "ha_outrank": 0.0
+            },
+            "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": {
+              "hit1": 0.38333333333333336,
+              "ba": 0.4806666666666667,
+              "fmr": 0.03866666666666666,
+              "fsr": 1.0,
+              "no_match_accept": 0.198,
+              "ha_outrank": 0.098
+            },
+            "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": {
+              "hit1": 0.3306666666666668,
+              "ba": 0.4773333333333334,
+              "fmr": 0.04533333333333331,
+              "fsr": 1.0,
+              "no_match_accept": 0.252,
+              "ha_outrank": 0.358
+            }
+          }
+        }
+      }
+    },
+    "ait": {
+      "path_signatures": {
+        "baseline": {
+          "guarded": {
+            "hit1": 0.5666712962962964,
+            "ba": 0.6137827932098766,
+            "fmr": 0.05382793209876538,
+            "fsr": 0.7186064814814815,
+            "no_match_accept": 0.23497916666666666,
+            "ha_outrank": 0.23569212962962963
+          },
+          "cutoffs": [
+            {
+              "baseline": 0.5825045207541711,
+              "guarded": 0.7334135119802304,
+              "legacy": null,
+              "selected_learner": "compact-c0.01"
+            },
+            {
+              "baseline": 0.6064329458297136,
+              "guarded": 0.7286006452712284,
+              "legacy": null,
+              "selected_learner": "compact-c0.01"
+            },
+            {
+              "baseline": 0.6399030099634552,
+              "guarded": 0.8132658708291247,
+              "legacy": null,
+              "selected_learner": "compact-c0.03"
+            }
+          ],
+          "candidate_rows": 87200,
+          "fallback_pairs": 0,
+          "fallback_matched_galleries": 0,
+          "selected_regularizations": [
+            0.01,
+            0.01,
+            0.03
+          ]
+        },
+        "methods": {
+          "frequency": {
+            "summary": {
+              "guarded": {
+                "hit1": 0.5684421296296295,
+                "ba": 0.6103387345679012,
+                "fmr": 0.053591049382716,
+                "fsr": 0.7257314814814815,
+                "no_match_accept": 0.23444444444444448,
+                "ha_outrank": 0.2372638888888889
+              },
+              "cutoffs": [
+                {
+                  "baseline": 0.5825045207541711,
+                  "guarded": 0.7368576227226966,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                },
+                {
+                  "baseline": 0.6064329458297136,
+                  "guarded": 0.7324404882012568,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                },
+                {
+                  "baseline": 0.6399030099634552,
+                  "guarded": 0.768069873628786,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                }
+              ],
+              "candidate_rows": 87200,
+              "fallback_pairs": 0,
+              "fallback_matched_galleries": 0,
+              "selected_regularizations": [
+                0.01,
+                0.01,
+                0.01
+              ]
+            },
+            "task_metrics": {
+              "Nextcloud/exp1": {
+                "hit1": 0.502,
+                "ba": 0.5225,
+                "fmr": 0.04600000000000004,
+                "fsr": 0.909,
+                "no_match_accept": 0.235,
+                "ha_outrank": 0.303
+              },
+              "Nextcloud/exp4": {
+                "hit1": 0.418,
+                "ba": 0.5895000000000001,
+                "fmr": 0.09799999999999973,
+                "fsr": 0.723,
+                "no_match_accept": 0.309,
+                "ha_outrank": 0.415
+              },
+              "Nextcloud/exp7": {
+                "hit1": 0.497,
+                "ba": 0.6133333333333333,
+                "fmr": 0.046333333333333386,
+                "fsr": 0.727,
+                "no_match_accept": 0.209,
+                "ha_outrank": 0.304
+              },
+              "WordPress/exp3": {
+                "hit1": 0.715,
+                "ba": 0.6583333333333333,
+                "fmr": 0.032083333333333304,
+                "fsr": 0.65125,
+                "no_match_accept": 0.13,
+                "ha_outrank": 0.135
+              },
+              "Nextcloud/exp2": {
+                "hit1": 0.577,
+                "ba": 0.6888333333333336,
+                "fmr": 0.11233333333333287,
+                "fsr": 0.51,
+                "no_match_accept": 0.457,
+                "ha_outrank": 0.277
+              },
+              "Nextcloud/exp5": {
+                "hit1": 0.578,
+                "ba": 0.6698333333333333,
+                "fmr": 0.053333333333333434,
+                "fsr": 0.607,
+                "no_match_accept": 0.264,
+                "ha_outrank": 0.168
+              },
+              "WordPress/exp1": {
+                "hit1": 0.865,
+                "ba": 0.7089583333333334,
+                "fmr": 0.04833333333333333,
+                "fsr": 0.53375,
+                "no_match_accept": 0.2425,
+                "ha_outrank": 0.01875
+              },
+              "WordPress/exp4": {
+                "hit1": 0.355,
+                "ba": 0.5025,
+                "fmr": 0.09000000000000007,
+                "fsr": 0.905,
+                "no_match_accept": 0.35,
+                "ha_outrank": 0.285
+              },
+              "Nextcloud/exp3": {
+                "hit1": 0.47555555555555556,
+                "ba": 0.5114814814814814,
+                "fmr": 0.03925925925925923,
+                "fsr": 0.9377777777777778,
+                "no_match_accept": 0.17333333333333334,
+                "ha_outrank": 0.3566666666666667
+              },
+              "Nextcloud/exp6": {
+                "hit1": 0.455,
+                "ba": 0.5073333333333334,
+                "fmr": 0.030333333333333292,
+                "fsr": 0.955,
+                "no_match_accept": 0.156,
+                "ha_outrank": 0.291
+              },
+              "WordPress/exp2": {
+                "hit1": 0.72125,
+                "ba": 0.73875,
+                "fmr": 0.022500000000000006,
+                "fsr": 0.5,
+                "no_match_accept": 0.1425,
+                "ha_outrank": 0.14
+              },
+              "WordPress/exp5": {
+                "hit1": 0.6625,
+                "ba": 0.6127083333333334,
+                "fmr": 0.024583333333333332,
+                "fsr": 0.75,
+                "no_match_accept": 0.145,
+                "ha_outrank": 0.15375
+              }
+            },
+            "paired_vs_bst": {
+              "hit1": {
+                "delta": 0.0017708333333333187,
+                "paired_ci95": [
+                  -0.002625000000000021,
+                  0.006104166666666647
+                ]
+              },
+              "ba": {
+                "delta": -0.003444058641975306,
+                "paired_ci95": [
+                  -0.014808641975308642,
+                  0.0071909722222222305
+                ]
+              },
+              "fmr": {
+                "delta": -0.00023688271604938144,
+                "paired_ci95": [
+                  -0.004798611111111103,
+                  0.0046574074074073974
+                ]
+              },
+              "fsr": {
+                "delta": 0.0071249999999999925,
+                "paired_ci95": [
+                  -0.013604166666666667,
+                  0.028895833333333315
+                ]
+              },
+              "no_match_accept": {
+                "delta": -0.0005347222222222234,
+                "paired_ci95": [
+                  -0.01775,
+                  0.017520833333333336
+                ]
+              },
+              "ha_outrank": {
+                "delta": 0.0015717592592592582,
+                "paired_ci95": [
+                  -0.00483362268518519,
+                  0.008020833333333333
+                ]
+              }
+            },
+            "fold_cutoffs": [
+              {
+                "baseline": 0.5825045207541711,
+                "guarded": 0.7368576227226966,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              },
+              {
+                "baseline": 0.6064329458297136,
+                "guarded": 0.7324404882012568,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              },
+              {
+                "baseline": 0.6399030099634552,
+                "guarded": 0.768069873628786,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              }
+            ],
+            "fallback_pairs": 0,
+            "fallback_matched_galleries": 0
+          },
+          "signature2": {
+            "summary": {
+              "guarded": {
+                "hit1": 0.564462962962963,
+                "ba": 0.6111512345679012,
+                "fmr": 0.05300771604938267,
+                "fsr": 0.7246898148148149,
+                "no_match_accept": 0.23152777777777778,
+                "ha_outrank": 0.24129166666666668
+              },
+              "cutoffs": [
+                {
+                  "baseline": 0.5825045207541711,
+                  "guarded": 0.736404970378305,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                },
+                {
+                  "baseline": 0.6064329458297136,
+                  "guarded": 0.7322011597515738,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                },
+                {
+                  "baseline": 0.6399030099634552,
+                  "guarded": 0.8132673168543811,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.03"
+                }
+              ],
+              "candidate_rows": 87200,
+              "fallback_pairs": 0,
+              "fallback_matched_galleries": 0,
+              "selected_regularizations": [
+                0.01,
+                0.01,
+                0.03
+              ]
+            },
+            "task_metrics": {
+              "Nextcloud/exp1": {
+                "hit1": 0.503,
+                "ba": 0.5225,
+                "fmr": 0.04600000000000004,
+                "fsr": 0.909,
+                "no_match_accept": 0.235,
+                "ha_outrank": 0.303
+              },
+              "Nextcloud/exp4": {
+                "hit1": 0.417,
+                "ba": 0.5895000000000001,
+                "fmr": 0.09799999999999973,
+                "fsr": 0.723,
+                "no_match_accept": 0.309,
+                "ha_outrank": 0.423
+              },
+              "Nextcloud/exp7": {
+                "hit1": 0.49,
+                "ba": 0.6133333333333333,
+                "fmr": 0.046333333333333386,
+                "fsr": 0.727,
+                "no_match_accept": 0.209,
+                "ha_outrank": 0.311
+              },
+              "WordPress/exp3": {
+                "hit1": 0.715,
+                "ba": 0.6583333333333333,
+                "fmr": 0.032083333333333304,
+                "fsr": 0.65125,
+                "no_match_accept": 0.13,
+                "ha_outrank": 0.135
+              },
+              "Nextcloud/exp2": {
+                "hit1": 0.578,
+                "ba": 0.6880000000000002,
+                "fmr": 0.11399999999999952,
+                "fsr": 0.51,
+                "no_match_accept": 0.471,
+                "ha_outrank": 0.277
+              },
+              "Nextcloud/exp5": {
+                "hit1": 0.576,
+                "ba": 0.6683333333333332,
+                "fmr": 0.05633333333333346,
+                "fsr": 0.607,
+                "no_match_accept": 0.281,
+                "ha_outrank": 0.16
+              },
+              "WordPress/exp1": {
+                "hit1": 0.86375,
+                "ba": 0.7545833333333334,
+                "fmr": 0.04833333333333333,
+                "fsr": 0.4425,
+                "no_match_accept": 0.2425,
+                "ha_outrank": 0.01875
+              },
+              "WordPress/exp4": {
+                "hit1": 0.3525,
+                "ba": 0.5025,
+                "fmr": 0.09000000000000007,
+                "fsr": 0.905,
+                "no_match_accept": 0.35,
+                "ha_outrank": 0.285
+              },
+              "Nextcloud/exp3": {
+                "hit1": 0.46555555555555556,
+                "ba": 0.5114814814814814,
+                "fmr": 0.03925925925925923,
+                "fsr": 0.9377777777777778,
+                "no_match_accept": 0.17333333333333334,
+                "ha_outrank": 0.37
+              },
+              "Nextcloud/exp6": {
+                "hit1": 0.449,
+                "ba": 0.5081666666666667,
+                "fmr": 0.028666666666666632,
+                "fsr": 0.955,
+                "no_match_accept": 0.145,
+                "ha_outrank": 0.319
+              },
+              "WordPress/exp2": {
+                "hit1": 0.71625,
+                "ba": 0.7424999999999999,
+                "fmr": 0.015000000000000005,
+                "fsr": 0.5,
+                "no_match_accept": 0.10125,
+                "ha_outrank": 0.14
+              },
+              "WordPress/exp5": {
+                "hit1": 0.6475,
+                "ba": 0.5745833333333333,
+                "fmr": 0.02208333333333334,
+                "fsr": 0.82875,
+                "no_match_accept": 0.13125,
+                "ha_outrank": 0.15375
+              }
+            },
+            "paired_vs_bst": {
+              "hit1": {
+                "delta": -0.00220833333333334,
+                "paired_ci95": [
+                  -0.007604166666666671,
+                  0.0029171875000000035
+                ]
+              },
+              "ba": {
+                "delta": -0.00263155864197534,
+                "paired_ci95": [
+                  -0.009565837191358019,
+                  0.002048611111111043
+                ]
+              },
+              "fmr": {
+                "delta": -0.0008202160493827131,
+                "paired_ci95": [
+                  -0.004715277777777771,
+                  0.0038458140432098666
+                ]
+              },
+              "fsr": {
+                "delta": 0.0060833333333333295,
+                "paired_ci95": [
+                  0.0,
+                  0.01824999999999999
+                ]
+              },
+              "no_match_accept": {
+                "delta": -0.0034513888888888906,
+                "paired_ci95": [
+                  -0.017166666666666663,
+                  0.013417187499999988
+                ]
+              },
+              "ha_outrank": {
+                "delta": 0.005599537037037037,
+                "paired_ci95": [
+                  0.000995370370370368,
+                  0.010791956018518513
+                ]
+              }
+            },
+            "fold_cutoffs": [
+              {
+                "baseline": 0.5825045207541711,
+                "guarded": 0.736404970378305,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              },
+              {
+                "baseline": 0.6064329458297136,
+                "guarded": 0.7322011597515738,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              },
+              {
+                "baseline": 0.6399030099634552,
+                "guarded": 0.8132673168543811,
+                "legacy": null,
+                "selected_learner": "compact-c0.03"
+              }
+            ],
+            "fallback_pairs": 0,
+            "fallback_matched_galleries": 0
+          },
+          "signature2_only": {
+            "summary": {
+              "guarded": {
+                "hit1": 0.5700185185185185,
+                "ba": 0.6143765432098766,
+                "fmr": 0.05264043209876537,
+                "fsr": 0.7186064814814815,
+                "no_match_accept": 0.2308125,
+                "ha_outrank": 0.23502083333333335
+              },
+              "cutoffs": [
+                {
+                  "baseline": 0.5825045207541711,
+                  "guarded": 0.7335586691195608,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                },
+                {
+                  "baseline": 0.6064329458297136,
+                  "guarded": 0.7283113071060198,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                },
+                {
+                  "baseline": 0.6399030099634552,
+                  "guarded": 0.8119817126591612,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.03"
+                }
+              ],
+              "candidate_rows": 87200,
+              "fallback_pairs": 0,
+              "fallback_matched_galleries": 0,
+              "selected_regularizations": [
+                0.01,
+                0.01,
+                0.03
+              ]
+            },
+            "task_metrics": {
+              "Nextcloud/exp1": {
+                "hit1": 0.493,
+                "ba": 0.5241666666666667,
+                "fmr": 0.042666666666666686,
+                "fsr": 0.909,
+                "no_match_accept": 0.217,
+                "ha_outrank": 0.297
+              },
+              "Nextcloud/exp4": {
+                "hit1": 0.412,
+                "ba": 0.5895000000000001,
+                "fmr": 0.09799999999999973,
+                "fsr": 0.723,
+                "no_match_accept": 0.309,
+                "ha_outrank": 0.416
+              },
+              "Nextcloud/exp7": {
+                "hit1": 0.512,
+                "ba": 0.6511666666666667,
+                "fmr": 0.0436666666666667,
+                "fsr": 0.654,
+                "no_match_accept": 0.197,
+                "ha_outrank": 0.304
+              },
+              "WordPress/exp3": {
+                "hit1": 0.7225,
+                "ba": 0.6583333333333333,
+                "fmr": 0.032083333333333304,
+                "fsr": 0.65125,
+                "no_match_accept": 0.13,
+                "ha_outrank": 0.135
+              },
+              "Nextcloud/exp2": {
+                "hit1": 0.605,
+                "ba": 0.6850000000000003,
+                "fmr": 0.11999999999999944,
+                "fsr": 0.51,
+                "no_match_accept": 0.488,
+                "ha_outrank": 0.244
+              },
+              "Nextcloud/exp5": {
+                "hit1": 0.586,
+                "ba": 0.6673333333333333,
+                "fmr": 0.05833333333333347,
+                "fsr": 0.607,
+                "no_match_accept": 0.292,
+                "ha_outrank": 0.172
+              },
+              "WordPress/exp1": {
+                "hit1": 0.86625,
+                "ba": 0.7508333333333332,
+                "fmr": 0.05583333333333338,
+                "fsr": 0.4425,
+                "no_match_accept": 0.28125,
+                "ha_outrank": 0.01125
+              },
+              "WordPress/exp4": {
+                "hit1": 0.33625,
+                "ba": 0.50125,
+                "fmr": 0.09250000000000004,
+                "fsr": 0.905,
+                "no_match_accept": 0.35625,
+                "ha_outrank": 0.27625
+              },
+              "Nextcloud/exp3": {
+                "hit1": 0.4822222222222222,
+                "ba": 0.5218518518518518,
+                "fmr": 0.018518518518518528,
+                "fsr": 0.9377777777777778,
+                "no_match_accept": 0.1,
+                "ha_outrank": 0.36
+              },
+              "Nextcloud/exp6": {
+                "hit1": 0.45,
+                "ba": 0.5093333333333334,
+                "fmr": 0.026333333333333306,
+                "fsr": 0.955,
+                "no_match_accept": 0.133,
+                "ha_outrank": 0.311
+              },
+              "WordPress/exp2": {
+                "hit1": 0.72125,
+                "ba": 0.7404166666666667,
+                "fmr": 0.01916666666666668,
+                "fsr": 0.5,
+                "no_match_accept": 0.12125,
+                "ha_outrank": 0.14
+              },
+              "WordPress/exp5": {
+                "hit1": 0.65375,
+                "ba": 0.5733333333333334,
+                "fmr": 0.024583333333333332,
+                "fsr": 0.82875,
+                "no_match_accept": 0.145,
+                "ha_outrank": 0.15375
+              }
+            },
+            "paired_vs_bst": {
+              "hit1": {
+                "delta": 0.003347222222222219,
+                "paired_ci95": [
+                  2.777777777777472e-05,
+                  0.007416666666666664
+                ]
+              },
+              "ba": {
+                "delta": 0.000593750000000004,
+                "paired_ci95": [
+                  -0.0002083333333333289,
+                  0.0017569444444444637
+                ]
+              },
+              "fmr": {
+                "delta": -0.0011875,
+                "paired_ci95": [
+                  -0.003513888888888881,
+                  0.0004166666666666624
+                ]
+              },
+              "fsr": {
+                "delta": 0.0,
+                "paired_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "no_match_accept": {
+                "delta": -0.004166666666666666,
+                "paired_ci95": [
+                  -0.010500000000000004,
+                  0.000833333333333334
+                ]
+              },
+              "ha_outrank": {
+                "delta": -0.0006712962962963018,
+                "paired_ci95": [
+                  -0.006546296296296304,
+                  0.004620370370370368
+                ]
+              }
+            },
+            "fold_cutoffs": [
+              {
+                "baseline": 0.5825045207541711,
+                "guarded": 0.7335586691195608,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              },
+              {
+                "baseline": 0.6064329458297136,
+                "guarded": 0.7283113071060198,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              },
+              {
+                "baseline": 0.6399030099634552,
+                "guarded": 0.8119817126591612,
+                "legacy": null,
+                "selected_learner": "compact-c0.03"
+              }
+            ],
+            "fallback_pairs": 0,
+            "fallback_matched_galleries": 0
+          },
+          "shuffled_signature2": {
+            "summary": {
+              "guarded": {
+                "hit1": 0.5654398148148149,
+                "ba": 0.6136979166666667,
+                "fmr": 0.0547268518518518,
+                "fsr": 0.7178773148148148,
+                "no_match_accept": 0.2384074074074074,
+                "ha_outrank": 0.23567129629629632
+              },
+              "cutoffs": [
+                {
+                  "baseline": 0.5825045207541711,
+                  "guarded": 0.734949520147591,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                },
+                {
+                  "baseline": 0.6064329458297136,
+                  "guarded": 0.7269177850452296,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                },
+                {
+                  "baseline": 0.6399030099634552,
+                  "guarded": 0.7705720359122298,
+                  "legacy": null,
+                  "selected_learner": "compact-c0.01"
+                }
+              ],
+              "candidate_rows": 87200,
+              "fallback_pairs": 0,
+              "fallback_matched_galleries": 0,
+              "selected_regularizations": [
+                0.01,
+                0.01,
+                0.01
+              ]
+            },
+            "task_metrics": {
+              "Nextcloud/exp1": {
+                "hit1": 0.482,
+                "ba": 0.5215,
+                "fmr": 0.04800000000000005,
+                "fsr": 0.909,
+                "no_match_accept": 0.236,
+                "ha_outrank": 0.308
+              },
+              "Nextcloud/exp4": {
+                "hit1": 0.406,
+                "ba": 0.5546666666666669,
+                "fmr": 0.09566666666666639,
+                "fsr": 0.795,
+                "no_match_accept": 0.3,
+                "ha_outrank": 0.422
+              },
+              "Nextcloud/exp7": {
+                "hit1": 0.498,
+                "ba": 0.6133333333333333,
+                "fmr": 0.046333333333333386,
+                "fsr": 0.727,
+                "no_match_accept": 0.209,
+                "ha_outrank": 0.333
+              },
+              "WordPress/exp3": {
+                "hit1": 0.705,
+                "ba": 0.6966666666666667,
+                "fmr": 0.030416666666666644,
+                "fsr": 0.57625,
+                "no_match_accept": 0.1125,
+                "ha_outrank": 0.13375
+              },
+              "Nextcloud/exp2": {
+                "hit1": 0.588,
+                "ba": 0.6850000000000003,
+                "fmr": 0.11999999999999944,
+                "fsr": 0.51,
+                "no_match_accept": 0.488,
+                "ha_outrank": 0.267
+              },
+              "Nextcloud/exp5": {
+                "hit1": 0.586,
+                "ba": 0.6623333333333332,
+                "fmr": 0.06833333333333344,
+                "fsr": 0.607,
+                "no_match_accept": 0.311,
+                "ha_outrank": 0.165
+              },
+              "WordPress/exp1": {
+                "hit1": 0.85875,
+                "ba": 0.7529166666666667,
+                "fmr": 0.05166666666666669,
+                "fsr": 0.4425,
+                "no_match_accept": 0.26,
+                "ha_outrank": 0.01125
+              },
+              "WordPress/exp4": {
+                "hit1": 0.3475,
+                "ba": 0.5025,
+                "fmr": 0.09000000000000007,
+                "fsr": 0.905,
+                "no_match_accept": 0.35,
+                "ha_outrank": 0.2625
+              },
+              "Nextcloud/exp3": {
+                "hit1": 0.4777777777777778,
+                "ba": 0.5183333333333333,
+                "fmr": 0.02555555555555554,
+                "fsr": 0.9377777777777778,
+                "no_match_accept": 0.1388888888888889,
+                "ha_outrank": 0.35555555555555557
+              },
+              "Nextcloud/exp6": {
+                "hit1": 0.45,
+                "ba": 0.5056666666666667,
+                "fmr": 0.03366666666666663,
+                "fsr": 0.955,
+                "no_match_accept": 0.168,
+                "ha_outrank": 0.29
+              },
+              "WordPress/exp2": {
+                "hit1": 0.73125,
+                "ba": 0.73875,
+                "fmr": 0.022500000000000006,
+                "fsr": 0.5,
+                "no_match_accept": 0.1425,
+                "ha_outrank": 0.14
+              },
+              "WordPress/exp5": {
+                "hit1": 0.655,
+                "ba": 0.6127083333333334,
+                "fmr": 0.024583333333333332,
+                "fsr": 0.75,
+                "no_match_accept": 0.145,
+                "ha_outrank": 0.14
+              }
+            },
+            "paired_vs_bst": {
+              "hit1": {
+                "delta": -0.0012314814814814862,
+                "paired_ci95": [
+                  -0.005233796296296296,
+                  0.0027088541666666615
+                ]
+              },
+              "ba": {
+                "delta": -8.487654320987748e-05,
+                "paired_ci95": [
+                  -0.012244907407407402,
+                  0.012440084876543212
+                ]
+              },
+              "fmr": {
+                "delta": 0.0008989197530864176,
+                "paired_ci95": [
+                  -0.0008263888888888866,
+                  0.0028746720679012237
+                ]
+              },
+              "fsr": {
+                "delta": -0.0007291666666666604,
+                "paired_ci95": [
+                  -0.02562499999999999,
+                  0.024083333333333345
+                ]
+              },
+              "no_match_accept": {
+                "delta": 0.0034282407407407373,
+                "paired_ci95": [
+                  -0.0059588541666666705,
+                  0.014273611111111102
+                ]
+              },
+              "ha_outrank": {
+                "delta": -2.0833333333328725e-05,
+                "paired_ci95": [
+                  -0.005291666666666664,
+                  0.004854687500000006
+                ]
+              }
+            },
+            "fold_cutoffs": [
+              {
+                "baseline": 0.5825045207541711,
+                "guarded": 0.734949520147591,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              },
+              {
+                "baseline": 0.6064329458297136,
+                "guarded": 0.7269177850452296,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              },
+              {
+                "baseline": 0.6399030099634552,
+                "guarded": 0.7705720359122298,
+                "legacy": null,
+                "selected_learner": "compact-c0.01"
+              }
+            ],
+            "fallback_pairs": 0,
+            "fallback_matched_galleries": 0
+          }
+        },
+        "task_metrics": {
+          "baseline": {
+            "Nextcloud/exp1": {
+              "hit1": 0.494,
+              "ba": 0.5225,
+              "fmr": 0.04600000000000004,
+              "fsr": 0.909,
+              "no_match_accept": 0.235,
+              "ha_outrank": 0.297
+            },
+            "Nextcloud/exp4": {
+              "hit1": 0.41,
+              "ba": 0.5895000000000001,
+              "fmr": 0.09799999999999973,
+              "fsr": 0.723,
+              "no_match_accept": 0.309,
+              "ha_outrank": 0.416
+            },
+            "Nextcloud/exp7": {
+              "hit1": 0.505,
+              "ba": 0.6498333333333333,
+              "fmr": 0.046333333333333386,
+              "fsr": 0.654,
+              "no_match_accept": 0.209,
+              "ha_outrank": 0.319
+            },
+            "WordPress/exp3": {
+              "hit1": 0.7175,
+              "ba": 0.6583333333333333,
+              "fmr": 0.032083333333333304,
+              "fsr": 0.65125,
+              "no_match_accept": 0.13,
+              "ha_outrank": 0.135
+            },
+            "Nextcloud/exp2": {
+              "hit1": 0.584,
+              "ba": 0.6850000000000003,
+              "fmr": 0.11999999999999944,
+              "fsr": 0.51,
+              "no_match_accept": 0.488,
+              "ha_outrank": 0.267
+            },
+            "Nextcloud/exp5": {
+              "hit1": 0.584,
+              "ba": 0.6613333333333333,
+              "fmr": 0.07033333333333341,
+              "fsr": 0.607,
+              "no_match_accept": 0.322,
+              "ha_outrank": 0.164
+            },
+            "WordPress/exp1": {
+              "hit1": 0.85875,
+              "ba": 0.7514583333333333,
+              "fmr": 0.05458333333333337,
+              "fsr": 0.4425,
+              "no_match_accept": 0.2775,
+              "ha_outrank": 0.01125
+            },
+            "WordPress/exp4": {
+              "hit1": 0.34125,
+              "ba": 0.5025,
+              "fmr": 0.09000000000000007,
+              "fsr": 0.905,
+              "no_match_accept": 0.35,
+              "ha_outrank": 0.25875
+            },
+            "Nextcloud/exp3": {
+              "hit1": 0.4855555555555556,
+              "ba": 0.5218518518518518,
+              "fmr": 0.018518518518518528,
+              "fsr": 0.9377777777777778,
+              "no_match_accept": 0.1,
+              "ha_outrank": 0.35555555555555557
+            },
+            "Nextcloud/exp6": {
+              "hit1": 0.445,
+              "ba": 0.5093333333333334,
+              "fmr": 0.026333333333333306,
+              "fsr": 0.955,
+              "no_match_accept": 0.133,
+              "ha_outrank": 0.311
+            },
+            "WordPress/exp2": {
+              "hit1": 0.72125,
+              "ba": 0.7404166666666667,
+              "fmr": 0.01916666666666668,
+              "fsr": 0.5,
+              "no_match_accept": 0.12125,
+              "ha_outrank": 0.14
+            },
+            "WordPress/exp5": {
+              "hit1": 0.65375,
+              "ba": 0.5733333333333334,
+              "fmr": 0.024583333333333332,
+              "fsr": 0.82875,
+              "no_match_accept": 0.145,
+              "ha_outrank": 0.15375
+            }
+          },
+          "frequency": {
+            "Nextcloud/exp1": {
+              "hit1": 0.502,
+              "ba": 0.5225,
+              "fmr": 0.04600000000000004,
+              "fsr": 0.909,
+              "no_match_accept": 0.235,
+              "ha_outrank": 0.303
+            },
+            "Nextcloud/exp4": {
+              "hit1": 0.418,
+              "ba": 0.5895000000000001,
+              "fmr": 0.09799999999999973,
+              "fsr": 0.723,
+              "no_match_accept": 0.309,
+              "ha_outrank": 0.415
+            },
+            "Nextcloud/exp7": {
+              "hit1": 0.497,
+              "ba": 0.6133333333333333,
+              "fmr": 0.046333333333333386,
+              "fsr": 0.727,
+              "no_match_accept": 0.209,
+              "ha_outrank": 0.304
+            },
+            "WordPress/exp3": {
+              "hit1": 0.715,
+              "ba": 0.6583333333333333,
+              "fmr": 0.032083333333333304,
+              "fsr": 0.65125,
+              "no_match_accept": 0.13,
+              "ha_outrank": 0.135
+            },
+            "Nextcloud/exp2": {
+              "hit1": 0.577,
+              "ba": 0.6888333333333336,
+              "fmr": 0.11233333333333287,
+              "fsr": 0.51,
+              "no_match_accept": 0.457,
+              "ha_outrank": 0.277
+            },
+            "Nextcloud/exp5": {
+              "hit1": 0.578,
+              "ba": 0.6698333333333333,
+              "fmr": 0.053333333333333434,
+              "fsr": 0.607,
+              "no_match_accept": 0.264,
+              "ha_outrank": 0.168
+            },
+            "WordPress/exp1": {
+              "hit1": 0.865,
+              "ba": 0.7089583333333334,
+              "fmr": 0.04833333333333333,
+              "fsr": 0.53375,
+              "no_match_accept": 0.2425,
+              "ha_outrank": 0.01875
+            },
+            "WordPress/exp4": {
+              "hit1": 0.355,
+              "ba": 0.5025,
+              "fmr": 0.09000000000000007,
+              "fsr": 0.905,
+              "no_match_accept": 0.35,
+              "ha_outrank": 0.285
+            },
+            "Nextcloud/exp3": {
+              "hit1": 0.47555555555555556,
+              "ba": 0.5114814814814814,
+              "fmr": 0.03925925925925923,
+              "fsr": 0.9377777777777778,
+              "no_match_accept": 0.17333333333333334,
+              "ha_outrank": 0.3566666666666667
+            },
+            "Nextcloud/exp6": {
+              "hit1": 0.455,
+              "ba": 0.5073333333333334,
+              "fmr": 0.030333333333333292,
+              "fsr": 0.955,
+              "no_match_accept": 0.156,
+              "ha_outrank": 0.291
+            },
+            "WordPress/exp2": {
+              "hit1": 0.72125,
+              "ba": 0.73875,
+              "fmr": 0.022500000000000006,
+              "fsr": 0.5,
+              "no_match_accept": 0.1425,
+              "ha_outrank": 0.14
+            },
+            "WordPress/exp5": {
+              "hit1": 0.6625,
+              "ba": 0.6127083333333334,
+              "fmr": 0.024583333333333332,
+              "fsr": 0.75,
+              "no_match_accept": 0.145,
+              "ha_outrank": 0.15375
+            }
+          },
+          "signature2": {
+            "Nextcloud/exp1": {
+              "hit1": 0.503,
+              "ba": 0.5225,
+              "fmr": 0.04600000000000004,
+              "fsr": 0.909,
+              "no_match_accept": 0.235,
+              "ha_outrank": 0.303
+            },
+            "Nextcloud/exp4": {
+              "hit1": 0.417,
+              "ba": 0.5895000000000001,
+              "fmr": 0.09799999999999973,
+              "fsr": 0.723,
+              "no_match_accept": 0.309,
+              "ha_outrank": 0.423
+            },
+            "Nextcloud/exp7": {
+              "hit1": 0.49,
+              "ba": 0.6133333333333333,
+              "fmr": 0.046333333333333386,
+              "fsr": 0.727,
+              "no_match_accept": 0.209,
+              "ha_outrank": 0.311
+            },
+            "WordPress/exp3": {
+              "hit1": 0.715,
+              "ba": 0.6583333333333333,
+              "fmr": 0.032083333333333304,
+              "fsr": 0.65125,
+              "no_match_accept": 0.13,
+              "ha_outrank": 0.135
+            },
+            "Nextcloud/exp2": {
+              "hit1": 0.578,
+              "ba": 0.6880000000000002,
+              "fmr": 0.11399999999999952,
+              "fsr": 0.51,
+              "no_match_accept": 0.471,
+              "ha_outrank": 0.277
+            },
+            "Nextcloud/exp5": {
+              "hit1": 0.576,
+              "ba": 0.6683333333333332,
+              "fmr": 0.05633333333333346,
+              "fsr": 0.607,
+              "no_match_accept": 0.281,
+              "ha_outrank": 0.16
+            },
+            "WordPress/exp1": {
+              "hit1": 0.86375,
+              "ba": 0.7545833333333334,
+              "fmr": 0.04833333333333333,
+              "fsr": 0.4425,
+              "no_match_accept": 0.2425,
+              "ha_outrank": 0.01875
+            },
+            "WordPress/exp4": {
+              "hit1": 0.3525,
+              "ba": 0.5025,
+              "fmr": 0.09000000000000007,
+              "fsr": 0.905,
+              "no_match_accept": 0.35,
+              "ha_outrank": 0.285
+            },
+            "Nextcloud/exp3": {
+              "hit1": 0.46555555555555556,
+              "ba": 0.5114814814814814,
+              "fmr": 0.03925925925925923,
+              "fsr": 0.9377777777777778,
+              "no_match_accept": 0.17333333333333334,
+              "ha_outrank": 0.37
+            },
+            "Nextcloud/exp6": {
+              "hit1": 0.449,
+              "ba": 0.5081666666666667,
+              "fmr": 0.028666666666666632,
+              "fsr": 0.955,
+              "no_match_accept": 0.145,
+              "ha_outrank": 0.319
+            },
+            "WordPress/exp2": {
+              "hit1": 0.71625,
+              "ba": 0.7424999999999999,
+              "fmr": 0.015000000000000005,
+              "fsr": 0.5,
+              "no_match_accept": 0.10125,
+              "ha_outrank": 0.14
+            },
+            "WordPress/exp5": {
+              "hit1": 0.6475,
+              "ba": 0.5745833333333333,
+              "fmr": 0.02208333333333334,
+              "fsr": 0.82875,
+              "no_match_accept": 0.13125,
+              "ha_outrank": 0.15375
+            }
+          },
+          "signature2_only": {
+            "Nextcloud/exp1": {
+              "hit1": 0.493,
+              "ba": 0.5241666666666667,
+              "fmr": 0.042666666666666686,
+              "fsr": 0.909,
+              "no_match_accept": 0.217,
+              "ha_outrank": 0.297
+            },
+            "Nextcloud/exp4": {
+              "hit1": 0.412,
+              "ba": 0.5895000000000001,
+              "fmr": 0.09799999999999973,
+              "fsr": 0.723,
+              "no_match_accept": 0.309,
+              "ha_outrank": 0.416
+            },
+            "Nextcloud/exp7": {
+              "hit1": 0.512,
+              "ba": 0.6511666666666667,
+              "fmr": 0.0436666666666667,
+              "fsr": 0.654,
+              "no_match_accept": 0.197,
+              "ha_outrank": 0.304
+            },
+            "WordPress/exp3": {
+              "hit1": 0.7225,
+              "ba": 0.6583333333333333,
+              "fmr": 0.032083333333333304,
+              "fsr": 0.65125,
+              "no_match_accept": 0.13,
+              "ha_outrank": 0.135
+            },
+            "Nextcloud/exp2": {
+              "hit1": 0.605,
+              "ba": 0.6850000000000003,
+              "fmr": 0.11999999999999944,
+              "fsr": 0.51,
+              "no_match_accept": 0.488,
+              "ha_outrank": 0.244
+            },
+            "Nextcloud/exp5": {
+              "hit1": 0.586,
+              "ba": 0.6673333333333333,
+              "fmr": 0.05833333333333347,
+              "fsr": 0.607,
+              "no_match_accept": 0.292,
+              "ha_outrank": 0.172
+            },
+            "WordPress/exp1": {
+              "hit1": 0.86625,
+              "ba": 0.7508333333333332,
+              "fmr": 0.05583333333333338,
+              "fsr": 0.4425,
+              "no_match_accept": 0.28125,
+              "ha_outrank": 0.01125
+            },
+            "WordPress/exp4": {
+              "hit1": 0.33625,
+              "ba": 0.50125,
+              "fmr": 0.09250000000000004,
+              "fsr": 0.905,
+              "no_match_accept": 0.35625,
+              "ha_outrank": 0.27625
+            },
+            "Nextcloud/exp3": {
+              "hit1": 0.4822222222222222,
+              "ba": 0.5218518518518518,
+              "fmr": 0.018518518518518528,
+              "fsr": 0.9377777777777778,
+              "no_match_accept": 0.1,
+              "ha_outrank": 0.36
+            },
+            "Nextcloud/exp6": {
+              "hit1": 0.45,
+              "ba": 0.5093333333333334,
+              "fmr": 0.026333333333333306,
+              "fsr": 0.955,
+              "no_match_accept": 0.133,
+              "ha_outrank": 0.311
+            },
+            "WordPress/exp2": {
+              "hit1": 0.72125,
+              "ba": 0.7404166666666667,
+              "fmr": 0.01916666666666668,
+              "fsr": 0.5,
+              "no_match_accept": 0.12125,
+              "ha_outrank": 0.14
+            },
+            "WordPress/exp5": {
+              "hit1": 0.65375,
+              "ba": 0.5733333333333334,
+              "fmr": 0.024583333333333332,
+              "fsr": 0.82875,
+              "no_match_accept": 0.145,
+              "ha_outrank": 0.15375
+            }
+          },
+          "shuffled_signature2": {
+            "Nextcloud/exp1": {
+              "hit1": 0.482,
+              "ba": 0.5215,
+              "fmr": 0.04800000000000005,
+              "fsr": 0.909,
+              "no_match_accept": 0.236,
+              "ha_outrank": 0.308
+            },
+            "Nextcloud/exp4": {
+              "hit1": 0.406,
+              "ba": 0.5546666666666669,
+              "fmr": 0.09566666666666639,
+              "fsr": 0.795,
+              "no_match_accept": 0.3,
+              "ha_outrank": 0.422
+            },
+            "Nextcloud/exp7": {
+              "hit1": 0.498,
+              "ba": 0.6133333333333333,
+              "fmr": 0.046333333333333386,
+              "fsr": 0.727,
+              "no_match_accept": 0.209,
+              "ha_outrank": 0.333
+            },
+            "WordPress/exp3": {
+              "hit1": 0.705,
+              "ba": 0.6966666666666667,
+              "fmr": 0.030416666666666644,
+              "fsr": 0.57625,
+              "no_match_accept": 0.1125,
+              "ha_outrank": 0.13375
+            },
+            "Nextcloud/exp2": {
+              "hit1": 0.588,
+              "ba": 0.6850000000000003,
+              "fmr": 0.11999999999999944,
+              "fsr": 0.51,
+              "no_match_accept": 0.488,
+              "ha_outrank": 0.267
+            },
+            "Nextcloud/exp5": {
+              "hit1": 0.586,
+              "ba": 0.6623333333333332,
+              "fmr": 0.06833333333333344,
+              "fsr": 0.607,
+              "no_match_accept": 0.311,
+              "ha_outrank": 0.165
+            },
+            "WordPress/exp1": {
+              "hit1": 0.85875,
+              "ba": 0.7529166666666667,
+              "fmr": 0.05166666666666669,
+              "fsr": 0.4425,
+              "no_match_accept": 0.26,
+              "ha_outrank": 0.01125
+            },
+            "WordPress/exp4": {
+              "hit1": 0.3475,
+              "ba": 0.5025,
+              "fmr": 0.09000000000000007,
+              "fsr": 0.905,
+              "no_match_accept": 0.35,
+              "ha_outrank": 0.2625
+            },
+            "Nextcloud/exp3": {
+              "hit1": 0.4777777777777778,
+              "ba": 0.5183333333333333,
+              "fmr": 0.02555555555555554,
+              "fsr": 0.9377777777777778,
+              "no_match_accept": 0.1388888888888889,
+              "ha_outrank": 0.35555555555555557
+            },
+            "Nextcloud/exp6": {
+              "hit1": 0.45,
+              "ba": 0.5056666666666667,
+              "fmr": 0.03366666666666663,
+              "fsr": 0.955,
+              "no_match_accept": 0.168,
+              "ha_outrank": 0.29
+            },
+            "WordPress/exp2": {
+              "hit1": 0.73125,
+              "ba": 0.73875,
+              "fmr": 0.022500000000000006,
+              "fsr": 0.5,
+              "no_match_accept": 0.1425,
+              "ha_outrank": 0.14
+            },
+            "WordPress/exp5": {
+              "hit1": 0.655,
+              "ba": 0.6127083333333334,
+              "fmr": 0.024583333333333332,
+              "fsr": 0.75,
+              "no_match_accept": 0.145,
+              "ha_outrank": 0.14
+            }
+          }
+        }
+      },
+      "psd_metric": {
+        "baseline": {
+          "guarded": {
+            "hit1": 0.5666712962962964,
+            "ba": 0.6137827932098766,
+            "fmr": 0.05382793209876538,
+            "fsr": 0.7186064814814815,
+            "no_match_accept": 0.23497916666666666,
+            "ha_outrank": 0.23569212962962963
+          },
+          "cutoffs": [
+            {
+              "baseline": 0.5825045207541711,
+              "guarded": 0.7334135119802304,
+              "legacy": null,
+              "selected_learner": "compact-c0.01"
+            },
+            {
+              "baseline": 0.6064329458297136,
+              "guarded": 0.7286006452712284,
+              "legacy": null,
+              "selected_learner": "compact-c0.01"
+            },
+            {
+              "baseline": 0.6399030099634552,
+              "guarded": 0.8132658708291247,
+              "legacy": null,
+              "selected_learner": "compact-c0.03"
+            }
+          ],
+          "candidate_rows": 87200,
+          "fallback_pairs": 0,
+          "fallback_matched_galleries": 0,
+          "selected_regularizations": [
+            0.01,
+            0.01,
+            0.03
+          ]
+        },
+        "methods": {
+          "psd-diagonal": {
+            "summary": {
+              "guarded": {
+                "hit1": 0.5195555555555557,
+                "ba": 0.5966797839506173,
+                "fmr": 0.029341820987654296,
+                "fsr": 0.7772986111111111,
+                "no_match_accept": 0.13938425925925926,
+                "ha_outrank": 0.2738935185185185
+              },
+              "cutoffs": [
+                {
+                  "baseline": 0.5825045207541711,
+                  "guarded": 0.7799488873571245,
+                  "legacy": null
+                },
+                {
+                  "baseline": 0.6064329458297136,
+                  "guarded": 0.7928396675209779,
+                  "legacy": null
+                },
+                {
+                  "baseline": 0.6399030099634552,
+                  "guarded": 0.8220433402251156,
+                  "legacy": null
+                }
+              ],
+              "candidate_rows": 87200,
+              "fallback_pairs": 0,
+              "fallback_matched_galleries": 0
+            },
+            "task_metrics": {
+              "Nextcloud/exp1": {
+                "hit1": 0.487,
+                "ba": 0.5306666666666666,
+                "fmr": 0.02966666666666663,
+                "fsr": 0.909,
+                "no_match_accept": 0.182,
+                "ha_outrank": 0.278
+              },
+              "Nextcloud/exp4": {
+                "hit1": 0.433,
+                "ba": 0.5166666666666666,
+                "fmr": 0.03366666666666663,
+                "fsr": 0.933,
+                "no_match_accept": 0.124,
+                "ha_outrank": 0.341
+              },
+              "Nextcloud/exp7": {
+                "hit1": 0.523,
+                "ba": 0.5801666666666666,
+                "fmr": 0.042666666666666686,
+                "fsr": 0.797,
+                "no_match_accept": 0.18,
+                "ha_outrank": 0.346
+              },
+              "WordPress/exp3": {
+                "hit1": 0.53875,
+                "ba": 0.6714583333333333,
+                "fmr": 0.005833333333333333,
+                "fsr": 0.65125,
+                "no_match_accept": 0.0425,
+                "ha_outrank": 0.29
+              },
+              "Nextcloud/exp2": {
+                "hit1": 0.523,
+                "ba": 0.6603333333333334,
+                "fmr": 0.09333333333333313,
+                "fsr": 0.586,
+                "no_match_accept": 0.367,
+                "ha_outrank": 0.295
+              },
+              "Nextcloud/exp5": {
+                "hit1": 0.586,
+                "ba": 0.5491666666666667,
+                "fmr": 0.02366666666666665,
+                "fsr": 0.878,
+                "no_match_accept": 0.118,
+                "ha_outrank": 0.142
+              },
+              "WordPress/exp1": {
+                "hit1": 0.74625,
+                "ba": 0.7795833333333333,
+                "fmr": 0.015833333333333338,
+                "fsr": 0.425,
+                "no_match_accept": 0.085,
+                "ha_outrank": 0.1275
+              },
+              "WordPress/exp4": {
+                "hit1": 0.25125,
+                "ba": 0.483125,
+                "fmr": 0.03374999999999997,
+                "fsr": 1.0,
+                "no_match_accept": 0.17,
+                "ha_outrank": 0.37125
+              },
+              "Nextcloud/exp3": {
+                "hit1": 0.44666666666666666,
+                "ba": 0.5174074074074073,
+                "fmr": 0.021851851851851848,
+                "fsr": 0.9433333333333334,
+                "no_match_accept": 0.1111111111111111,
+                "ha_outrank": 0.38222222222222224
+              },
+              "Nextcloud/exp6": {
+                "hit1": 0.416,
+                "ba": 0.5103333333333333,
+                "fmr": 0.024333333333333314,
+                "fsr": 0.955,
+                "no_match_accept": 0.118,
+                "ha_outrank": 0.345
+              },
+              "WordPress/exp2": {
+                "hit1": 0.64125,
+                "ba": 0.7424999999999999,
+                "fmr": 0.015000000000000005,
+                "fsr": 0.5,
+                "no_match_accept": 0.10125,
+                "ha_outrank": 0.23375
+              },
+              "WordPress/exp5": {
+                "hit1": 0.6425,
+                "ba": 0.61875,
+                "fmr": 0.0125,
+                "fsr": 0.75,
+                "no_match_accept": 0.07375,
+                "ha_outrank": 0.135
+              }
+            },
+            "paired_vs_bst": {
+              "hit1": {
+                "delta": -0.04711574074074076,
+                "paired_ci95": [
+                  -0.08127361111111113,
+                  -0.01657332175925926
+                ]
+              },
+              "ba": {
+                "delta": -0.01710300925925931,
+                "paired_ci95": [
+                  -0.04292407407407414,
+                  0.0058264467592592005
+                ]
+              },
+              "fmr": {
+                "delta": -0.024486111111111087,
+                "paired_ci95": [
+                  -0.03710416666666665,
+                  -0.012826388888888918
+                ]
+              },
+              "fsr": {
+                "delta": 0.058692129629629636,
+                "paired_ci95": [
+                  0.007311689814814811,
+                  0.11727187500000001
+                ]
+              },
+              "no_match_accept": {
+                "delta": -0.0955949074074074,
+                "paired_ci95": [
+                  -0.1383973958333333,
+                  -0.05405173611111112
+                ]
+              },
+              "ha_outrank": {
+                "delta": 0.03820138888888889,
+                "paired_ci95": [
+                  0.0016524305555555682,
+                  0.07599305555555554
+                ]
+              }
+            },
+            "fold_cutoffs": [
+              {
+                "baseline": 0.5825045207541711,
+                "guarded": 0.7799488873571245,
+                "legacy": null
+              },
+              {
+                "baseline": 0.6064329458297136,
+                "guarded": 0.7928396675209779,
+                "legacy": null
+              },
+              {
+                "baseline": 0.6399030099634552,
+                "guarded": 0.8220433402251156,
+                "legacy": null
+              }
+            ],
+            "fallback_pairs": 0,
+            "fallback_matched_galleries": 0
+          },
+          "psd-rank4": {
+            "summary": {
+              "guarded": {
+                "hit1": 0.38597222222222216,
+                "ba": 0.5282854938271605,
+                "fmr": 0.019095679012345688,
+                "fsr": 0.9243333333333333,
+                "no_match_accept": 0.07742361111111111,
+                "ha_outrank": 0.3852222222222223
+              },
+              "cutoffs": [
+                {
+                  "baseline": 0.5825045207541711,
+                  "guarded": 0.9209741472681808,
+                  "legacy": null
+                },
+                {
+                  "baseline": 0.6064329458297136,
+                  "guarded": 0.8920536969513919,
+                  "legacy": null
+                },
+                {
+                  "baseline": 0.6399030099634552,
+                  "guarded": 0.9101747681094718,
+                  "legacy": null
+                }
+              ],
+              "candidate_rows": 87200,
+              "fallback_pairs": 0,
+              "fallback_matched_galleries": 0
+            },
+            "task_metrics": {
+              "Nextcloud/exp1": {
+                "hit1": 0.468,
+                "ba": 0.49650000000000005,
+                "fmr": 0.0069999999999999975,
+                "fsr": 1.0,
+                "no_match_accept": 0.046,
+                "ha_outrank": 0.378
+              },
+              "Nextcloud/exp4": {
+                "hit1": 0.345,
+                "ba": 0.48983333333333334,
+                "fmr": 0.020333333333333328,
+                "fsr": 1.0,
+                "no_match_accept": 0.076,
+                "ha_outrank": 0.457
+              },
+              "Nextcloud/exp7": {
+                "hit1": 0.248,
+                "ba": 0.4923333333333333,
+                "fmr": 0.015333333333333343,
+                "fsr": 1.0,
+                "no_match_accept": 0.046,
+                "ha_outrank": 0.488
+              },
+              "WordPress/exp3": {
+                "hit1": 0.45375,
+                "ba": 0.624375,
+                "fmr": 0.007499999999999998,
+                "fsr": 0.74375,
+                "no_match_accept": 0.045,
+                "ha_outrank": 0.29625
+              },
+              "Nextcloud/exp2": {
+                "hit1": 0.507,
+                "ba": 0.5980000000000001,
+                "fmr": 0.03199999999999996,
+                "fsr": 0.772,
+                "no_match_accept": 0.152,
+                "ha_outrank": 0.284
+              },
+              "Nextcloud/exp5": {
+                "hit1": 0.242,
+                "ba": 0.496,
+                "fmr": 0.007999999999999997,
+                "fsr": 1.0,
+                "no_match_accept": 0.047,
+                "ha_outrank": 0.413
+              },
+              "WordPress/exp1": {
+                "hit1": 0.5625,
+                "ba": 0.6270833333333332,
+                "fmr": 0.07958333333333349,
+                "fsr": 0.66625,
+                "no_match_accept": 0.2525,
+                "ha_outrank": 0.32125
+              },
+              "WordPress/exp4": {
+                "hit1": 0.24375,
+                "ba": 0.4747916666666666,
+                "fmr": 0.05041666666666668,
+                "fsr": 1.0,
+                "no_match_accept": 0.20375,
+                "ha_outrank": 0.4175
+              },
+              "Nextcloud/exp3": {
+                "hit1": 0.20666666666666667,
+                "ba": 0.4992592592592593,
+                "fmr": 0.0014814814814814814,
+                "fsr": 1.0,
+                "no_match_accept": 0.013333333333333334,
+                "ha_outrank": 0.5366666666666666
+              },
+              "Nextcloud/exp6": {
+                "hit1": 0.29,
+                "ba": 0.5,
+                "fmr": 0.0,
+                "fsr": 1.0,
+                "no_match_accept": 0.0,
+                "ha_outrank": 0.466
+              },
+              "WordPress/exp2": {
+                "hit1": 0.49125,
+                "ba": 0.5435416666666666,
+                "fmr": 0.0029166666666666664,
+                "fsr": 0.91,
+                "no_match_accept": 0.01875,
+                "ha_outrank": 0.29875
+              },
+              "WordPress/exp5": {
+                "hit1": 0.57375,
+                "ba": 0.4977083333333333,
+                "fmr": 0.004583333333333333,
+                "fsr": 1.0,
+                "no_match_accept": 0.02875,
+                "ha_outrank": 0.26625
+              }
+            },
+            "paired_vs_bst": {
+              "hit1": {
+                "delta": -0.18069907407407412,
+                "paired_ci95": [
+                  -0.23844212962962968,
+                  -0.12202083333333336
+                ]
+              },
+              "ba": {
+                "delta": -0.0854972993827161,
+                "paired_ci95": [
+                  -0.12011493055555565,
+                  -0.052584866898148175
+                ]
+              },
+              "fmr": {
+                "delta": -0.034732253086419695,
+                "paired_ci95": [
+                  -0.05093682484567889,
+                  -0.018634471450617234
+                ]
+              },
+              "fsr": {
+                "delta": 0.20572685185185183,
+                "paired_ci95": [
+                  0.13736608796296298,
+                  0.2775
+                ]
+              },
+              "no_match_accept": {
+                "delta": -0.15755555555555553,
+                "paired_ci95": [
+                  -0.2067911458333333,
+                  -0.1131875
+                ]
+              },
+              "ha_outrank": {
+                "delta": 0.1495300925925926,
+                "paired_ci95": [
+                  0.10629959490740741,
+                  0.19532228009259262
+                ]
+              }
+            },
+            "fold_cutoffs": [
+              {
+                "baseline": 0.5825045207541711,
+                "guarded": 0.9209741472681808,
+                "legacy": null
+              },
+              {
+                "baseline": 0.6064329458297136,
+                "guarded": 0.8920536969513919,
+                "legacy": null
+              },
+              {
+                "baseline": 0.6399030099634552,
+                "guarded": 0.9101747681094718,
+                "legacy": null
+              }
+            ],
+            "fallback_pairs": 0,
+            "fallback_matched_galleries": 0
+          }
+        },
+        "task_metrics": {
+          "baseline": {
+            "Nextcloud/exp1": {
+              "hit1": 0.494,
+              "ba": 0.5225,
+              "fmr": 0.04600000000000004,
+              "fsr": 0.909,
+              "no_match_accept": 0.235,
+              "ha_outrank": 0.297
+            },
+            "Nextcloud/exp4": {
+              "hit1": 0.41,
+              "ba": 0.5895000000000001,
+              "fmr": 0.09799999999999973,
+              "fsr": 0.723,
+              "no_match_accept": 0.309,
+              "ha_outrank": 0.416
+            },
+            "Nextcloud/exp7": {
+              "hit1": 0.505,
+              "ba": 0.6498333333333333,
+              "fmr": 0.046333333333333386,
+              "fsr": 0.654,
+              "no_match_accept": 0.209,
+              "ha_outrank": 0.319
+            },
+            "WordPress/exp3": {
+              "hit1": 0.7175,
+              "ba": 0.6583333333333333,
+              "fmr": 0.032083333333333304,
+              "fsr": 0.65125,
+              "no_match_accept": 0.13,
+              "ha_outrank": 0.135
+            },
+            "Nextcloud/exp2": {
+              "hit1": 0.584,
+              "ba": 0.6850000000000003,
+              "fmr": 0.11999999999999944,
+              "fsr": 0.51,
+              "no_match_accept": 0.488,
+              "ha_outrank": 0.267
+            },
+            "Nextcloud/exp5": {
+              "hit1": 0.584,
+              "ba": 0.6613333333333333,
+              "fmr": 0.07033333333333341,
+              "fsr": 0.607,
+              "no_match_accept": 0.322,
+              "ha_outrank": 0.164
+            },
+            "WordPress/exp1": {
+              "hit1": 0.85875,
+              "ba": 0.7514583333333333,
+              "fmr": 0.05458333333333337,
+              "fsr": 0.4425,
+              "no_match_accept": 0.2775,
+              "ha_outrank": 0.01125
+            },
+            "WordPress/exp4": {
+              "hit1": 0.34125,
+              "ba": 0.5025,
+              "fmr": 0.09000000000000007,
+              "fsr": 0.905,
+              "no_match_accept": 0.35,
+              "ha_outrank": 0.25875
+            },
+            "Nextcloud/exp3": {
+              "hit1": 0.4855555555555556,
+              "ba": 0.5218518518518518,
+              "fmr": 0.018518518518518528,
+              "fsr": 0.9377777777777778,
+              "no_match_accept": 0.1,
+              "ha_outrank": 0.35555555555555557
+            },
+            "Nextcloud/exp6": {
+              "hit1": 0.445,
+              "ba": 0.5093333333333334,
+              "fmr": 0.026333333333333306,
+              "fsr": 0.955,
+              "no_match_accept": 0.133,
+              "ha_outrank": 0.311
+            },
+            "WordPress/exp2": {
+              "hit1": 0.72125,
+              "ba": 0.7404166666666667,
+              "fmr": 0.01916666666666668,
+              "fsr": 0.5,
+              "no_match_accept": 0.12125,
+              "ha_outrank": 0.14
+            },
+            "WordPress/exp5": {
+              "hit1": 0.65375,
+              "ba": 0.5733333333333334,
+              "fmr": 0.024583333333333332,
+              "fsr": 0.82875,
+              "no_match_accept": 0.145,
+              "ha_outrank": 0.15375
+            }
+          },
+          "psd-diagonal": {
+            "Nextcloud/exp1": {
+              "hit1": 0.487,
+              "ba": 0.5306666666666666,
+              "fmr": 0.02966666666666663,
+              "fsr": 0.909,
+              "no_match_accept": 0.182,
+              "ha_outrank": 0.278
+            },
+            "Nextcloud/exp4": {
+              "hit1": 0.433,
+              "ba": 0.5166666666666666,
+              "fmr": 0.03366666666666663,
+              "fsr": 0.933,
+              "no_match_accept": 0.124,
+              "ha_outrank": 0.341
+            },
+            "Nextcloud/exp7": {
+              "hit1": 0.523,
+              "ba": 0.5801666666666666,
+              "fmr": 0.042666666666666686,
+              "fsr": 0.797,
+              "no_match_accept": 0.18,
+              "ha_outrank": 0.346
+            },
+            "WordPress/exp3": {
+              "hit1": 0.53875,
+              "ba": 0.6714583333333333,
+              "fmr": 0.005833333333333333,
+              "fsr": 0.65125,
+              "no_match_accept": 0.0425,
+              "ha_outrank": 0.29
+            },
+            "Nextcloud/exp2": {
+              "hit1": 0.523,
+              "ba": 0.6603333333333334,
+              "fmr": 0.09333333333333313,
+              "fsr": 0.586,
+              "no_match_accept": 0.367,
+              "ha_outrank": 0.295
+            },
+            "Nextcloud/exp5": {
+              "hit1": 0.586,
+              "ba": 0.5491666666666667,
+              "fmr": 0.02366666666666665,
+              "fsr": 0.878,
+              "no_match_accept": 0.118,
+              "ha_outrank": 0.142
+            },
+            "WordPress/exp1": {
+              "hit1": 0.74625,
+              "ba": 0.7795833333333333,
+              "fmr": 0.015833333333333338,
+              "fsr": 0.425,
+              "no_match_accept": 0.085,
+              "ha_outrank": 0.1275
+            },
+            "WordPress/exp4": {
+              "hit1": 0.25125,
+              "ba": 0.483125,
+              "fmr": 0.03374999999999997,
+              "fsr": 1.0,
+              "no_match_accept": 0.17,
+              "ha_outrank": 0.37125
+            },
+            "Nextcloud/exp3": {
+              "hit1": 0.44666666666666666,
+              "ba": 0.5174074074074073,
+              "fmr": 0.021851851851851848,
+              "fsr": 0.9433333333333334,
+              "no_match_accept": 0.1111111111111111,
+              "ha_outrank": 0.38222222222222224
+            },
+            "Nextcloud/exp6": {
+              "hit1": 0.416,
+              "ba": 0.5103333333333333,
+              "fmr": 0.024333333333333314,
+              "fsr": 0.955,
+              "no_match_accept": 0.118,
+              "ha_outrank": 0.345
+            },
+            "WordPress/exp2": {
+              "hit1": 0.64125,
+              "ba": 0.7424999999999999,
+              "fmr": 0.015000000000000005,
+              "fsr": 0.5,
+              "no_match_accept": 0.10125,
+              "ha_outrank": 0.23375
+            },
+            "WordPress/exp5": {
+              "hit1": 0.6425,
+              "ba": 0.61875,
+              "fmr": 0.0125,
+              "fsr": 0.75,
+              "no_match_accept": 0.07375,
+              "ha_outrank": 0.135
+            }
+          },
+          "psd-rank4": {
+            "Nextcloud/exp1": {
+              "hit1": 0.468,
+              "ba": 0.49650000000000005,
+              "fmr": 0.0069999999999999975,
+              "fsr": 1.0,
+              "no_match_accept": 0.046,
+              "ha_outrank": 0.378
+            },
+            "Nextcloud/exp4": {
+              "hit1": 0.345,
+              "ba": 0.48983333333333334,
+              "fmr": 0.020333333333333328,
+              "fsr": 1.0,
+              "no_match_accept": 0.076,
+              "ha_outrank": 0.457
+            },
+            "Nextcloud/exp7": {
+              "hit1": 0.248,
+              "ba": 0.4923333333333333,
+              "fmr": 0.015333333333333343,
+              "fsr": 1.0,
+              "no_match_accept": 0.046,
+              "ha_outrank": 0.488
+            },
+            "WordPress/exp3": {
+              "hit1": 0.45375,
+              "ba": 0.624375,
+              "fmr": 0.007499999999999998,
+              "fsr": 0.74375,
+              "no_match_accept": 0.045,
+              "ha_outrank": 0.29625
+            },
+            "Nextcloud/exp2": {
+              "hit1": 0.507,
+              "ba": 0.5980000000000001,
+              "fmr": 0.03199999999999996,
+              "fsr": 0.772,
+              "no_match_accept": 0.152,
+              "ha_outrank": 0.284
+            },
+            "Nextcloud/exp5": {
+              "hit1": 0.242,
+              "ba": 0.496,
+              "fmr": 0.007999999999999997,
+              "fsr": 1.0,
+              "no_match_accept": 0.047,
+              "ha_outrank": 0.413
+            },
+            "WordPress/exp1": {
+              "hit1": 0.5625,
+              "ba": 0.6270833333333332,
+              "fmr": 0.07958333333333349,
+              "fsr": 0.66625,
+              "no_match_accept": 0.2525,
+              "ha_outrank": 0.32125
+            },
+            "WordPress/exp4": {
+              "hit1": 0.24375,
+              "ba": 0.4747916666666666,
+              "fmr": 0.05041666666666668,
+              "fsr": 1.0,
+              "no_match_accept": 0.20375,
+              "ha_outrank": 0.4175
+            },
+            "Nextcloud/exp3": {
+              "hit1": 0.20666666666666667,
+              "ba": 0.4992592592592593,
+              "fmr": 0.0014814814814814814,
+              "fsr": 1.0,
+              "no_match_accept": 0.013333333333333334,
+              "ha_outrank": 0.5366666666666666
+            },
+            "Nextcloud/exp6": {
+              "hit1": 0.29,
+              "ba": 0.5,
+              "fmr": 0.0,
+              "fsr": 1.0,
+              "no_match_accept": 0.0,
+              "ha_outrank": 0.466
+            },
+            "WordPress/exp2": {
+              "hit1": 0.49125,
+              "ba": 0.5435416666666666,
+              "fmr": 0.0029166666666666664,
+              "fsr": 0.91,
+              "no_match_accept": 0.01875,
+              "ha_outrank": 0.29875
+            },
+            "WordPress/exp5": {
+              "hit1": 0.57375,
+              "ba": 0.4977083333333333,
+              "fmr": 0.004583333333333333,
+              "fsr": 1.0,
+              "no_match_accept": 0.02875,
+              "ha_outrank": 0.26625
+            }
+          }
+        }
+      }
+    }
+  }
+}

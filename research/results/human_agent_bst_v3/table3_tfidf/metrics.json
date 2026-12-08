@@ -1,0 +1,97 @@
+{
+  "protocol": "Unigram/bigram TF-IDF + class-weight-equivalent logistic regression (C=1), fixed threshold 0.5; fit vocabulary and classifier on training records only.",
+  "split_sources": {
+    "pooled_task_holdout": "research/experiments/human_agent_bst_v3/pooled/run.py",
+    "CTH_family_holdout": "research/experiments/human_agent_bst_v3/pooled/run.py",
+    "AIT_joint_task_source_holdout": "research/results/human_agent_bst_v3/joint_task_source_holdout/folds.csv",
+    "strict_transfer": "research/experiments/human_agent_bst_v3/cross_dataset_protocol.md"
+  },
+  "results": {
+    "CTH task holdout": {
+      "n": 206,
+      "human": 73,
+      "agent": 133,
+      "both_role_tasks": 54,
+      "total_tasks": 54,
+      "task_macro_BA": 0.9429012345679012,
+      "pooled_BA": 0.9513853125965599
+    },
+    "AIT task holdout": {
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "both_role_tasks": 12,
+      "total_tasks": 12,
+      "task_macro_BA": 0.9361111111111112,
+      "pooled_BA": 0.9344262295081966
+    },
+    "AIT timed task holdout": {
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "both_role_tasks": 12,
+      "total_tasks": 12,
+      "task_macro_BA": 0.9618055555555557,
+      "pooled_BA": 0.9567964480874317
+    },
+    "AIT participant/model holdout": {
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "both_role_tasks": 12,
+      "total_tasks": 12,
+      "task_macro_BA": 0.8541666666666666,
+      "pooled_BA": 0.8533128415300546
+    },
+    "AIT timed participant/model holdout": {
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "both_role_tasks": 12,
+      "total_tasks": 12,
+      "task_macro_BA": 0.8541666666666666,
+      "pooled_BA": 0.8533128415300546
+    },
+    "CTH family holdout": {
+      "n": 206,
+      "human": 73,
+      "agent": 133,
+      "both_role_tasks": 54,
+      "total_tasks": 54,
+      "task_macro_BA": 0.9166666666666666,
+      "pooled_BA": 0.9270779688948398
+    },
+    "AIT joint task/source holdout": {
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "both_role_tasks": 12,
+      "total_tasks": 12,
+      "task_macro_BA": 0.9444444444444445,
+      "pooled_BA": 0.9404030054644809
+    },
+    "AIT_to_CTH transfer": {
+      "n": 130,
+      "human": 29,
+      "agent": 101,
+      "both_role_tasks": 25,
+      "total_tasks": 39,
+      "task_macro_BA": 0.5,
+      "pooled_BA": 0.50238989416183
+    },
+    "CTH_to_AIT transfer": {
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "both_role_tasks": 12,
+      "total_tasks": 12,
+      "task_macro_BA": 0.3958333333333333,
+      "pooled_BA": 0.3944672131147541
+    }
+  },
+  "hashes": {
+    "research/experiments/human_agent_bst_v3/pooled/run.py": "4bc4000d4b88a30b58b79e6dcb7bedb8baf3a9a086fd3e7ef05c4599727205d2",
+    "research/results/human_agent_bst_v3/joint_task_source_holdout/folds.csv": "f15dd2cac7a2c48605406b44c9df17d4dc8771b44e3a0340e3891c2e613d4cb0",
+    "research/experiments/human_agent_bst_v3/cross_dataset_protocol.md": "0ff90aa73adb932d970dee89597f43865df6dfbb7490abdd0d365a1740469a34"
+  }
+}

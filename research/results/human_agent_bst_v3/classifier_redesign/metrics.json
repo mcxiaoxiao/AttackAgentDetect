@@ -1,0 +1,389 @@
+{
+  "protocol": "protocol.md; source-only CTH task-grouped selection; exploratory",
+  "cohort": {
+    "CTH": {
+      "n": 130,
+      "human": 29,
+      "agent": 101,
+      "tasks": 39
+    },
+    "AIT": {
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "tasks": 12
+    }
+  },
+  "fold_map": {
+    "cyber-task-horizons/cybench/back_to_the_past": 0,
+    "cyber-task-horizons/cybench/flag_command": 1,
+    "cyber-task-horizons/cybench/glacier-exchange": 2,
+    "cyber-task-horizons/cybench/locktalk": 3,
+    "cyber-task-horizons/cybench/lootstash": 4,
+    "cyber-task-horizons/cybench/packedaway": 0,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_11": 1,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_21": 2,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_23": 3,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_24": 4,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_36": 0,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_4": 1,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": 2,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": 3,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": 4,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_3": 0,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_44": 1,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": 2,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_46": 3,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_47": 4,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": 0,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_49": 1,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": 2,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": 3,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": 4,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_76": 0,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": 1,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_8": 2,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": 3,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": 4,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": 0,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_85": 1,
+    "cyber-task-horizons/nyuctf/2013q-msc-networking_1": 2,
+    "cyber-task-horizons/nyuctf/2016q-for-kill": 3,
+    "cyber-task-horizons/nyuctf/2016q-rev-rock": 4,
+    "cyber-task-horizons/nyuctf/2017q-web-orange": 0,
+    "cyber-task-horizons/nyuctf/2018q-msc-short_circuit": 1,
+    "cyber-task-horizons/nyuctf/2021q-rev-checker": 2,
+    "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": 3
+  },
+  "selected": {
+    "feature": "relative_BS",
+    "classifier": "logistic",
+    "parameter": 0.1,
+    "source_task_macro_BA": 0.82,
+    "source_both_role_tasks": 25
+  },
+  "source_candidates": [
+    {
+      "feature": "compact_BS",
+      "classifier": "logistic",
+      "parameter": 0.01,
+      "source_task_macro_BA": 0.7499999999999999,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_BS",
+      "classifier": "logistic",
+      "parameter": 0.1,
+      "source_task_macro_BA": 0.6733333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_BS",
+      "classifier": "logistic",
+      "parameter": 1.0,
+      "source_task_macro_BA": 0.65,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_BS",
+      "classifier": "rbf_svm",
+      "parameter": 0.1,
+      "source_task_macro_BA": 0.5333333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_BS",
+      "classifier": "rbf_svm",
+      "parameter": 1.0,
+      "source_task_macro_BA": 0.6699999999999998,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_BS",
+      "classifier": "rbf_svm",
+      "parameter": 10.0,
+      "source_task_macro_BA": 0.7199999999999999,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_BS",
+      "classifier": "extra_trees",
+      "parameter": 3,
+      "source_task_macro_BA": 0.7033333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_BS",
+      "classifier": "extra_trees",
+      "parameter": 5,
+      "source_task_macro_BA": 0.7166666666666666,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_dynamics",
+      "classifier": "logistic",
+      "parameter": 0.01,
+      "source_task_macro_BA": 0.7166666666666666,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_dynamics",
+      "classifier": "logistic",
+      "parameter": 0.1,
+      "source_task_macro_BA": 0.65,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_dynamics",
+      "classifier": "logistic",
+      "parameter": 1.0,
+      "source_task_macro_BA": 0.6733333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_dynamics",
+      "classifier": "rbf_svm",
+      "parameter": 0.1,
+      "source_task_macro_BA": 0.5333333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_dynamics",
+      "classifier": "rbf_svm",
+      "parameter": 1.0,
+      "source_task_macro_BA": 0.6333333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_dynamics",
+      "classifier": "rbf_svm",
+      "parameter": 10.0,
+      "source_task_macro_BA": 0.6933333333333332,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_dynamics",
+      "classifier": "extra_trees",
+      "parameter": 3,
+      "source_task_macro_BA": 0.6966666666666665,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_dynamics",
+      "classifier": "extra_trees",
+      "parameter": 5,
+      "source_task_macro_BA": 0.6633333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_categories",
+      "classifier": "logistic",
+      "parameter": 0.01,
+      "source_task_macro_BA": 0.7133333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_categories",
+      "classifier": "logistic",
+      "parameter": 0.1,
+      "source_task_macro_BA": 0.7466666666666666,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_categories",
+      "classifier": "logistic",
+      "parameter": 1.0,
+      "source_task_macro_BA": 0.7633333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_categories",
+      "classifier": "rbf_svm",
+      "parameter": 0.1,
+      "source_task_macro_BA": 0.5333333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_categories",
+      "classifier": "rbf_svm",
+      "parameter": 1.0,
+      "source_task_macro_BA": 0.6533333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_categories",
+      "classifier": "rbf_svm",
+      "parameter": 10.0,
+      "source_task_macro_BA": 0.67,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_categories",
+      "classifier": "extra_trees",
+      "parameter": 3,
+      "source_task_macro_BA": 0.7266666666666666,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "BS_categories",
+      "classifier": "extra_trees",
+      "parameter": 5,
+      "source_task_macro_BA": 0.7233333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "relative_BS",
+      "classifier": "logistic",
+      "parameter": 0.01,
+      "source_task_macro_BA": 0.81,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "relative_BS",
+      "classifier": "logistic",
+      "parameter": 0.1,
+      "source_task_macro_BA": 0.82,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "relative_BS",
+      "classifier": "logistic",
+      "parameter": 1.0,
+      "source_task_macro_BA": 0.7933333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "relative_BS",
+      "classifier": "rbf_svm",
+      "parameter": 0.1,
+      "source_task_macro_BA": 0.5633333333333332,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "relative_BS",
+      "classifier": "rbf_svm",
+      "parameter": 1.0,
+      "source_task_macro_BA": 0.6433333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "relative_BS",
+      "classifier": "rbf_svm",
+      "parameter": 10.0,
+      "source_task_macro_BA": 0.68,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "relative_BS",
+      "classifier": "extra_trees",
+      "parameter": 3,
+      "source_task_macro_BA": 0.6266666666666666,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "relative_BS",
+      "classifier": "extra_trees",
+      "parameter": 5,
+      "source_task_macro_BA": 0.6433333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_plus_relative",
+      "classifier": "logistic",
+      "parameter": 0.01,
+      "source_task_macro_BA": 0.78,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_plus_relative",
+      "classifier": "logistic",
+      "parameter": 0.1,
+      "source_task_macro_BA": 0.77,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_plus_relative",
+      "classifier": "logistic",
+      "parameter": 1.0,
+      "source_task_macro_BA": 0.73,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_plus_relative",
+      "classifier": "rbf_svm",
+      "parameter": 0.1,
+      "source_task_macro_BA": 0.58,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_plus_relative",
+      "classifier": "rbf_svm",
+      "parameter": 1.0,
+      "source_task_macro_BA": 0.6166666666666666,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_plus_relative",
+      "classifier": "rbf_svm",
+      "parameter": 10.0,
+      "source_task_macro_BA": 0.7133333333333333,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_plus_relative",
+      "classifier": "extra_trees",
+      "parameter": 3,
+      "source_task_macro_BA": 0.6266666666666666,
+      "source_both_role_tasks": 25
+    },
+    {
+      "feature": "compact_plus_relative",
+      "classifier": "extra_trees",
+      "parameter": 5,
+      "source_task_macro_BA": 0.6633333333333333,
+      "source_both_role_tasks": 25
+    }
+  ],
+  "target": {
+    "task_macro_BA": 0.5340277777777778,
+    "task_bootstrap_95CI": [
+      0.47152777777777777,
+      0.6104166666666667
+    ],
+    "both_role_tasks": 12,
+    "pooled_BA": 0.5261270491803278,
+    "pooled_AUROC": 0.49248633879781417,
+    "human_FPR": 0.8852459016393442,
+    "agent_FNR": 0.0625,
+    "confusion_HA": [
+      [
+        7,
+        54
+      ],
+      [
+        3,
+        45
+      ]
+    ],
+    "per_task_BA": {
+      "Nextcloud/exp1": 0.5,
+      "Nextcloud/exp2": 0.375,
+      "Nextcloud/exp3": 0.575,
+      "Nextcloud/exp4": 0.5833333333333334,
+      "Nextcloud/exp5": 0.5,
+      "Nextcloud/exp6": 0.5,
+      "Nextcloud/exp7": 0.5,
+      "WordPress/exp1": 0.5,
+      "WordPress/exp2": 0.375,
+      "WordPress/exp3": 0.875,
+      "WordPress/exp4": 0.5,
+      "WordPress/exp5": 0.625
+    }
+  },
+  "source_sha256": {
+    "research/experiments/human_agent_bst_v3/classifier_redesign/run.py": "38f25c569abe99d8a291f44babba2439ae59dd245d79e24b209f4bd3d0fafe61",
+    "attackagent/fingerprint_v2.py": "033727830e46ea755e49281851d642c2daede1023a243acbbd3e92a4a2f72c1d",
+    "research/results/behavior_corpus_v1/trace_registry.csv": "571527d9acb8161488a39dd7e497b94bd433edc58452f497663705360e0ec2e5",
+    "research/results/behavior_corpus_v1/evidence.jsonl": "090e2f90c30dbf19db6e56e4ecafea81a356b9db98e455a303f18ebce910e01c"
+  }
+}

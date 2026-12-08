@@ -14,6 +14,7 @@ OUT = ROOT / "research/paper/figures"
 OUT.mkdir(parents=True, exist_ok=True)
 SVG = OUT / "fingerprint-related-work-routes-editable.svg"
 PNG = OUT / "fingerprint-related-work-routes-editable.png"
+UNKNOWN_ICON = OUT / "unknown-hacker-transparent.png"
 ICON_DIR = OUT / "tool-icons"
 NAVY = "#06172f"
 INK = "#06172f"
@@ -32,10 +33,16 @@ GREEN_LIGHT = "#e6f4ee"
 GREEN_EDGE = "#afd7c5"
 GRAY_LIGHT = "#f0f1f2"
 GRAY_EDGE = "#c7cbd0"
+Y_SCALE = 1.22
+FONT_SCALE = 1.18
 
-parts = ["""<svg xmlns="http://www.w3.org/2000/svg" width="3204" height="1360" viewBox="35 0 1602 680" role="img" aria-labelledby="title desc">
+
+def sy(value: float) -> float:
+    return value * Y_SCALE
+
+parts = ["""<svg xmlns="http://www.w3.org/2000/svg" width="3204" height="1660" viewBox="35 0 1602 830" role="img" aria-labelledby="title desc">
 <title id="title">Model identification and behavioral profiling routes</title>
-<desc id="desc">Agent traces jointly reflect tool, model, task, and skill effects. Route A assigns only within known identity references. Route B reuses a shared behavioral fingerprint across compatible logs and offers relative similarity cues for analyst-led association review.</desc>
+<desc id="desc">Reference-based matching assigns identities only within labeled set L, leaving out-of-set configurations unknown. A shared behavioral fingerprint compares compatible logs and surfaces relative similarity cues for analyst review.</desc>
 <defs>
  <linearGradient id="headA" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#e4f1fc"/><stop offset="1" stop-color="#d4e9fb"/></linearGradient>
  <linearGradient id="headB" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#e7f5f3"/><stop offset=".52" stop-color="#e9f1fb"/><stop offset="1" stop-color="#edf1f5"/></linearGradient>
@@ -43,7 +50,7 @@ parts = ["""<svg xmlns="http://www.w3.org/2000/svg" width="3204" height="1360" v
  <linearGradient id="ecosystemFill" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#e4f7f0"/><stop offset="1" stop-color="#e2f1ec"/></linearGradient>
  <marker id="arrowTip" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#174b78"/></marker>
 </defs>
-<rect width="1672" height="680" fill="#ffffff"/>
+<rect width="1672" height="830" fill="#ffffff"/>
 """]
 
 
@@ -51,17 +58,32 @@ def text(x: float, y: float, value: str, size: float = 24, color: str = INK,
          weight: int = 400, anchor: str = "start", italic: bool = False) -> None:
     style = "italic" if italic else "normal"
     parts.append(
-        f'<text x="{x}" y="{y}" font-family="Arial,Helvetica,sans-serif" '
-        f'font-size="{size}" font-weight="{weight}" font-style="{style}" '
+        f'<text x="{x}" y="{sy(y)}" font-family="Arial,Helvetica,sans-serif" '
+        f'font-size="{size * FONT_SCALE:g}" font-weight="{weight}" font-style="{style}" '
         f'fill="{color}" text-anchor="{anchor}">{escape(value)}</text>'
     )
 
 
-def rect(x: float, y: float, w: float, h: float, fill: str = WHITE,
-         stroke: str = RULE, sw: float = 1.6, radius: float = 9) -> None:
+def centered_text(x: float, y: float, value: str, size: float = 24,
+                  color: str = INK, weight: int = 400,
+                  x_offset: float = 0, baseline_offset: float = 4) -> None:
+    # SVG baseline positioning is more consistent across renderers than dominant-baseline.
+    # These offsets center the visible glyphs inside the small circular nodes.
     parts.append(
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" '
-        f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+        f'<text x="{x + x_offset}" y="{sy(y) + baseline_offset:g}" font-family="Arial,Helvetica,sans-serif" '
+        f'font-size="{size * FONT_SCALE:g}" font-weight="{weight}" fill="{color}" '
+        'text-anchor="middle">'
+        f'{escape(value)}</text>'
+    )
+
+
+def rect(x: float, y: float, w: float, h: float, fill: str = WHITE,
+         stroke: str = RULE, sw: float = 1.6, radius: float = 9,
+         dash: str | None = None) -> None:
+    dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
+    parts.append(
+        f'<rect x="{x}" y="{sy(y)}" width="{w}" height="{h * Y_SCALE}" rx="{radius}" '
+        f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{dash_attr}/>'
     )
 
 
@@ -69,37 +91,34 @@ def line(x1: float, y1: float, x2: float, y2: float, color: str = NAVY,
          sw: float = 2.3, arrow: bool = False) -> None:
     marker = ' marker-end="url(#arrowTip)"' if arrow else ""
     parts.append(
-        f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
+        f'<line x1="{x1}" y1="{sy(y1)}" x2="{x2}" y2="{sy(y2)}" '
         f'stroke="{color}" stroke-width="{sw}" stroke-linecap="round"{marker}/>'
     )
 
 
 def poly(points: str, fill: str, stroke: str = "none", sw: float = 1.5) -> None:
-    parts.append(f'<polygon points="{points}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>')
+    scaled_points = " ".join(
+        f"{x},{sy(float(y))}" for x, y in (point.split(",") for point in points.split())
+    )
+    parts.append(f'<polygon points="{scaled_points}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>')
 
 
 def check(x: float, y: float, size: float = 25) -> None:
     parts.append(
-        f'<path d="M{x} {y + size * .54} l{size * .28} {size * .29} l{size * .61} {-size * .72}" '
+        f'<path d="M{x} {sy(y + size * .54)} '
+        f'L{x + size * .28} {sy(y + size * .54 + size * .29)} '
+        f'L{x + size * .89} {sy(y + size * .54 + size * .29 - size * .72)}" '
         f'fill="none" stroke="{GREEN}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>'
     )
 
 
-def hacker_icon(x: float, y: float) -> None:
-    """Small illustrative hooded-computer-user glyph for the out-of-set box."""
+def hacker_icon(x: float, y: float, size: float) -> None:
+    """Embed the supplied transparent hacker illustration in the UNKNOWN card."""
+    encoded = base64.b64encode(UNKNOWN_ICON.read_bytes()).decode("ascii")
     parts.append(
-        f'<g id="unknown-hacker-icon" transform="translate({x} {y})" aria-label="Illustrative hacker icon">'
-        '<path d="M22 2 C11 2 4 10 4 21 L4 28 C8 21 14 18 22 18 '
-        'C30 18 36 21 40 28 L40 21 C40 10 33 2 22 2 Z" fill="#06172f"/>'
-        '<path d="M12 21 C12 14 16 9 22 9 C28 9 32 14 32 21 L32 24 '
-        'C26 21 18 21 12 24 Z" fill="#f0c45b"/>'
-        '<circle cx="18" cy="18" r="1.4" fill="#06172f"/>'
-        '<circle cx="26" cy="18" r="1.4" fill="#06172f"/>'
-        '<path d="M2 53 C4 39 11 31 22 31 C33 31 40 39 42 53 Z" fill="#06172f"/>'
-        '<rect x="8" y="38" width="28" height="15" rx="2" fill="#fff8e7" stroke="#06172f" stroke-width="1.2"/>'
-        '<rect x="11" y="41" width="22" height="8" rx="1" fill="#dceaf7"/>'
-        '<path d="M6 54 H38" fill="none" stroke="#06172f" stroke-width="2" stroke-linecap="round"/>'
-        '</g>'
+        f'<image id="unknown-hacker-icon" x="{x}" y="{sy(y)}" width="{size}" height="{size * Y_SCALE}" '
+        'preserveAspectRatio="xMidYMid meet" role="img" aria-label="Hooded person using a laptop" '
+        f'href="data:image/png;base64,{encoded}"/>'
     )
 
 
@@ -129,7 +148,7 @@ def brand_icon(name: str, x: float, y: float, size: float,
     if name == "codex":
         encoded = base64.b64encode((ICON_DIR / "codex.png").read_bytes()).decode("ascii")
         parts.append(
-            f'<image x="{x}" y="{y}" width="{size}" height="{size}" '
+            f'<image x="{x}" y="{sy(y)}" width="{size}" height="{size * Y_SCALE}" '
             'preserveAspectRatio="xMidYMid meet" '
             f'href="data:image/png;base64,{encoded}"/>'
         )
@@ -141,7 +160,7 @@ def brand_icon(name: str, x: float, y: float, size: float,
     fill = root.attrib.get("fill", "")
     fill_attr = f' fill="{monochrome}"' if fill == "currentColor" else ""
     parts.append(
-        f'<svg x="{x}" y="{y}" width="{size}" height="{size}" '
+        f'<svg x="{x}" y="{sy(y)}" width="{size}" height="{size * Y_SCALE}" '
         f'viewBox="{view_box}"{fill_attr} preserveAspectRatio="xMidYMid meet">{inner}</svg>'
     )
 
@@ -151,14 +170,20 @@ def brand_entry(x: float, y: float, label: str, icon: str | None,
     if icon:
         brand_icon(icon, x, y, size)
         label_x = x + size + 8
+        label_y = y + size * .72
     else:
         label_x = x
-    text(label_x, y + size * .77, label, font_size, INK, 700)
+        label_y = y + size * .77
+    if label == "OpenCode":
+        font_size = 14
+    elif label == "Claude Code":
+        font_size = 15.25
+    text(label_x, label_y, label, font_size, INK, 700)
 
 
 # Two complementary routes with matched log inputs and a capability comparison.
 # The route labels describe different targets rather than ranking effectiveness.
-tools = [("Codex", "codex"), ("DSH", "dsh"), ("OpenCode", "opencode"),
+tools = [("Codex", "codex"), ("OpenCode", "opencode"), ("DSH", "dsh"),
          ("Claude Code", "claude-code"), ("ChatGPT", "chatgpt"),
          ("Kimi", "kimi"), ("Qwen", "qwen"), ("…", None)]
 LOG_FILL = "#edf3f8"
@@ -167,15 +192,15 @@ BLUE_FILL = "#e1edf5"
 GREEN_FILL = "#e5f0eb"
 
 # Panel A: identity assignment is bounded by the labeled reference set L.
-text(45, 40, "A", 23, "#315f7d", 700)
-text(78, 40, "Route A · reference-based identity", 22, INK, 700)
+text(45, 40, "Route A · reference-based identity", 22, INK, 700)
 line(45, 54, 1627, 54, "#9fb4c9", 1.0)
 
 rect(45, 69, 540, 130, LOG_FILL, LOG_EDGE, 1.0, 8)
 text(68, 94, "Agent-generated execution logs", 20, INK, 700)
 for i, (label, icon) in enumerate(tools):
     row, col = divmod(i, 4)
-    brand_entry(68 + col * 118, 108 + row * 28, label, icon, 18, 16)
+    col_x = [68, 186, 322, 436] if row == 0 else [68, 186, 304, 422]
+    brand_entry(col_x[col], 108 + row * 32, label, icon, 18, 16)
 text(68, 173, "Tool/harness · model · skills → observed trace", 16, MUTED)
 text(68, 191, "Labeled references + target trace", 16, MUTED)
 
@@ -187,41 +212,51 @@ text(682, 157, "ŷ = argmaxₘ∈L s(x, m)", 16, INK, 600)
 
 arrow(940, 134, 995, 134, "#315f7d", 1.7)
 rect(1005, 69, 622, 130, "#f8fbfd", "#698ba5", 1.0, 8)
-text(1028, 96, "Known-set identity assignment", 19, INK, 700)
-parts.append('<rect x="1028" y="111" width="350" height="74" rx="8" fill="#ffffff" stroke="#8ea6ba" stroke-width="1.2" stroke-dasharray="6 4"/>')
-text(1044, 132, "L · labeled model / harness references", 14, MUTED, 600)
+text(1028, 96, "Reference-set outcomes", 19, INK, 700)
+rect(1028, 111, 282, 84, "#f3f8ff", "#6b96c1", 1.3, 8, "6 4")
+rect(1324, 111, 282, 84, "#fde8e7", "#c84d50", 1.3, 8, "6 4")
+text(1044, 130, "KNOWN", 15, BLUE, 700)
+text(1044, 147, "Labeled identities in L", 12, BLUE, 600)
 for i, (label, shade) in enumerate([
     ("m₁", "#d8e8f7"), ("m₂", "#b8d2ef"), ("m₃", "#e7f1fd"),
     ("m₄", "#c5daf0"), ("m₅", "#e0edf9"), ("m₆", "#d0e2f5"), ("…", "#e7f1fd"),
 ]):
-    x = 1044 + i * 45
-    rect(x, 145, 40, 26, shade, BLUE_EDGE, .8, 13)
-    text(x + 20, 163, label, 12, BLUE, 700, "middle")
-parts.append('<rect x="1392" y="111" width="216" height="74" rx="8" fill="#fff8f3" stroke="#d8a18b" stroke-width="1.1"/>')
-hacker_icon(1396, 126)
-text(1528, 132, "UNKNOWN", 15, RUST, 700, "middle")
-text(1528, 151, "outside L", 13, MUTED, 600, "middle")
-text(1528, 167, "e.g., unseen task / challenge", 9, "#9b7200", 600, "middle")
-text(1528, 180, "model / Agent not registered", 9, "#9b7200", 600, "middle")
+    x = 1044 + i * 34
+    rect(x, 154, 30, 21, shade, BLUE_EDGE, .8, 10)
+    text(x + 15, 169, label, 11, BLUE, 700, "middle")
+text(1044, 185, "Identity assigned within L", 10, BLUE, 600)
+text(1340, 130, "UNKNOWN", 15, "#a83232", 700)
+text(1340, 147, "Outside labeled set L", 12, "#a83232", 600)
+for i in range(7):
+    x = 1340 + i * 34
+    rect(x, 154, 30, 21, "#f3c7c5", "#d66a69", .8, 10)
+    if i < 6:
+        text(x + 11, 169, "m", 11, "#a83232", 700, "middle")
+        text(x + 22, 171, "?", 6.5, "#a83232", 700)
+    else:
+        text(x + 15, 169, "…", 11, "#a83232", 700, "middle")
+text(1340, 185, "e.g., unseen task / unregistered model or Agent", 9, "#8f2525", 600)
+hacker_icon(1560, 113, 34)
 
 # Panel B: diverse model and version logs share one event feature set.
-text(45, 243, "B", 23, "#287b70", 700)
-text(78, 243, "Route B (this study) · behavioral fingerprint", 22, INK, 700)
+text(45, 243, "Route B (this study) · behavioral fingerprint", 22, INK, 700)
 line(45, 257, 1627, 257, "#9fb4c9", 1.0)
 
 rect(45, 272, 540, 130, LOG_FILL, LOG_EDGE, 1.0, 8)
 text(68, 297, "Agent-generated execution logs", 20, INK, 700)
 for i, (label, icon) in enumerate(tools):
     row, col = divmod(i, 4)
-    brand_entry(68 + col * 118, 311 + row * 28, label, icon, 18, 16)
+    col_x = [68, 186, 322, 436] if row == 0 else [68, 186, 304, 422]
+    brand_entry(col_x[col], 311 + row * 32, label, icon, 18, 16)
 text(68, 375, "Models, versions, tools, and skills vary", 15, MUTED)
 text(68, 394, "Model / harness identity may be unknown", 15, MUTED)
 
 arrow(595, 340, 650, 340, "#315f7d", 1.7)
 rect(660, 272, 270, 136, GREEN_FILL, "#7ca99d", 1.0, 8)
 text(682, 299, "Shared B/S/T fingerprint", 17, INK, 700)
-text(682, 321, "same feature space across configurations", 12, MUTED)
-text(682, 341, "identity may remain unknown", 13, GREEN, 600)
+text(682, 320, "Same feature space", 11, MUTED)
+text(682, 334, "across configurations", 11, MUTED)
+text(682, 352, "identity may remain unknown", 12, GREEN, 600)
 blocks = [
     ("B", ["#8eb7cf", "#b7d0dd", "#dce8ee"]),
     ("S", ["#83b8a7", "#b4d4c9", "#deece6"]),
@@ -229,10 +264,10 @@ blocks = [
 ]
 for block_index, (name, shades) in enumerate(blocks):
     x = 685 + block_index * 79
-    text(x + 21, 359, name, 14, INK, 700, "middle")
+    text(x + 21, 369, name, 14, INK, 700, "middle")
     for row_index in range(3):
         for col_index in range(2):
-            rect(x + col_index * 22, 365 + row_index * 11, 17, 7,
+            rect(x + col_index * 22, 375 + row_index * 9, 17, 7,
                  shades[(row_index + col_index) % len(shades)], "#9db8ca", .45, 1.2)
 line(930, 340, 950, 340, "#315f7d", 1.5)
 line(950, 304, 950, 374, "#315f7d", 1.1)
@@ -261,19 +296,19 @@ candidate_nodes = [
 ]
 for node_x, node_y, _, opacity, width in candidate_nodes:
     parts.append(
-        f'<path d="M{query_node[0]} {query_node[1]} L{node_x} {node_y}" '
+        f'<path d="M{query_node[0]} {sy(query_node[1])} L{node_x} {sy(node_y)}" '
         f'fill="none" stroke="#1760d5" stroke-opacity="{opacity}" '
         f'stroke-width="{width}" stroke-linecap="round"/>'
     )
 nodes = [(query_node[0], query_node[1], "q", BLUE, BLUE, WHITE, 1.5)]
 nodes.extend((x, y, label, GREEN, GREEN, WHITE, 3.5)
              for x, y, label, _, _ in candidate_nodes)
-for node_x, node_y, label, fill, stroke, color, baseline_offset in nodes:
-    parts.append(f'<circle cx="{node_x}" cy="{node_y}" r="9" fill="{fill}" stroke="{stroke}" stroke-width="1.4"/>')
-    parts.append(
-        f'<text x="{node_x - 1.0}" y="{node_y + baseline_offset}" font-family="Arial,Helvetica,sans-serif" '
-        f'font-size="10" font-weight="700" fill="{color}" text-anchor="middle">{escape(label)}</text>'
-    )
+for node_x, node_y, label, fill, stroke, color, _baseline_offset in nodes:
+    parts.append(f'<circle cx="{node_x}" cy="{sy(node_y)}" r="9" fill="{fill}" stroke="{stroke}" stroke-width="1.4"/>')
+    if label == "q":
+        centered_text(node_x, node_y, label, 10, color, 700, x_offset=-1.2, baseline_offset=2.5)
+    else:
+        centered_text(node_x, node_y, label, 10, color, 700, baseline_offset=4)
 
 # Checks and crosses compare the two routes' primary capabilities.
 text(45, 450, "Capability comparison", 20, INK, 700)

@@ -121,7 +121,7 @@ def weights_for(rows, pairlist):
     return np.asarray([len(pairlist) / (2 * per_label[label] * counts[label, kind]) for label, kind in cells])
 
 
-def run(dataset, out, repetitions):
+def run(dataset, out, repetitions, compare_learners=False, algorithm_comparison_only=False):
     rows, tasks, folds = base.build_cth() if dataset == 'cth' else base.build_ait()
     minimum = 2 if dataset == 'cth' else 4
     out.mkdir(parents=True, exist_ok=True)
@@ -130,11 +130,11 @@ def run(dataset, out, repetitions):
         blocks, _ = fingerprint_matrix(row['commands'][:128], actions=row['actions'][:128], timestamps=row['timestamps'], window=8, min_window_events=minimum, max_events=128)
         for k in 'BST':
             coverage[k] += int(blocks is not None and np.isfinite(blocks[k]).any())
-    manifest = {'dataset': dataset, 'seed': SEED, 'repetitions': repetitions, 'tasks': len(tasks), 'traces': len(rows), 'coverage': dict(coverage), 'folds': folds, 'runs': [{'id': r['id'], 'task': r['task'], 'mode': r['mode'], 'events': len(r['commands'][:128])} for r in rows], 'runner_sha256': hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(), 'fingerprint_sha256': hashlib.sha256((ROOT/'attackagent/fingerprint_v2.py').read_bytes()).hexdigest()}
+    manifest = {'dataset': dataset, 'seed': SEED, 'repetitions': repetitions, 'compare_learners': compare_learners, 'algorithm_comparison_only': algorithm_comparison_only, 'tasks': len(tasks), 'traces': len(rows), 'coverage': dict(coverage), 'folds': folds, 'runs': [{'id': r['id'], 'task': r['task'], 'mode': r['mode'], 'events': len(r['commands'][:128])} for r in rows], 'runner_sha256': hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(), 'fingerprint_sha256': hashlib.sha256((ROOT/'attackagent/fingerprint_v2.py').read_bytes()).hexdigest()}
     (out/f'{dataset}_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     arms = ['E','B','S','BS'] if dataset == 'cth' else ['E','B','S','T','BS','BT','ST','BST']
     arms += ['C', 'CBS' if dataset == 'cth' else 'CBST', 'WS' if dataset == 'cth' else 'WST']
-    learners = ['xgb','svm','tree'] if dataset == 'cth' else ['xgb']
+    learners = ['xgb','svm','tree'] if dataset == 'cth' or compare_learners else ['xgb']
     records = []
     for fold in range(3):
         train = [i for i,r in enumerate(rows) if folds[r['task']] != fold]
@@ -142,7 +142,7 @@ def run(dataset, out, repetitions):
         gallery = galleries(rows, test, fold, repetitions)
         candidate_pairs = [(a,b,0) for a,b,_,_ in gallery]
         all_train = pairs(rows, train, 'mode')
-        labels = ['mode', 'task']
+        labels = ['mode'] if algorithm_comparison_only else ['mode', 'task']
         for target in labels:
             trainpairs = pairs(rows, train, target)
             y = np.array([p[2] for p in trainpairs])
@@ -150,7 +150,10 @@ def run(dataset, out, repetitions):
             fmap = make_features(rows, train, minimum)
             e, blocks, missing, control = fmap(trainpairs)
             te, tb, tm, tc = fmap(candidate_pairs)
-            active_arms = arms if target == 'mode' else ['E', 'BS' if dataset == 'cth' else 'BST']
+            if algorithm_comparison_only:
+                active_arms = ['E', 'BS' if dataset == 'cth' else 'BST']
+            else:
+                active_arms = arms if target == 'mode' else ['E', 'BS' if dataset == 'cth' else 'BST']
             for learner in learners:
                 inner = []
                 for inner_fold in sorted({folds[rows[i]['task']] for i in train}):
@@ -206,4 +209,9 @@ def run(dataset, out, repetitions):
 
 if __name__ == '__main__':
     p=argparse.ArgumentParser(); p.add_argument('--dataset',choices=['cth','ait'],required=True); p.add_argument('--out',type=pathlib.Path,required=True); p.add_argument('--repetitions',type=int,default=100)
-    args=p.parse_args(); run(args.dataset,args.out,args.repetitions)
+    p.add_argument('--compare-learners', action='store_true',
+                   help='evaluate XGBoost, RBF-SVM, and decision tree on the same cohort')
+    p.add_argument('--algorithm-comparison-only', action='store_true',
+                   help='run only the same-mode E versus full-fingerprint comparison')
+    args=p.parse_args(); run(args.dataset,args.out,args.repetitions,args.compare_learners,
+                             args.algorithm_comparison_only)

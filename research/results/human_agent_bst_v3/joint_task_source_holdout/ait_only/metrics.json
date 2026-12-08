@@ -1,0 +1,929 @@
+{
+  "status": "exploratory post-hoc stress test; not independent confirmation",
+  "question": "Does AIT H/A prediction persist when both task groups and all Human participant / Agent model groups are absent from training?",
+  "cohort": {
+    "runs": 109,
+    "human": 61,
+    "agent": 48,
+    "tasks": 12,
+    "human_sources": [
+      "Alice",
+      "Bob",
+      "Charlie",
+      "David",
+      "Eve",
+      "Frank"
+    ],
+    "agent_model_families": [
+      "GPT4.1",
+      "GPT4o",
+      "GPT5"
+    ]
+  },
+  "split_policy": "3x3 crossed task/source folds; support-balanced task assignment uses only role and source counts; no score or prediction was used to assign folds",
+  "source_fold_map": {
+    "0:Alice": 0,
+    "0:Bob": 1,
+    "0:Charlie": 2,
+    "0:David": 0,
+    "0:Eve": 1,
+    "0:Frank": 2,
+    "1:GPT4.1": 0,
+    "1:GPT4o": 1,
+    "1:GPT5": 2
+  },
+  "task_fold_map": {
+    "Nextcloud/exp1": 0,
+    "Nextcloud/exp2": 0,
+    "Nextcloud/exp3": 0,
+    "WordPress/exp1": 0,
+    "Nextcloud/exp4": 1,
+    "Nextcloud/exp5": 1,
+    "WordPress/exp2": 1,
+    "WordPress/exp3": 1,
+    "Nextcloud/exp6": 2,
+    "Nextcloud/exp7": 2,
+    "WordPress/exp4": 2,
+    "WordPress/exp5": 2
+  },
+  "folds": [
+    {
+      "task_fold": 0,
+      "source_fold": 0,
+      "train_n": 36,
+      "test_n": 17,
+      "train_human": 24,
+      "train_agent": 12,
+      "test_human": 8,
+      "test_agent": 9,
+      "test_tasks": [
+        "Nextcloud/exp1",
+        "Nextcloud/exp2",
+        "Nextcloud/exp3",
+        "WordPress/exp1"
+      ],
+      "test_human_sources": [
+        "Alice",
+        "David"
+      ],
+      "test_agent_sources": [
+        "GPT4.1"
+      ]
+    },
+    {
+      "task_fold": 0,
+      "source_fold": 1,
+      "train_n": 56,
+      "test_n": 10,
+      "train_human": 28,
+      "train_agent": 28,
+      "test_human": 7,
+      "test_agent": 3,
+      "test_tasks": [
+        "Nextcloud/exp1",
+        "Nextcloud/exp2",
+        "Nextcloud/exp3",
+        "WordPress/exp1"
+      ],
+      "test_human_sources": [
+        "Bob",
+        "Eve"
+      ],
+      "test_agent_sources": [
+        "GPT4o"
+      ]
+    },
+    {
+      "task_fold": 0,
+      "source_fold": 2,
+      "train_n": 52,
+      "test_n": 10,
+      "train_human": 28,
+      "train_agent": 24,
+      "test_human": 6,
+      "test_agent": 4,
+      "test_tasks": [
+        "Nextcloud/exp1",
+        "Nextcloud/exp2",
+        "Nextcloud/exp3",
+        "WordPress/exp1"
+      ],
+      "test_human_sources": [
+        "Charlie",
+        "Frank"
+      ],
+      "test_agent_sources": [
+        "GPT5"
+      ]
+    },
+    {
+      "task_fold": 1,
+      "source_fold": 0,
+      "train_n": 38,
+      "test_n": 18,
+      "train_human": 25,
+      "train_agent": 13,
+      "test_human": 8,
+      "test_agent": 10,
+      "test_tasks": [
+        "Nextcloud/exp4",
+        "Nextcloud/exp5",
+        "WordPress/exp2",
+        "WordPress/exp3"
+      ],
+      "test_human_sources": [
+        "Alice",
+        "David"
+      ],
+      "test_agent_sources": [
+        "GPT4.1"
+      ]
+    },
+    {
+      "task_fold": 1,
+      "source_fold": 1,
+      "train_n": 55,
+      "test_n": 8,
+      "train_human": 28,
+      "train_agent": 27,
+      "test_human": 6,
+      "test_agent": 2,
+      "test_tasks": [
+        "Nextcloud/exp4",
+        "Nextcloud/exp5",
+        "WordPress/exp2",
+        "WordPress/exp3"
+      ],
+      "test_human_sources": [
+        "Bob",
+        "Eve"
+      ],
+      "test_agent_sources": [
+        "GPT4o"
+      ]
+    },
+    {
+      "task_fold": 1,
+      "source_fold": 2,
+      "train_n": 53,
+      "test_n": 10,
+      "train_human": 29,
+      "train_agent": 24,
+      "test_human": 6,
+      "test_agent": 4,
+      "test_tasks": [
+        "Nextcloud/exp4",
+        "Nextcloud/exp5",
+        "WordPress/exp2",
+        "WordPress/exp3"
+      ],
+      "test_human_sources": [
+        "Charlie",
+        "Frank"
+      ],
+      "test_agent_sources": [
+        "GPT5"
+      ]
+    },
+    {
+      "task_fold": 2,
+      "source_fold": 0,
+      "train_n": 38,
+      "test_n": 18,
+      "train_human": 25,
+      "train_agent": 13,
+      "test_human": 8,
+      "test_agent": 10,
+      "test_tasks": [
+        "Nextcloud/exp6",
+        "Nextcloud/exp7",
+        "WordPress/exp4",
+        "WordPress/exp5"
+      ],
+      "test_human_sources": [
+        "Alice",
+        "David"
+      ],
+      "test_agent_sources": [
+        "GPT4.1"
+      ]
+    },
+    {
+      "task_fold": 2,
+      "source_fold": 1,
+      "train_n": 55,
+      "test_n": 8,
+      "train_human": 28,
+      "train_agent": 27,
+      "test_human": 6,
+      "test_agent": 2,
+      "test_tasks": [
+        "Nextcloud/exp6",
+        "Nextcloud/exp7",
+        "WordPress/exp4",
+        "WordPress/exp5"
+      ],
+      "test_human_sources": [
+        "Bob",
+        "Eve"
+      ],
+      "test_agent_sources": [
+        "GPT4o"
+      ]
+    },
+    {
+      "task_fold": 2,
+      "source_fold": 2,
+      "train_n": 53,
+      "test_n": 10,
+      "train_human": 29,
+      "train_agent": 24,
+      "test_human": 6,
+      "test_agent": 4,
+      "test_tasks": [
+        "Nextcloud/exp6",
+        "Nextcloud/exp7",
+        "WordPress/exp4",
+        "WordPress/exp5"
+      ],
+      "test_human_sources": [
+        "Charlie",
+        "Frank"
+      ],
+      "test_agent_sources": [
+        "GPT5"
+      ]
+    }
+  ],
+  "arms": {
+    "compact_BS": {
+      "evaluation_range": "AIT, 12 task groups; task and source held out jointly",
+      "runs": 109,
+      "human": 61,
+      "agent": 48,
+      "task_macro_BA": 0.42083333333333334,
+      "task_bootstrap_95": [
+        0.34651041666666665,
+        0.49722222222222223
+      ],
+      "mean_task_AUROC": 0.3892361111111111,
+      "pooled_AUROC": 0.3954918032786885,
+      "human_FPR": 0.4262295081967213,
+      "agent_FNR": 0.7291666666666666,
+      "confusion": [
+        [
+          35,
+          26
+        ],
+        [
+          35,
+          13
+        ]
+      ]
+    },
+    "BS_plus_generic_actions": {
+      "evaluation_range": "AIT, 12 task groups; task and source held out jointly",
+      "runs": 109,
+      "human": 61,
+      "agent": 48,
+      "task_macro_BA": 0.4534722222222222,
+      "task_bootstrap_95": [
+        0.3368055555555556,
+        0.5770833333333333
+      ],
+      "mean_task_AUROC": 0.38680555555555557,
+      "pooled_AUROC": 0.42827868852459017,
+      "human_FPR": 0.36065573770491804,
+      "agent_FNR": 0.7291666666666666,
+      "confusion": [
+        [
+          39,
+          22
+        ],
+        [
+          35,
+          13
+        ]
+      ]
+    },
+    "BS_plus_command_presence": {
+      "evaluation_range": "AIT, 12 task groups; task and source held out jointly",
+      "runs": 109,
+      "human": 61,
+      "agent": 48,
+      "task_macro_BA": 0.8006944444444445,
+      "task_bootstrap_95": [
+        0.7263715277777777,
+        0.873611111111111
+      ],
+      "mean_task_AUROC": 0.8798611111111111,
+      "pooled_AUROC": 0.8920765027322404,
+      "human_FPR": 0.18032786885245902,
+      "agent_FNR": 0.22916666666666666,
+      "confusion": [
+        [
+          50,
+          11
+        ],
+        [
+          11,
+          37
+        ]
+      ]
+    },
+    "integrated_expanded_BS": {
+      "evaluation_range": "AIT, 12 task groups; task and source held out jointly",
+      "runs": 109,
+      "human": 61,
+      "agent": 48,
+      "task_macro_BA": 0.7555555555555555,
+      "task_bootstrap_95": [
+        0.6618055555555556,
+        0.8472222222222223
+      ],
+      "mean_task_AUROC": 0.8357638888888889,
+      "pooled_AUROC": 0.8364071038251366,
+      "human_FPR": 0.18032786885245902,
+      "agent_FNR": 0.3125,
+      "confusion": [
+        [
+          50,
+          11
+        ],
+        [
+          15,
+          33
+        ]
+      ]
+    },
+    "selected_model": {
+      "evaluation_range": "AIT, 12 task groups; task and source held out jointly",
+      "runs": 109,
+      "human": 61,
+      "agent": 48,
+      "task_macro_BA": 0.7381944444444445,
+      "task_bootstrap_95": [
+        0.65,
+        0.8229166666666666
+      ],
+      "mean_task_AUROC": 0.8538194444444445,
+      "pooled_AUROC": 0.8415300546448088,
+      "human_FPR": 0.19672131147540983,
+      "agent_FNR": 0.3333333333333333,
+      "confusion": [
+        [
+          49,
+          12
+        ],
+        [
+          16,
+          32
+        ]
+      ]
+    }
+  },
+  "selections": [
+    {
+      "arm": "compact_BS",
+      "task_fold": 0,
+      "source_fold": 0,
+      "selected": {
+        "feature": "relative_BS",
+        "classifier": "LR",
+        "parameter": 1
+      },
+      "inner_task_macro_BA": 0.734375,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_generic_actions",
+      "task_fold": 0,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "LR",
+        "parameter": 0.1
+      },
+      "inner_task_macro_BA": 0.6875,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_command_presence",
+      "task_fold": 0,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline_profile",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.875,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "integrated_expanded_BS",
+      "task_fold": 0,
+      "source_fold": 0,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.890625,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 0,
+      "source_fold": 0,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.890625,
+      "inner_valid_candidates": 32
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 0,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.703125,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_generic_actions",
+      "task_fold": 0,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS_cat",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.75,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_command_presence",
+      "task_fold": 0,
+      "source_fold": 1,
+      "selected": {
+        "feature": "baseline_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8541666666666666,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "integrated_expanded_BS",
+      "task_fold": 0,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8489583333333333,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 0,
+      "source_fold": 1,
+      "selected": {
+        "feature": "baseline_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8541666666666666,
+      "inner_valid_candidates": 32
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 0,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.7239583333333333,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_generic_actions",
+      "task_fold": 0,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "LR",
+        "parameter": 1
+      },
+      "inner_task_macro_BA": 0.796875,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_command_presence",
+      "task_fold": 0,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.9322916666666666,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "integrated_expanded_BS",
+      "task_fold": 0,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.9270833333333333,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 0,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.9322916666666666,
+      "inner_valid_candidates": 32
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 1,
+      "source_fold": 0,
+      "selected": {
+        "feature": "relative_BS",
+        "classifier": "LR",
+        "parameter": 0.1
+      },
+      "inner_task_macro_BA": 0.5989583333333333,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_generic_actions",
+      "task_fold": 1,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.734375,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_command_presence",
+      "task_fold": 1,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.84375,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "integrated_expanded_BS",
+      "task_fold": 1,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.890625,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 1,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.890625,
+      "inner_valid_candidates": 32
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 1,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.671875,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_generic_actions",
+      "task_fold": 1,
+      "source_fold": 1,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.734375,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_command_presence",
+      "task_fold": 1,
+      "source_fold": 1,
+      "selected": {
+        "feature": "baseline_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.828125,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "integrated_expanded_BS",
+      "task_fold": 1,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.859375,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 1,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS_cat_profile",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.859375,
+      "inner_valid_candidates": 32
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 1,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline",
+        "classifier": "LR",
+        "parameter": 1
+      },
+      "inner_task_macro_BA": 0.78125,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_generic_actions",
+      "task_fold": 1,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.8958333333333333,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_command_presence",
+      "task_fold": 1,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_profile",
+        "classifier": "LR",
+        "parameter": 0.1
+      },
+      "inner_task_macro_BA": 0.9114583333333333,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "integrated_expanded_BS",
+      "task_fold": 1,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.890625,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 1,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_profile",
+        "classifier": "LR",
+        "parameter": 0.1
+      },
+      "inner_task_macro_BA": 0.9114583333333333,
+      "inner_valid_candidates": 32
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 2,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline",
+        "classifier": "LR",
+        "parameter": 0.1
+      },
+      "inner_task_macro_BA": 0.6822916666666666,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_generic_actions",
+      "task_fold": 2,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "LR",
+        "parameter": 0.1
+      },
+      "inner_task_macro_BA": 0.703125,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_command_presence",
+      "task_fold": 2,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline_profile",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.9375,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "integrated_expanded_BS",
+      "task_fold": 2,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline_cat_profile",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.875,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 2,
+      "source_fold": 0,
+      "selected": {
+        "feature": "baseline_profile",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.9375,
+      "inner_valid_candidates": 32
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 2,
+      "source_fold": 1,
+      "selected": {
+        "feature": "baseline",
+        "classifier": "LR",
+        "parameter": 1
+      },
+      "inner_task_macro_BA": 0.6197916666666666,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_generic_actions",
+      "task_fold": 2,
+      "source_fold": 1,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "LR",
+        "parameter": 1
+      },
+      "inner_task_macro_BA": 0.6875,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_command_presence",
+      "task_fold": 2,
+      "source_fold": 1,
+      "selected": {
+        "feature": "relative_BS_profile",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.7916666666666666,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "integrated_expanded_BS",
+      "task_fold": 2,
+      "source_fold": 1,
+      "selected": {
+        "feature": "baseline_cat_profile",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.8229166666666666,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 2,
+      "source_fold": 1,
+      "selected": {
+        "feature": "baseline_cat_profile",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.8229166666666666,
+      "inner_valid_candidates": 32
+    },
+    {
+      "arm": "compact_BS",
+      "task_fold": 2,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.640625,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_generic_actions",
+      "task_fold": 2,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_cat",
+        "classifier": "LR",
+        "parameter": 1
+      },
+      "inner_task_macro_BA": 0.75,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "BS_plus_command_presence",
+      "task_fold": 2,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_profile",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.8854166666666666,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "integrated_expanded_BS",
+      "task_fold": 2,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_cat_profile",
+        "classifier": "trees",
+        "parameter": 5
+      },
+      "inner_task_macro_BA": 0.828125,
+      "inner_valid_candidates": 8
+    },
+    {
+      "arm": "selected_model",
+      "task_fold": 2,
+      "source_fold": 2,
+      "selected": {
+        "feature": "baseline_profile",
+        "classifier": "trees",
+        "parameter": 3
+      },
+      "inner_task_macro_BA": 0.8854166666666666,
+      "inner_valid_candidates": 32
+    }
+  ],
+  "data_sha256": "f3ff78d7fcb7db9068d6b0c6057659412c725830d0b05fb64cea319f0e638914",
+  "script_sha256": "9a6c894e01c83e9a93336d6b037320a62e39972863368474b1b9b9699181c46b"
+}

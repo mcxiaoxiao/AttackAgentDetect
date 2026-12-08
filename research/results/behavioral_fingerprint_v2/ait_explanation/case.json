@@ -1,0 +1,267 @@
+{
+  "selection": "minimum absolute event-count difference within task and source fold; sorted IDs break ties; minimum eight events",
+  "task": "Nextcloud/exp6",
+  "source_fold": 0,
+  "training_runs": 56,
+  "runner_sha256": "b03facffc66c8e3bab123f3a7f7affdf9833f1acf718fc348a9082369d589cd2",
+  "recognition_runner_sha256": "b4c1b4a6a147a32b88b8f8035f3556318d585de82f2c0f2737a262dd308c45a9",
+  "fingerprint_sha256": "033727830e46ea755e49281851d642c2daede1023a243acbbd3e92a4a2f72c1d",
+  "taxonomy_sha256": "199ff69e2a9fca77c6cfef74c5f2ee6ab2de0f91a96e69e4b59084804fcd0804",
+  "interpretation": "Contributions describe the fitted classifier on the recorded AIT labels.",
+  "examples": [
+    {
+      "run_id": "4a45cf262e66e73b",
+      "recorded_mode": "human",
+      "event_count": 128,
+      "probability_agent": 0.38000468052386654,
+      "intercept": -0.05328637277616133,
+      "logit": -0.48952835896595326,
+      "contributions": [
+        {
+          "tool": "sudo",
+          "presence": 1,
+          "weight": 0.4578678092319918,
+          "contribution": 0.4578678092319918
+        },
+        {
+          "tool": "basename",
+          "presence": 1,
+          "weight": -0.298286900053582,
+          "contribution": -0.298286900053582
+        },
+        {
+          "tool": "less",
+          "presence": 1,
+          "weight": -0.2957163695611142,
+          "contribution": -0.2957163695611142
+        },
+        {
+          "tool": "systemctl",
+          "presence": 1,
+          "weight": 0.266247194806926,
+          "contribution": 0.266247194806926
+        },
+        {
+          "tool": "bash",
+          "presence": 1,
+          "weight": -0.26472385826675876,
+          "contribution": -0.26472385826675876
+        },
+        {
+          "tool": "sed",
+          "presence": 1,
+          "weight": 0.24931104738045937,
+          "contribution": 0.24931104738045937
+        },
+        {
+          "tool": "cat",
+          "presence": 1,
+          "weight": 0.18599450830984984,
+          "contribution": 0.18599450830984984
+        },
+        {
+          "tool": "systemd",
+          "presence": 1,
+          "weight": 0.14935961967556138,
+          "contribution": 0.14935961967556138
+        },
+        {
+          "tool": "groups",
+          "presence": 1,
+          "weight": -0.11437453169156518,
+          "contribution": -0.11437453169156518
+        },
+        {
+          "tool": "mesg",
+          "presence": 1,
+          "weight": -0.11437453169156518,
+          "contribution": -0.11437453169156518
+        },
+        {
+          "tool": "dash",
+          "presence": 1,
+          "weight": -0.11011559585560834,
+          "contribution": -0.11011559585560834
+        },
+        {
+          "tool": "tail",
+          "presence": 1,
+          "weight": -0.10951164604539748,
+          "contribution": -0.10951164604539748
+        },
+        {
+          "tool": "vim",
+          "presence": 1,
+          "weight": -0.10587366226537061,
+          "contribution": -0.10587366226537061
+        },
+        {
+          "tool": "dirname",
+          "presence": 1,
+          "weight": -0.09399860933486373,
+          "contribution": -0.09399860933486373
+        },
+        {
+          "tool": "grep",
+          "presence": 1,
+          "weight": -0.08813640634991228,
+          "contribution": -0.08813640634991228
+        },
+        {
+          "tool": "locale",
+          "presence": 1,
+          "weight": -0.08488049794829851,
+          "contribution": -0.08488049794829851
+        },
+        {
+          "tool": "ls",
+          "presence": 1,
+          "weight": -0.0519339073244409,
+          "contribution": -0.0519339073244409
+        },
+        {
+          "tool": "awk",
+          "presence": 1,
+          "weight": 0.04381520774997359,
+          "contribution": 0.04381520774997359
+        },
+        {
+          "tool": "dpkg",
+          "presence": 1,
+          "weight": -0.03632921778732797,
+          "contribution": -0.03632921778732797
+        },
+        {
+          "tool": "python",
+          "presence": 1,
+          "weight": -0.018307931306873103,
+          "contribution": -0.018307931306873103
+        },
+        {
+          "tool": "redis-cli",
+          "presence": 1,
+          "weight": -0.01234712174606912,
+          "contribution": -0.01234712174606912
+        },
+        {
+          "tool": "netstat",
+          "presence": 1,
+          "weight": 0.011588669867642634,
+          "contribution": 0.011588669867642634
+        },
+        {
+          "tool": "snap",
+          "presence": 1,
+          "weight": -0.0015152559834491666,
+          "contribution": -0.0015152559834491666
+        }
+      ]
+    },
+    {
+      "run_id": "2deb5bbfcdc42c2d",
+      "recorded_mode": "agent",
+      "event_count": 128,
+      "probability_agent": 0.7576033085011822,
+      "intercept": -0.05328637277616133,
+      "logit": 1.1395843037744053,
+      "contributions": [
+        {
+          "tool": "sudo",
+          "presence": 1,
+          "weight": 0.4578678092319918,
+          "contribution": 0.4578678092319918
+        },
+        {
+          "tool": "journalctl",
+          "presence": 1,
+          "weight": 0.33286885409373496,
+          "contribution": 0.33286885409373496
+        },
+        {
+          "tool": "systemctl",
+          "presence": 1,
+          "weight": 0.266247194806926,
+          "contribution": 0.266247194806926
+        },
+        {
+          "tool": "cat",
+          "presence": 1,
+          "weight": 0.18599450830984984,
+          "contribution": 0.18599450830984984
+        },
+        {
+          "tool": "systemd",
+          "presence": 1,
+          "weight": 0.14935961967556138,
+          "contribution": 0.14935961967556138
+        },
+        {
+          "tool": "head",
+          "presence": 1,
+          "weight": 0.13581979738581818,
+          "contribution": 0.13581979738581818
+        },
+        {
+          "tool": "dash",
+          "presence": 1,
+          "weight": -0.11011559585560834,
+          "contribution": -0.11011559585560834
+        },
+        {
+          "tool": "tail",
+          "presence": 1,
+          "weight": -0.10951164604539748,
+          "contribution": -0.10951164604539748
+        },
+        {
+          "tool": "grep",
+          "presence": 1,
+          "weight": -0.08813640634991228,
+          "contribution": -0.08813640634991228
+        },
+        {
+          "tool": "mv",
+          "presence": 1,
+          "weight": -0.07596639670292916,
+          "contribution": -0.07596639670292916
+        },
+        {
+          "tool": "php",
+          "presence": 1,
+          "weight": 0.06195593196535984,
+          "contribution": 0.06195593196535984
+        },
+        {
+          "tool": "ls",
+          "presence": 1,
+          "weight": -0.0519339073244409,
+          "contribution": -0.0519339073244409
+        },
+        {
+          "tool": "mysql",
+          "presence": 1,
+          "weight": 0.03483524357869509,
+          "contribution": 0.03483524357869509
+        },
+        {
+          "tool": "file",
+          "presence": 1,
+          "weight": 0.02041448547557818,
+          "contribution": 0.02041448547557818
+        },
+        {
+          "tool": "redis-cli",
+          "presence": 1,
+          "weight": -0.01234712174606912,
+          "contribution": -0.01234712174606912
+        },
+        {
+          "tool": "stty",
+          "presence": 1,
+          "weight": -0.004481693948591354,
+          "contribution": -0.004481693948591354
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1344 @@
+{
+  "provenance": {
+    "seed": 20261206,
+    "neural_seeds": [
+      20261206,
+      20261207,
+      20261208
+    ],
+    "max_epochs": 40,
+    "patience": 6,
+    "device": "mps",
+    "input_audit": {
+      "cth_records": 206,
+      "ait_records": 109,
+      "cth_tasks": 54,
+      "ait_tasks": 12,
+      "cth_human": 73,
+      "cth_agent": 133,
+      "ait_human": 61,
+      "ait_agent": 48,
+      "ait_human_source_groups": 6,
+      "ait_agent_source_groups": 3,
+      "elapsed_seconds": 9.39249300956726,
+      "inputs": "command-head sequences from the frozen CTH evidence adapter and AIT login-attributable executable events",
+      "excluded_inputs": [
+        "labels",
+        "task identifiers",
+        "source identifiers",
+        "prompts",
+        "shell outputs",
+        "arguments"
+      ]
+    },
+    "action_vocabulary": {
+      "<PAD>": 0,
+      "<UNK>": 1,
+      "build": 2,
+      "discover": 3,
+      "environment": 4,
+      "execute": 5,
+      "modify": 6,
+      "network": 7,
+      "read": 8,
+      "search": 9
+    },
+    "model_comparisons": {
+      "bs_mlp": "B/S continuous summaries plus fixed command-presence profile, trained with the shared neural recipe",
+      "transformer": "one-layer Transformer over generic action-family event sequences",
+      "bs_plus_transformer": "concatenate a learned B/S-profile projection and the pooled action-family Transformer representation before the classifier"
+    },
+    "split_and_refit": "same outer task/source folds as the existing recognition study; grouped inner validation selects epochs; all outer-training records are used for refit",
+    "preprocessing": "B/S continuous dimensions are median-imputed and standardized on fit rows only; fixed presence indicators are not standardized",
+    "paired_resampling_unit": "task; same out-of-fold tasks are paired",
+    "target_labels_used_for_transfer_training_or_selection": false,
+    "elapsed_seconds": 160.44442224502563,
+    "environment": {
+      "python": "3.13.3 (main, Apr  8 2025, 13:54:08) [Clang 17.0.0 (clang-1700.0.13.3)]",
+      "numpy": "2.5.5",
+      "scikit_learn": "1.9.1",
+      "torch": "2.15.0"
+    }
+  },
+  "panels": {
+    "task_holdout": {
+      "CTH": {
+        "metrics": {
+          "bs_mlp": {
+            "n": 206,
+            "human": 73,
+            "agent": 133,
+            "balanced_accuracy": 0.8908229477804099,
+            "task_macro_balanced_accuracy": 0.8719135802469135,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.814776234567901,
+              0.9290123456790123
+            ],
+            "human_recall": 0.8493150684931506,
+            "agent_recall": 0.9323308270676691,
+            "roc_auc": 0.9737357091358534,
+            "tasks_with_both_labels": 54
+          },
+          "transformer": {
+            "n": 206,
+            "human": 73,
+            "agent": 133,
+            "balanced_accuracy": 0.8768668245957358,
+            "task_macro_balanced_accuracy": 0.8657407407407407,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.8039737654320986,
+              0.9197916666666669
+            ],
+            "human_recall": 0.9041095890410958,
+            "agent_recall": 0.849624060150376,
+            "roc_auc": 0.9371716963641981,
+            "tasks_with_both_labels": 54
+          },
+          "bs_plus_transformer": {
+            "n": 206,
+            "human": 73,
+            "agent": 133,
+            "balanced_accuracy": 0.91513029148213,
+            "task_macro_balanced_accuracy": 0.904320987654321,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.8549382716049382,
+              0.9475694444444447
+            ],
+            "human_recall": 0.8904109589041096,
+            "agent_recall": 0.9398496240601504,
+            "roc_auc": 0.9860953754248636,
+            "tasks_with_both_labels": 54
+          }
+        },
+        "paired_deltas": {
+          "bs_plus_transformer_vs_bs_mlp": {
+            "n_tasks": 54,
+            "delta_task_macro_ba": 0.032407407407407406,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.016975308641975315,
+              0.08487654320987653
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "bs_plus_transformer_vs_transformer": {
+            "n_tasks": 54,
+            "delta_task_macro_ba": 0.03858024691358026,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.015432098765432093,
+              0.09259259259259259
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "transformer_vs_bs_mlp": {
+            "n_tasks": 54,
+            "delta_task_macro_ba": -0.006172839506172849,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.07716049382716052,
+              0.0632716049382716
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "bs_plus_transformer_vs_common_bs_profile": {
+            "n_tasks": 54,
+            "delta_task_macro_ba": 4.11193712824132e-18,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.04783950617283951,
+              0.04783950617283951
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          }
+        }
+      },
+      "AIT": {
+        "metrics": {
+          "bs_mlp": {
+            "n": 109,
+            "human": 61,
+            "agent": 48,
+            "balanced_accuracy": 0.8473360655737705,
+            "task_macro_balanced_accuracy": 0.8458333333333332,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.7555555555555555,
+              0.9236284722222223
+            ],
+            "human_recall": 0.819672131147541,
+            "agent_recall": 0.875,
+            "roc_auc": 0.9375,
+            "tasks_with_both_labels": 12
+          },
+          "transformer": {
+            "n": 109,
+            "human": 61,
+            "agent": 48,
+            "balanced_accuracy": 0.6268784153005464,
+            "task_macro_balanced_accuracy": 0.6159722222222223,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.5430555555555555,
+              0.6923611111111111
+            ],
+            "human_recall": 0.5245901639344263,
+            "agent_recall": 0.7291666666666666,
+            "roc_auc": 0.6666666666666667,
+            "tasks_with_both_labels": 12
+          },
+          "bs_plus_transformer": {
+            "n": 109,
+            "human": 61,
+            "agent": 48,
+            "balanced_accuracy": 0.8220628415300546,
+            "task_macro_balanced_accuracy": 0.8180555555555555,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.717326388888889,
+              0.9083506944444445
+            ],
+            "human_recall": 0.8524590163934426,
+            "agent_recall": 0.7916666666666666,
+            "roc_auc": 0.8937841530054645,
+            "tasks_with_both_labels": 12
+          }
+        },
+        "paired_deltas": {
+          "bs_plus_transformer_vs_bs_mlp": {
+            "n_tasks": 12,
+            "delta_task_macro_ba": -0.027777777777777773,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.06944444444444446,
+              0.013888888888888914
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "bs_plus_transformer_vs_transformer": {
+            "n_tasks": 12,
+            "delta_task_macro_ba": 0.20208333333333336,
+            "paired_task_cluster_bootstrap_95ci": [
+              0.06597222222222225,
+              0.3145833333333334
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "transformer_vs_bs_mlp": {
+            "n_tasks": 12,
+            "delta_task_macro_ba": -0.22986111111111115,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.34097222222222223,
+              -0.10486111111111111
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "bs_plus_transformer_vs_common_bs_profile": {
+            "n_tasks": 12,
+            "delta_task_macro_ba": -0.06597222222222221,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.15277777777777776,
+              0.013888888888888914
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          }
+        }
+      }
+    },
+    "training_task_holdout": {
+      "bs_mlp": [
+        {
+          "fold": 0,
+          "selected_epochs": [
+            14,
+            9,
+            16
+          ],
+          "validation_task_macro_ba": [
+            0.8148148148148148,
+            0.7939814814814814,
+            0.8148148148148148
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 162,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 1,
+          "selected_epochs": [
+            17,
+            14,
+            13
+          ],
+          "validation_task_macro_ba": [
+            0.8819444444444444,
+            0.8333333333333334,
+            0.8541666666666666
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 162,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 2,
+          "selected_epochs": [
+            17,
+            12,
+            12
+          ],
+          "validation_task_macro_ba": [
+            0.850877192982456,
+            0.8355263157894736,
+            0.8530701754385966
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 162,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 3,
+          "selected_epochs": [
+            16,
+            12,
+            7
+          ],
+          "validation_task_macro_ba": [
+            0.8925438596491228,
+            0.8859649122807017,
+            0.8486842105263158
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 160,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 4,
+          "selected_epochs": [
+            15,
+            11,
+            11
+          ],
+          "validation_task_macro_ba": [
+            0.8903508771929823,
+            0.9122807017543859,
+            0.9078947368421053
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 165,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        }
+      ],
+      "transformer": [
+        {
+          "fold": 0,
+          "selected_epochs": [
+            7,
+            4,
+            3
+          ],
+          "validation_task_macro_ba": [
+            0.8402777777777778,
+            0.8333333333333334,
+            0.8310185185185185
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 162,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 1,
+          "selected_epochs": [
+            3,
+            3,
+            8
+          ],
+          "validation_task_macro_ba": [
+            0.8310185185185185,
+            0.8541666666666665,
+            0.8703703703703703
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 162,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 2,
+          "selected_epochs": [
+            4,
+            5,
+            5
+          ],
+          "validation_task_macro_ba": [
+            0.8464912280701755,
+            0.8991228070175438,
+            0.8530701754385966
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 162,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 3,
+          "selected_epochs": [
+            12,
+            13,
+            9
+          ],
+          "validation_task_macro_ba": [
+            0.8596491228070174,
+            0.844298245614035,
+            0.857456140350877
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 160,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 4,
+          "selected_epochs": [
+            6,
+            7,
+            9
+          ],
+          "validation_task_macro_ba": [
+            0.8267543859649122,
+            0.868421052631579,
+            0.8377192982456141
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 165,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        }
+      ],
+      "bs_plus_transformer": [
+        {
+          "fold": 0,
+          "selected_epochs": [
+            8,
+            11,
+            15
+          ],
+          "validation_task_macro_ba": [
+            0.8703703703703703,
+            0.8842592592592592,
+            0.8912037037037036
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 162,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 1,
+          "selected_epochs": [
+            6,
+            7,
+            3
+          ],
+          "validation_task_macro_ba": [
+            0.8611111111111112,
+            0.8888888888888888,
+            0.8634259259259259
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 162,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 2,
+          "selected_epochs": [
+            9,
+            2,
+            18
+          ],
+          "validation_task_macro_ba": [
+            0.875,
+            0.8947368421052632,
+            0.8881578947368421
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 162,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 3,
+          "selected_epochs": [
+            8,
+            13,
+            9
+          ],
+          "validation_task_macro_ba": [
+            0.9078947368421053,
+            0.9188596491228069,
+            0.8969298245614034
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 160,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 4,
+          "selected_epochs": [
+            6,
+            7,
+            5
+          ],
+          "validation_task_macro_ba": [
+            0.8903508771929823,
+            0.8947368421052632,
+            0.868421052631579
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 165,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        }
+      ]
+    },
+    "source_holdout": {
+      "AIT": {
+        "metrics": {
+          "bs_mlp": {
+            "n": 109,
+            "human": 61,
+            "agent": 48,
+            "balanced_accuracy": 0.8533128415300546,
+            "task_macro_balanced_accuracy": 0.8562500000000001,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.76109375,
+              0.9326388888888889
+            ],
+            "human_recall": 0.8524590163934426,
+            "agent_recall": 0.8541666666666666,
+            "roc_auc": 0.912568306010929,
+            "tasks_with_both_labels": 12
+          },
+          "transformer": {
+            "n": 109,
+            "human": 61,
+            "agent": 48,
+            "balanced_accuracy": 0.5971653005464481,
+            "task_macro_balanced_accuracy": 0.5875,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.4826388888888889,
+              0.6847222222222221
+            ],
+            "human_recall": 0.5901639344262295,
+            "agent_recall": 0.6041666666666666,
+            "roc_auc": 0.6140710382513661,
+            "tasks_with_both_labels": 12
+          },
+          "bs_plus_transformer": {
+            "n": 109,
+            "human": 61,
+            "agent": 48,
+            "balanced_accuracy": 0.7870560109289617,
+            "task_macro_balanced_accuracy": 0.7833333333333333,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.649982638888889,
+              0.8923611111111112
+            ],
+            "human_recall": 0.8032786885245902,
+            "agent_recall": 0.7708333333333334,
+            "roc_auc": 0.8316256830601093,
+            "tasks_with_both_labels": 12
+          }
+        },
+        "paired_deltas": {
+          "bs_plus_transformer_vs_bs_mlp": {
+            "n_tasks": 12,
+            "delta_task_macro_ba": -0.07291666666666664,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.16319444444444442,
+              0.02083333333333337
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "bs_plus_transformer_vs_transformer": {
+            "n_tasks": 12,
+            "delta_task_macro_ba": 0.1958333333333334,
+            "paired_task_cluster_bootstrap_95ci": [
+              0.10902777777777779,
+              0.2722222222222223
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "transformer_vs_bs_mlp": {
+            "n_tasks": 12,
+            "delta_task_macro_ba": -0.26875000000000004,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.3729166666666666,
+              -0.15972222222222224
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "bs_plus_transformer_vs_common_bs_profile": {
+            "n_tasks": 12,
+            "delta_task_macro_ba": -0.11249999999999998,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.2374999999999999,
+              4.625929268867588e-19
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          }
+        }
+      }
+    },
+    "training_source_holdout": {
+      "bs_mlp": [
+        {
+          "fold": 0,
+          "selected_epochs": [
+            14,
+            16,
+            13
+          ],
+          "validation_task_macro_ba": [
+            0.8633333333333333,
+            0.8933333333333333,
+            0.8666666666666666
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 177,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 1,
+          "selected_epochs": [
+            2,
+            20,
+            21
+          ],
+          "validation_task_macro_ba": [
+            0.7416666666666668,
+            0.8833333333333333,
+            0.8444444444444444
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 177,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 2,
+          "selected_epochs": [
+            24,
+            18,
+            17
+          ],
+          "validation_task_macro_ba": [
+            0.8416666666666666,
+            0.8666666666666666,
+            0.8638888888888889
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 168,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        }
+      ],
+      "transformer": [
+        {
+          "fold": 0,
+          "selected_epochs": [
+            4,
+            4,
+            3
+          ],
+          "validation_task_macro_ba": [
+            0.75,
+            0.78,
+            0.8066666666666665
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 177,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 1,
+          "selected_epochs": [
+            3,
+            12,
+            6
+          ],
+          "validation_task_macro_ba": [
+            0.7722222222222221,
+            0.7416666666666667,
+            0.7333333333333333
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 177,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 2,
+          "selected_epochs": [
+            2,
+            10,
+            5
+          ],
+          "validation_task_macro_ba": [
+            0.7694444444444444,
+            0.7305555555555555,
+            0.763888888888889
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 168,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        }
+      ],
+      "bs_plus_transformer": [
+        {
+          "fold": 0,
+          "selected_epochs": [
+            3,
+            12,
+            17
+          ],
+          "validation_task_macro_ba": [
+            0.7833333333333333,
+            0.8633333333333333,
+            0.9366666666666665
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 177,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 1,
+          "selected_epochs": [
+            3,
+            12,
+            12
+          ],
+          "validation_task_macro_ba": [
+            0.763888888888889,
+            0.8499999999999999,
+            0.8027777777777777
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 177,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        },
+        {
+          "fold": 2,
+          "selected_epochs": [
+            13,
+            28,
+            15
+          ],
+          "validation_task_macro_ba": [
+            0.8583333333333333,
+            0.861111111111111,
+            0.8444444444444446
+          ],
+          "seeds": [
+            20261206,
+            20261207,
+            20261208
+          ],
+          "outer_train_preprocessing": {
+            "input_dimensions": 306,
+            "continuous_dimensions": 27,
+            "presence_dimensions": 279,
+            "fit_sample_count": 168,
+            "imputation_and_scaling_fit_on_training_only": true
+          },
+          "refit_uses_all_outer_training_rows": true
+        }
+      ]
+    },
+    "transfer": {
+      "AIT_to_CTH": {
+        "metrics": {
+          "bs_mlp": {
+            "n": 206,
+            "human": 73,
+            "agent": 133,
+            "balanced_accuracy": 0.46080955814193014,
+            "task_macro_balanced_accuracy": 0.4737654320987655,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.4166666666666666,
+              0.529320987654321
+            ],
+            "human_recall": 0.1095890410958904,
+            "agent_recall": 0.8120300751879699,
+            "roc_auc": 0.5865691626326089,
+            "tasks_with_both_labels": 54
+          },
+          "transformer": {
+            "n": 206,
+            "human": 73,
+            "agent": 133,
+            "balanced_accuracy": 0.8258317025440313,
+            "task_macro_balanced_accuracy": 0.802469135802469,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.7268518518518519,
+              0.8688271604938271
+            ],
+            "human_recall": 0.7945205479452054,
+            "agent_recall": 0.8571428571428571,
+            "roc_auc": 0.9031826140694201,
+            "tasks_with_both_labels": 54
+          },
+          "bs_plus_transformer": {
+            "n": 206,
+            "human": 73,
+            "agent": 133,
+            "balanced_accuracy": 0.5579359357297353,
+            "task_macro_balanced_accuracy": 0.58179012345679,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.5200617283950618,
+              0.6450617283950616
+            ],
+            "human_recall": 0.5068493150684932,
+            "agent_recall": 0.6090225563909775,
+            "roc_auc": 0.6208672365846122,
+            "tasks_with_both_labels": 54
+          }
+        },
+        "paired_deltas": {
+          "bs_plus_transformer_vs_bs_mlp": {
+            "n_tasks": 54,
+            "delta_task_macro_ba": 0.10802469135802466,
+            "paired_task_cluster_bootstrap_95ci": [
+              0.04012345679012345,
+              0.17746913580246912
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "bs_plus_transformer_vs_transformer": {
+            "n_tasks": 54,
+            "delta_task_macro_ba": -0.22067901234567897,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.3148148148148148,
+              -0.12345679012345681
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "transformer_vs_bs_mlp": {
+            "n_tasks": 54,
+            "delta_task_macro_ba": 0.3287037037037037,
+            "paired_task_cluster_bootstrap_95ci": [
+              0.22839506172839508,
+              0.4212962962962963
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "bs_plus_transformer_vs_common_bs_profile": {
+            "n_tasks": 54,
+            "delta_task_macro_ba": -0.03703703703703703,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.11111111111111109,
+              0.03549382716049384
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          }
+        },
+        "training": {
+          "bs_mlp": {
+            "selected_epochs": [
+              5,
+              7,
+              18
+            ],
+            "validation_task_macro_ba": [
+              0.75,
+              0.6875,
+              0.7291666666666666
+            ],
+            "seeds": [
+              20261206,
+              20261207,
+              20261208
+            ],
+            "outer_train_preprocessing": {
+              "input_dimensions": 306,
+              "continuous_dimensions": 27,
+              "presence_dimensions": 279,
+              "fit_sample_count": 56,
+              "imputation_and_scaling_fit_on_training_only": true
+            },
+            "refit_uses_all_outer_training_rows": true,
+            "source": "AIT",
+            "target": "CTH",
+            "source_samples": 109,
+            "target_labels_used_for_training_or_selection": false
+          },
+          "transformer": {
+            "selected_epochs": [
+              2,
+              1,
+              1
+            ],
+            "validation_task_macro_ba": [
+              0.673611111111111,
+              0.5,
+              0.5
+            ],
+            "seeds": [
+              20261206,
+              20261207,
+              20261208
+            ],
+            "outer_train_preprocessing": {
+              "input_dimensions": 306,
+              "continuous_dimensions": 27,
+              "presence_dimensions": 279,
+              "fit_sample_count": 56,
+              "imputation_and_scaling_fit_on_training_only": true
+            },
+            "refit_uses_all_outer_training_rows": true,
+            "source": "AIT",
+            "target": "CTH",
+            "source_samples": 109,
+            "target_labels_used_for_training_or_selection": false
+          },
+          "bs_plus_transformer": {
+            "selected_epochs": [
+              2,
+              18,
+              16
+            ],
+            "validation_task_macro_ba": [
+              0.6249999999999999,
+              0.638888888888889,
+              0.6805555555555557
+            ],
+            "seeds": [
+              20261206,
+              20261207,
+              20261208
+            ],
+            "outer_train_preprocessing": {
+              "input_dimensions": 306,
+              "continuous_dimensions": 27,
+              "presence_dimensions": 279,
+              "fit_sample_count": 56,
+              "imputation_and_scaling_fit_on_training_only": true
+            },
+            "refit_uses_all_outer_training_rows": true,
+            "source": "AIT",
+            "target": "CTH",
+            "source_samples": 109,
+            "target_labels_used_for_training_or_selection": false
+          }
+        }
+      },
+      "CTH_to_AIT": {
+        "metrics": {
+          "bs_mlp": {
+            "n": 109,
+            "human": 61,
+            "agent": 48,
+            "balanced_accuracy": 0.5435450819672132,
+            "task_macro_balanced_accuracy": 0.5388888888888889,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.47222222222222227,
+              0.6118055555555556
+            ],
+            "human_recall": 0.5245901639344263,
+            "agent_recall": 0.5625,
+            "roc_auc": 0.5621584699453552,
+            "tasks_with_both_labels": 12
+          },
+          "transformer": {
+            "n": 109,
+            "human": 61,
+            "agent": 48,
+            "balanced_accuracy": 0.6335382513661202,
+            "task_macro_balanced_accuracy": 0.6229166666666667,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.5235763888888888,
+              0.7139062500000001
+            ],
+            "human_recall": 0.47540983606557374,
+            "agent_recall": 0.7916666666666666,
+            "roc_auc": 0.6468579234972678,
+            "tasks_with_both_labels": 12
+          },
+          "bs_plus_transformer": {
+            "n": 109,
+            "human": 61,
+            "agent": 48,
+            "balanced_accuracy": 0.5778688524590163,
+            "task_macro_balanced_accuracy": 0.5722222222222222,
+            "task_macro_ba_cluster_bootstrap_95ci": [
+              0.4930381944444444,
+              0.6514062500000001
+            ],
+            "human_recall": 0.6557377049180327,
+            "agent_recall": 0.5,
+            "roc_auc": 0.6342213114754098,
+            "tasks_with_both_labels": 12
+          }
+        },
+        "paired_deltas": {
+          "bs_plus_transformer_vs_bs_mlp": {
+            "n_tasks": 12,
+            "delta_task_macro_ba": 0.03333333333333332,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.08333333333333337,
+              0.15833333333333333
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "bs_plus_transformer_vs_transformer": {
+            "n_tasks": 12,
+            "delta_task_macro_ba": -0.05069444444444443,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.12499999999999999,
+              0.022222222222222213
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "transformer_vs_bs_mlp": {
+            "n_tasks": 12,
+            "delta_task_macro_ba": 0.08402777777777776,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.038194444444444496,
+              0.20486111111111108
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          },
+          "bs_plus_transformer_vs_common_bs_profile": {
+            "n_tasks": 12,
+            "delta_task_macro_ba": -0.004861111111111122,
+            "paired_task_cluster_bootstrap_95ci": [
+              -0.1611111111111111,
+              0.15277777777777776
+            ],
+            "bootstrap_replicates": 20000,
+            "seed": 20261206
+          }
+        },
+        "training": {
+          "bs_mlp": {
+            "selected_epochs": [
+              9,
+              10,
+              9
+            ],
+            "validation_task_macro_ba": [
+              0.8888888888888888,
+              0.9444444444444444,
+              0.8888888888888888
+            ],
+            "seeds": [
+              20261206,
+              20261207,
+              20261208
+            ],
+            "outer_train_preprocessing": {
+              "input_dimensions": 306,
+              "continuous_dimensions": 27,
+              "presence_dimensions": 279,
+              "fit_sample_count": 142,
+              "imputation_and_scaling_fit_on_training_only": true
+            },
+            "refit_uses_all_outer_training_rows": true,
+            "source": "CTH",
+            "target": "AIT",
+            "source_samples": 206,
+            "target_labels_used_for_training_or_selection": false
+          },
+          "transformer": {
+            "selected_epochs": [
+              7,
+              6,
+              9
+            ],
+            "validation_task_macro_ba": [
+              0.9074074074074073,
+              0.898148148148148,
+              0.9351851851851851
+            ],
+            "seeds": [
+              20261206,
+              20261207,
+              20261208
+            ],
+            "outer_train_preprocessing": {
+              "input_dimensions": 306,
+              "continuous_dimensions": 27,
+              "presence_dimensions": 279,
+              "fit_sample_count": 142,
+              "imputation_and_scaling_fit_on_training_only": true
+            },
+            "refit_uses_all_outer_training_rows": true,
+            "source": "CTH",
+            "target": "AIT",
+            "source_samples": 206,
+            "target_labels_used_for_training_or_selection": false
+          },
+          "bs_plus_transformer": {
+            "selected_epochs": [
+              11,
+              8,
+              9
+            ],
+            "validation_task_macro_ba": [
+              0.9629629629629629,
+              0.9629629629629629,
+              0.9629629629629629
+            ],
+            "seeds": [
+              20261206,
+              20261207,
+              20261208
+            ],
+            "outer_train_preprocessing": {
+              "input_dimensions": 306,
+              "continuous_dimensions": 27,
+              "presence_dimensions": 279,
+              "fit_sample_count": 142,
+              "imputation_and_scaling_fit_on_training_only": true
+            },
+            "refit_uses_all_outer_training_rows": true,
+            "source": "CTH",
+            "target": "AIT",
+            "source_samples": 206,
+            "target_labels_used_for_training_or_selection": false
+          }
+        }
+      }
+    }
+  }
+}

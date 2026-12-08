@@ -1,0 +1,244 @@
+{
+  "AIT_to_CTH": {
+    "selection": {
+      "feature": "BS",
+      "classifier": "svm",
+      "parameter": 0.1,
+      "source_grouped_validation_BA": 0.48125
+    },
+    "candidates": [
+      {
+        "feature": "BS",
+        "classifier": "svm",
+        "parameter": 0.1,
+        "source_grouped_validation_BA": 0.48125
+      },
+      {
+        "feature": "BS",
+        "classifier": "svm",
+        "parameter": 1,
+        "source_grouped_validation_BA": 0.4222222222222222
+      },
+      {
+        "feature": "BS",
+        "classifier": "svm",
+        "parameter": 10,
+        "source_grouped_validation_BA": 0.42361111111111116
+      },
+      {
+        "feature": "BS",
+        "classifier": "xgb",
+        "parameter": 2,
+        "source_grouped_validation_BA": 0.38611111111111107
+      },
+      {
+        "feature": "BS",
+        "classifier": "xgb",
+        "parameter": 3,
+        "source_grouped_validation_BA": 0.39999999999999997
+      },
+      {
+        "feature": "BS dynamics",
+        "classifier": "svm",
+        "parameter": 0.1,
+        "source_grouped_validation_BA": 0.48125
+      },
+      {
+        "feature": "BS dynamics",
+        "classifier": "svm",
+        "parameter": 1,
+        "source_grouped_validation_BA": 0.41180555555555554
+      },
+      {
+        "feature": "BS dynamics",
+        "classifier": "svm",
+        "parameter": 10,
+        "source_grouped_validation_BA": 0.4152777777777778
+      },
+      {
+        "feature": "BS dynamics",
+        "classifier": "xgb",
+        "parameter": 2,
+        "source_grouped_validation_BA": 0.35486111111111107
+      },
+      {
+        "feature": "BS dynamics",
+        "classifier": "xgb",
+        "parameter": 3,
+        "source_grouped_validation_BA": 0.33749999999999997
+      },
+      {
+        "feature": "BS+categories",
+        "classifier": "svm",
+        "parameter": 0.1,
+        "source_grouped_validation_BA": 0.48125
+      },
+      {
+        "feature": "BS+categories",
+        "classifier": "svm",
+        "parameter": 1,
+        "source_grouped_validation_BA": 0.3673611111111111
+      },
+      {
+        "feature": "BS+categories",
+        "classifier": "svm",
+        "parameter": 10,
+        "source_grouped_validation_BA": 0.43124999999999997
+      },
+      {
+        "feature": "BS+categories",
+        "classifier": "xgb",
+        "parameter": 2,
+        "source_grouped_validation_BA": 0.43124999999999997
+      },
+      {
+        "feature": "BS+categories",
+        "classifier": "xgb",
+        "parameter": 3,
+        "source_grouped_validation_BA": 0.4069444444444444
+      }
+    ],
+    "target": {
+      "task_macro_BA": 0.5,
+      "task_bootstrap_ci95": [
+        0.5,
+        0.5
+      ],
+      "task_count": 40,
+      "pooled_AUROC": 0.5550847457627118,
+      "human_fpr": 1.0,
+      "agent_fnr": 0.0,
+      "confusion_HA": [
+        [
+          0,
+          57
+        ],
+        [
+          0,
+          118
+        ]
+      ]
+    }
+  },
+  "CTH_to_AIT": {
+    "selection": {
+      "feature": "BS+categories",
+      "classifier": "svm",
+      "parameter": 10,
+      "source_grouped_validation_BA": 0.7437499999999999
+    },
+    "candidates": [
+      {
+        "feature": "BS",
+        "classifier": "svm",
+        "parameter": 0.1,
+        "source_grouped_validation_BA": 0.6625
+      },
+      {
+        "feature": "BS",
+        "classifier": "svm",
+        "parameter": 1,
+        "source_grouped_validation_BA": 0.7124999999999999
+      },
+      {
+        "feature": "BS",
+        "classifier": "svm",
+        "parameter": 10,
+        "source_grouped_validation_BA": 0.7333333333333332
+      },
+      {
+        "feature": "BS",
+        "classifier": "xgb",
+        "parameter": 2,
+        "source_grouped_validation_BA": 0.66875
+      },
+      {
+        "feature": "BS",
+        "classifier": "xgb",
+        "parameter": 3,
+        "source_grouped_validation_BA": 0.6791666666666666
+      },
+      {
+        "feature": "BS dynamics",
+        "classifier": "svm",
+        "parameter": 0.1,
+        "source_grouped_validation_BA": 0.6854166666666666
+      },
+      {
+        "feature": "BS dynamics",
+        "classifier": "svm",
+        "parameter": 1,
+        "source_grouped_validation_BA": 0.6979166666666666
+      },
+      {
+        "feature": "BS dynamics",
+        "classifier": "svm",
+        "parameter": 10,
+        "source_grouped_validation_BA": 0.73125
+      },
+      {
+        "feature": "BS dynamics",
+        "classifier": "xgb",
+        "parameter": 2,
+        "source_grouped_validation_BA": 0.6770833333333333
+      },
+      {
+        "feature": "BS dynamics",
+        "classifier": "xgb",
+        "parameter": 3,
+        "source_grouped_validation_BA": 0.6833333333333333
+      },
+      {
+        "feature": "BS+categories",
+        "classifier": "svm",
+        "parameter": 0.1,
+        "source_grouped_validation_BA": 0.6416666666666666
+      },
+      {
+        "feature": "BS+categories",
+        "classifier": "svm",
+        "parameter": 1,
+        "source_grouped_validation_BA": 0.70625
+      },
+      {
+        "feature": "BS+categories",
+        "classifier": "svm",
+        "parameter": 10,
+        "source_grouped_validation_BA": 0.7437499999999999
+      },
+      {
+        "feature": "BS+categories",
+        "classifier": "xgb",
+        "parameter": 2,
+        "source_grouped_validation_BA": 0.7020833333333333
+      },
+      {
+        "feature": "BS+categories",
+        "classifier": "xgb",
+        "parameter": 3,
+        "source_grouped_validation_BA": 0.6958333333333334
+      }
+    ],
+    "target": {
+      "task_macro_BA": 0.5104166666666666,
+      "task_bootstrap_ci95": [
+        0.5,
+        0.53125
+      ],
+      "task_count": 12,
+      "pooled_AUROC": 0.575136612021858,
+      "human_fpr": 0.9836065573770492,
+      "agent_fnr": 0.0,
+      "confusion_HA": [
+        [
+          1,
+          60
+        ],
+        [
+          0,
+          48
+        ]
+      ]
+    }
+  }
+}

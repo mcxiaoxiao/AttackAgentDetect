@@ -1,0 +1,22 @@
+{
+  "status": "exploratory; inspected development cohorts, not independent confirmation",
+  "purpose": "fair strengthened baseline with train-fold gallery guard and factorial B/S/T ablation",
+  "baseline": "command TF-IDF and action-bigram TF-IDF similarities, plus log-length mean/difference and fixed command-presence Jaccard",
+  "folds": 3,
+  "outer_gallery_draws": 100,
+  "inner_gallery_draws": 20,
+  "baseline_threshold": "inner-pair FMR rule followed by gallery guard respecting original E+C inner FMR and no-match",
+  "augmented_threshold": "inner-gallery FMR <= min(10%, optimized baseline inner FMR), no-match <= baseline; minimize FSR",
+  "missing": "pair decisions fall back to strengthened baseline; whole gallery falls back for ranking",
+  "fixed_s": "within-window two- and three-command fragment reuse",
+  "warning": "Nested choices and fixed arms on previously inspected cohorts; selecting a particular favorable outer result is post hoc; cannot claim untouched validation",
+  "audit": "Against prior candidate-2 control outputs, baseline E+C and full E+C+B/S(/T) test scores match exactly for all non-fallback pairs; fallback masks agree.",
+  "sha256": {
+    "research/experiments/bst_fair_tradeoff_20261125/run.py": "786ccf7981ac9554a4b8169aeb646005a1c629077520c133218be290ef676b74",
+    "research/experiments/bst_fair_tradeoff_20261125/fair_guard_core.py": "ed3c57e8b8f99fc2961c8cc0eab58ef839f2cc40e94a897bf76e5f36ddc220c0",
+    "research/experiments/bst_redesign_20261123/candidate2/run.py": "2d6eca5f3b80afdbefcf180a5ee11ec2f32b7164de8e130357e60138d662bcbd",
+    "research/experiments/bst_redesign_20261123/features.py": "53b17ad6da6baecee50eb1a98c8cb2f5bb9948d31c27560e370c5318a9316044",
+    "attackagent/fingerprint_v2.py": "033727830e46ea755e49281851d642c2daede1023a243acbbd3e92a4a2f72c1d",
+    "research/data/external/ait-shell-pilot-v1/data.zip": "f3ff78d7fcb7db9068d6b0c6057659412c725830d0b05fb64cea319f0e638914"
+  }
+}

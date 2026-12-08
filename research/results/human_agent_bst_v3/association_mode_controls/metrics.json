@@ -1,0 +1,134 @@
+{
+  "status": "exploratory; frozen retrieval galleries; task-held-out TF-IDF H/A scores",
+  "classifier": "TfidfVectorizer(command unigrams+bigrams, sublinear_tf=True) + class-balanced LogisticRegression(C=1); fit vocabulary and classifier on non-test task folds only; hard H/A label threshold 0.5",
+  "ranking_control": "Equal-weight mean of frozen E pair score and predicted same-mode compatibility; oracle substitutes true recorded-mode compatibility. No ranking weight or threshold was fitted on outer test galleries.",
+  "upper_bound_scope": "Oracle is an upper-bound control for using true mode compatibility to reject cross-mode candidates, not a global upper bound on task retrieval.",
+  "metrics": "Task-macro Hit@1 and same-task H/A negative outrank rate. Gallery-level ties receive half credit; task is the bootstrap unit.",
+  "datasets": {
+    "cth": {
+      "tasks": 17,
+      "traces": 85,
+      "tfidf_HA_task_macro_BA": 0.8823529411764706,
+      "tfidf_HA_tasks": 17,
+      "ranking": {
+        "E": {
+          "hit1": 0.44404901960784315,
+          "ha_outrank": 0.29558823529411765,
+          "tasks": 17
+        },
+        "E + TF-IDF H/A": {
+          "hit1": 0.5304607843137256,
+          "ha_outrank": 0.11776470588235292,
+          "tasks": 17
+        },
+        "E + true H/A": {
+          "hit1": 0.6017058823529412,
+          "ha_outrank": 0.0,
+          "tasks": 17
+        }
+      },
+      "paired_task_bootstrap_vs_E": {
+        "E + TF-IDF H/A": {
+          "hit1": {
+            "delta_E": 0.08641176470588237,
+            "task_bootstrap_95CI": [
+              0.0272343137254902,
+              0.1430985294117647
+            ]
+          },
+          "ha_outrank": {
+            "delta_E": -0.17782352941176469,
+            "task_bootstrap_95CI": [
+              -0.2786514705882353,
+              -0.08700000000000001
+            ]
+          }
+        },
+        "E + true H/A": {
+          "hit1": {
+            "delta_E": 0.15765686274509805,
+            "task_bootstrap_95CI": [
+              0.12520539215686274,
+              0.19061764705882353
+            ]
+          },
+          "ha_outrank": {
+            "delta_E": -0.29558823529411765,
+            "task_bootstrap_95CI": [
+              -0.38176617647058825,
+              -0.21305735294117648
+            ]
+          }
+        }
+      },
+      "gallery_count": 8500,
+      "same_task_HA_negative_gallery_count": 8500
+    },
+    "ait": {
+      "tasks": 12,
+      "traces": 109,
+      "tfidf_HA_task_macro_BA": 0.951388888888889,
+      "tfidf_HA_tasks": 12,
+      "ranking": {
+        "E": {
+          "hit1": 0.4949942129629629,
+          "ha_outrank": 0.3156111111111111,
+          "tasks": 12
+        },
+        "E + TF-IDF H/A": {
+          "hit1": 0.6132939814814814,
+          "ha_outrank": 0.08675462962962964,
+          "tasks": 12
+        },
+        "E + true H/A": {
+          "hit1": 0.6815659722222221,
+          "ha_outrank": 0.0,
+          "tasks": 12
+        }
+      },
+      "paired_task_bootstrap_vs_E": {
+        "E + TF-IDF H/A": {
+          "hit1": {
+            "delta_E": 0.11829976851851853,
+            "task_bootstrap_95CI": [
+              0.06081064814814817,
+              0.17566869212962957
+            ]
+          },
+          "ha_outrank": {
+            "delta_E": -0.2288564814814815,
+            "task_bootstrap_95CI": [
+              -0.31125031828703703,
+              -0.15255842013888893
+            ]
+          }
+        },
+        "E + true H/A": {
+          "hit1": {
+            "delta_E": 0.18657175925925926,
+            "task_bootstrap_95CI": [
+              0.1565021412037037,
+              0.21927309027777775
+            ]
+          },
+          "ha_outrank": {
+            "delta_E": -0.3156111111111111,
+            "task_bootstrap_95CI": [
+              -0.3788346354166667,
+              -0.2577528645833334
+            ]
+          }
+        }
+      },
+      "gallery_count": 10900,
+      "same_task_HA_negative_gallery_count": 10900
+    }
+  },
+  "hashes": {
+    "runner": "ba82f95ee0cbc30f603d988d18f93a243ea88b06fb5572c7082da0da6f4cc396",
+    "retrieval_prediction_files": {
+      "cth": "fd3469ed89d1ed74e6103fbcb595de0054ecc5e1e6cc4e5c36391b70fd88b09a",
+      "ait": "70e5ff70ed4280a34d035d63ed8eefde8af75bb77a39fb948beef91d9abaeb44"
+    }
+  }
+}

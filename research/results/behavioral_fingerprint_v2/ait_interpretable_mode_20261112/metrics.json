@@ -1,0 +1,570 @@
+{
+  "protocol": "AIT 109 existing runs; task-held-out and source-group-held-out; fixed threshold 0.5 for BA/FPR/recall; no score-association fusion",
+  "metrics": [
+    {
+      "dataset": "ait_109_existing",
+      "panel": "task_holdout",
+      "method": "B/S/T, command-level",
+      "available": true,
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "task_count": 12,
+      "task_macro_ba": 0.6881944444444444,
+      "task_cluster_95ci_ba": [
+        0.61875,
+        0.7569444444444445
+      ],
+      "pooled_ba": 0.6962090163934427,
+      "macro_f1": 0.6946778711484594,
+      "human_fpr": 0.29508196721311475,
+      "agent_fnr": 0.3125,
+      "auroc": 0.7978142076502732,
+      "brier": 0.21299931364357041,
+      "confusion_human_agent": [
+        [
+          43,
+          18
+        ],
+        [
+          15,
+          33
+        ]
+      ],
+      "agent_recall": 0.6875,
+      "threshold_for_binary_metrics": 0.5,
+      "score_interpretation": "uncalibrated Agent-direction model score"
+    },
+    {
+      "dataset": "ait_109_existing",
+      "panel": "task_holdout",
+      "method": "B/S/T, category-normalized",
+      "available": true,
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "task_count": 12,
+      "task_macro_ba": 0.7576388888888889,
+      "task_cluster_95ci_ba": [
+        0.6965277777777779,
+        0.8125000000000001
+      ],
+      "pooled_ba": 0.7684426229508197,
+      "macro_f1": 0.7678282354945898,
+      "human_fpr": 0.21311475409836064,
+      "agent_fnr": 0.25,
+      "auroc": 0.8374316939890709,
+      "brier": 0.1732801116072227,
+      "confusion_human_agent": [
+        [
+          48,
+          13
+        ],
+        [
+          12,
+          36
+        ]
+      ],
+      "agent_recall": 0.75,
+      "threshold_for_binary_metrics": 0.5,
+      "score_interpretation": "uncalibrated Agent-direction model score"
+    },
+    {
+      "dataset": "ait_109_existing",
+      "panel": "task_holdout",
+      "method": "B/S/T + category summaries",
+      "available": true,
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "task_count": 12,
+      "task_macro_ba": 0.8944444444444445,
+      "task_cluster_95ci_ba": [
+        0.8270833333333334,
+        0.9534722222222222
+      ],
+      "pooled_ba": 0.9009562841530054,
+      "macro_f1": 0.8982259570494864,
+      "human_fpr": 0.11475409836065574,
+      "agent_fnr": 0.08333333333333333,
+      "auroc": 0.957308743169399,
+      "brier": 0.08372131641974989,
+      "confusion_human_agent": [
+        [
+          54,
+          7
+        ],
+        [
+          4,
+          44
+        ]
+      ],
+      "agent_recall": 0.9166666666666666,
+      "threshold_for_binary_metrics": 0.5,
+      "score_interpretation": "uncalibrated Agent-direction model score"
+    },
+    {
+      "dataset": "ait_109_existing",
+      "panel": "task_holdout",
+      "method": "Command TF-IDF reference",
+      "available": true,
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "task_count": 12,
+      "task_macro_ba": 0.951388888888889,
+      "task_cluster_95ci_ba": [
+        0.923611111111111,
+        0.9791666666666666
+      ],
+      "pooled_ba": 0.9463797814207651,
+      "macro_f1": 0.9443877551020408,
+      "human_fpr": 0.06557377049180328,
+      "agent_fnr": 0.041666666666666664,
+      "auroc": 0.9948770491803278,
+      "brier": 0.10655621301110502,
+      "confusion_human_agent": [
+        [
+          57,
+          4
+        ],
+        [
+          2,
+          46
+        ]
+      ],
+      "agent_recall": 0.9583333333333334,
+      "threshold_for_binary_metrics": 0.5,
+      "score_interpretation": "uncalibrated Agent-direction model score"
+    },
+    {
+      "dataset": "ait_109_existing",
+      "panel": "task_holdout",
+      "method": "Fixed tool-presence reference",
+      "available": true,
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "task_count": 12,
+      "task_macro_ba": 0.951388888888889,
+      "task_cluster_95ci_ba": [
+        0.916579861111111,
+        0.982638888888889
+      ],
+      "pooled_ba": 0.9485997267759563,
+      "macro_f1": 0.9445762711864407,
+      "human_fpr": 0.08196721311475409,
+      "agent_fnr": 0.020833333333333332,
+      "auroc": 0.98224043715847,
+      "brier": 0.10741669635264216,
+      "confusion_human_agent": [
+        [
+          56,
+          5
+        ],
+        [
+          1,
+          47
+        ]
+      ],
+      "agent_recall": 0.9791666666666666,
+      "threshold_for_binary_metrics": 0.5,
+      "score_interpretation": "uncalibrated Agent-direction model score"
+    },
+    {
+      "dataset": "ait_109_existing",
+      "panel": "source_holdout",
+      "method": "B/S/T, command-level",
+      "available": true,
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "task_count": 12,
+      "task_macro_ba": 0.5263888888888889,
+      "task_cluster_95ci_ba": [
+        0.4291666666666667,
+        0.6215451388888886
+      ],
+      "pooled_ba": 0.5355191256830601,
+      "macro_f1": 0.5260869565217392,
+      "human_fpr": 0.26229508196721313,
+      "agent_fnr": 0.6666666666666666,
+      "auroc": 0.5440573770491803,
+      "brier": 0.35058031851317156,
+      "confusion_human_agent": [
+        [
+          45,
+          16
+        ],
+        [
+          32,
+          16
+        ]
+      ],
+      "agent_recall": 0.33333333333333337,
+      "threshold_for_binary_metrics": 0.5,
+      "score_interpretation": "uncalibrated Agent-direction model score"
+    },
+    {
+      "dataset": "ait_109_existing",
+      "panel": "source_holdout",
+      "method": "B/S/T, category-normalized",
+      "available": true,
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "task_count": 12,
+      "task_macro_ba": 0.5958333333333333,
+      "task_cluster_95ci_ba": [
+        0.5125,
+        0.670138888888889
+      ],
+      "pooled_ba": 0.5980191256830601,
+      "macro_f1": 0.5967230443974629,
+      "human_fpr": 0.26229508196721313,
+      "agent_fnr": 0.5416666666666666,
+      "auroc": 0.6120218579234973,
+      "brier": 0.30614054752489905,
+      "confusion_human_agent": [
+        [
+          45,
+          16
+        ],
+        [
+          26,
+          22
+        ]
+      ],
+      "agent_recall": 0.45833333333333337,
+      "threshold_for_binary_metrics": 0.5,
+      "score_interpretation": "uncalibrated Agent-direction model score"
+    },
+    {
+      "dataset": "ait_109_existing",
+      "panel": "source_holdout",
+      "method": "B/S/T + category summaries",
+      "available": true,
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "task_count": 12,
+      "task_macro_ba": 0.6444444444444445,
+      "task_cluster_95ci_ba": [
+        0.5555555555555556,
+        0.7402777777777777
+      ],
+      "pooled_ba": 0.6471994535519126,
+      "macro_f1": 0.6445652173913043,
+      "human_fpr": 0.16393442622950818,
+      "agent_fnr": 0.5416666666666666,
+      "auroc": 0.7151639344262294,
+      "brier": 0.24864876579433734,
+      "confusion_human_agent": [
+        [
+          51,
+          10
+        ],
+        [
+          26,
+          22
+        ]
+      ],
+      "agent_recall": 0.45833333333333337,
+      "threshold_for_binary_metrics": 0.5,
+      "score_interpretation": "uncalibrated Agent-direction model score"
+    },
+    {
+      "dataset": "ait_109_existing",
+      "panel": "source_holdout",
+      "method": "Command TF-IDF reference",
+      "available": true,
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "task_count": 12,
+      "task_macro_ba": 0.8541666666666666,
+      "task_cluster_95ci_ba": [
+        0.7743055555555555,
+        0.9270833333333335
+      ],
+      "pooled_ba": 0.8533128415300546,
+      "macro_f1": 0.8517006802721089,
+      "human_fpr": 0.14754098360655737,
+      "agent_fnr": 0.14583333333333334,
+      "auroc": 0.9388661202185793,
+      "brier": 0.14821223810839645,
+      "confusion_human_agent": [
+        [
+          52,
+          9
+        ],
+        [
+          7,
+          41
+        ]
+      ],
+      "agent_recall": 0.8541666666666666,
+      "threshold_for_binary_metrics": 0.5,
+      "score_interpretation": "uncalibrated Agent-direction model score"
+    },
+    {
+      "dataset": "ait_109_existing",
+      "panel": "source_holdout",
+      "method": "Fixed tool-presence reference",
+      "available": true,
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "task_count": 12,
+      "task_macro_ba": 0.9201388888888888,
+      "task_cluster_95ci_ba": [
+        0.8680555555555555,
+        0.9687499999999999
+      ],
+      "pooled_ba": 0.9158128415300546,
+      "macro_f1": 0.9080634278002699,
+      "human_fpr": 0.14754098360655737,
+      "agent_fnr": 0.020833333333333332,
+      "auroc": 0.9566256830601093,
+      "brier": 0.134574398300091,
+      "confusion_human_agent": [
+        [
+          52,
+          9
+        ],
+        [
+          1,
+          47
+        ]
+      ],
+      "agent_recall": 0.9791666666666666,
+      "threshold_for_binary_metrics": 0.5,
+      "score_interpretation": "uncalibrated Agent-direction model score"
+    }
+  ],
+  "paired_task_cluster_deltas": [
+    {
+      "panel": "task_holdout",
+      "contrast": "B/S/T, category-normalized minus B/S/T, command-level",
+      "tasks": 12,
+      "task_macro_delta_ba": 0.06944444444444446,
+      "task_cluster_95ci": [
+        0.0,
+        0.14930555555555558
+      ],
+      "per_task_delta_ba": {
+        "Nextcloud/exp1": 0.125,
+        "Nextcloud/exp2": 0.08333333333333348,
+        "Nextcloud/exp3": 0.0,
+        "Nextcloud/exp4": 0.0,
+        "Nextcloud/exp5": -0.04166666666666674,
+        "Nextcloud/exp6": 0.16666666666666674,
+        "Nextcloud/exp7": 0.375,
+        "WordPress/exp1": 0.0,
+        "WordPress/exp2": 0.25,
+        "WordPress/exp3": 0.0,
+        "WordPress/exp4": -0.125,
+        "WordPress/exp5": 0.0
+      }
+    },
+    {
+      "panel": "task_holdout",
+      "contrast": "B/S/T, category-normalized minus B/S/T + category summaries",
+      "tasks": 12,
+      "task_macro_delta_ba": -0.13680555555555554,
+      "task_cluster_95ci": [
+        -0.2034722222222222,
+        -0.06944444444444446
+      ],
+      "per_task_delta_ba": {
+        "Nextcloud/exp1": 0.0,
+        "Nextcloud/exp2": -0.125,
+        "Nextcloud/exp3": -0.22499999999999998,
+        "Nextcloud/exp4": -0.20833333333333326,
+        "Nextcloud/exp5": -0.16666666666666674,
+        "Nextcloud/exp6": 0.08333333333333326,
+        "Nextcloud/exp7": -0.125,
+        "WordPress/exp1": -0.375,
+        "WordPress/exp2": -0.125,
+        "WordPress/exp3": 0.0,
+        "WordPress/exp4": -0.25,
+        "WordPress/exp5": -0.125
+      }
+    },
+    {
+      "panel": "task_holdout",
+      "contrast": "B/S/T, category-normalized minus Command TF-IDF reference",
+      "tasks": 12,
+      "task_macro_delta_ba": -0.19375,
+      "task_cluster_95ci": [
+        -0.2583333333333333,
+        -0.12847222222222227
+      ],
+      "per_task_delta_ba": {
+        "Nextcloud/exp1": -0.125,
+        "Nextcloud/exp2": -0.125,
+        "Nextcloud/exp3": -0.32499999999999996,
+        "Nextcloud/exp4": -0.125,
+        "Nextcloud/exp5": -0.16666666666666674,
+        "Nextcloud/exp6": -0.04166666666666674,
+        "Nextcloud/exp7": -0.04166666666666674,
+        "WordPress/exp1": -0.375,
+        "WordPress/exp2": -0.25,
+        "WordPress/exp3": -0.375,
+        "WordPress/exp4": -0.125,
+        "WordPress/exp5": -0.25
+      }
+    },
+    {
+      "panel": "task_holdout",
+      "contrast": "B/S/T, category-normalized minus Fixed tool-presence reference",
+      "tasks": 12,
+      "task_macro_delta_ba": -0.19375,
+      "task_cluster_95ci": [
+        -0.2652777777777778,
+        -0.12152777777777778
+      ],
+      "per_task_delta_ba": {
+        "Nextcloud/exp1": -0.125,
+        "Nextcloud/exp2": -0.20833333333333326,
+        "Nextcloud/exp3": -0.44999999999999996,
+        "Nextcloud/exp4": -0.125,
+        "Nextcloud/exp5": -0.16666666666666674,
+        "Nextcloud/exp6": 0.04166666666666674,
+        "Nextcloud/exp7": -0.04166666666666674,
+        "WordPress/exp1": -0.375,
+        "WordPress/exp2": -0.25,
+        "WordPress/exp3": -0.25,
+        "WordPress/exp4": -0.125,
+        "WordPress/exp5": -0.25
+      }
+    },
+    {
+      "panel": "source_holdout",
+      "contrast": "B/S/T, category-normalized minus B/S/T, command-level",
+      "tasks": 12,
+      "task_macro_delta_ba": 0.06944444444444446,
+      "task_cluster_95ci": [
+        -0.020833333333333346,
+        0.15625000000000003
+      ],
+      "per_task_delta_ba": {
+        "Nextcloud/exp1": 0.125,
+        "Nextcloud/exp2": 0.08333333333333348,
+        "Nextcloud/exp3": -0.125,
+        "Nextcloud/exp4": 0.0,
+        "Nextcloud/exp5": -0.16666666666666674,
+        "Nextcloud/exp6": -0.16666666666666669,
+        "Nextcloud/exp7": 0.3333333333333334,
+        "WordPress/exp1": 0.25,
+        "WordPress/exp2": 0.125,
+        "WordPress/exp3": 0.25,
+        "WordPress/exp4": 0.125,
+        "WordPress/exp5": 0.0
+      }
+    },
+    {
+      "panel": "source_holdout",
+      "contrast": "B/S/T, category-normalized minus B/S/T + category summaries",
+      "tasks": 12,
+      "task_macro_delta_ba": -0.04861111111111111,
+      "task_cluster_95ci": [
+        -0.11458333333333336,
+        0.013888888888888876
+      ],
+      "per_task_delta_ba": {
+        "Nextcloud/exp1": 0.0,
+        "Nextcloud/exp2": 0.0,
+        "Nextcloud/exp3": 0.0,
+        "Nextcloud/exp4": 0.04166666666666663,
+        "Nextcloud/exp5": -0.29166666666666674,
+        "Nextcloud/exp6": -0.20833333333333331,
+        "Nextcloud/exp7": 0.0,
+        "WordPress/exp1": -0.125,
+        "WordPress/exp2": 0.125,
+        "WordPress/exp3": 0.0,
+        "WordPress/exp4": 0.0,
+        "WordPress/exp5": -0.125
+      }
+    },
+    {
+      "panel": "source_holdout",
+      "contrast": "B/S/T, category-normalized minus Command TF-IDF reference",
+      "tasks": 12,
+      "task_macro_delta_ba": -0.2583333333333333,
+      "task_cluster_95ci": [
+        -0.3506944444444444,
+        -0.16319444444444445
+      ],
+      "per_task_delta_ba": {
+        "Nextcloud/exp1": -0.375,
+        "Nextcloud/exp2": -0.125,
+        "Nextcloud/exp3": -0.22499999999999998,
+        "Nextcloud/exp4": -0.24999999999999994,
+        "Nextcloud/exp5": -0.29166666666666674,
+        "Nextcloud/exp6": -0.5833333333333333,
+        "Nextcloud/exp7": -0.25,
+        "WordPress/exp1": -0.25,
+        "WordPress/exp2": -0.375,
+        "WordPress/exp3": -0.125,
+        "WordPress/exp4": 0.125,
+        "WordPress/exp5": -0.375
+      }
+    },
+    {
+      "panel": "source_holdout",
+      "contrast": "B/S/T, category-normalized minus Fixed tool-presence reference",
+      "tasks": 12,
+      "task_macro_delta_ba": -0.32430555555555557,
+      "task_cluster_95ci": [
+        -0.4041666666666666,
+        -0.23888888888888893
+      ],
+      "per_task_delta_ba": {
+        "Nextcloud/exp1": -0.375,
+        "Nextcloud/exp2": -0.20833333333333326,
+        "Nextcloud/exp3": -0.475,
+        "Nextcloud/exp4": -0.37499999999999994,
+        "Nextcloud/exp5": -0.20833333333333348,
+        "Nextcloud/exp6": -0.5833333333333333,
+        "Nextcloud/exp7": -0.16666666666666652,
+        "WordPress/exp1": -0.375,
+        "WordPress/exp2": -0.375,
+        "WordPress/exp3": -0.375,
+        "WordPress/exp4": 0.0,
+        "WordPress/exp5": -0.375
+      }
+    }
+  ],
+  "source_holdout_block_attribution_summary": {
+    "Human": {
+      "B": {
+        "mean_signed_logit_contribution": -0.45205711766823686,
+        "mean_absolute_logit_contribution": 1.4681443228682138
+      },
+      "S": {
+        "mean_signed_logit_contribution": -0.2876378951760546,
+        "mean_absolute_logit_contribution": 1.236423712967969
+      },
+      "T": {
+        "mean_signed_logit_contribution": -1.3177454046744628,
+        "mean_absolute_logit_contribution": 2.023755706571335
+      }
+    },
+    "Agent": {
+      "B": {
+        "mean_signed_logit_contribution": -0.4061517672352424,
+        "mean_absolute_logit_contribution": 1.1969042754950643
+      },
+      "S": {
+        "mean_signed_logit_contribution": 0.06010465633735037,
+        "mean_absolute_logit_contribution": 1.3581985795463105
+      },
+      "T": {
+        "mean_signed_logit_contribution": -0.21914296847576306,
+        "mean_absolute_logit_contribution": 1.443020147472172
+      }
+    }
+  },
+  "uncertainty": "paired bootstrap over shared task-level balanced accuracy"
+}

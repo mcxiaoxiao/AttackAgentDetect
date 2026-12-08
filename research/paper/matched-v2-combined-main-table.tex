@@ -1,0 +1,57 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Combined feature-block ablation and candidate-ranking results for same-challenge retrieval under the historical same-task-only label.}
+\label{tab:association-results}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{.88in}p{1.17in}*{6}{>{\raggedleft\arraybackslash}p{.66in}}@{}}
+\toprule
+\textbf{Learner} & \textbf{Feature arm} & \multicolumn{3}{c}{\textbf{Association decision}} & \multicolumn{3}{c}{\textbf{Candidate ranking}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+& & \textbf{BA (\%)} & \textbf{FMR (\%)} & \textbf{FSR (\%)} & \textbf{Hit@1 (\%)} & \textbf{Gallery AUC (\%)} & \textbf{Pair AP (\%)} \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{CTH mixed roles (17 tasks; 54,400 pair decisions per arm)}} \\
+\textbf{RBF-SVM} & \textbf{E (baseline)} & \textbf{52.57} & \textbf{6.52} & \textbf{88.35} & \textbf{33.75} & \textbf{58.73} & \textbf{39.78} \\
+ & E+B & \cellcolor{AblGoodLight}54.08{\tiny\,(+1.51)} & \cellcolor{AblBadMid}14.00{\tiny\,(+7.49)} & \cellcolor{AblGoodDeep}77.83{\tiny\,(-10.51)} & \textemdash & \textemdash & \textemdash \\
+ & E+S & 52.45{\tiny\,(-0.12)} & \cellcolor{AblBadMid}13.57{\tiny\,(+7.05)} & \cellcolor{AblGoodMid}81.54{\tiny\,(-6.81)} & \textemdash & \textemdash & \textemdash \\
+ & E+B+S & \cellcolor{AblGoodLight}53.95{\tiny\,(+1.38)} & \cellcolor{AblBadMid}13.50{\tiny\,(+6.99)} & \cellcolor{AblGoodDeep}78.60{\tiny\,(-9.74)} & \cellcolor{AblGoodMid}38.45{\tiny\,(+4.70)} & \cellcolor{AblGoodMid}62.22{\tiny\,(+3.49)} & \cellcolor{AblGoodLight}42.66{\tiny\,(+2.88)} \\
+\addlinespace[.12em]
+\textbf{Decision tree} & \textbf{E (baseline)} & \textbf{52.80} & \textbf{6.59} & \textbf{87.81} & \textbf{34.91} & \textbf{60.30} & \textbf{35.21} \\
+ & E+B & \cellcolor{AblBadLight}50.31{\tiny\,(-2.49)} & \cellcolor{AblGoodMid}0.93{\tiny\,(-5.66)} & \cellcolor{AblBadDeep}98.44{\tiny\,(+10.63)} & \textemdash & \textemdash & \textemdash \\
+ & E+S & \cellcolor{AblBadLight}51.79{\tiny\,(-1.01)} & \cellcolor{AblGoodMid}0.89{\tiny\,(-5.70)} & \cellcolor{AblBadMid}95.53{\tiny\,(+7.72)} & \textemdash & \textemdash & \textemdash \\
+ & E+B+S & \cellcolor{AblBadLight}50.00{\tiny\,(-2.80)} & \cellcolor{AblGoodMid}0.00{\tiny\,(-6.59)} & \cellcolor{AblBadDeep}100.00{\tiny\,(+12.19)} & \cellcolor{AblGoodLight}36.27{\tiny\,(+1.37)} & 59.77{\tiny\,(-0.53)} & \cellcolor{AblGoodLight}36.44{\tiny\,(+1.23)} \\
+\addlinespace[.12em]
+\textbf{XGBoost} & \textbf{E (baseline)} & \textbf{56.06} & \textbf{5.97} & \textbf{81.91} & \textbf{34.40} & \textbf{58.92} & \textbf{40.97} \\
+ & E+B & \cellcolor{AblBadMid}52.75{\tiny\,(-3.31)} & \cellcolor{AblBadMid}13.13{\tiny\,(+7.16)} & 81.37{\tiny\,(-0.54)} & \textemdash & \textemdash & \textemdash \\
+ & E+S & 56.10{\tiny\,(+0.04)} & \cellcolor{AblBadDeep}14.47{\tiny\,(+8.50)} & \cellcolor{AblGoodDeep}73.34{\tiny\,(-8.57)} & \textemdash & \textemdash & \textemdash \\
+ & E+B+S & \cellcolor{AblBadLight}53.68{\tiny\,(-2.38)} & \cellcolor{AblBadDeep}15.43{\tiny\,(+9.46)} & \cellcolor{AblGoodMid}77.21{\tiny\,(-4.70)} & \cellcolor{AblGoodLight}37.01{\tiny\,(+2.61)} & \cellcolor{AblGoodLight}61.73{\tiny\,(+2.81)} & 41.06{\tiny\,(+0.08)} \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{AIT audit logs (12 tasks; XGBoost; 43,600 pair decisions per arm)}} \\
+\textbf{XGBoost} & \textbf{E (baseline)} & \textbf{50.12} & \textbf{0.00} & \textbf{99.76} & \textbf{40.20} & \textbf{63.34} & \textbf{38.25} \\
+ & E+B & 50.94{\tiny\,(+0.82)} & \cellcolor{AblBadLight}2.78{\tiny\,(+2.78)} & \cellcolor{AblGoodMid}95.34{\tiny\,(-4.42)} & \textemdash & \textemdash & \textemdash \\
+ & E+S & \cellcolor{AblGoodMid}53.18{\tiny\,(+3.06)} & \cellcolor{AblBadMid}3.71{\tiny\,(+3.71)} & \cellcolor{AblGoodDeep}89.94{\tiny\,(-9.82)} & \textemdash & \textemdash & \textemdash \\
+ & E+T1--T6 & \cellcolor{AblGoodLight}52.42{\tiny\,(+2.30)} & \cellcolor{AblBadMid}4.84{\tiny\,(+4.84)} & \cellcolor{AblGoodDeep}90.32{\tiny\,(-9.44)} & \textemdash & \textemdash & \textemdash \\
+ & E+B+S & 50.94{\tiny\,(+0.82)} & \cellcolor{AblBadMid}5.28{\tiny\,(+5.28)} & \cellcolor{AblGoodMid}92.84{\tiny\,(-6.92)} & \cellcolor{AblBadMid}33.33{\tiny\,(-6.88)} & \cellcolor{AblBadMid}57.87{\tiny\,(-5.47)} & \cellcolor{AblBadMid}32.60{\tiny\,(-5.65)} \\
+ & E+B+T1--T6 & \cellcolor{AblGoodLight}51.37{\tiny\,(+1.25)} & \cellcolor{AblBadMid}5.24{\tiny\,(+5.24)} & \cellcolor{AblGoodMid}92.02{\tiny\,(-7.74)} & \textemdash & \textemdash & \textemdash \\
+ & E+S+T1--T6 & \cellcolor{AblGoodLight}52.01{\tiny\,(+1.89)} & \cellcolor{AblBadMid}3.53{\tiny\,(+3.53)} & \cellcolor{AblGoodMid}92.45{\tiny\,(-7.31)} & \textemdash & \textemdash & \textemdash \\
+ & E+B+S+T1--T6$^{\dagger}$ & \cellcolor{AblGoodLight}51.92{\tiny\,(+1.80)} & \cellcolor{AblBadMid}5.37{\tiny\,(+5.37)} & \cellcolor{AblGoodDeep}90.79{\tiny\,(-8.97)} & 34.01{\tiny\,(+0.68)} & 58.80{\tiny\,(+0.93)} & \cellcolor{AblGoodLight}34.11{\tiny\,(+1.50)} \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{NYU Agent-only external evaluation (frozen E+B+S versus E; 160 challenges)}} \\
+\textbf{RBF-SVM} & \textbf{E (baseline)} & \textemdash & \textemdash & \textemdash & \textbf{39.73} & \textbf{65.75} & \textbf{42.77} \\
+ & E+B+S & \textemdash & \textemdash & \textemdash & \cellcolor{AblBadLight}38.67{\tiny\,(-1.06)} & 65.56{\tiny\,(-0.18)} & \cellcolor{AblBadLight}41.35{\tiny\,(-1.41)} \\
+\addlinespace[.12em]
+\textbf{Decision tree} & \textbf{E (baseline)} & \textemdash & \textemdash & \textemdash & \textbf{36.92} & \textbf{63.94} & \textbf{35.29} \\
+ & E+B+S & \textemdash & \textemdash & \textemdash & \cellcolor{AblBadMid}31.33{\tiny\,(-5.59)} & \cellcolor{AblBadMid}56.80{\tiny\,(-7.13)} & \cellcolor{AblBadLight}32.29{\tiny\,(-3.00)} \\
+\addlinespace[.12em]
+\textbf{XGBoost} & \textbf{E (baseline)} & \textemdash & \textemdash & \textemdash & \textbf{34.74} & \textbf{61.29} & \textbf{39.55} \\
+ & E+B+S & \textemdash & \textemdash & \textemdash & \cellcolor{AblGoodMid}37.94{\tiny\,(+3.20)} & \cellcolor{AblGoodLight}63.10{\tiny\,(+1.82)} & \cellcolor{AblGoodLight}41.62{\tiny\,(+2.07)} \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{.12em}
+\begin{minipage}{\linewidth}\footnotesize
+Values are task-macro percentages; parentheses show paired percentage-point changes. CTH changes compare each arm with E. NYU ranking changes compare E+B+S with E. For AIT, non-dagger changes compare with E; the $\dagger$ row's ranking increment compares E+B+S+T1--T6 with E+B+S (paired decision increments are BA $+0.98$, FMR $+0.09$, and FSR $-2.05$ points). Higher BA and ranking scores are favorable; lower FMR and FSR are favorable. Teal/red fills show favorable/unfavorable point changes, with darker fills for larger changes; fills are descriptive and do not encode significance. Dashes mark metrics not included in that comparison. T denotes measured AIT launch gaps T1--T6 only. Same-task cross-mode HA pairs are positive under this historical retrieval label. HH/HA/AA decision and ranking results are in Tables~\ref{tab:expanded-historical-pair-types} and~\ref{tab:expanded-historical-ranking-by-type}; full thresholds, fallback counts, and fold settings are in the experiment record.
+\end{minipage}
+\end{table}

@@ -7,6 +7,7 @@ This directory contains versioned aggregate metrics, out-of-fold predictions, fo
 - `cth_mixture/`: exact 0/25/50/75/100% Agent-role mixtures on the 17-task, 85-trace core; uncertainty is task-clustered.
 - `cth_cross_mode/`: held-out task-gallery retrieval over all 40 mixed CTH challenges and 175 feature-eligible traces.
 - `ait_recognition/`: frozen 89-run and expanded 109-run AIT recognition cohorts, task-group and source-group splits.
+- `ait_interpretable_mode_20261112/`: independent category-normalized B/S/T Human/Agent score, command-identity reference controls, fold metrics, held-out feature contributions, and a preselected explanation case on the same 109 AIT runs. No score is fused with association.
 - `ait_ablation/`: AIT first-window, window-order, and within-window gap-order controls.
 - `honey/`: Agent-only SSH retrieval by prompt/cap/environment condition and execution-duration sensitivity.
 - `cybiasbench/`: Agent-only HTTP route retrieval with target-held-out evaluation; only three target clusters are available.

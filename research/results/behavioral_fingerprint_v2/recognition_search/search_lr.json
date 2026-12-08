@@ -1,0 +1,236 @@
+[
+  {
+    "spec": "bst",
+    "task_holdout": {
+      "task_macro_ba": 0.6881944444444444,
+      "pooled_ba": 0.6962090163934427,
+      "auroc": 0.7978142076502732,
+      "human_fpr": 0.29508196721311475,
+      "agent_fnr": 0.3125
+    },
+    "source_holdout": {
+      "task_macro_ba": 0.5263888888888889,
+      "pooled_ba": 0.5355191256830601,
+      "auroc": 0.5440573770491803,
+      "human_fpr": 0.26229508196721313,
+      "agent_fnr": 0.6666666666666666
+    }
+  },
+  {
+    "spec": "bst+cat",
+    "task_holdout": {
+      "task_macro_ba": 0.8944444444444445,
+      "pooled_ba": 0.9009562841530054,
+      "auroc": 0.957308743169399,
+      "human_fpr": 0.11475409836065574,
+      "agent_fnr": 0.08333333333333333
+    },
+    "source_holdout": {
+      "task_macro_ba": 0.6444444444444445,
+      "pooled_ba": 0.6471994535519126,
+      "auroc": 0.7151639344262294,
+      "human_fpr": 0.16393442622950818,
+      "agent_fnr": 0.5416666666666666
+    }
+  },
+  {
+    "spec": "topk_cmd:32",
+    "task_holdout": {
+      "task_macro_ba": 0.9652777777777778,
+      "pooled_ba": 0.9627732240437159,
+      "auroc": 0.9740437158469946,
+      "human_fpr": 0.03278688524590164,
+      "agent_fnr": 0.041666666666666664
+    },
+    "source_holdout": {
+      "task_macro_ba": 0.8333333333333334,
+      "pooled_ba": 0.8280396174863388,
+      "auroc": 0.9262295081967212,
+      "human_fpr": 0.11475409836065574,
+      "agent_fnr": 0.22916666666666666
+    }
+  },
+  {
+    "spec": "topk_cmd:64",
+    "task_holdout": {
+      "task_macro_ba": 0.8708333333333332,
+      "pooled_ba": 0.8726092896174864,
+      "auroc": 0.9163251366120219,
+      "human_fpr": 0.21311475409836064,
+      "agent_fnr": 0.041666666666666664
+    },
+    "source_holdout": {
+      "task_macro_ba": 0.763888888888889,
+      "pooled_ba": 0.7617827868852459,
+      "auroc": 0.8790983606557378,
+      "human_fpr": 0.16393442622950818,
+      "agent_fnr": 0.3125
+    }
+  },
+  {
+    "spec": "topk_cmd:128",
+    "task_holdout": {
+      "task_macro_ba": 0.8604166666666666,
+      "pooled_ba": 0.8621926229508197,
+      "auroc": 0.9234972677595628,
+      "human_fpr": 0.21311475409836064,
+      "agent_fnr": 0.0625
+    },
+    "source_holdout": {
+      "task_macro_ba": 0.7847222222222223,
+      "pooled_ba": 0.7826161202185793,
+      "auroc": 0.8814890710382514,
+      "human_fpr": 0.16393442622950818,
+      "agent_fnr": 0.2708333333333333
+    }
+  },
+  {
+    "spec": "topk_cmd:64+topk_bi:64",
+    "task_holdout": {
+      "task_macro_ba": 0.8652777777777777,
+      "pooled_ba": 0.8621926229508197,
+      "auroc": 0.9545765027322405,
+      "human_fpr": 0.21311475409836064,
+      "agent_fnr": 0.0625
+    },
+    "source_holdout": {
+      "task_macro_ba": 0.8333333333333334,
+      "pooled_ba": 0.8324795081967213,
+      "auroc": 0.8999316939890711,
+      "human_fpr": 0.14754098360655737,
+      "agent_fnr": 0.1875
+    }
+  },
+  {
+    "spec": "topk_cmd:128+topk_bi:128",
+    "task_holdout": {
+      "task_macro_ba": 0.9222222222222222,
+      "pooled_ba": 0.92400956284153,
+      "auroc": 0.9730191256830601,
+      "human_fpr": 0.13114754098360656,
+      "agent_fnr": 0.020833333333333332
+    },
+    "source_holdout": {
+      "task_macro_ba": 0.8159722222222223,
+      "pooled_ba": 0.8138661202185793,
+      "auroc": 0.9026639344262295,
+      "human_fpr": 0.16393442622950818,
+      "agent_fnr": 0.20833333333333334
+    }
+  },
+  {
+    "spec": "bst+cat+topk_cmd:64",
+    "task_holdout": {
+      "task_macro_ba": 0.875,
+      "pooled_ba": 0.8763661202185793,
+      "auroc": 0.9460382513661202,
+      "human_fpr": 0.16393442622950818,
+      "agent_fnr": 0.08333333333333333
+    },
+    "source_holdout": {
+      "task_macro_ba": 0.7486111111111112,
+      "pooled_ba": 0.7431693989071038,
+      "auroc": 0.8582650273224043,
+      "human_fpr": 0.18032786885245902,
+      "agent_fnr": 0.3333333333333333
+    }
+  },
+  {
+    "spec": "bst+cat+topk_cmd:64+topk_bi:64",
+    "task_holdout": {
+      "task_macro_ba": 0.9013888888888889,
+      "pooled_ba": 0.9031762295081966,
+      "auroc": 0.9737021857923498,
+      "human_fpr": 0.13114754098360656,
+      "agent_fnr": 0.0625
+    },
+    "source_holdout": {
+      "task_macro_ba": 0.8076388888888889,
+      "pooled_ba": 0.8012295081967213,
+      "auroc": 0.8941256830601094,
+      "human_fpr": 0.14754098360655737,
+      "agent_fnr": 0.25
+    }
+  },
+  {
+    "spec": "bst+cat+topk_cmd:128+topk_bi:128",
+    "task_holdout": {
+      "task_macro_ba": 0.9291666666666667,
+      "pooled_ba": 0.9322062841530054,
+      "auroc": 0.9788251366120219,
+      "human_fpr": 0.11475409836065574,
+      "agent_fnr": 0.020833333333333332
+    },
+    "source_holdout": {
+      "task_macro_ba": 0.8111111111111112,
+      "pooled_ba": 0.8049863387978142,
+      "auroc": 0.8951502732240437,
+      "human_fpr": 0.09836065573770492,
+      "agent_fnr": 0.2916666666666667
+    }
+  },
+  {
+    "spec": "cat+topk_cmd:64+topk_bi:64",
+    "task_holdout": {
+      "task_macro_ba": 0.9048611111111112,
+      "pooled_ba": 0.905396174863388,
+      "auroc": 0.962431693989071,
+      "human_fpr": 0.14754098360655737,
+      "agent_fnr": 0.041666666666666664
+    },
+    "source_holdout": {
+      "task_macro_ba": 0.7937500000000001,
+      "pooled_ba": 0.7892759562841529,
+      "auroc": 0.8845628415300546,
+      "human_fpr": 0.21311475409836064,
+      "agent_fnr": 0.20833333333333334
+    }
+  },
+  {
+    "spec": "subcat",
+    "task_holdout": {
+      "task_macro_ba": 0.7069444444444444,
+      "pooled_ba": 0.7066256830601093,
+      "auroc": 0.7964480874316939,
+      "human_fpr": 0.29508196721311475,
+      "agent_fnr": 0.2916666666666667
+    },
+    "source_holdout": {
+      "task_macro_ba": 0.6673611111111111,
+      "pooled_ba": 0.6664959016393442,
+      "auroc": 0.7209699453551913,
+      "human_fpr": 0.22950819672131148,
+      "agent_fnr": 0.4375
+    }
+  },
+  {
+    "spec": "bst+cat+subcat",
+    "task_holdout": {
+      "task_macro_ba": 0.8930555555555556,
+      "pooled_ba": 0.8971994535519126,
+      "auroc": 0.9542349726775955,
+      "human_fpr": 0.16393442622950818,
+      "agent_fnr": 0.041666666666666664
+    },
+    "source_holdout": {
+      "task_macro_ba": 0.6861111111111112,
+      "pooled_ba": 0.6888661202185793,
+      "auroc": 0.796448087431694,
+      "human_fpr": 0.16393442622950818,
+      "agent_fnr": 0.4583333333333333
+    }
+  },
+  {
+    "spec": "command_tfidf_reference",
+    "task_holdout": {
+      "task_macro_ba": 0.951388888888889,
+      "pooled_ba": 0.9463797814207651,
+      "auroc": 0.9948770491803278
+    },
+    "source_holdout": {
+      "task_macro_ba": 0.8541666666666666,
+      "pooled_ba": 0.8533128415300546,
+      "auroc": 0.9388661202185793
+    }
+  }
+]

@@ -60,7 +60,7 @@ def main() -> None:
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.06}
-\caption{S-dimension and gallery-threshold follow-up on the same outer candidates. Base is E+B for CTH and E+B+T for AIT. Pair cutoff uses the original inner pairwise FMR rule; gallery guard uses inner task-macro FMR and no-match constraints. S variants append the named S features to Base. Rates are task-macro percentages; higher Hit@1/BA and lower FMR/FSR/no-match are favorable. Bold marks the best value per dataset and metric. The 2$\times$ hard-negative arms match their parent arms at reported precision and are omitted.}
+\caption{S-dimension and gallery-threshold follow-up on the same outer candidates under the same-task, same-mode target; same-task cross-mode HA pairs are negative. Base is E+B for CTH and E+B+T for AIT. Pair cutoff uses the original inner pairwise FMR rule; gallery guard uses inner task-macro FMR and no-match constraints. S variants append the named S features to Base. Rates are task-macro percentages; higher Hit@1/BA and lower FMR/FSR/no-match are favorable. Bold marks the best value per dataset and metric. The 2$\times$ hard-negative arms match their parent arms at reported precision and are omitted.}
 \label{tab:s-gallery-followup}
 \begin{tabularx}{\linewidth}{@{}p{.40in}p{1.52in}*{5}{>{\centering\arraybackslash}X}@{}}
 \toprule

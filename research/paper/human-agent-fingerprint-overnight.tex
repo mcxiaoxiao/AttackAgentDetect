@@ -47,6 +47,10 @@
 \begin{document}
 \maketitle
 
+\begin{center}
+\small\textbf{Historical task-only study:} any same-task pair is positive, including same-task Human--Agent pairs. These results use a different retrieval target from the current same-task, same-mode evaluation, where every HA pair is negative.
+\end{center}
+
 \begin{abstract}
 Agent participation can change how behavioral similarity should be interpreted in trace association. In a controlled CTF task-proxy experiment, increasing the Agent-role share reduces false merges but increases missed links and lowers baseline balanced accuracy (BA): the fixed decision threshold accepts fewer links of either class. We introduce interpretable, variable-length fingerprints of local behavior (B), sequence evolution (S), and observed timing (T), and use their differences directly as association evidence without first identifying a named model or Agent product. Conditioning command evidence on B/S improves held-out BA on two of three within-source cohorts: $+2.94\pp$ on CTH and $+4.25\pp$ on KYPO, with $+0.13\pp$ on Antieval. Removing B from the fixed-window CTH model reduces BA by $3.14\pp$. On 109 AIT runs, observed timing raises task-held-out mode-recognition BA from 53.0\% to 68.8\%. Entire-source holdouts yield one positive, one unresolved, and one negative BA change across the same three sources. These exploratory results establish specific association and timing contributions under task or condition labels, and identify the log contracts under which further transfer must be tested.
 \end{abstract}
@@ -171,7 +175,7 @@ Each window yields three blocks:
 The local block uses the eight coarse command groups already defined by the repository adapter: discover, read, search, execute, build, network, modify, and environment. Timing features are calculated only from aligned timestamps or durations supplied by the source. No response-generation delay is relabelled as command spacing.
 Figure~\ref{fig:bst-dimensions} brings all 24 measurements into one schematic atlas, grouped by B, S, and T and aligned by feature index.
 
-The per-window matrix is $J\times16$ when B and S are available and $J\times24$ when timing is also observable. For fixed-dimensional classifiers, each feature column contributes its mean, population standard deviation, and least-squares trend across normalized window position: 48 values for B+S and 72 for B+S+T. This summary is a separate readout from the original 24-value static K1--K8 profile. Figure~\ref{fig:matrix} displays actual AIT windows; hatched gray cells indicate unavailable observations.
+The per-window matrix is $J\times16$ when B and S are available and $J\times24$ when timing is also observable. For fixed-dimensional classifiers, each feature column contributes its mean, population standard deviation, and least-squares trend across normalized window position: 48 values for B+S and 72 for B+S+T. This summary is a separate readout from the legacy static profile. Figure~\ref{fig:matrix} displays actual AIT windows; hatched gray cells indicate unavailable observations.
 
 \begin{figure}[ht]
 \centering\includegraphics[width=\linewidth]{fingerprint-v2-matrix-example.pdf}
@@ -180,7 +184,7 @@ The per-window matrix is $J\times16$ when B and S are available and $J\times24$ 
 \end{figure}
 
 \subsection{Two readouts}
-\textbf{Execution-mode readout.} Regularized logistic regression predicts the released Human/Agent label from the fixed-dimensional summaries; a fixed shallow ExtraTrees model is a nonlinear comparison. Baselines include length, command TF--IDF, and the old eight-feature profile. Task groups are held out. In the AIT source-holdout panel, task families remain represented across folds, so it is a source-group stress test rather than independent cross-domain validation.
+\textbf{Execution-mode readout.} Regularized logistic regression predicts the released Human/Agent label from the fixed-dimensional summaries; a fixed shallow ExtraTrees model is a nonlinear comparison. Baselines include length, command TF--IDF, and the legacy profile. Task groups are held out. In the AIT source-holdout panel, task families remain represented across folds, so it is a source-group stress test rather than independent cross-domain validation.
 
 \textbf{Pairwise association readout.} For CTH cross-mode retrieval, command TF--IDF cosine is compared with a regularized pair classifier using command cosine and negative train-standardized L1 distances for B and S. T is excluded because the CTH command view has no timestamps. The classifier is trained on other task groups only; both query and candidate task groups are held out from model fitting. In the role-mixture baseline, command and action-bigram cosine scores use thresholds selected on training-side task-held-out predictions by maximizing recall subject to a false-merge rate of at most 10\%. We report both ranking metrics and thresholded errors; they answer different questions.
 
@@ -390,7 +394,7 @@ The 89-run cohort is retained for continuity. The complete 109-run cohort suppli
 \begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule Readout & Task-group holdout & Source-group holdout \\
 \midrule
 Length & $46.6\;[32.4,60.1]$ & $39.5\;[22.7,57.2]$ \\
-Legacy K1--K8 & $55.2\;[45.6,66.2]$ & $44.9\;[33.4,56.1]$ \\
+Legacy profile & $55.2\;[45.6,66.2]$ & $44.9\;[33.4,56.1]$ \\
 B & $56.3\;[40.9,71.6]$ & $39.9\;[25.6,54.2]$ \\
 B+S & $55.5\;[45.6,65.6]$ & $39.6\;[28.5,50.8]$ \\
 B+S+T (linear) & $70.6\;[63.6,78.5]$ & $44.4\;[31.7,54.7]$ \\

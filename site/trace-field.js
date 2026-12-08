@@ -280,7 +280,7 @@
     const captionY = laneY[0] - 48;
     const english = document.documentElement.lang === 'en';
     const inputCaption = 'attackagent_detect';
-    const outputCaption = english ? 'Multidimensional attack profiles' : '多维攻击行为画像';
+    const outputCaption = english ? 'Agent behavior profiles' : 'Agent 行为画像';
     const inputX = gate * cw - labelWidth(inputCaption) / 2;
     label(inputCaption, inputX, captionY, colors.muted);
     const outputX = gate * cw + (width - gate * cw - labelWidth(outputCaption)) / 2;

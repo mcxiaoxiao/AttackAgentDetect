@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Independent AIT Human/Agent readout on the same 109 recorded runs (61 Human, 48 Agent). Task and source BA are macro-averaged over the 12 troubleshooting tasks. Intervals bootstrap tasks. AUROC, Human false-positive rate, and Agent recall pool held-out runs. Scores are continuous and uncalibrated. The fixed 0.5 cutoff is used only for binary metrics.}
+\label{tab:ait-ah-fingerprint}
+\begin{tabularx}{\linewidth}{@{}Yccccc@{}}
+\toprule
+Readout & Task BA [95\% CI] & Source BA [95\% CI] & AUROC & H false positive & A recall \\
+\midrule
+B/S/T, command-level & 68.8 [61.9, 75.7] & 52.6 [42.9, 62.2] & 0.54 & 26.2\% & 33.3\% \\
+\textbf{B/S/T, category-normalized} & \textbf{75.8 [69.7, 81.3]} & \textbf{59.6 [51.3, 67.0]} & \textbf{0.61} & 26.2\% & 45.8\% \\
+Raw-command B/S/T + category summaries & 89.4 [82.7, 95.3] & 64.4 [55.6, 74.0] & 0.72 & 16.4\% & 45.8\% \\
+\midrule
+Command TF--IDF reference & 95.1 [92.4, 97.9] & 85.4 [77.4, 92.7] & 0.94 & 14.8\% & 85.4\% \\
+Fixed tool-presence reference & 95.1 [91.7, 98.3] & 92.0 [86.8, 96.9] & 0.96 & 14.8\% & 97.9\% \\
+\bottomrule
+\end{tabularx}
+\end{table}

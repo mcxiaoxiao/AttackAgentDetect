@@ -80,7 +80,7 @@ def recognition():
     data = [x for x in read(RESULTS / "ait_recognition/metrics.json")
             if x["dataset"] == "extended_all_eligible_min4"]
     panels = [("task_holdout", "Task-group holdout"), ("source_holdout", "Source-group holdout")]
-    methods = [("length", "Length"), ("core8", "Legacy K1–K8"), ("B", "B"),
+    methods = [("length", "Length"), ("core8", "Legacy profile"), ("B", "B"),
                ("B_plus_S", "B + S"), ("B_plus_S_plus_T", "B/S/T, linear"),
                ("extra_trees_B_plus_S_plus_T", "B/S/T, trees"), ("command_tfidf", "Command TF–IDF")]
     lookup = {(r["panel"], r["method"]): r for r in data}

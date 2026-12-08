@@ -1,0 +1,311 @@
+{
+  "protocol": "fixed bidirectional cross-dataset; previously inspected datasets, exploratory",
+  "event_filter": "existing source view; no shell initialization filtering",
+  "features": "uniform command/action events; timing unavailable in both transfer directions",
+  "threshold": 0.5,
+  "min_window_events": 2,
+  "corpora": {
+    "CTH": {
+      "n": 175,
+      "human": 57,
+      "agent": 118,
+      "tasks": 40,
+      "events_min": 2,
+      "events_max": 128
+    },
+    "AIT": {
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "tasks": 12,
+      "events_min": 7,
+      "events_max": 128
+    }
+  },
+  "raw_counts": {
+    "CTH_both_role_tasks": 177,
+    "AIT": 109
+  },
+  "metrics": {
+    "AIT_to_CTH": {
+      "BS": {
+        "task_macro_BA": 0.4041666666666667,
+        "task_bootstrap_95CI": [
+          0.31875,
+          0.4895833333333333
+        ],
+        "both_role_tasks": 40,
+        "total_tasks": 40,
+        "pooled_BA": 0.3754831995242343,
+        "pooled_AUROC": 0.38856675587273265,
+        "human_fpr": 0.5964912280701754,
+        "agent_fnr": 0.652542372881356,
+        "confusion_HA": [
+          [
+            23,
+            34
+          ],
+          [
+            77,
+            41
+          ]
+        ]
+      },
+      "BS dynamics": {
+        "task_macro_BA": 0.5729166666666666,
+        "task_bootstrap_95CI": [
+          0.50625,
+          0.6375520833333326
+        ],
+        "both_role_tasks": 40,
+        "total_tasks": 40,
+        "pooled_BA": 0.5811775200713649,
+        "pooled_AUROC": 0.5244573297650907,
+        "human_fpr": 0.21052631578947367,
+        "agent_fnr": 0.6271186440677966,
+        "confusion_HA": [
+          [
+            45,
+            12
+          ],
+          [
+            74,
+            44
+          ]
+        ]
+      },
+      "BS+categories": {
+        "task_macro_BA": 0.55,
+        "task_bootstrap_95CI": [
+          0.5020833333333333,
+          0.5916666666666666
+        ],
+        "both_role_tasks": 40,
+        "total_tasks": 40,
+        "pooled_BA": 0.5560511448111805,
+        "pooled_AUROC": 0.72078501338091,
+        "human_fpr": 0.19298245614035087,
+        "agent_fnr": 0.6949152542372882,
+        "confusion_HA": [
+          [
+            46,
+            11
+          ],
+          [
+            82,
+            36
+          ]
+        ]
+      },
+      "tool presence": {
+        "task_macro_BA": 0.5583333333333333,
+        "task_bootstrap_95CI": [
+          0.5083333333333333,
+          0.6166666666666666
+        ],
+        "both_role_tasks": 40,
+        "total_tasks": 40,
+        "pooled_BA": 0.5453464168896818,
+        "pooled_AUROC": 0.7089652096342551,
+        "human_fpr": 0.8245614035087719,
+        "agent_fnr": 0.0847457627118644,
+        "confusion_HA": [
+          [
+            10,
+            47
+          ],
+          [
+            10,
+            108
+          ]
+        ]
+      },
+      "command TF-IDF": {
+        "task_macro_BA": 0.48125,
+        "task_bootstrap_95CI": [
+          0.4333333333333334,
+          0.5291666666666667
+        ],
+        "both_role_tasks": 40,
+        "total_tasks": 40,
+        "pooled_BA": 0.47970561998215877,
+        "pooled_AUROC": 0.6400535236396075,
+        "human_fpr": 0.9473684210526315,
+        "agent_fnr": 0.09322033898305085,
+        "confusion_HA": [
+          [
+            3,
+            54
+          ],
+          [
+            11,
+            107
+          ]
+        ]
+      },
+      "log length": {
+        "task_macro_BA": 0.5270833333333333,
+        "task_bootstrap_95CI": [
+          0.5041666666666667,
+          0.55625
+        ],
+        "both_role_tasks": 40,
+        "total_tasks": 40,
+        "pooled_BA": 0.5290663098424027,
+        "pooled_AUROC": 0.7221231043710972,
+        "human_fpr": 0.03508771929824561,
+        "agent_fnr": 0.9067796610169492,
+        "confusion_HA": [
+          [
+            55,
+            2
+          ],
+          [
+            107,
+            11
+          ]
+        ]
+      }
+    },
+    "CTH_to_AIT": {
+      "BS": {
+        "task_macro_BA": 0.5840277777777778,
+        "task_bootstrap_95CI": [
+          0.5208333333333333,
+          0.6486111111111111
+        ],
+        "both_role_tasks": 12,
+        "total_tasks": 12,
+        "pooled_BA": 0.576844262295082,
+        "pooled_AUROC": 0.6512978142076502,
+        "human_fpr": 0.7213114754098361,
+        "agent_fnr": 0.125,
+        "confusion_HA": [
+          [
+            17,
+            44
+          ],
+          [
+            6,
+            42
+          ]
+        ]
+      },
+      "BS dynamics": {
+        "task_macro_BA": 0.5583333333333333,
+        "task_bootstrap_95CI": [
+          0.49652777777777773,
+          0.6201388888888889
+        ],
+        "both_role_tasks": 12,
+        "total_tasks": 12,
+        "pooled_BA": 0.5529371584699454,
+        "pooled_AUROC": 0.6290983606557377,
+        "human_fpr": 0.8524590163934426,
+        "agent_fnr": 0.041666666666666664,
+        "confusion_HA": [
+          [
+            9,
+            52
+          ],
+          [
+            2,
+            46
+          ]
+        ]
+      },
+      "BS+categories": {
+        "task_macro_BA": 0.5569444444444445,
+        "task_bootstrap_95CI": [
+          0.4944444444444445,
+          0.6215277777777778
+        ],
+        "both_role_tasks": 12,
+        "total_tasks": 12,
+        "pooled_BA": 0.5484972677595629,
+        "pooled_AUROC": 0.6004098360655737,
+        "human_fpr": 0.819672131147541,
+        "agent_fnr": 0.08333333333333333,
+        "confusion_HA": [
+          [
+            11,
+            50
+          ],
+          [
+            4,
+            44
+          ]
+        ]
+      },
+      "tool presence": {
+        "task_macro_BA": 0.5041666666666667,
+        "task_bootstrap_95CI": [
+          0.37152777777777773,
+          0.6215277777777778
+        ],
+        "both_role_tasks": 12,
+        "total_tasks": 12,
+        "pooled_BA": 0.5151980874316939,
+        "pooled_AUROC": 0.5380806010928961,
+        "human_fpr": 0.5737704918032787,
+        "agent_fnr": 0.3958333333333333,
+        "confusion_HA": [
+          [
+            26,
+            35
+          ],
+          [
+            19,
+            29
+          ]
+        ]
+      },
+      "command TF-IDF": {
+        "task_macro_BA": 0.3854166666666667,
+        "task_bootstrap_95CI": [
+          0.2916666666666667,
+          0.4756944444444444
+        ],
+        "both_role_tasks": 12,
+        "total_tasks": 12,
+        "pooled_BA": 0.38849043715847,
+        "pooled_AUROC": 0.45662568306010926,
+        "human_fpr": 0.8688524590163934,
+        "agent_fnr": 0.3541666666666667,
+        "confusion_HA": [
+          [
+            8,
+            53
+          ],
+          [
+            17,
+            31
+          ]
+        ]
+      },
+      "log length": {
+        "task_macro_BA": 0.5104166666666666,
+        "task_bootstrap_95CI": [
+          0.5,
+          0.53125
+        ],
+        "both_role_tasks": 12,
+        "total_tasks": 12,
+        "pooled_BA": 0.5081967213114754,
+        "pooled_AUROC": 0.5454234972677596,
+        "human_fpr": 0.9836065573770492,
+        "agent_fnr": 0.0,
+        "confusion_HA": [
+          [
+            1,
+            60
+          ],
+          [
+            0,
+            48
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "source_metrics_sha256": "5911f538aebbd1c0a35ea2e45861ca316f130eed8196697fedf034040feacdda",
+  "script_sha256": "59c395ce5d148492eda8e71eabf47caa17a47df2d9800ac2b2056a89ebfc1109",
+  "dataset": "extended_all_eligible_min4",
+  "panel": "source_holdout",
+  "methods": [
+    {
+      "method": "fingerprint_full",
+      "balanced_accuracy_task_macro": 0.7972222222222222,
+      "auroc_pooled": 0.9006147540983607,
+      "confusion_human_agent": [
+        [
+          55,
+          6
+        ],
+        [
+          15,
+          33
+        ]
+      ]
+    },
+    {
+      "method": "command_tfidf",
+      "balanced_accuracy_task_macro": 0.8541666666666666,
+      "auroc_pooled": 0.9388661202185793,
+      "confusion_human_agent": [
+        [
+          52,
+          9
+        ],
+        [
+          7,
+          41
+        ]
+      ]
+    },
+    {
+      "method": "command_profile",
+      "balanced_accuracy_task_macro": 0.9201388888888888,
+      "auroc_pooled": 0.9566256830601093,
+      "confusion_human_agent": [
+        [
+          52,
+          9
+        ],
+        [
+          1,
+          47
+        ]
+      ]
+    }
+  ]
+}

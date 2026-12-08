@@ -1,0 +1,4095 @@
+{
+  "protocol": "Post-hoc role-pair reaggregation of frozen expanded-ablation outer predictions; historical same-task-only target",
+  "input_file": "research/results/matched_fingerprint_v2/expanded_ablation_20261106/expanded_predictions.csv.gz",
+  "input_sha256": "314552956a7d561942eeb131adfec87895b586864903e916dbba17400a722167",
+  "label_definition": {
+    "positive": "query_task == candidate_task",
+    "cross_mode_same_task": "positive, including HA pairs",
+    "pair_type": "unordered role pair HH, HA, or AA",
+    "ranking_pair_type": "role pair of the gallery's sole same-task positive candidate"
+  },
+  "ranking_metrics": {
+    "gallery": "original four candidates retained; frozen ranking_score includes gallery-wide E fallback",
+    "hit1_ties": "uniform fractional credit across tied top candidates",
+    "gallery_auc_ties": "half credit for each positive-negative tie",
+    "pair_ap": "average precision pooled within task, share, and positive-pair-type stratum at one positive in four candidates"
+  },
+  "weighting": {
+    "cth": "within each task, average eligible role-share cells equally, then average tasks",
+    "ait": "average within each task, then average tasks",
+    "paired_contrast": "same task support for E and every arm"
+  },
+  "bootstrap": {
+    "unit": "query task cluster",
+    "draws": 10000,
+    "seed_base": 20261106,
+    "seed_schedule": "seed_base + 100000*dataset_index + 10000*learner_index + 1000*pair_type_index + 10*arm_index + metric_index",
+    "interval": "two-sided 95% percentile"
+  },
+  "no_refit": true,
+  "nyu_excluded": "The frozen NYU cohort contains AA pairs only and cannot support HH/HA strata.",
+  "cohorts": {
+    "cth": {
+      "svm": {
+        "n_tasks": 17,
+        "pair_decisions_per_arm": 54400,
+        "ranking_galleries_per_arm": 13600,
+        "arms": [
+          "E",
+          "E+B",
+          "E+S",
+          "E+B+S"
+        ]
+      },
+      "tree": {
+        "n_tasks": 17,
+        "pair_decisions_per_arm": 54400,
+        "ranking_galleries_per_arm": 13600,
+        "arms": [
+          "E",
+          "E+B",
+          "E+S",
+          "E+B+S"
+        ]
+      },
+      "xgb": {
+        "n_tasks": 17,
+        "pair_decisions_per_arm": 54400,
+        "ranking_galleries_per_arm": 13600,
+        "arms": [
+          "E",
+          "E+B",
+          "E+S",
+          "E+B+S"
+        ]
+      }
+    },
+    "ait": {
+      "xgb": {
+        "n_tasks": 12,
+        "pair_decisions_per_arm": 43600,
+        "ranking_galleries_per_arm": 10900,
+        "arms": [
+          "E",
+          "E+B",
+          "E+S",
+          "E+T",
+          "E+B+S",
+          "E+B+T",
+          "E+S+T",
+          "E+B+S+T1--T6"
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "dataset": "cth",
+      "pair_type": "HH",
+      "learner": "svm",
+      "arm": "E",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.09303567249386266,
+        "fsr": 0.8235294117647058,
+        "ba": 0.5417174578707157
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15167
+      },
+      "ranking_metrics": {
+        "hit1": 0.3902847215034009,
+        "gallery_auc": 0.6265508526231139,
+        "pair_ap": 0.5243570975982154
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": null,
+      "ranking_contrast_vs_E": null
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HH",
+      "learner": "svm",
+      "arm": "E+B",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.030136221114937058,
+        "fsr": 0.8235294117647058,
+        "ba": 0.5731671835601785
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15167
+      },
+      "ranking_metrics": {
+        "hit1": 0.36928847034127266,
+        "gallery_auc": 0.5895898991776889,
+        "pair_ap": 0.49731694235549
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": -0.0628994513789256,
+          "ci95": [
+            -0.13368485817294337,
+            -0.005397841257755634
+          ]
+        },
+        "fsr": {
+          "delta": 0.0,
+          "ci95": [
+            -0.29411764705882354,
+            0.29411764705882354
+          ]
+        },
+        "ba": {
+          "delta": 0.031449725689462776,
+          "ci95": [
+            -0.09702416179605929,
+            0.1640813787033365
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.020996251162128252,
+          "ci95": [
+            -0.1558688962799306,
+            0.11998965719199878
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.036960953445424966,
+          "ci95": [
+            -0.15423238020649366,
+            0.07024353223024017
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.027040155242725454,
+          "ci95": [
+            -0.11348901507266569,
+            0.061517351100285986
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HH",
+      "learner": "svm",
+      "arm": "E+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.11538581155931726,
+        "fsr": 0.8235294117647058,
+        "ba": 0.5305423883379885
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15167
+      },
+      "ranking_metrics": {
+        "hit1": 0.3745210031628573,
+        "gallery_auc": 0.6295958764942995,
+        "pair_ap": 0.5015539974265257
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.022350139065454622,
+          "ci95": [
+            -0.07564305097575327,
+            0.1175212353630941
+          ]
+        },
+        "fsr": {
+          "delta": 0.0,
+          "ci95": [
+            -0.23529411764705882,
+            0.23529411764705882
+          ]
+        },
+        "ba": {
+          "delta": -0.011175069532727308,
+          "ci95": [
+            -0.10897100166818026,
+            0.08916672858703921
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.015763718340543655,
+          "ci95": [
+            -0.16351878553245539,
+            0.13063947809963425
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.0030450238711856427,
+          "ci95": [
+            -0.08333411952614163,
+            0.09524450584607914
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.022803100171689697,
+          "ci95": [
+            -0.11776443056641618,
+            0.07314499097476193
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HH",
+      "learner": "svm",
+      "arm": "E+B+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.048083467307244776,
+        "fsr": 0.8235294117647058,
+        "ba": 0.5641935604640246
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15167
+      },
+      "ranking_metrics": {
+        "hit1": 0.38326769337201105,
+        "gallery_auc": 0.6135161209473385,
+        "pair_ap": 0.5155462588248397
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": -0.04495220518661789,
+          "ci95": [
+            -0.12674095038062697,
+            0.03116573977644961
+          ]
+        },
+        "fsr": {
+          "delta": 0.0,
+          "ci95": [
+            -0.29411764705882354,
+            0.29411764705882354
+          ]
+        },
+        "ba": {
+          "delta": 0.02247610259330893,
+          "ci95": [
+            -0.10469903030184705,
+            0.15216628560169512
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.007017028131389876,
+          "ci95": [
+            -0.13759703708537857,
+            0.1321190646078428
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.013034731675775324,
+          "ci95": [
+            -0.11886848818065832,
+            0.08787016745298755
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.008810838773375613,
+          "ci95": [
+            -0.09296479043026615,
+            0.07694744298241583
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HA",
+      "learner": "svm",
+      "arm": "E",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.0320230322685271,
+        "fsr": 0.9497257095717065,
+        "ba": 0.5091256290798832
+      },
+      "denominators": {
+        "positive_pairs": 3496,
+        "negative_pairs": 10450
+      },
+      "ranking_metrics": {
+        "hit1": 0.2737769236917164,
+        "gallery_auc": 0.5208410442034955,
+        "pair_ap": 0.3258602186786332
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3496,
+        "candidate_decisions": 13984
+      },
+      "contrast_vs_E": null,
+      "ranking_contrast_vs_E": null
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HA",
+      "learner": "svm",
+      "arm": "E+B",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.2191808273552516,
+        "fsr": 0.7950398398345598,
+        "ba": 0.49288966640509424
+      },
+      "denominators": {
+        "positive_pairs": 3496,
+        "negative_pairs": 10450
+      },
+      "ranking_metrics": {
+        "hit1": 0.3087828300112985,
+        "gallery_auc": 0.5739783530902116,
+        "pair_ap": 0.34221493372759665
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3496,
+        "candidate_decisions": 13984
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.18715779508672448,
+          "ci95": [
+            0.06932303119211668,
+            0.3121727536050874
+          ]
+        },
+        "fsr": {
+          "delta": -0.15468586973714668,
+          "ci95": [
+            -0.30517924625156184,
+            -0.0154812261374358
+          ]
+        },
+        "ba": {
+          "delta": -0.01623596267478892,
+          "ci95": [
+            -0.04501577099240776,
+            0.013334998743117436
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.03500590631958217,
+          "ci95": [
+            -0.02889017675301498,
+            0.09235728936293804
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.05313730888671609,
+          "ci95": [
+            0.0018849864943788752,
+            0.10215188417449135
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.016354715048963436,
+          "ci95": [
+            -0.018456550238792776,
+            0.0516436558987503
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HA",
+      "learner": "svm",
+      "arm": "E+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.16584506705091398,
+        "fsr": 0.8088839968876137,
+        "ba": 0.5126354680307361
+      },
+      "denominators": {
+        "positive_pairs": 3496,
+        "negative_pairs": 10450
+      },
+      "ranking_metrics": {
+        "hit1": 0.37580572203635654,
+        "gallery_auc": 0.6311661602947781,
+        "pair_ap": 0.40602806542462894
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3496,
+        "candidate_decisions": 13984
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.13382203478238688,
+          "ci95": [
+            0.0603848493371018,
+            0.21023405422072244
+          ]
+        },
+        "fsr": {
+          "delta": -0.14084171268409285,
+          "ci95": [
+            -0.24222190206181535,
+            -0.04452800811562894
+          ]
+        },
+        "ba": {
+          "delta": 0.0035098389508529523,
+          "ci95": [
+            -0.02399852972535921,
+            0.032759605931766515
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.10202879834464018,
+          "ci95": [
+            0.024125051982361645,
+            0.1812414069580053
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.11032511609128262,
+          "ci95": [
+            0.05065960794331761,
+            0.17381964676254055
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.08016784674599574,
+          "ci95": [
+            0.02998591339509767,
+            0.1300945961533163
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HA",
+      "learner": "svm",
+      "arm": "E+B+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.2115056350212053,
+        "fsr": 0.7889671726838736,
+        "ba": 0.4997635961474605
+      },
+      "denominators": {
+        "positive_pairs": 3496,
+        "negative_pairs": 10450
+      },
+      "ranking_metrics": {
+        "hit1": 0.37191979999451663,
+        "gallery_auc": 0.6330418335157405,
+        "pair_ap": 0.4005463114669472
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3496,
+        "candidate_decisions": 13984
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.17948260275267822,
+          "ci95": [
+            0.056702517070888886,
+            0.31007638470350335
+          ]
+        },
+        "fsr": {
+          "delta": -0.16075853688783293,
+          "ci95": [
+            -0.31687789137257866,
+            -0.017543383611486326
+          ]
+        },
+        "ba": {
+          "delta": -0.009362032932422649,
+          "ci95": [
+            -0.0361287254358377,
+            0.01681380065438231
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.09814287630280029,
+          "ci95": [
+            0.020259348602554836,
+            0.17504730569532992
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.11220078931224489,
+          "ci95": [
+            0.05533113573357667,
+            0.17393730009070962
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.07468609278831385,
+          "ci95": [
+            0.024295590986949674,
+            0.12981431945836555
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "AA",
+      "learner": "svm",
+      "arm": "E",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "metrics": {
+        "fmr": 0.0596711421835688,
+        "fsr": 0.9048653113057082,
+        "ba": 0.5177317732553615
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15183
+      },
+      "ranking_metrics": {
+        "hit1": 0.35242115425177883,
+        "gallery_auc": 0.589193922699038,
+        "pair_ap": 0.42728921253108415
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": null,
+      "ranking_contrast_vs_E": null
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "AA",
+      "learner": "svm",
+      "arm": "E+B",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "metrics": {
+        "fmr": 0.19917467004564415,
+        "fsr": 0.7167443552636998,
+        "ba": 0.5420404873453281
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15183
+      },
+      "ranking_metrics": {
+        "hit1": 0.4127639539778926,
+        "gallery_auc": 0.6257452709381743,
+        "pair_ap": 0.4639964112331668
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.13950352786207532,
+          "ci95": [
+            0.032456939240773745,
+            0.25238146841312253
+          ]
+        },
+        "fsr": {
+          "delta": -0.18812095604200843,
+          "ci95": [
+            -0.4210975221181412,
+            0.029366241654041447
+          ]
+        },
+        "ba": {
+          "delta": 0.024308714089966557,
+          "ci95": [
+            -0.058339029720853565,
+            0.11399148365453757
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.060342799726113734,
+          "ci95": [
+            -0.09688173423633042,
+            0.23219218637561226
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.03655134823913632,
+          "ci95": [
+            -0.09009668762675453,
+            0.17628005721852927
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.0367071987020826,
+          "ci95": [
+            -0.0787987123884603,
+            0.1657468560478494
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "AA",
+      "learner": "svm",
+      "arm": "E+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "metrics": {
+        "fmr": 0.13660360327343427,
+        "fsr": 0.8027321016099628,
+        "ba": 0.5303321475583015
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15183
+      },
+      "ranking_metrics": {
+        "hit1": 0.33707123297102976,
+        "gallery_auc": 0.5934330210441643,
+        "pair_ap": 0.41838199549093297
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.07693246108986547,
+          "ci95": [
+            -0.00325848386903515,
+            0.15791374347381734
+          ]
+        },
+        "fsr": {
+          "delta": -0.10213320969574552,
+          "ci95": [
+            -0.310898398114659,
+            0.08136994270791068
+          ]
+        },
+        "ba": {
+          "delta": 0.012600374302940035,
+          "ci95": [
+            -0.06281201922884302,
+            0.09763166220347938
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.015349921280749105,
+          "ci95": [
+            -0.13205811359430433,
+            0.09715423451116179
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.004239098345126293,
+          "ci95": [
+            -0.09954219640823787,
+            0.1115176329387673
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.008907217040151197,
+          "ci95": [
+            -0.1118256015236655,
+            0.09478131014234084
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "AA",
+      "learner": "svm",
+      "arm": "E+B+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "metrics": {
+        "fmr": 0.17644489843775824,
+        "fsr": 0.740323654607324,
+        "ba": 0.5416157234774589
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15183
+      },
+      "ranking_metrics": {
+        "hit1": 0.3817747187528978,
+        "gallery_auc": 0.6056684462279243,
+        "pair_ap": 0.4483589441970749
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.11677375625418938,
+          "ci95": [
+            0.011279038738686116,
+            0.22903272403350292
+          ]
+        },
+        "fsr": {
+          "delta": -0.16454165669838433,
+          "ci95": [
+            -0.38728009099734395,
+            0.04593631736792715
+          ]
+        },
+        "ba": {
+          "delta": 0.02388395022209749,
+          "ci95": [
+            -0.05607418395971484,
+            0.11201477073618478
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.02935356450111905,
+          "ci95": [
+            -0.12288779527238511,
+            0.19537310748677333
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.016474523528886235,
+          "ci95": [
+            -0.10373844471135348,
+            0.14935928338677734
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.021069731665990774,
+          "ci95": [
+            -0.10636999864119406,
+            0.1553137988106199
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HH",
+      "learner": "tree",
+      "arm": "E",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.08829536359785903,
+        "fsr": 0.8235294117647058,
+        "ba": 0.5440876123187175
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15167
+      },
+      "ranking_metrics": {
+        "hit1": 0.37323745432321287,
+        "gallery_auc": 0.604859382440679,
+        "pair_ap": 0.4516124710663983
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": null,
+      "ranking_contrast_vs_E": null
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HH",
+      "learner": "tree",
+      "arm": "E+B",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.007966180532930713,
+        "fsr": 1.0,
+        "ba": 0.4960169097335347
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15167
+      },
+      "ranking_metrics": {
+        "hit1": 0.29392260311859764,
+        "gallery_auc": 0.5479256813442502,
+        "pair_ap": 0.38865743032582684
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": -0.0803291830649283,
+          "ci95": [
+            -0.14521335748727757,
+            -0.020583305890943166
+          ]
+        },
+        "fsr": {
+          "delta": 0.17647058823529413,
+          "ci95": [
+            0.0,
+            0.35294117647058826
+          ]
+        },
+        "ba": {
+          "delta": -0.04807070258518291,
+          "ci95": [
+            -0.12775415165221088,
+            0.021449289805761808
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.07931485120461522,
+          "ci95": [
+            -0.20318396997165922,
+            0.04032547926747954
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.05693370109642876,
+          "ci95": [
+            -0.1561480875816214,
+            0.041760789482783015
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.06295504074057147,
+          "ci95": [
+            -0.14762167246183996,
+            0.014768237151835523
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HH",
+      "learner": "tree",
+      "arm": "E+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.0,
+        "fsr": 0.8823529411764706,
+        "ba": 0.5588235294117647
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15167
+      },
+      "ranking_metrics": {
+        "hit1": 0.41826363532143096,
+        "gallery_auc": 0.6427468936292356,
+        "pair_ap": 0.45239682083541966
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": -0.08829536359785903,
+          "ci95": [
+            -0.15013378062366817,
+            -0.0325318808679213
+          ]
+        },
+        "fsr": {
+          "delta": 0.058823529411764705,
+          "ci95": [
+            -0.17647058823529413,
+            0.29411764705882354
+          ]
+        },
+        "ba": {
+          "delta": 0.014735917093047158,
+          "ci95": [
+            -0.09597064945240269,
+            0.13230494752443878
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.04502618099821804,
+          "ci95": [
+            -0.10531215832001682,
+            0.18526853692501277
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.03788751118855659,
+          "ci95": [
+            -0.05265330459250313,
+            0.1249413154219067
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.0007843497690213412,
+          "ci95": [
+            -0.11967387796652834,
+            0.11370360083896944
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HH",
+      "learner": "tree",
+      "arm": "E+B+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.0,
+        "fsr": 1.0,
+        "ba": 0.5
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15167
+      },
+      "ranking_metrics": {
+        "hit1": 0.48008264447056453,
+        "gallery_auc": 0.699912055250232,
+        "pair_ap": 0.4978050387262801
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": -0.08829536359785903,
+          "ci95": [
+            -0.1503354866155859,
+            -0.03360824121617535
+          ]
+        },
+        "fsr": {
+          "delta": 0.17647058823529413,
+          "ci95": [
+            0.0,
+            0.35294117647058826
+          ]
+        },
+        "ba": {
+          "delta": -0.04408761231871755,
+          "ci95": [
+            -0.12657440764880404,
+            0.025984300504475213
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.10684519014735172,
+          "ci95": [
+            -0.054129357892225526,
+            0.25420346711488107
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.09505267280955303,
+          "ci95": [
+            -0.025108238974265378,
+            0.19408079497335912
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.046192567659881834,
+          "ci95": [
+            -0.031591787713171275,
+            0.12357781670844312
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HA",
+      "learner": "tree",
+      "arm": "E",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.03385652844185817,
+        "fsr": 0.9530366749291111,
+        "ba": 0.5065533983145154
+      },
+      "denominators": {
+        "positive_pairs": 3496,
+        "negative_pairs": 10450
+      },
+      "ranking_metrics": {
+        "hit1": 0.308685036218068,
+        "gallery_auc": 0.576980738544221,
+        "pair_ap": 0.31492622167876605
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3496,
+        "candidate_decisions": 13984
+      },
+      "contrast_vs_E": null,
+      "ranking_contrast_vs_E": null
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HA",
+      "learner": "tree",
+      "arm": "E+B",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.0037640547695620336,
+        "fsr": 1.0,
+        "ba": 0.49811797261521895
+      },
+      "denominators": {
+        "positive_pairs": 3496,
+        "negative_pairs": 10450
+      },
+      "ranking_metrics": {
+        "hit1": 0.26467251257196905,
+        "gallery_auc": 0.5504356996124802,
+        "pair_ap": 0.29339330492098753
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3496,
+        "candidate_decisions": 13984
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": -0.03009247367229614,
+          "ci95": [
+            -0.05396008305767848,
+            -0.008231560409465363
+          ]
+        },
+        "fsr": {
+          "delta": 0.04696332507088894,
+          "ci95": [
+            0.0,
+            0.12182251634266437
+          ]
+        },
+        "ba": {
+          "delta": -0.008435425699296395,
+          "ci95": [
+            -0.03691395435972449,
+            0.013207701288697898
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.044012523646098985,
+          "ci95": [
+            -0.11617876571829974,
+            0.02772906966861688
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.026545038931740737,
+          "ci95": [
+            -0.09247419131986492,
+            0.03779760018073673
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.021532916757778454,
+          "ci95": [
+            -0.06040491120816229,
+            0.015861955563229512
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HA",
+      "learner": "tree",
+      "arm": "E+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.008834578067200371,
+        "fsr": 1.0,
+        "ba": 0.4955827109663998
+      },
+      "denominators": {
+        "positive_pairs": 3496,
+        "negative_pairs": 10450
+      },
+      "ranking_metrics": {
+        "hit1": 0.2859415939626121,
+        "gallery_auc": 0.538665020500413,
+        "pair_ap": 0.29561320536566305
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3496,
+        "candidate_decisions": 13984
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": -0.0250219503746578,
+          "ci95": [
+            -0.051515182239139715,
+            0.0010560081026606116
+          ]
+        },
+        "fsr": {
+          "delta": 0.04696332507088894,
+          "ci95": [
+            0.0,
+            0.12182251634266437
+          ]
+        },
+        "ba": {
+          "delta": -0.010970687348115571,
+          "ci95": [
+            -0.039131317152331285,
+            0.011595166835373625
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.022743442255455965,
+          "ci95": [
+            -0.09244828638752067,
+            0.055235805209941986
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.038315718043808,
+          "ci95": [
+            -0.10673191341445616,
+            0.03408186520895117
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.01931301631310298,
+          "ci95": [
+            -0.055014853306974865,
+            0.01710117340508619
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HA",
+      "learner": "tree",
+      "arm": "E+B+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.0,
+        "fsr": 1.0,
+        "ba": 0.5
+      },
+      "denominators": {
+        "positive_pairs": 3496,
+        "negative_pairs": 10450
+      },
+      "ranking_metrics": {
+        "hit1": 0.29020426435444396,
+        "gallery_auc": 0.553108744865407,
+        "pair_ap": 0.30888952576359324
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3496,
+        "candidate_decisions": 13984
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": -0.03385652844185817,
+          "ci95": [
+            -0.055988722232506595,
+            -0.014347247474913399
+          ]
+        },
+        "fsr": {
+          "delta": 0.04696332507088894,
+          "ci95": [
+            0.0,
+            0.12182251634266437
+          ]
+        },
+        "ba": {
+          "delta": -0.006553398314515382,
+          "ci95": [
+            -0.03474791280542442,
+            0.014926342666128179
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.018480771863623985,
+          "ci95": [
+            -0.0703008698682882,
+            0.037387371497709286
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.023871993678813947,
+          "ci95": [
+            -0.07717762796673072,
+            0.029082593727496612
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.006036695915172742,
+          "ci95": [
+            -0.029487084380984567,
+            0.018668629038008425
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "AA",
+      "learner": "tree",
+      "arm": "E",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "metrics": {
+        "fmr": 0.06776965924815816,
+        "fsr": 0.8974032485588287,
+        "ba": 0.5174135460965066
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15183
+      },
+      "ranking_metrics": {
+        "hit1": 0.3308020132132136,
+        "gallery_auc": 0.5796509216728628,
+        "pair_ap": 0.3371571188155048
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": null,
+      "ranking_contrast_vs_E": null
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "AA",
+      "learner": "tree",
+      "arm": "E+B",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "metrics": {
+        "fmr": 0.014417219861115235,
+        "fsr": 0.9546297062414176,
+        "ba": 0.5154765369487336
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15183
+      },
+      "ranking_metrics": {
+        "hit1": 0.28188442903493544,
+        "gallery_auc": 0.5103203528503979,
+        "pair_ap": 0.3088508960382942
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": -0.05335243938704292,
+          "ci95": [
+            -0.10733185115273457,
+            -0.004155610510082321
+          ]
+        },
+        "fsr": {
+          "delta": 0.05722645768258877,
+          "ci95": [
+            -0.05301876266837936,
+            0.1717464187558646
+          ]
+        },
+        "ba": {
+          "delta": -0.001937009147772924,
+          "ci95": [
+            -0.04255767389926305,
+            0.04059478890724725
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.048917584178278226,
+          "ci95": [
+            -0.1430841267077529,
+            0.04564798453860553
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.06933056882246476,
+          "ci95": [
+            -0.16187924287733985,
+            0.019516329369790357
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.028306222777210552,
+          "ci95": [
+            -0.07781709854991865,
+            0.025795365022053197
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "AA",
+      "learner": "tree",
+      "arm": "E+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "metrics": {
+        "fmr": 0.01850996500234042,
+        "fsr": 1.0,
+        "ba": 0.4907450174988298
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15183
+      },
+      "ranking_metrics": {
+        "hit1": 0.23098739969283266,
+        "gallery_auc": 0.49511105669926847,
+        "pair_ap": 0.29242927572579847
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": -0.04925969424581774,
+          "ci95": [
+            -0.10568412234293255,
+            0.004049580889713372
+          ]
+        },
+        "fsr": {
+          "delta": 0.10259675144117122,
+          "ci95": [
+            0.02815583539914688,
+            0.1918026602702725
+          ]
+        },
+        "ba": {
+          "delta": -0.02666852859767674,
+          "ci95": [
+            -0.05862258414401391,
+            0.0042119164742275925
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.09981461352038101,
+          "ci95": [
+            -0.18457283489922896,
+            -0.007648322928440398
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.08453986497359424,
+          "ci95": [
+            -0.17297557700689112,
+            0.007216970290357554
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.04472784308970635,
+          "ci95": [
+            -0.08117370322949187,
+            -0.004264370466243594
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "AA",
+      "learner": "tree",
+      "arm": "E+B+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "metrics": {
+        "fmr": 0.0,
+        "fsr": 1.0,
+        "ba": 0.5
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15183
+      },
+      "ranking_metrics": {
+        "hit1": 0.29348599560966493,
+        "gallery_auc": 0.5233431976012453,
+        "pair_ap": 0.3232037428283605
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": -0.06776965924815816,
+          "ci95": [
+            -0.11554969911677211,
+            -0.023613568675653115
+          ]
+        },
+        "fsr": {
+          "delta": 0.10259675144117122,
+          "ci95": [
+            0.029598129714874306,
+            0.1923781436339834
+          ]
+        },
+        "ba": {
+          "delta": -0.017413546096506537,
+          "ci95": [
+            -0.04863127574927205,
+            0.012776645384957885
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.03731601760354879,
+          "ci95": [
+            -0.12487306621163514,
+            0.06611239648191976
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.0563077240716175,
+          "ci95": [
+            -0.13819460429241162,
+            0.027692334359000325
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.01395337598714421,
+          "ci95": [
+            -0.060184550243905406,
+            0.03977868757951052
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HH",
+      "learner": "xgb",
+      "arm": "E",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.06858226301337238,
+        "fsr": 0.7058823529411765,
+        "ba": 0.6127676920227256
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15167
+      },
+      "ranking_metrics": {
+        "hit1": 0.38163007910918106,
+        "gallery_auc": 0.6021913636832353,
+        "pair_ap": 0.5125745789137991
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": null,
+      "ranking_contrast_vs_E": null
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HH",
+      "learner": "xgb",
+      "arm": "E+B",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.10465077598988425,
+        "fsr": 0.8235294117647058,
+        "ba": 0.5359099061227051
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15167
+      },
+      "ranking_metrics": {
+        "hit1": 0.3545420950195937,
+        "gallery_auc": 0.5909568092760452,
+        "pair_ap": 0.4845266906631421
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.03606851297651186,
+          "ci95": [
+            -0.005527684956355266,
+            0.08809477863997701
+          ]
+        },
+        "fsr": {
+          "delta": 0.11764705882352941,
+          "ci95": [
+            -0.11764705882352941,
+            0.35294117647058826
+          ]
+        },
+        "ba": {
+          "delta": -0.07685778590002064,
+          "ci95": [
+            -0.18587379501867626,
+            0.02774543946621177
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.02708798408958733,
+          "ci95": [
+            -0.14515746205524735,
+            0.08769202727725482
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.011234554407190112,
+          "ci95": [
+            -0.0874628405176376,
+            0.0682336528658156
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.02804788825065706,
+          "ci95": [
+            -0.10625469141457566,
+            0.04441015377823649
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HH",
+      "learner": "xgb",
+      "arm": "E+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.14086235905642192,
+        "fsr": 0.5882352941176471,
+        "ba": 0.6354511734129654
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15167
+      },
+      "ranking_metrics": {
+        "hit1": 0.44760716654326427,
+        "gallery_auc": 0.6694330197433275,
+        "pair_ap": 0.5450306996015605
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.07228009604304952,
+          "ci95": [
+            0.02649161622467052,
+            0.12330157992902734
+          ]
+        },
+        "fsr": {
+          "delta": -0.11764705882352941,
+          "ci95": [
+            -0.29411764705882354,
+            0.0
+          ]
+        },
+        "ba": {
+          "delta": 0.022683481390239936,
+          "ci95": [
+            -0.043196797640174034,
+            0.11040707673032335
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.0659770874340832,
+          "ci95": [
+            -0.066063410848368,
+            0.20927924013907986
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.06724165606009197,
+          "ci95": [
+            -0.028925284761813365,
+            0.17610946871499258
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.03245612068776153,
+          "ci95": [
+            -0.05148692037726466,
+            0.12810993338541266
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HH",
+      "learner": "xgb",
+      "arm": "E+B+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.0,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.12783088399557094,
+        "fsr": 0.8235294117647058,
+        "ba": 0.5243198521198617
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15167
+      },
+      "ranking_metrics": {
+        "hit1": 0.4191676972063001,
+        "gallery_auc": 0.6442304624014803,
+        "pair_ap": 0.532803600672518
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.05924862098219855,
+          "ci95": [
+            0.002161188987652873,
+            0.1376646278744713
+          ]
+        },
+        "fsr": {
+          "delta": 0.11764705882352941,
+          "ci95": [
+            -0.11764705882352941,
+            0.35294117647058826
+          ]
+        },
+        "ba": {
+          "delta": -0.08844783990286398,
+          "ci95": [
+            -0.20531738003749253,
+            0.01591815075600424
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.03753761809711901,
+          "ci95": [
+            -0.10624895665808443,
+            0.16988140670574306
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.04203909871824494,
+          "ci95": [
+            -0.07162849912806406,
+            0.1592062868314746
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.02022902175871883,
+          "ci95": [
+            -0.06841180505595927,
+            0.10957770338048121
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HA",
+      "learner": "xgb",
+      "arm": "E",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.02289751028759442,
+        "fsr": 0.976307147884298,
+        "ba": 0.5003976709140536
+      },
+      "denominators": {
+        "positive_pairs": 3496,
+        "negative_pairs": 10450
+      },
+      "ranking_metrics": {
+        "hit1": 0.2799528058352118,
+        "gallery_auc": 0.5490839278091302,
+        "pair_ap": 0.32930808730436395
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3496,
+        "candidate_decisions": 13984
+      },
+      "contrast_vs_E": null,
+      "ranking_contrast_vs_E": null
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HA",
+      "learner": "xgb",
+      "arm": "E+B",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.1141094992305696,
+        "fsr": 0.8414826830837276,
+        "ba": 0.5222039088428514
+      },
+      "denominators": {
+        "positive_pairs": 3496,
+        "negative_pairs": 10450
+      },
+      "ranking_metrics": {
+        "hit1": 0.29948204189535776,
+        "gallery_auc": 0.5665365561357443,
+        "pair_ap": 0.3436354642714533
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3496,
+        "candidate_decisions": 13984
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.09121198894297518,
+          "ci95": [
+            0.052359594529178065,
+            0.13899444296024543
+          ]
+        },
+        "fsr": {
+          "delta": -0.13482446480057053,
+          "ci95": [
+            -0.24331214246578398,
+            -0.043464653429938944
+          ]
+        },
+        "ba": {
+          "delta": 0.021806237928797687,
+          "ci95": [
+            -0.019466187952872922,
+            0.0682038812381723
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.019529236060145914,
+          "ci95": [
+            -0.06558188929684554,
+            0.10691032038314355
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.017452628326614126,
+          "ci95": [
+            -0.055058246317996135,
+            0.09519656136588098
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.014327376967089316,
+          "ci95": [
+            -0.029026760245141576,
+            0.06121821804028454
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HA",
+      "learner": "xgb",
+      "arm": "E+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.12214387540928077,
+        "fsr": 0.8556783227461825,
+        "ba": 0.5110889009222683
+      },
+      "denominators": {
+        "positive_pairs": 3496,
+        "negative_pairs": 10450
+      },
+      "ranking_metrics": {
+        "hit1": 0.31118121314272645,
+        "gallery_auc": 0.5732283164494821,
+        "pair_ap": 0.3437244219664249
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3496,
+        "candidate_decisions": 13984
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.09924636512168634,
+          "ci95": [
+            0.05993167493406991,
+            0.14068626064127482
+          ]
+        },
+        "fsr": {
+          "delta": -0.1206288251381156,
+          "ci95": [
+            -0.19766603847284792,
+            -0.05286020071665612
+          ]
+        },
+        "ba": {
+          "delta": 0.010691230008214632,
+          "ci95": [
+            -0.012651974223108717,
+            0.036524665659003974
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.031228407307514625,
+          "ci95": [
+            -0.034093248493184444,
+            0.10198808730777773
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.024144388640351868,
+          "ci95": [
+            -0.041933719597089185,
+            0.09093054851986562
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.014416334662060897,
+          "ci95": [
+            -0.022777244407876016,
+            0.05513635634387244
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "HA",
+      "learner": "xgb",
+      "arm": "E+B+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "metrics": {
+        "fmr": 0.17953529497295204,
+        "fsr": 0.7939603095236202,
+        "ba": 0.5132521977517139
+      },
+      "denominators": {
+        "positive_pairs": 3496,
+        "negative_pairs": 10450
+      },
+      "ranking_metrics": {
+        "hit1": 0.3026033680581532,
+        "gallery_auc": 0.5674537953247671,
+        "pair_ap": 0.35151374492584214
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3496,
+        "candidate_decisions": 13984
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.15663778468535763,
+          "ci95": [
+            0.08810437809929951,
+            0.23149251321560155
+          ]
+        },
+        "fsr": {
+          "delta": -0.18234683836067797,
+          "ci95": [
+            -0.28187390036020604,
+            -0.08844974093321062
+          ]
+        },
+        "ba": {
+          "delta": 0.012854526837660193,
+          "ci95": [
+            -0.018615380058346495,
+            0.046940307094077045
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.02265056222294136,
+          "ci95": [
+            -0.04815308524118849,
+            0.10180072923814583
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.01836986751563683,
+          "ci95": [
+            -0.0489483888094206,
+            0.09515825552091788
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.022205657621478195,
+          "ci95": [
+            -0.019870200849438444,
+            0.06918462948543123
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "AA",
+      "learner": "xgb",
+      "arm": "E",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "metrics": {
+        "fmr": 0.07956036841411696,
+        "fsr": 0.8292777058850874,
+        "ba": 0.5455809628503979
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15183
+      },
+      "ranking_metrics": {
+        "hit1": 0.35480280354324134,
+        "gallery_auc": 0.5961059289337435,
+        "pair_ap": 0.44107899195034317
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": null,
+      "ranking_contrast_vs_E": null
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "AA",
+      "learner": "xgb",
+      "arm": "E+B",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "metrics": {
+        "fmr": 0.17308951175474485,
+        "fsr": 0.7908655248987634,
+        "ba": 0.5180224816732459
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15183
+      },
+      "ranking_metrics": {
+        "hit1": 0.3570105779073807,
+        "gallery_auc": 0.5879161059178752,
+        "pair_ap": 0.42237510370557213
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.0935291433406279,
+          "ci95": [
+            0.039040716375951454,
+            0.14880240642323372
+          ]
+        },
+        "fsr": {
+          "delta": -0.03841218098632399,
+          "ci95": [
+            -0.19990547196376626,
+            0.126392635129926
+          ]
+        },
+        "ba": {
+          "delta": -0.027558481177151945,
+          "ci95": [
+            -0.10862667795067887,
+            0.05561330938692105
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.0022077743641394495,
+          "ci95": [
+            -0.13904453244389756,
+            0.15265177869533894
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.008189823015868302,
+          "ci95": [
+            -0.1148548362265749,
+            0.10730250851239012
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.018703888244771035,
+          "ci95": [
+            -0.13252900056789452,
+            0.09453554799594327
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "AA",
+      "learner": "xgb",
+      "arm": "E+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "metrics": {
+        "fmr": 0.17345224062757517,
+        "fsr": 0.8029168494757585,
+        "ba": 0.5118154549483331
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15183
+      },
+      "ranking_metrics": {
+        "hit1": 0.3042775203057741,
+        "gallery_auc": 0.5545862882155864,
+        "pair_ap": 0.38193197838086007
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.09389187221345821,
+          "ci95": [
+            0.0421207310102582,
+            0.14874493603551608
+          ]
+        },
+        "fsr": {
+          "delta": -0.026360856409328955,
+          "ci95": [
+            -0.14768883527693732,
+            0.10742071620248633
+          ]
+        },
+        "ba": {
+          "delta": -0.03376550790206462,
+          "ci95": [
+            -0.08715000338714739,
+            0.017880417834779803
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.0505252832374672,
+          "ci95": [
+            -0.11705482925510258,
+            0.011653411402717253
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.04151964071815704,
+          "ci95": [
+            -0.10132533922818887,
+            0.01503612655619925
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.059147013569483126,
+          "ci95": [
+            -0.13360068445746154,
+            0.006841811834986276
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "cth",
+      "pair_type": "AA",
+      "learner": "xgb",
+      "arm": "E+B+S",
+      "n_tasks": 17,
+      "fractions_averaged": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "metrics": {
+        "fmr": 0.17723500046080212,
+        "fsr": 0.703852460395004,
+        "ba": 0.5594562695720969
+      },
+      "denominators": {
+        "positive_pairs": 5052,
+        "negative_pairs": 15183
+      },
+      "ranking_metrics": {
+        "hit1": 0.3352516354937097,
+        "gallery_auc": 0.5908600292987537,
+        "pair_ap": 0.403487431583898
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5052,
+        "candidate_decisions": 20208
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.09767463204668517,
+          "ci95": [
+            0.04889113182659063,
+            0.15475946948513045
+          ]
+        },
+        "fsr": {
+          "delta": -0.12542524549008344,
+          "ci95": [
+            -0.2856845118060846,
+            0.03961973651717549
+          ]
+        },
+        "ba": {
+          "delta": 0.013875306721699131,
+          "ci95": [
+            -0.05757647112261461,
+            0.0828825246276943
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.01955116804953166,
+          "ci95": [
+            -0.14943539594597083,
+            0.10992919327398794
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.005245899634989892,
+          "ci95": [
+            -0.10579450985437948,
+            0.09959594133554754
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.03759156036644512,
+          "ci95": [
+            -0.14274131210736035,
+            0.05996627511251262
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HH",
+      "learner": "xgb",
+      "arm": "E",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.0,
+        "fsr": 1.0,
+        "ba": 0.5
+      },
+      "denominators": {
+        "positive_pairs": 3132,
+        "negative_pairs": 10081
+      },
+      "ranking_metrics": {
+        "hit1": 0.39705999599642205,
+        "gallery_auc": 0.636565108219246,
+        "pair_ap": 0.40544343180381054
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3132,
+        "candidate_decisions": 12528
+      },
+      "contrast_vs_E": null,
+      "ranking_contrast_vs_E": null
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HH",
+      "learner": "xgb",
+      "arm": "E+B",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.04686389529805585,
+        "fsr": 0.9504441433273199,
+        "ba": 0.5013459806873123
+      },
+      "denominators": {
+        "positive_pairs": 3132,
+        "negative_pairs": 10081
+      },
+      "ranking_metrics": {
+        "hit1": 0.4012379689539736,
+        "gallery_auc": 0.6331135053565844,
+        "pair_ap": 0.41043102442551316
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3132,
+        "candidate_decisions": 12528
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.04686389529805585,
+          "ci95": [
+            0.03622128549563398,
+            0.057473651326824735
+          ]
+        },
+        "fsr": {
+          "delta": -0.04955585667268015,
+          "ci95": [
+            -0.09877906976744187,
+            -0.008260447035957241
+          ]
+        },
+        "ba": {
+          "delta": 0.0013459806873121576,
+          "ci95": [
+            -0.019172063285291408,
+            0.02679874269975458
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.004177972957551565,
+          "ci95": [
+            -0.05033115339207968,
+            0.05875901361404036
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.0034516028626614542,
+          "ci95": [
+            -0.053549805683127366,
+            0.05112517336506316
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.004987592621702665,
+          "ci95": [
+            -0.041571653848494594,
+            0.0516072697337463
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HH",
+      "learner": "xgb",
+      "arm": "E+S",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.08064536261658946,
+        "fsr": 0.9049914878237346,
+        "ba": 0.5071815747798379
+      },
+      "denominators": {
+        "positive_pairs": 3132,
+        "negative_pairs": 10081
+      },
+      "ranking_metrics": {
+        "hit1": 0.3406503655697355,
+        "gallery_auc": 0.5774357249291278,
+        "pair_ap": 0.36549527701964185
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3132,
+        "candidate_decisions": 12528
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.08064536261658946,
+          "ci95": [
+            0.034923039704459556,
+            0.1327387039668042
+          ]
+        },
+        "fsr": {
+          "delta": -0.09500851217626538,
+          "ci95": [
+            -0.18960209980680856,
+            -0.030307604454460582
+          ]
+        },
+        "ba": {
+          "delta": 0.007181574779837968,
+          "ci95": [
+            -0.02200474064262979,
+            0.0447338300395869
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.05640963042668661,
+          "ci95": [
+            -0.12882362446838863,
+            0.019319321649948776
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.059129383290118236,
+          "ci95": [
+            -0.09825105476699697,
+            -0.015561372391869038
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.03994815478416866,
+          "ci95": [
+            -0.10455186703083869,
+            0.02031203993159075
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HH",
+      "learner": "xgb",
+      "arm": "E+T",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.06613702870489206,
+        "fsr": 0.9113271433129428,
+        "ba": 0.5112679139910826
+      },
+      "denominators": {
+        "positive_pairs": 3132,
+        "negative_pairs": 10081
+      },
+      "ranking_metrics": {
+        "hit1": 0.4116159648279816,
+        "gallery_auc": 0.6546013521272739,
+        "pair_ap": 0.40582512929901654
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3132,
+        "candidate_decisions": 12528
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.06613702870489206,
+          "ci95": [
+            0.03655496190527019,
+            0.09947994001370701
+          ]
+        },
+        "fsr": {
+          "delta": -0.08867285668705722,
+          "ci95": [
+            -0.1485786753763012,
+            -0.03425955142502126
+          ]
+        },
+        "ba": {
+          "delta": 0.011267913991082576,
+          "ci95": [
+            -0.017237596061069168,
+            0.03970550775551952
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.014555968831559527,
+          "ci95": [
+            -0.08002395601097087,
+            0.09619927526082044
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.018036243908027935,
+          "ci95": [
+            -0.04163115379816698,
+            0.07080083071376664
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.000381697495205983,
+          "ci95": [
+            -0.07749312444072183,
+            0.06896091515087484
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HH",
+      "learner": "xgb",
+      "arm": "E+B+S",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.09269173201314322,
+        "fsr": 0.9100555174453148,
+        "ba": 0.4986263752707709
+      },
+      "denominators": {
+        "positive_pairs": 3132,
+        "negative_pairs": 10081
+      },
+      "ranking_metrics": {
+        "hit1": 0.33247166589111116,
+        "gallery_auc": 0.5835702669626855,
+        "pair_ap": 0.35056670127065565
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3132,
+        "candidate_decisions": 12528
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.09269173201314322,
+          "ci95": [
+            0.061071202870902355,
+            0.12549399880122242
+          ]
+        },
+        "fsr": {
+          "delta": -0.08994448255468514,
+          "ci95": [
+            -0.1714780197793403,
+            -0.02425222181722411
+          ]
+        },
+        "ba": {
+          "delta": -0.0013736247292290282,
+          "ci95": [
+            -0.033370165797473615,
+            0.03809921468207882
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.06458833010531091,
+          "ci95": [
+            -0.10454545461867398,
+            -0.017821187778268178
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.052994841256560364,
+          "ci95": [
+            -0.094427821930112,
+            -0.014591508995013717
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.05487673053315487,
+          "ci95": [
+            -0.09410339977342673,
+            -0.014239610868253854
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HH",
+      "learner": "xgb",
+      "arm": "E+B+T",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.07085966651909788,
+        "fsr": 0.9094420056587543,
+        "ba": 0.5098491639110739
+      },
+      "denominators": {
+        "positive_pairs": 3132,
+        "negative_pairs": 10081
+      },
+      "ranking_metrics": {
+        "hit1": 0.40084242114271906,
+        "gallery_auc": 0.6359375142828005,
+        "pair_ap": 0.4003450311986945
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3132,
+        "candidate_decisions": 12528
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.07085966651909788,
+          "ci95": [
+            0.040204108550660374,
+            0.10370457477074872
+          ]
+        },
+        "fsr": {
+          "delta": -0.09055799434124572,
+          "ci95": [
+            -0.15183602339746946,
+            -0.03665583675330597
+          ]
+        },
+        "ba": {
+          "delta": 0.009849163911073924,
+          "ci95": [
+            -0.006856038932793268,
+            0.029306793871106875
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.003782425146297073,
+          "ci95": [
+            -0.07060208551434537,
+            0.07762147569022396
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.0006275939364453568,
+          "ci95": [
+            -0.055511194435260106,
+            0.053735500100564174
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.005098400605115984,
+          "ci95": [
+            -0.07613867553252258,
+            0.05819131815476648
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HH",
+      "learner": "xgb",
+      "arm": "E+S+T",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.05345603198029408,
+        "fsr": 0.9438410149455353,
+        "ba": 0.5013514765370853
+      },
+      "denominators": {
+        "positive_pairs": 3132,
+        "negative_pairs": 10081
+      },
+      "ranking_metrics": {
+        "hit1": 0.3513481423626907,
+        "gallery_auc": 0.6097651723064141,
+        "pair_ap": 0.3647875975041106
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3132,
+        "candidate_decisions": 12528
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.05345603198029408,
+          "ci95": [
+            0.029131101642330785,
+            0.07929415191248769
+          ]
+        },
+        "fsr": {
+          "delta": -0.05615898505446476,
+          "ci95": [
+            -0.08782393516453975,
+            -0.02582458082426744
+          ]
+        },
+        "ba": {
+          "delta": 0.0013514765370853388,
+          "ci95": [
+            -0.005587158678956383,
+            0.007892088299495023
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.04571185363373139,
+          "ci95": [
+            -0.1304283756025245,
+            0.024866079137504257
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.026799935912831748,
+          "ci95": [
+            -0.08269604855249639,
+            0.02526172470657827
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.040655834299699864,
+          "ci95": [
+            -0.1164649286493058,
+            0.017262881707129585
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HH",
+      "learner": "xgb",
+      "arm": "E+B+S+T1--T6",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.08647658196987501,
+        "fsr": 0.9100485094914063,
+        "ba": 0.5017374542693593
+      },
+      "denominators": {
+        "positive_pairs": 3132,
+        "negative_pairs": 10081
+      },
+      "ranking_metrics": {
+        "hit1": 0.3340678532823749,
+        "gallery_auc": 0.5968984852022564,
+        "pair_ap": 0.3577832293439025
+      },
+      "ranking_denominators": {
+        "positive_galleries": 3132,
+        "candidate_decisions": 12528
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.08647658196987501,
+          "ci95": [
+            0.05713154866933951,
+            0.11743205213403927
+          ]
+        },
+        "fsr": {
+          "delta": -0.08995149050859386,
+          "ci95": [
+            -0.14244293232235397,
+            -0.04509319756965875
+          ]
+        },
+        "ba": {
+          "delta": 0.0017374542693594137,
+          "ci95": [
+            -0.011073279913241604,
+            0.01659530331627648
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.06299214271404703,
+          "ci95": [
+            -0.1249869677568256,
+            -0.013158966009709366
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.039666623016989526,
+          "ci95": [
+            -0.08205900451208886,
+            0.003024769352872295
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.04766020245990806,
+          "ci95": [
+            -0.09840477752883171,
+            -0.007452896992242187
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HA",
+      "learner": "xgb",
+      "arm": "E",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.0,
+        "fsr": 1.0,
+        "ba": 0.5
+      },
+      "denominators": {
+        "positive_pairs": 5950,
+        "negative_pairs": 16186
+      },
+      "ranking_metrics": {
+        "hit1": 0.3318625667989593,
+        "gallery_auc": 0.571143730940421,
+        "pair_ap": 0.3352857212058116
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5950,
+        "candidate_decisions": 23800
+      },
+      "contrast_vs_E": null,
+      "ranking_contrast_vs_E": null
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HA",
+      "learner": "xgb",
+      "arm": "E+B",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.009356912549440459,
+        "fsr": 0.9700380348632297,
+        "ba": 0.510302526293665
+      },
+      "denominators": {
+        "positive_pairs": 5950,
+        "negative_pairs": 16186
+      },
+      "ranking_metrics": {
+        "hit1": 0.2775727337410405,
+        "gallery_auc": 0.5121736433912124,
+        "pair_ap": 0.2989805653062109
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5950,
+        "candidate_decisions": 23800
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.009356912549440459,
+          "ci95": [
+            0.0051733499403232505,
+            0.013435288043265397
+          ]
+        },
+        "fsr": {
+          "delta": -0.029961965136770397,
+          "ci95": [
+            -0.06599340811951741,
+            -0.004638833664678599
+          ]
+        },
+        "ba": {
+          "delta": 0.010302526293664968,
+          "ci95": [
+            -0.001609317161380622,
+            0.027590954886215376
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.0542898330579188,
+          "ci95": [
+            -0.0892359449311939,
+            -0.01611465690917137
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.05897008754920877,
+          "ci95": [
+            -0.09393079443459304,
+            -0.021251273650388428
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.036305155899600684,
+          "ci95": [
+            -0.06630720076771358,
+            -0.00601913825194212
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HA",
+      "learner": "xgb",
+      "arm": "E+S",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.015804056236224044,
+        "fsr": 0.9267020413781659,
+        "ba": 0.528746951192805
+      },
+      "denominators": {
+        "positive_pairs": 5950,
+        "negative_pairs": 16186
+      },
+      "ranking_metrics": {
+        "hit1": 0.33086130318408885,
+        "gallery_auc": 0.573700868293143,
+        "pair_ap": 0.33378450969414747
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5950,
+        "candidate_decisions": 23800
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.015804056236224044,
+          "ci95": [
+            0.01046098537195777,
+            0.02126180806481869
+          ]
+        },
+        "fsr": {
+          "delta": -0.07329795862183404,
+          "ci95": [
+            -0.15391760499917673,
+            -0.014835490481195146
+          ]
+        },
+        "ba": {
+          "delta": 0.028746951192805004,
+          "ci95": [
+            0.0004471326652433218,
+            0.0680315085224038
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.0010012636148704276,
+          "ci95": [
+            -0.04068659877236666,
+            0.03825368144613857
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.0025571373527219035,
+          "ci95": [
+            -0.03534237464848936,
+            0.042105206548604085
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.0015012115116641092,
+          "ci95": [
+            -0.03350572300950802,
+            0.027264412148239416
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HA",
+      "learner": "xgb",
+      "arm": "E+T",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.036240230693408045,
+        "fsr": 0.9066197302429667,
+        "ba": 0.5285700195318127
+      },
+      "denominators": {
+        "positive_pairs": 5950,
+        "negative_pairs": 16186
+      },
+      "ranking_metrics": {
+        "hit1": 0.34546649006104607,
+        "gallery_auc": 0.5792483658987895,
+        "pair_ap": 0.35218167423686414
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5950,
+        "candidate_decisions": 23800
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.036240230693408045,
+          "ci95": [
+            0.01888238503306979,
+            0.05542750928827459
+          ]
+        },
+        "fsr": {
+          "delta": -0.0933802697570334,
+          "ci95": [
+            -0.14971682579942064,
+            -0.042678688565582226
+          ]
+        },
+        "ba": {
+          "delta": 0.02857001953181268,
+          "ci95": [
+            0.007627041665305654,
+            0.05347340842380445
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.013603923262086717,
+          "ci95": [
+            -0.03540245013339631,
+            0.05679442404092766
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.00810463495836844,
+          "ci95": [
+            -0.03511641694013107,
+            0.04666355205614909
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.01689595303105245,
+          "ci95": [
+            -0.03148592678702223,
+            0.06057207073821289
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HA",
+      "learner": "xgb",
+      "arm": "E+B+S",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.03811470292237232,
+        "fsr": 0.9429201490089382,
+        "ba": 0.5094825740343448
+      },
+      "denominators": {
+        "positive_pairs": 5950,
+        "negative_pairs": 16186
+      },
+      "ranking_metrics": {
+        "hit1": 0.2940016723349676,
+        "gallery_auc": 0.5390650214913711,
+        "pair_ap": 0.3107614240071648
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5950,
+        "candidate_decisions": 23800
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.03811470292237232,
+          "ci95": [
+            0.027917601888762775,
+            0.050843517685311444
+          ]
+        },
+        "fsr": {
+          "delta": -0.057079850991061915,
+          "ci95": [
+            -0.09557821350794757,
+            -0.023344330673904286
+          ]
+        },
+        "ba": {
+          "delta": 0.009482574034344798,
+          "ci95": [
+            -0.004178432663857142,
+            0.02427039820289575
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.03786089446399172,
+          "ci95": [
+            -0.0878233526603519,
+            0.0078455136977512
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.032078709449049975,
+          "ci95": [
+            -0.0700367679051206,
+            0.006421536009119496
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.024524297198646877,
+          "ci95": [
+            -0.06417719168237315,
+            0.007681050256762426
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HA",
+      "learner": "xgb",
+      "arm": "E+B+T",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.03718649145848459,
+        "fsr": 0.934644617067888,
+        "ba": 0.5140844457368136
+      },
+      "denominators": {
+        "positive_pairs": 5950,
+        "negative_pairs": 16186
+      },
+      "ranking_metrics": {
+        "hit1": 0.3091321117015205,
+        "gallery_auc": 0.5448376090836266,
+        "pair_ap": 0.3210316359525524
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5950,
+        "candidate_decisions": 23800
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.03718649145848459,
+          "ci95": [
+            0.020700588328513278,
+            0.05419018733130859
+          ]
+        },
+        "fsr": {
+          "delta": -0.06535538293211189,
+          "ci95": [
+            -0.10636425263987166,
+            -0.02775527899006695
+          ]
+        },
+        "ba": {
+          "delta": 0.014084445736813639,
+          "ci95": [
+            0.00011508121940799666,
+            0.0297947254097564
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.02273045509743882,
+          "ci95": [
+            -0.0719936409480256,
+            0.026054278380225223
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.026306121856794585,
+          "ci95": [
+            -0.06383136331521068,
+            0.011209593259581128
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.014254085253259297,
+          "ci95": [
+            -0.057718946983891586,
+            0.025703558609277245
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HA",
+      "learner": "xgb",
+      "arm": "E+S+T",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.0229560205559203,
+        "fsr": 0.9393490916918079,
+        "ba": 0.5188474438761359
+      },
+      "denominators": {
+        "positive_pairs": 5950,
+        "negative_pairs": 16186
+      },
+      "ranking_metrics": {
+        "hit1": 0.34344764641678366,
+        "gallery_auc": 0.5739803471804482,
+        "pair_ap": 0.3460780427268964
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5950,
+        "candidate_decisions": 23800
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.0229560205559203,
+          "ci95": [
+            0.009883983502073953,
+            0.03734533994901796
+          ]
+        },
+        "fsr": {
+          "delta": -0.06065090830819211,
+          "ci95": [
+            -0.08591519936891504,
+            -0.03688251365066526
+          ]
+        },
+        "ba": {
+          "delta": 0.018847443876135923,
+          "ci95": [
+            0.007372783084613006,
+            0.03184349765116558
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": 0.011585079617824295,
+          "ci95": [
+            -0.03597244929189667,
+            0.056865858561249594
+          ]
+        },
+        "gallery_auc": {
+          "delta": 0.0028366162400271463,
+          "ci95": [
+            -0.03685101567383253,
+            0.040479237259993604
+          ]
+        },
+        "pair_ap": {
+          "delta": 0.010792321521084768,
+          "ci95": [
+            -0.04232830985146858,
+            0.05351297787119335
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "HA",
+      "learner": "xgb",
+      "arm": "E+B+S+T1--T6",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.035241627073773436,
+        "fsr": 0.919594414202832,
+        "ba": 0.5225819793616974
+      },
+      "denominators": {
+        "positive_pairs": 5950,
+        "negative_pairs": 16186
+      },
+      "ranking_metrics": {
+        "hit1": 0.30353418004633004,
+        "gallery_auc": 0.5463188123058527,
+        "pair_ap": 0.33123921912890786
+      },
+      "ranking_denominators": {
+        "positive_galleries": 5950,
+        "candidate_decisions": 23800
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.035241627073773436,
+          "ci95": [
+            0.019114895039616032,
+            0.05099019948422488
+          ]
+        },
+        "fsr": {
+          "delta": -0.08040558579716806,
+          "ci95": [
+            -0.11788362384566918,
+            -0.04371410498946309
+          ]
+        },
+        "ba": {
+          "delta": 0.022581979361697303,
+          "ci95": [
+            0.0035476971438725634,
+            0.04117972306216424
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.028328386752629265,
+          "ci95": [
+            -0.08669369361767287,
+            0.01789755360351342
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.024824918634568382,
+          "ci95": [
+            -0.05921627747591012,
+            0.0069050551016419034
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.004046502076903799,
+          "ci95": [
+            -0.057010828840330416,
+            0.03599496723713901
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "AA",
+      "learner": "xgb",
+      "arm": "E",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.0,
+        "fsr": 0.9876344086021506,
+        "ba": 0.5061827956989248
+      },
+      "denominators": {
+        "positive_pairs": 1818,
+        "negative_pairs": 6433
+      },
+      "ranking_metrics": {
+        "hit1": 0.627528414115611,
+        "gallery_auc": 0.8216404372327446,
+        "pair_ap": 0.6027354972883503
+      },
+      "ranking_denominators": {
+        "positive_galleries": 1818,
+        "candidate_decisions": 7272
+      },
+      "contrast_vs_E": null,
+      "ranking_contrast_vs_E": null
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "AA",
+      "learner": "xgb",
+      "arm": "E+B",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.04650347831548013,
+        "fsr": 0.8903340365682139,
+        "ba": 0.5315812425581531
+      },
+      "denominators": {
+        "positive_pairs": 1818,
+        "negative_pairs": 6433
+      },
+      "ranking_metrics": {
+        "hit1": 0.4761976703474122,
+        "gallery_auc": 0.7051654254681498,
+        "pair_ap": 0.5008645368538237
+      },
+      "ranking_denominators": {
+        "positive_galleries": 1818,
+        "candidate_decisions": 7272
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.04650347831548013,
+          "ci95": [
+            0.028953020620104707,
+            0.06496941144928614
+          ]
+        },
+        "fsr": {
+          "delta": -0.09730037203393675,
+          "ci95": [
+            -0.22546492899596207,
+            0.012365591397849466
+          ]
+        },
+        "ba": {
+          "delta": 0.025398446859228308,
+          "ci95": [
+            -0.02870854476540516,
+            0.08782159830849061
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.1513307437681987,
+          "ci95": [
+            -0.303893377656611,
+            -0.011863259161699046
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.11647501176459484,
+          "ci95": [
+            -0.21448181082698478,
+            -0.022247975563479676
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.10187096043452655,
+          "ci95": [
+            -0.2370179705224641,
+            0.014153926154818792
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "AA",
+      "learner": "xgb",
+      "arm": "E+S",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.02682766462551781,
+        "fsr": 0.8064531852262659,
+        "ba": 0.583359575074108
+      },
+      "denominators": {
+        "positive_pairs": 1818,
+        "negative_pairs": 6433
+      },
+      "ranking_metrics": {
+        "hit1": 0.5310536993297288,
+        "gallery_auc": 0.7364621005425699,
+        "pair_ap": 0.5565836395271057
+      },
+      "ranking_denominators": {
+        "positive_galleries": 1818,
+        "candidate_decisions": 7272
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.02682766462551781,
+          "ci95": [
+            0.00806779373999731,
+            0.04943535858946175
+          ]
+        },
+        "fsr": {
+          "delta": -0.18118122337588458,
+          "ci95": [
+            -0.27999692870777404,
+            -0.08629129031334846
+          ]
+        },
+        "ba": {
+          "delta": 0.07717677937518339,
+          "ci95": [
+            0.03226046823873877,
+            0.1252829229664942
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.09647471478588222,
+          "ci95": [
+            -0.23960484481198305,
+            0.03722838153734861
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.08517833669017462,
+          "ci95": [
+            -0.18450453782858825,
+            -0.002395895435189221
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.046151857761244704,
+          "ci95": [
+            -0.1695391669406913,
+            0.07380381864237773
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "AA",
+      "learner": "xgb",
+      "arm": "E+T",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.056461203177476826,
+        "fsr": 0.8778582866354364,
+        "ba": 0.5328402550935435
+      },
+      "denominators": {
+        "positive_pairs": 1818,
+        "negative_pairs": 6433
+      },
+      "ranking_metrics": {
+        "hit1": 0.4835364145673491,
+        "gallery_auc": 0.7315644852170524,
+        "pair_ap": 0.49088461507576353
+      },
+      "ranking_denominators": {
+        "positive_galleries": 1818,
+        "candidate_decisions": 7272
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.056461203177476826,
+          "ci95": [
+            0.029826068086729114,
+            0.08760221558492644
+          ]
+        },
+        "fsr": {
+          "delta": -0.10977612196671427,
+          "ci95": [
+            -0.17172775676089244,
+            -0.050531047788492295
+          ]
+        },
+        "ba": {
+          "delta": 0.02665745939461872,
+          "ci95": [
+            -0.005377123045838572,
+            0.06118291661026675
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.14399199954826183,
+          "ci95": [
+            -0.2924186454117679,
+            -0.004982142262355396
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.090075952015692,
+          "ci95": [
+            -0.17116218237928438,
+            -0.015657787313546848
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.11185088221258675,
+          "ci95": [
+            -0.23683705567290916,
+            0.0010925725358865077
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "AA",
+      "learner": "xgb",
+      "arm": "E+B+S",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.03124136230494819,
+        "fsr": 0.8950094053298049,
+        "ba": 0.5368746161826236
+      },
+      "denominators": {
+        "positive_pairs": 1818,
+        "negative_pairs": 6433
+      },
+      "ranking_metrics": {
+        "hit1": 0.46299346879497544,
+        "gallery_auc": 0.7083343065578057,
+        "pair_ap": 0.4967467187419437
+      },
+      "ranking_denominators": {
+        "positive_galleries": 1818,
+        "candidate_decisions": 7272
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.03124136230494819,
+          "ci95": [
+            0.01521431118962038,
+            0.05211306573818687
+          ]
+        },
+        "fsr": {
+          "delta": -0.09262500327234573,
+          "ci95": [
+            -0.16566809380465128,
+            -0.01824932080850943
+          ]
+        },
+        "ba": {
+          "delta": 0.030691820483698767,
+          "ci95": [
+            -0.008866378407411434,
+            0.07001401495226754
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.16453494532063548,
+          "ci95": [
+            -0.33132287809806316,
+            0.0012021253881072643
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.1133061306749389,
+          "ci95": [
+            -0.21157614027867822,
+            -0.015911122192022686
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.10598877854640655,
+          "ci95": [
+            -0.2564115570559953,
+            0.04363727715849707
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "AA",
+      "learner": "xgb",
+      "arm": "E+B+T",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.06419902248364591,
+        "fsr": 0.8925833223448314,
+        "ba": 0.5216088275857614
+      },
+      "denominators": {
+        "positive_pairs": 1818,
+        "negative_pairs": 6433
+      },
+      "ranking_metrics": {
+        "hit1": 0.4268780445939406,
+        "gallery_auc": 0.6884751381794157,
+        "pair_ap": 0.4444379853529328
+      },
+      "ranking_denominators": {
+        "positive_galleries": 1818,
+        "candidate_decisions": 7272
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.06419902248364591,
+          "ci95": [
+            0.03763949859997595,
+            0.08986966340776634
+          ]
+        },
+        "fsr": {
+          "delta": -0.09505108625731913,
+          "ci95": [
+            -0.19609694133820746,
+            -0.006518817204301068
+          ]
+        },
+        "ba": {
+          "delta": 0.01542603188683662,
+          "ci95": [
+            -0.024400035987644095,
+            0.060859189632345836
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.20065036952167034,
+          "ci95": [
+            -0.3772975128903464,
+            -0.026641016206239185
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.1331652990533289,
+          "ci95": [
+            -0.25212590009487834,
+            -0.016529450942152666
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.15829751193541755,
+          "ci95": [
+            -0.2991571843559301,
+            -0.02338933114699197
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "AA",
+      "learner": "xgb",
+      "arm": "E+S+T",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.04155714189761033,
+        "fsr": 0.8370727000533144,
+        "ba": 0.5606850790245378
+      },
+      "denominators": {
+        "positive_pairs": 1818,
+        "negative_pairs": 6433
+      },
+      "ranking_metrics": {
+        "hit1": 0.55171227529048,
+        "gallery_auc": 0.766833167715579,
+        "pair_ap": 0.5691836735446364
+      },
+      "ranking_denominators": {
+        "positive_galleries": 1818,
+        "candidate_decisions": 7272
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.04155714189761033,
+          "ci95": [
+            0.021185193927305772,
+            0.06396642442851067
+          ]
+        },
+        "fsr": {
+          "delta": -0.15056170854883622,
+          "ci95": [
+            -0.23746209676645239,
+            -0.05960550063671149
+          ]
+        },
+        "ba": {
+          "delta": 0.05450228332561296,
+          "ci95": [
+            0.006241811047811454,
+            0.10155667935546286
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.07581613882513104,
+          "ci95": [
+            -0.24878125326678024,
+            0.08225002991630223
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.05480726951716564,
+          "ci95": [
+            -0.15180159181011935,
+            0.0341338301430612
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.03355182374371398,
+          "ci95": [
+            -0.1876023777225947,
+            0.11284979819014347
+          ]
+        }
+      }
+    },
+    {
+      "dataset": "ait",
+      "pair_type": "AA",
+      "learner": "xgb",
+      "arm": "E+B+S+T1--T6",
+      "n_tasks": 12,
+      "fractions_averaged": [
+        -1.0
+      ],
+      "metrics": {
+        "fmr": 0.05318160996498312,
+        "fsr": 0.8546965757460182,
+        "ba": 0.5460609071444993
+      },
+      "denominators": {
+        "positive_pairs": 1818,
+        "negative_pairs": 6433
+      },
+      "ranking_metrics": {
+        "hit1": 0.47870882172274015,
+        "gallery_auc": 0.7210985337901096,
+        "pair_ap": 0.5084855199448775
+      },
+      "ranking_denominators": {
+        "positive_galleries": 1818,
+        "candidate_decisions": 7272
+      },
+      "contrast_vs_E": {
+        "fmr": {
+          "delta": 0.05318160996498312,
+          "ci95": [
+            0.02661850967515713,
+            0.0844362967528482
+          ]
+        },
+        "fsr": {
+          "delta": -0.13293783285613228,
+          "ci95": [
+            -0.20417861027696663,
+            -0.0594802059074281
+          ]
+        },
+        "ba": {
+          "delta": 0.03987811144557457,
+          "ci95": [
+            0.0013621704778640194,
+            0.0775965360674573
+          ]
+        }
+      },
+      "ranking_contrast_vs_E": {
+        "hit1": {
+          "delta": -0.1488195923928707,
+          "ci95": [
+            -0.34478048472794115,
+            0.035026868061054414
+          ]
+        },
+        "gallery_auc": {
+          "delta": -0.10054190344263496,
+          "ci95": [
+            -0.22081785424806388,
+            0.009176665880214843
+          ]
+        },
+        "pair_ap": {
+          "delta": -0.09424997734347283,
+          "ci95": [
+            -0.26911865047985223,
+            0.07230109639637997
+          ]
+        }
+      }
+    }
+  ]
+}

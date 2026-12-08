@@ -24,9 +24,9 @@
 })();
 </script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="An open-source research work and toolkit for analyzing security execution traces: auditd log normalization, behavioral trace comparison, and Human / AI Agent execution-mode evaluation." name="description"/>
+<meta content="Open-source tools and research for Agent behavior profiles and security trace analysis, including auditd normalization, candidate-trace comparison, and collection-aware Human/Agent label evaluation." name="description"/>
 <meta content="#f7fafd" name="theme-color"/>
-<title data-en="AttackAgent Detect | Home">AttackAgent Detect | 安全轨迹与行为关联</title>
+<title data-en="Agent Behavior Profiles for Security Trace Analysis | AttackAgent Detect">Agent 行为画像与安全轨迹分析 | AttackAgent Detect</title>
 <link href="assets/openmoji-owl.png" rel="icon" sizes="240x240" type="image/png"/>
 <link href="assets/openmoji-owl.png" rel="apple-touch-icon"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -52,12 +52,12 @@
 <canvas aria-hidden="true" class="field"></canvas>
 <button aria-label="暂停首屏动效" aria-pressed="false" class="field-toggle" data-en="Pause animation" data-en-aria-label="Pause hero animation" type="button">暂停动效</button>
 <div class="hero-copy">
-<h1 data-en-html="Unmask<br/>Attacks in the AI Era" id="hero-title">让 AI 时代的攻击，<br/>显露行为指纹</h1>
-<p class="hero-desc" data-en="AttackAgent Detect is an open-source research project and toolkit for security execution traces: it normalizes Linux auditd logs into standard traces, ranks candidate traces with multiple behavioral methods to surface leads, and evaluates Human / AI Agent execution modes when format-matched labeled data is available. Similarity points to leads; attribution still requires corroborating evidence.">AttackAgent Detect 是一项开源的安全执行轨迹研究工作与工具库：将 Linux auditd 日志规范化为标准轨迹，用多种行为方法对候选轨迹排序、发现关联线索，并在有格式匹配的标注数据时评估 Human / AI Agent 执行方式。相似度指向线索，归属结论仍需其他证据佐证。</p>
-<div aria-label="计划于 2027 年发布到 PyPI，当前请从源码运行" class="install-preview" data-en-aria-label="PyPI release planned for 2027. Run the current version from source.">
-<span class="install-status" data-en="PyPI release planned for 2027">PyPI 计划于 2027 年发布</span>
-<code id="install-command"><span aria-hidden="true">$</span> pip install attackagent-detect</code>
-<button aria-label="复制计划中的安装命令" class="install-copy" data-copy="install-command" data-en="Copy" data-en-aria-label="Copy the planned installation command" type="button">复制</button>
+<h1 data-en-html="Agent Behavior Profiles<br/>in Security Traces" id="hero-title">Agent 行为画像<br/>与安全轨迹分析</h1>
+<p class="hero-desc" data-en="AttackAgent Detect is an open-source toolkit and research project for security execution traces. It normalizes auditd records, ranks candidate traces, and studies behavior profiles under recorded Human/Agent labels. Current findings use public task data; collection and label design limit inference about operators or organizations.">AttackAgent Detect 是面向安全执行轨迹的开源工具库与研究项目。工具规范化 Linux auditd 日志并排序候选轨迹；研究评估 Human／Agent 记录标签下的行为画像。当前结果来自公开安全任务数据，采集方式与标签设计限制了对操作者或组织的推断。</p>
+<div aria-label="当前可从源码安装" class="install-preview" data-en-aria-label="Install the current version from source.">
+<span class="install-status" data-en="Install from source">从源码安装</span>
+<code id="install-command"><span aria-hidden="true">$</span> .venv/bin/python -m pip install -e .</code>
+<button aria-label="复制源码安装命令" class="install-copy" data-copy="install-command" data-en="Copy" data-en-aria-label="Copy the source installation command" type="button">复制</button>
 </div>
 <div class="hero-links">
 <a class="button primary" href="#method"><span data-en="Explore methods">浏览方法</span></a>
@@ -65,7 +65,7 @@
 </div>
 <pre class="copy-source" hidden="" id="ai-brief-markdown"># AttackAgent Detect
 
-An open-source research work and toolkit for analyzing security execution traces: auditd log normalization, behavioral trace comparison, and Human / AI Agent execution-mode evaluation.
+Agent behavior profiles for security trace analysis. An open-source toolkit and research project for normalizing execution logs, comparing candidate traces, and studying Human/Agent behavior in collected data.
 
 ## Implemented library methods
 - Normalize Linux auditd SYSCALL / EXECVE records into trace JSONL while retaining event references.
@@ -73,11 +73,11 @@ An open-source research work and toolkit for analyzing security execution traces
 - Score Human / Agent execution mode with a local experimental detector when labeled training records use a matching capture format. Scores are not calibrated actor-identity probabilities.
 
 ## Separate research work
-- Public CTF trace-association studies evaluate command and distinctive-artifact evidence. A same-task label is a retrieval proxy, not proof of the same operator, attack, campaign, or APT group.
-- A mode-aware pair ranker remains a research prototype. Mode findings are limited by differences in how Human and Agent traces were collected.
+- Public CTF trace-association studies evaluate command and distinctive-artifact evidence. A same-task label is a retrieval proxy and does not establish a shared real-world activity or identity.
+- A mode-aware pair ranker remains a research prototype. Findings are limited by differences in how Human and Agent traces were collected.
 
 Start with the repository examples. Check each method's status and evidence limits before applying it to other data.</pre>
-<p class="hero-terms" data-en="PyPI release planned for 2027; install from source today. The animated field illustrates the path from log streams to multidimensional behavior profiles.">PyPI 计划于 2027 年发布；当前支持从源码安装。动态背景展示日志流到多维行为画像的分析路径。</p>
+<p class="hero-terms" data-en="Install from source. The animation shows log events arranged into trace sequences.">当前可从源码安装。动态背景展示日志事件如何整理为轨迹序列。</p>
 </div>
 </section>
 

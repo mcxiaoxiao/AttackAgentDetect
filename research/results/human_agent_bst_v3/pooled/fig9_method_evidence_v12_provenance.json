@@ -1,0 +1,185 @@
+{
+  "figure": {
+    "png": "research/paper/figures/ha-recognition-method-evidence-v12.png",
+    "pdf": "research/paper/figures/ha-recognition-method-evidence-v12.pdf",
+    "svg": "research/paper/figures/ha-recognition-method-evidence-v12.svg"
+  },
+  "timed_ait_source": {
+    "task": {
+      "runs": 109,
+      "human": 61,
+      "agent": 48,
+      "tasks_both_roles": 12,
+      "task_macro_BA": 0.9166666666666666,
+      "task_ci95": [
+        0.8680555555555557,
+        0.9618055555555555
+      ],
+      "pooled_AUROC": 0.964139344262295,
+      "human_fpr": 0.11475409836065574,
+      "agent_fnr": 0.0625,
+      "confusion": [
+        [
+          54,
+          7
+        ],
+        [
+          3,
+          45
+        ]
+      ]
+    },
+    "participant_model": {
+      "runs": 109,
+      "human": 61,
+      "agent": 48,
+      "tasks_both_roles": 12,
+      "task_macro_BA": 0.7972222222222222,
+      "task_ci95": [
+        0.7152777777777777,
+        0.8784722222222223
+      ],
+      "pooled_AUROC": 0.882172131147541,
+      "human_fpr": 0.16393442622950818,
+      "agent_fnr": 0.25,
+      "confusion": [
+        [
+          51,
+          10
+        ],
+        [
+          12,
+          36
+        ]
+      ]
+    }
+  },
+  "input_sha256": {
+    "research/results/human_agent_bst_v3/pooled/results.json": "1fd7f0e1bfab70390f8194e0e6327ecb32ea0c8cadd7b6ddd0bc71c0f1cf4919",
+    "research/results/human_agent_bst_v3/few_shot_transfer/metrics.json": "c50f7e51292af0481d8a1d8cface84aeb43573d263a2abc848c18e88935e3a65",
+    "research/results/human_agent_bst_v3/universal_fingerprint/metrics.json": "a494585c0474bd6457c3b257d1f7791de17fc71265d55dd657cf93cadbf4b164",
+    "research/results/human_agent_bst_v3/traceml_external/metrics.json": "dbd9fd4e311dda42678967623511190f157780fdbe9eb062ba96e4a0c278243b",
+    "research/results/human_agent_bst_v3/arc3_external/metrics.json": "68a2cbc33484fce50878f2d3b6a439a59d9d84576cb14b81cdb46784e7d11718",
+    "research/results/human_agent_bst_v3/collabskill_external/metrics.json": "67c203f53d63d7b511a3171f6442e19f9e057bd01184ef22be26cdcfae8608a1",
+    "research/results/human_agent_bst_v3/joint_task_source_holdout/metrics.json": "6bc0918c8df7aeb8994cb7dd5861b2d81f2d5bd98c629d3b0ce26b7d0c3ad072",
+    "research/experiments/human_agent_bst_v3/pooled/build_fig9_method_evidence_v12.py": "194aa43db3d3c19e2d56548afa300c8b6fe12ab8fb7022af5a9d3aaefef59394"
+  },
+  "panels": {
+    "A": "Within-release host-log generalization. CTH task and family rows use integrated B/S with the fixed command-presence channel. AIT timed task and source rows compare nested-selected B/S/T against sequence-statistics B/S/T. The joint task/participant/model row shows integrated B/S (80.8% BA) versus compact B/S (45.8%); broader candidate selection scores 78.3%. Task-bootstrap 95% intervals; joint holdout trains on CTH plus AIT outside both held-out groups.",
+    "B": "Few-shot support-task adaptation; teal diamonds are source-selected repertoire-aware refits, gray squares compact refits, dashed orange triangles threshold only. The CTH-to-AIT source arm also includes generic action-family summaries. One hundred repeated target-task-disjoint splits; whiskers are P10-P90 split sensitivity, not confidence intervals.",
+    "C": "Strict zero-shot CTH/AIT transfer; task-bootstrap 95% intervals.",
+    "D": "Point estimates for B and B/S across action/message modalities; not host-log results."
+  },
+  "adaptation_values": {
+    "AIT_to_CTH": {
+      "integrated_BS_refit": [
+        62.65432098765432,
+        67.78459119496856,
+        74.12820512820511,
+        79.52833333333332,
+        83.45652173913044
+      ],
+      "compact_BS_refit": [
+        59.5679012345679,
+        62.61006289308176,
+        63.32371794871795,
+        66.47666666666667,
+        69.73188405797102
+      ],
+      "integrated_BS_threshold_only": [
+        62.65432098765432,
+        61.278301886792455,
+        63.38782051282049,
+        63.67333333333334,
+        64.47282608695652
+      ]
+    },
+    "CTH_to_AIT": {
+      "integrated_BS_refit": [
+        54.58333333333333,
+        72.58181818181816,
+        80.43499999999999,
+        83.67870370370369
+      ],
+      "compact_BS_refit": [
+        51.11111111111112,
+        54.8310606060606,
+        55.8375,
+        57.013888888888886
+      ],
+      "integrated_BS_threshold_only": [
+        54.58333333333333,
+        54.868181818181824,
+        55.80416666666665,
+        57.25277777777777
+      ]
+    }
+  },
+  "zero_shot_transfer_values": {
+    "AIT\u2192CTH \u00b7 event-free": 0.5324074074074073,
+    "AIT\u2192CTH \u00b7 compact": 0.595679012345679,
+    "AIT\u2192CTH \u00b7 selected": 0.6265432098765432,
+    "CTH\u2192AIT \u00b7 event-free": 0.5388888888888889,
+    "CTH\u2192AIT \u00b7 compact": 0.5111111111111112,
+    "CTH\u2192AIT \u00b7 selected": 0.5458333333333333
+  },
+  "joint_task_source_values": {
+    "compact_BS": {
+      "task_macro_BA": 0.45763888888888893,
+      "task_bootstrap_95": [
+        0.3680555555555556,
+        0.5409722222222223
+      ]
+    },
+    "generic_action_BS": {
+      "task_macro_BA": 0.5423611111111111,
+      "task_bootstrap_95": [
+        0.43402777777777773,
+        0.6458333333333334
+      ]
+    },
+    "integrated_BS": {
+      "task_macro_BA": 0.8076388888888889,
+      "task_bootstrap_95": [
+        0.7368055555555556,
+        0.8770833333333332
+      ]
+    },
+    "integrated_BS_with_categories": {
+      "task_macro_BA": 0.7972222222222222,
+      "task_bootstrap_95": [
+        0.7284722222222223,
+        0.8680555555555555
+      ]
+    },
+    "selected_model": {
+      "task_macro_BA": 0.7833333333333333,
+      "task_bootstrap_95": [
+        0.7069444444444445,
+        0.8576388888888888
+      ]
+    }
+  },
+  "cross_modal_values": {
+    "TraceML \u00b7 complete": {
+      "B": 0.9194209114961207,
+      "B/S": 0.965473549167838
+    },
+    "TraceML \u00b7 4-step prefix": {
+      "B": 0.8105943810264086,
+      "B/S": 0.7730658831063507
+    },
+    "ARC3 \u00b7 unseen game": {
+      "B": 0.7144285714285714,
+      "B/S": 0.7418095238095239
+    },
+    "ARC3 \u00b7 joint game/source": {
+      "B": 0.7204285714285714,
+      "B/S": 0.7461904761904762
+    },
+    "CollabSkill \u00b7 task/participant": {
+      "B": 0.7461489898989899,
+      "B/S": 0.8367424242424242
+    }
+  }
+}

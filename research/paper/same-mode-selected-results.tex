@@ -1,0 +1,24 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Exploratory same-task, same-mode retrieval. Task-macro rates are percentages. Same-task cross-mode HA pairs are negative. Block selection and thresholds use training tasks only. Teal and red mark changes from E; changes below one point are unshaded. No-match is the share of no-match galleries with any accepted candidate.}
+\label{tab:same-mode-selected}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Data & Method & Hit@1 $\uparrow$ & BA $\uparrow$ & FMR $\downarrow$ & FSR $\downarrow$ & No-match $\downarrow$ \\
+\midrule
+CTH & E & 44.40 & 52.04 & 6.47 & 89.46 & 18.45 \\
+ & E + full B/S & \cellcolor{AblGoodMid}47.74 & \cellcolor{AblGoodLight}54.87 & \cellcolor{AblBadLight}7.78 & \cellcolor{AblGoodMid}82.48 & \cellcolor{AblBadMid}23.91 \\
+ & Inner-selected blocks & \cellcolor{AblGoodMid}48.60 & \cellcolor{AblGoodMid}56.00 & \cellcolor{AblBadMid}11.53 & \cellcolor{AblGoodDeep}76.47 & \cellcolor{AblBadDeep}33.49 \\
+ & Guarded threshold & \cellcolor{AblGoodMid}48.60 & \cellcolor{AblGoodLight}54.70 & \cellcolor{AblBadMid}10.54 & \cellcolor{AblGoodDeep}80.06 & \cellcolor{AblBadDeep}29.73 \\
+ & Grouped regularized & 45.04 & \cellcolor{AblGoodLight}54.01 & \cellcolor{AblBadLight}8.35 & \cellcolor{AblGoodMid}83.64 & \cellcolor{AblBadMid}23.13 \\
+\midrule
+AIT & E & 49.50 & 57.05 & 5.69 & 80.22 & 21.90 \\
+ & E + full B/S/T & \cellcolor{AblGoodMid}55.54 & \cellcolor{AblGoodMid}61.33 & \cellcolor{AblBadLight}7.93 & \cellcolor{AblGoodDeep}69.40 & \cellcolor{AblBadMid}29.65 \\
+ & Inner-selected blocks & \cellcolor{AblGoodDeep}57.92 & \cellcolor{AblGoodMid}63.82 & \cellcolor{AblBadMid}9.41 & \cellcolor{AblGoodDeep}62.96 & \cellcolor{AblBadDeep}35.01 \\
+ & Guarded threshold & \cellcolor{AblGoodDeep}57.92 & \cellcolor{AblGoodMid}63.32 & \cellcolor{AblBadLight}6.88 & \cellcolor{AblGoodDeep}66.47 & \cellcolor{AblBadMid}27.86 \\
+ & Grouped regularized & \cellcolor{AblGoodMid}54.58 & \cellcolor{AblGoodMid}64.52 & \cellcolor{AblBadMid}12.15 & \cellcolor{AblGoodDeep}58.81 & \cellcolor{AblBadDeep}40.79 \\
+\bottomrule
+\end{tabular}
+\end{table}

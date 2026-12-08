@@ -180,9 +180,11 @@ The CTH timing entries above describe the normalized trace views used by this st
 
 \FloatBarrier
 \subsection{Pairing and validation}
-\paragraph{Historical same-task protocols.} The CTH mixture analysis uses 17 task groups and 170 coupled gallery allocations at five Agent shares. Each query has one same-task and three different-task candidates, paired across shares. The share describes constructed galleries, not a resampled population proportion. The earlier matched CTH comparison contains 54,400 pair decisions; AIT contains 109 runs over 12 tasks and 43,600 pair decisions. Their label marks any shared task as positive, including cross-mode pairs. Detailed learner and feature results are reported in Appendix~\ref{app:legacy-results}.
+\paragraph{Historical same-task protocols.} The CTH mixture analysis uses 17 task groups and 170 coupled gallery allocations at five Agent shares. Each query has one same-task and three different-task candidates, paired across shares. The share describes constructed galleries, not a resampled population proportion. The earlier matched CTH comparison contains 54,400 pair decisions; AIT contains 109 runs over 12 tasks and 43,600 pair decisions. Their label marks any shared task as positive, including cross-mode pairs. Appendix~\ref{app:legacy-results} reports the pooled learner and feature results and a full frozen-prediction breakdown by HH, HA, and AA.
 
 \paragraph{Primary same-task, same-mode protocol.} A positive pair shares both benchmark task and recorded mode. Each matched gallery contains one same-task, same-mode candidate, one same-task cross-mode candidate, and two different-task candidates, one from each mode. A no-match gallery replaces the positive with another different-task candidate. The same candidate identities support both the historical and primary labels. We use three task-held-out folds, 100 paired gallery draws, and depth-3 XGBoost with direct B/S/T fusion; CTH uses B/S and AIT uses B/S/T. Every arm uses identical outer galleries. Inner task folds select B/S/T blocks and calibrate thresholds. The guarded threshold arm additionally constrains inner pair FMR to 10\% and inner task-macro no-match acceptance to the E baseline, then minimizes inner FSR. The grouped regularized arm selects its regularization strength using inner task-macro Hit@1. These retrospective cohorts were previously inspected, so all results are exploratory.
+
+For role-stratified diagnostics, each unordered pair is labeled HH, HA, or AA. Under the primary same-mode target, same-task HH and AA pairs can be positive; every HA pair is negative, including a same-task cross-mode candidate. We therefore report HA false-link rates without FSR or BA, and report gallery Hit@1 separately for Human and Agent queries while retaining all four candidates.
 
 \paragraph{Metrics and uncertainty.} We report task-macro Hit@1, balanced accuracy (BA), false-merge rate (FMR), false-split rate (FSR), and no-match acceptance: the fraction of no-match galleries with at least one accepted candidate. BA is $1-(\mathrm{FMR}+\mathrm{FSR})/2$. Hit@1 is threshold-free; threshold changes affect link decisions but do not alter ranking. Detailed task-cluster intervals and calibration values are in the appendix. Repeated galleries and shared candidates are dependent, and these small cohorts do not support population-level claims.
 
@@ -190,6 +192,8 @@ The CTH timing entries above describe the normalized trace views used by this st
 \subsection{Same-task, same-mode retrieval}
 Table~\ref{tab:same-mode-bst} reports the fixed B/S/T ablation on identical galleries. The pattern is not additive: on CTH, B alone raises Hit@1 by 5.45 points but also raises FMR by 2.32; S alone raises BA by 3.98 while raising FMR by 6.22. Full B/S improves Hit@1 by 3.33, alongside a 5.46-point rise in no-match acceptance. On AIT, B+T gives the highest Hit@1 (57.92\%, +8.42), but FMR and no-match acceptance also rise by 3.72 and 13.11 points. Full B/S/T reaches 55.54\% Hit@1 (+6.04) with a 7.75-point rise in no-match acceptance. These task-held-out results support a ranking/decision trade-off, not a uniform benefit from adding dimensions.
 \input{same-mode-bst-results.tex}
+
+The role-stratified ranking results differ by source and query mode. Under the gallery-guarded Base profile, CTH Agent-query (AA-positive) Hit@1 rises by 10.40 percentage points (95\% task-cluster CI [+2.51, +18.15]), while Human-query (HH-positive) Hit@1 changes by $-1.99$ points (95\% CI [$-17.97$, +13.48]). AIT shows the reverse pattern: Human-query Hit@1 rises by 15.60 points (95\% CI [+8.49, +22.46]), while the Agent-query change is $-0.37$ points (95\% CI [$-9.91$, +9.65]). These are exploratory strata from the same inspected cohorts; they do not establish a general Human-versus-Agent performance difference. Tables~\ref{tab:pairtype-guarded-errors} and~\ref{tab:pairtype-gallery-ranking} show the role-specific threshold errors and rankings.
 
 Inner-fold block selection improves Hit@1 but also raises false merges and no-match acceptance. The guarded threshold lowers these rates relative to unguarded selection, at the cost of more missed links; held-out no-match acceptance remains above E on both datasets. Grouped regularization favors a different operating point, particularly on AIT. Appendix Table~\ref{tab:same-mode-selected} gives the full rates, paired intervals, and calibration details.
 
@@ -264,9 +268,12 @@ The following tables use the historical label that any same-task pair is positiv
 
 \input{matched-v2-main-tables.tex}
 \input{matched-v2-ranking-table.tex}
+\input{matched-v2-expanded-pair-types.tex}
 
 \subsection{Same-task, same-mode feature ablation}
-Table~\ref{tab:same-mode-bst} reports the core factorial ablation. The supplementary table below adds length/presence and B tool-overlap controls.
+Table~\ref{tab:same-mode-bst} reports the core factorial ablation. Table~\ref{tab:same-mode-all-learners} preserves the full CTH learner comparison under the current same-mode labels. The supplementary table below adds length/presence and B tool-overlap controls.
+
+\input{same-mode-all-learners-results.tex}
 
 \input{same-mode-bst-controls-results.tex}
 
@@ -279,6 +286,10 @@ These exploratory comparisons use training tasks for block selection and thresho
 To separate feature effects from cutoff effects, we compare the original pairwise threshold with a gallery-level guard on the same outer candidate identities. The guard constrains inner task-macro pair FMR and no-match acceptance to the E reference, then chooses the least restrictive feasible cutoff. It improves the AIT false-acceptance operating point but increases missed links; outer no-match rates still exceed E. Scalar S summaries, revisit/reuse statistics, smoothed category transitions, and category n-grams raise ranking point estimates on some folds, but their error trade-offs vary by source. These results are exploratory, and the inner constraints did not reliably transfer to held-out tasks.
 
 \input{same-mode-s-gallery-results.tex}
+
+The following reaggregation uses the frozen outer predictions from the S-gallery follow-up. It separates HH, HA, and AA decision errors and reports matched-gallery Hit@1 for HH-positive Human queries and AA-positive Agent queries. The repeated allocations are averaged within task; they are not treated as independent samples.
+\input{same-mode-pair-type-errors.tex}
+\input{same-mode-pair-type-ranking.tex}
 
 An exact-overlap audit checks ordered command, mapped-action, and joint sequences after the 128-event cap, without semantic normalization. Under the frozen CTH folds, 30 of 85 test records (35.3\%) have a command sequence also present in training under another task; these matches comprise six cross-task sequence groups and all are two to five events long. Mapped-action sequences overlap for 35 of 85 records across seven groups. AIT has no exact cross-task overlap for command, action, or joint sequences. This audit identifies repeated short observations, not near-duplicate behavior or causal leakage; it bounds how strongly task-held-out CTH results support unseen-behavior generalization.
 

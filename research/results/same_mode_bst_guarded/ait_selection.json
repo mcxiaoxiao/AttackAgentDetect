@@ -1,0 +1,176 @@
+{
+  "status": "retrospective exploratory; outer tasks previously examined",
+  "dataset": "ait",
+  "target": "task and mode",
+  "inner_repetitions": 20,
+  "outer_repetitions": 100,
+  "selection": [
+    {
+      "fold": 0,
+      "target": "task",
+      "inner_hit1": {
+        "": 0.6008854166666667,
+        "B": 0.6299131944444445,
+        "S": 0.6076388888888888,
+        "T": 0.6067013888888888,
+        "BS": 0.6615277777777777,
+        "BT": 0.6642881944444444,
+        "ST": 0.5789236111111111,
+        "BST": 0.6534895833333334
+      },
+      "selected": "BT"
+    },
+    {
+      "fold": 0,
+      "target": "mode",
+      "inner_hit1": {
+        "": 0.39660590277777774,
+        "B": 0.46675347222222224,
+        "S": 0.40585069444444444,
+        "T": 0.428125,
+        "BS": 0.4635243055555555,
+        "BT": 0.4804513888888889,
+        "ST": 0.41237847222222224,
+        "BST": 0.4167881944444445
+      },
+      "selected": "BT"
+    },
+    {
+      "fold": 1,
+      "target": "task",
+      "inner_hit1": {
+        "": 0.654704861111111,
+        "B": 0.7414409722222222,
+        "S": 0.6135069444444444,
+        "T": 0.6621527777777778,
+        "BS": 0.7085243055555556,
+        "BT": 0.7269791666666667,
+        "ST": 0.6424305555555556,
+        "BST": 0.7175520833333333
+      },
+      "selected": "B"
+    },
+    {
+      "fold": 1,
+      "target": "mode",
+      "inner_hit1": {
+        "": 0.41108506944444445,
+        "B": 0.50953125,
+        "S": 0.37520833333333337,
+        "T": 0.40977430555555555,
+        "BS": 0.4852951388888889,
+        "BT": 0.5115798611111111,
+        "ST": 0.4222048611111111,
+        "BST": 0.48819444444444443
+      },
+      "selected": "BT"
+    },
+    {
+      "fold": 2,
+      "target": "task",
+      "inner_hit1": {
+        "": 0.6837760416666667,
+        "B": 0.6290625000000001,
+        "S": 0.660625,
+        "T": 0.69578125,
+        "BS": 0.6157812500000001,
+        "BT": 0.6582812499999999,
+        "ST": 0.67703125,
+        "BST": 0.6429687500000001
+      },
+      "selected": "T"
+    },
+    {
+      "fold": 2,
+      "target": "mode",
+      "inner_hit1": {
+        "": 0.4265364583333333,
+        "B": 0.47640625,
+        "S": 0.40437499999999993,
+        "T": 0.41374999999999995,
+        "BS": 0.4790625,
+        "BT": 0.48453124999999997,
+        "ST": 0.39203124999999994,
+        "BST": 0.47031249999999997
+      },
+      "selected": "BT"
+    }
+  ],
+  "guarded_thresholds": [
+    {
+      "dataset": "ait",
+      "fold": 0,
+      "target": "task",
+      "selected": "BT",
+      "threshold": 0.7115225791931152,
+      "feasible": true,
+      "baseline_no_match_accept": 0.2778645833333333,
+      "inner_fmr": 0.058386411889596604,
+      "inner_fsr": 0.8374558303886925,
+      "inner_no_match_accept": 0.27593749999999995
+    },
+    {
+      "dataset": "ait",
+      "fold": 0,
+      "target": "mode",
+      "selected": "BT",
+      "threshold": 0.6068385243415833,
+      "feasible": true,
+      "baseline_no_match_accept": 0.31838541666666664,
+      "inner_fmr": 0.07741347905282331,
+      "inner_fsr": 0.7165354330708662,
+      "inner_no_match_accept": 0.2887326388888889
+    },
+    {
+      "dataset": "ait",
+      "fold": 1,
+      "target": "task",
+      "selected": "B",
+      "threshold": 0.6241587996482849,
+      "feasible": true,
+      "baseline_no_match_accept": 0.3489409722222222,
+      "inner_fmr": 0.09218436873747494,
+      "inner_fsr": 0.7766666666666666,
+      "inner_no_match_accept": 0.3457118055555556
+    },
+    {
+      "dataset": "ait",
+      "fold": 1,
+      "target": "mode",
+      "selected": "BT",
+      "threshold": 0.5520862936973572,
+      "feasible": true,
+      "baseline_no_match_accept": 0.31118055555555557,
+      "inner_fmr": 0.07314974182444062,
+      "inner_fsr": 0.6764705882352942,
+      "inner_no_match_accept": 0.3109895833333333
+    },
+    {
+      "dataset": "ait",
+      "fold": 2,
+      "target": "task",
+      "selected": "T",
+      "threshold": 0.6102878451347351,
+      "feasible": true,
+      "baseline_no_match_accept": 0.44109375,
+      "inner_fmr": 0.099609375,
+      "inner_fsr": 0.7766990291262136,
+      "inner_no_match_accept": 0.41203125
+    },
+    {
+      "dataset": "ait",
+      "fold": 2,
+      "target": "mode",
+      "selected": "BT",
+      "threshold": 0.5791530609130859,
+      "feasible": true,
+      "baseline_no_match_accept": 0.37765625,
+      "inner_fmr": 0.09228187919463088,
+      "inner_fsr": 0.7163120567375887,
+      "inner_no_match_accept": 0.37703125
+    }
+  ],
+  "runner_sha256": "442d2e60d9e87e3af954a7ea60fbd23411e2c2e1b1316c073c1769ad8a35f46f",
+  "base_runner_sha256": "4f4a1a8c8322765babe9f2b36d9e3335062854dc8d7cb13385d9d7c5e0de884b",
+  "fingerprint_sha256": "033727830e46ea755e49281851d642c2daede1023a243acbbd3e92a4a2f72c1d"
+}

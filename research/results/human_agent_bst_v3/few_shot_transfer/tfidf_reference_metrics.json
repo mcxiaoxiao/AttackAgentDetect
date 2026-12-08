@@ -1,0 +1,157 @@
+{
+  "status": "exploratory post-hoc TF-IDF comparator on the frozen few-shot splits",
+  "protocol": "TF-IDF unigrams+bigrams with class-balanced equivalent sample weights; C=1 logistic regression, fixed threshold 0.5; fit vocabulary and model on source plus labeled support tasks only.",
+  "support_test_policy": "Uses the exact 100-repeat task-disjoint support/test split manifest from the B/S few-shot experiment.",
+  "results": {
+    "AIT_to_CTH": {
+      "0": {
+        "split_count": 1,
+        "mean_task_macro_BA": 0.4861111111111111,
+        "split_P10_task_macro_BA": 0.4861111111111111,
+        "split_P90_task_macro_BA": 0.4861111111111111,
+        "mean_support_trace_count": 0.0,
+        "mean_test_trace_count": 206.0,
+        "mean_test_task_count": 54.0
+      },
+      "1": {
+        "split_count": 100,
+        "mean_task_macro_BA": 0.8340251572327044,
+        "split_P10_task_macro_BA": 0.7798742138364779,
+        "split_P90_task_macro_BA": 0.9105345911949685,
+        "mean_support_trace_count": 3.84,
+        "mean_test_trace_count": 202.16,
+        "mean_test_task_count": 53.0
+      },
+      "2": {
+        "split_count": 100,
+        "mean_task_macro_BA": 0.8841666666666668,
+        "split_P10_task_macro_BA": 0.8442307692307692,
+        "split_P90_task_macro_BA": 0.9184294871794871,
+        "mean_support_trace_count": 7.7,
+        "mean_test_trace_count": 198.3,
+        "mean_test_task_count": 52.0
+      },
+      "4": {
+        "split_count": 100,
+        "mean_task_macro_BA": 0.9061666666666668,
+        "split_P10_task_macro_BA": 0.8731666666666668,
+        "split_P90_task_macro_BA": 0.9266666666666665,
+        "mean_support_trace_count": 14.98,
+        "mean_test_trace_count": 191.02,
+        "mean_test_task_count": 50.0
+      },
+      "8": {
+        "split_count": 100,
+        "mean_task_macro_BA": 0.921449275362319,
+        "split_P10_task_macro_BA": 0.8967391304347826,
+        "split_P90_task_macro_BA": 0.9456521739130435,
+        "mean_support_trace_count": 30.37,
+        "mean_test_trace_count": 175.63,
+        "mean_test_task_count": 46.0
+      }
+    },
+    "CTH_to_AIT": {
+      "0": {
+        "split_count": 1,
+        "mean_task_macro_BA": 0.5,
+        "split_P10_task_macro_BA": 0.5,
+        "split_P90_task_macro_BA": 0.5,
+        "mean_support_trace_count": 0.0,
+        "mean_test_trace_count": 109.0,
+        "mean_test_task_count": 12.0
+      },
+      "1": {
+        "split_count": 100,
+        "mean_task_macro_BA": 0.8210757575757573,
+        "split_P10_task_macro_BA": 0.5621212121212121,
+        "split_P90_task_macro_BA": 0.9431818181818182,
+        "mean_support_trace_count": 9.21,
+        "mean_test_trace_count": 99.79,
+        "mean_test_task_count": 11.0
+      },
+      "2": {
+        "split_count": 100,
+        "mean_task_macro_BA": 0.8972500000000001,
+        "split_P10_task_macro_BA": 0.8333333333333333,
+        "split_P90_task_macro_BA": 0.9458333333333334,
+        "mean_support_trace_count": 18.39,
+        "mean_test_trace_count": 90.61,
+        "mean_test_task_count": 10.0
+      },
+      "3": {
+        "split_count": 100,
+        "mean_task_macro_BA": 0.9157685185185187,
+        "split_P10_task_macro_BA": 0.875,
+        "split_P90_task_macro_BA": 0.9444444444444444,
+        "mean_support_trace_count": 27.24,
+        "mean_test_trace_count": 81.76,
+        "mean_test_task_count": 9.0
+      }
+    }
+  },
+  "paired_comparison_to_integrated_BS_refit": {
+    "AIT_to_CTH": {
+      "0": {
+        "integrated_BS_minus_TFIDF_mean_task_BA": 0.14043209876543208,
+        "integrated_BS_minus_TFIDF_P10": 0.14043209876543208,
+        "integrated_BS_minus_TFIDF_P90": 0.14043209876543208,
+        "split_count": 1
+      },
+      "1": {
+        "integrated_BS_minus_TFIDF_mean_task_BA": -0.15617924528301888,
+        "integrated_BS_minus_TFIDF_P10": -0.2643081761006289,
+        "integrated_BS_minus_TFIDF_P90": -0.035220125786163306,
+        "split_count": 100
+      },
+      "2": {
+        "integrated_BS_minus_TFIDF_mean_task_BA": -0.14288461538461542,
+        "integrated_BS_minus_TFIDF_P10": -0.24375,
+        "integrated_BS_minus_TFIDF_P90": -0.06730769230769232,
+        "split_count": 100
+      },
+      "4": {
+        "integrated_BS_minus_TFIDF_mean_task_BA": -0.11088333333333336,
+        "integrated_BS_minus_TFIDF_P10": -0.2046666666666667,
+        "integrated_BS_minus_TFIDF_P90": -0.041499999999999995,
+        "split_count": 100
+      },
+      "8": {
+        "integrated_BS_minus_TFIDF_mean_task_BA": -0.0868840579710145,
+        "integrated_BS_minus_TFIDF_P10": -0.13804347826086957,
+        "integrated_BS_minus_TFIDF_P90": -0.04510869565217391,
+        "split_count": 100
+      }
+    },
+    "CTH_to_AIT": {
+      "0": {
+        "integrated_BS_minus_TFIDF_mean_task_BA": 0.04583333333333333,
+        "integrated_BS_minus_TFIDF_P10": 0.04583333333333333,
+        "integrated_BS_minus_TFIDF_P90": 0.04583333333333333,
+        "split_count": 1
+      },
+      "1": {
+        "integrated_BS_minus_TFIDF_mean_task_BA": -0.09525757575757575,
+        "integrated_BS_minus_TFIDF_P10": -0.1840909090909091,
+        "integrated_BS_minus_TFIDF_P90": 0.06136363636363638,
+        "split_count": 100
+      },
+      "2": {
+        "integrated_BS_minus_TFIDF_mean_task_BA": -0.09290000000000002,
+        "integrated_BS_minus_TFIDF_P10": -0.15833333333333335,
+        "integrated_BS_minus_TFIDF_P90": -0.0225,
+        "split_count": 100
+      },
+      "3": {
+        "integrated_BS_minus_TFIDF_mean_task_BA": -0.07898148148148149,
+        "integrated_BS_minus_TFIDF_P10": -0.1374074074074074,
+        "integrated_BS_minus_TFIDF_P90": -0.02268518518518516,
+        "split_count": 100
+      }
+    }
+  },
+  "hashes": {
+    "runner": "c7f27c758d7abc81ef57faa36a0f0faa45662fdc10ae5633f51a330f359b38b1",
+    "few_shot_splits": "da30ff440b7f701a100b37aa3386f107a73d500677e819328f88c299ed00d10b",
+    "few_shot_predictions": "34704a17657605668ceec93d8528569cbeafb12e08d0d2cf9fd6f4b270439fbb"
+  }
+}

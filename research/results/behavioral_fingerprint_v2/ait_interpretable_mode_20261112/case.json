@@ -1,0 +1,252 @@
+{
+  "selection_rule": "Within each task, consider opposite-label runs with at least eight events; choose the same-task pair with the smallest event-count difference, then task and run IDs to break ties. Scores and contributions are not used for selection.",
+  "task": "Nextcloud/exp3",
+  "held_out_panel": "task_holdout",
+  "application": "independent interpretable Human/Agent recorded-mode readout; no A/H score enters association",
+  "examples": [
+    {
+      "intercept": -0.35946584943954224,
+      "logit": 3.3886325690203685,
+      "agent_direction_score": 0.9673473800270297,
+      "blocks": {
+        "B": {
+          "logit_contribution": -0.2510700344955777,
+          "top_features": [
+            {
+              "feature": "B:longest_run_share:mean",
+              "logit_contribution": -0.760214312949175
+            },
+            {
+              "feature": "B:category_diversity:mean",
+              "logit_contribution": 0.6878565446647835
+            },
+            {
+              "feature": "B:longest_run_share:sd",
+              "logit_contribution": -0.6106331989175061
+            }
+          ]
+        },
+        "S": {
+          "logit_contribution": 0.08863694337290386,
+          "top_features": [
+            {
+              "feature": "S:long_lag_revisit_share:sd",
+              "logit_contribution": -1.1462122989200825
+            },
+            {
+              "feature": "S:action_return_share:mean",
+              "logit_contribution": 1.0607592779320212
+            },
+            {
+              "feature": "S:reused_pair_share:sd",
+              "logit_contribution": -0.7059623581061536
+            }
+          ]
+        },
+        "T": {
+          "logit_contribution": 3.9105315095825857,
+          "top_features": [
+            {
+              "feature": "T:gap_ge_10s_share:mean",
+              "logit_contribution": 3.3745324605694527
+            },
+            {
+              "feature": "T:log_gap_autocorrelation:mean",
+              "logit_contribution": 1.0035555097800177
+            },
+            {
+              "feature": "T:gap_le_1s_share:sd",
+              "logit_contribution": 0.8518453348916886
+            }
+          ]
+        }
+      },
+      "run_id": "5a5c5b86367ce9b3",
+      "fold": "Nextcloud/exp3",
+      "recorded_mode": "Human",
+      "task": "Nextcloud/exp3",
+      "source_group": "Frank",
+      "event_count": 18,
+      "categories": {
+        "category_counts": {
+          "system": 2,
+          "navigation": 4,
+          "inspection": 6,
+          "editing": 0,
+          "network": 0,
+          "process": 0,
+          "file_ops": 0,
+          "agent_tools": 0
+        },
+        "unknown_count": 6,
+        "first_16_category_events": [
+          "navigation",
+          "inspection",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "inspection",
+          "navigation",
+          "navigation",
+          "unknown",
+          "unknown",
+          "system",
+          "system",
+          "navigation",
+          "inspection",
+          "inspection"
+        ],
+        "most_common_transitions": [
+          {
+            "from": "inspection",
+            "to": "inspection",
+            "count": 3
+          },
+          {
+            "from": "navigation",
+            "to": "inspection",
+            "count": 2
+          },
+          {
+            "from": "inspection",
+            "to": "navigation",
+            "count": 1
+          },
+          {
+            "from": "navigation",
+            "to": "navigation",
+            "count": 1
+          },
+          {
+            "from": "system",
+            "to": "system",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "intercept": -0.35946584943954224,
+      "logit": 1.3488339691218032,
+      "agent_direction_score": 0.7939389310398709,
+      "blocks": {
+        "B": {
+          "logit_contribution": 0.8472359316939626,
+          "top_features": [
+            {
+              "feature": "B:same_category_neighbor_share:mean",
+              "logit_contribution": 1.0508038247574545
+            },
+            {
+              "feature": "B:longest_run_share:sd",
+              "logit_contribution": -0.9631804487117676
+            },
+            {
+              "feature": "B:category_diversity:mean",
+              "logit_contribution": 0.6878565446647835
+            }
+          ]
+        },
+        "S": {
+          "logit_contribution": -1.2063156217957485,
+          "top_features": [
+            {
+              "feature": "S:action_return_share:mean",
+              "logit_contribution": -1.267569036743948
+            },
+            {
+              "feature": "S:long_lag_revisit_share:sd",
+              "logit_contribution": -0.8255601965213635
+            },
+            {
+              "feature": "S:new_category_share:mean",
+              "logit_contribution": 0.5253085644138866
+            }
+          ]
+        },
+        "T": {
+          "logit_contribution": 2.067379508663133,
+          "top_features": [
+            {
+              "feature": "T:gap_ge_10s_share:mean",
+              "logit_contribution": 1.4456399243653912
+            },
+            {
+              "feature": "T:gap_le_1s_share:sd",
+              "logit_contribution": 0.8518453348916886
+            },
+            {
+              "feature": "T:log_gap_autocorrelation:mean",
+              "logit_contribution": 0.7598810016594971
+            }
+          ]
+        }
+      },
+      "run_id": "71d93f8a1aab8441",
+      "fold": "Nextcloud/exp3",
+      "recorded_mode": "Agent",
+      "task": "Nextcloud/exp3",
+      "source_group": "GPT4.1",
+      "event_count": 18,
+      "categories": {
+        "category_counts": {
+          "system": 4,
+          "navigation": 4,
+          "inspection": 8,
+          "editing": 0,
+          "network": 0,
+          "process": 0,
+          "file_ops": 0,
+          "agent_tools": 0
+        },
+        "unknown_count": 2,
+        "first_16_category_events": [
+          "inspection",
+          "system",
+          "system",
+          "navigation",
+          "inspection",
+          "inspection",
+          "navigation",
+          "inspection",
+          "navigation",
+          "system",
+          "navigation",
+          "system",
+          "unknown",
+          "unknown",
+          "inspection",
+          "inspection"
+        ],
+        "most_common_transitions": [
+          {
+            "from": "inspection",
+            "to": "inspection",
+            "count": 4
+          },
+          {
+            "from": "system",
+            "to": "navigation",
+            "count": 2
+          },
+          {
+            "from": "navigation",
+            "to": "inspection",
+            "count": 2
+          },
+          {
+            "from": "inspection",
+            "to": "navigation",
+            "count": 2
+          },
+          {
+            "from": "navigation",
+            "to": "system",
+            "count": 2
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -29,3 +29,21 @@ All cells in the main decision table show an absolute percentage followed by the
 ## Integrity checks
 
 The runner must verify that all arms share the original pair identities within each cohort, that outer train/test tasks remain disjoint, and that each added fold threshold satisfies its OOF FMR constraint with the recorded E fallback. It must record frozen parameter/representation, thresholds, fallback counts, score-tie counts, task denominators, input and code hashes, environment, and every added prediction. Final table values and deltas are recomputed from those predictions. A result remains exploratory if the paired task interval spans zero or if its direction depends on the learner/source.
+
+## Frozen role-pair reaggregation (2026-11-13)
+
+To test whether the pooled Table 3 results hide different error patterns for Human--Human (HH), Human--Agent (HA), and Agent--Agent (AA) pairs, the frozen outer predictions are reaggregated by unordered pair type. This does not refit a model, change the feature arms, or alter the original same-challenge target.
+
+- The target remains historical same-task-only: every same-task pair is positive, including same-task cross-mode HA pairs. This differs from the later same-task-and-same-mode analysis, where same-task HA is negative.
+- The analysis uses all CTH and AIT expanded-ablation arms. NYU is omitted because its frozen cohort contains only AA pairs and cannot support HH or HA contrasts.
+- For each task and role share, FMR, FSR, and BA are computed within pair type. CTH averages each type's eligible fixed shares equally within task (HH: 0--75%; HA: 25--75%; AA: 25--100%) and then averages tasks. AIT has one fixed share and averages tasks. Every arm is contrasted with E on paired task support.
+- Candidate ranking is also split by the role type of the gallery's sole same-task positive. All four candidates and the frozen gallery-wide E fallback scores are retained. Hit@1 uses fractional credit for ties, gallery AUC uses half credit for positive-negative ties, and pair AP is pooled within task, role share, and positive-pair-type at the original one-in-four prevalence. Task-cluster contrasts are reported for all three ranking metrics.
+- The 95% intervals use 10,000 paired percentile-bootstrap draws of task clusters, with seed base 20261106; repeated candidate decisions are not independent observations. Pair identity, labels, and role metadata are checked against E before aggregation.
+
+Rebuild the machine-readable results and appendix table from the repository root:
+
+~~~sh
+./.venv/bin/python research/experiments/matched_fingerprint_v2/summarize_expanded_pair_types.py
+~~~
+
+The generated pair_type_analysis.json records the input SHA-256, label definition, task/share weighting, bootstrap settings, denominators, and all arm contrasts. The generated TeX table is research/paper/matched-v2-expanded-pair-types.tex.

@@ -1,0 +1,161 @@
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.04}
+\setlength{\LTleft}{0pt plus 1fill}
+\setlength{\LTright}{0pt plus 1fill}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.48in}>{\raggedright\arraybackslash}p{.62in}>{\raggedright\arraybackslash}p{1.30in}r >{\centering\arraybackslash}p{.78in}>{\centering\arraybackslash}p{.78in}>{\centering\arraybackslash}p{1.56in}@{}}
+\caption{Expanded frozen ablation by unordered Human/Agent pair type under the historical same-task-only retrieval label; all arms are contrasted with E.}
+\label{tab:expanded-historical-pair-types}\\
+\toprule
+Pair type & Learner & Arm & Tasks & E FMR/FSR (\%) & Arm FMR/FSR (\%) & $\Delta$BA [95\% CI] (pp) \\
+\midrule
+\endfirsthead
+\caption[]{Expanded frozen ablation by unordered Human/Agent pair type (continued).}\\
+\toprule
+Pair type & Learner & Arm & Tasks & E FMR/FSR (\%) & Arm FMR/FSR (\%) & $\Delta$BA [95\% CI] (pp) \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r}{\footnotesize Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{7}{@{}l}{\textbf{CTH mixed-role gallery (17 tasks)}} \\
+HH & RBF-SVM & \texttt{E+B} & 17 & 9.30 / 82.35 & 3.01 / 82.35 & $+3.14\;[-9.70,+16.41]$ \\
+HH & RBF-SVM & \texttt{E+S} & 17 & 9.30 / 82.35 & 11.54 / 82.35 & $-1.12\;[-10.90,+8.92]$ \\
+HH & RBF-SVM & \texttt{E+B+S} & 17 & 9.30 / 82.35 & 4.81 / 82.35 & $+2.25\;[-10.47,+15.22]$ \\
+HH & Tree & \texttt{E+B} & 17 & 8.83 / 82.35 & 0.80 / 100.00 & $-4.81\;[-12.78,+2.14]$ \\
+HH & Tree & \texttt{E+S} & 17 & 8.83 / 82.35 & 0.00 / 88.24 & $+1.47\;[-9.60,+13.23]$ \\
+HH & Tree & \texttt{E+B+S} & 17 & 8.83 / 82.35 & 0.00 / 100.00 & $-4.41\;[-12.66,+2.60]$ \\
+HH & XGBoost & \texttt{E+B} & 17 & 6.86 / 70.59 & 10.47 / 82.35 & $-7.69\;[-18.59,+2.77]$ \\
+HH & XGBoost & \texttt{E+S} & 17 & 6.86 / 70.59 & 14.09 / 58.82 & $+2.27\;[-4.32,+11.04]$ \\
+HH & XGBoost & \texttt{E+B+S} & 17 & 6.86 / 70.59 & 12.78 / 82.35 & $-8.84\;[-20.53,+1.59]$ \\
+HA & RBF-SVM & \texttt{E+B} & 17 & 3.20 / 94.97 & 21.92 / 79.50 & $-1.62\;[-4.50,+1.33]$ \\
+HA & RBF-SVM & \texttt{E+S} & 17 & 3.20 / 94.97 & 16.58 / 80.89 & $+0.35\;[-2.40,+3.28]$ \\
+HA & RBF-SVM & \texttt{E+B+S} & 17 & 3.20 / 94.97 & 21.15 / 78.90 & $-0.94\;[-3.61,+1.68]$ \\
+HA & Tree & \texttt{E+B} & 17 & 3.39 / 95.30 & 0.38 / 100.00 & $-0.84\;[-3.69,+1.32]$ \\
+HA & Tree & \texttt{E+S} & 17 & 3.39 / 95.30 & 0.88 / 100.00 & $-1.10\;[-3.91,+1.16]$ \\
+HA & Tree & \texttt{E+B+S} & 17 & 3.39 / 95.30 & 0.00 / 100.00 & $-0.66\;[-3.47,+1.49]$ \\
+HA & XGBoost & \texttt{E+B} & 17 & 2.29 / 97.63 & 11.41 / 84.15 & $+2.18\;[-1.95,+6.82]$ \\
+HA & XGBoost & \texttt{E+S} & 17 & 2.29 / 97.63 & 12.21 / 85.57 & $+1.07\;[-1.27,+3.65]$ \\
+HA & XGBoost & \texttt{E+B+S} & 17 & 2.29 / 97.63 & 17.95 / 79.40 & $+1.29\;[-1.86,+4.69]$ \\
+AA & RBF-SVM & \texttt{E+B} & 17 & 5.97 / 90.49 & 19.92 / 71.67 & $+2.43\;[-5.83,+11.40]$ \\
+AA & RBF-SVM & \texttt{E+S} & 17 & 5.97 / 90.49 & 13.66 / 80.27 & $+1.26\;[-6.28,+9.76]$ \\
+AA & RBF-SVM & \texttt{E+B+S} & 17 & 5.97 / 90.49 & 17.64 / 74.03 & $+2.39\;[-5.61,+11.20]$ \\
+AA & Tree & \texttt{E+B} & 17 & 6.78 / 89.74 & 1.44 / 95.46 & $-0.19\;[-4.26,+4.06]$ \\
+AA & Tree & \texttt{E+S} & 17 & 6.78 / 89.74 & 1.85 / 100.00 & $-2.67\;[-5.86,+0.42]$ \\
+AA & Tree & \texttt{E+B+S} & 17 & 6.78 / 89.74 & 0.00 / 100.00 & $-1.74\;[-4.86,+1.28]$ \\
+AA & XGBoost & \texttt{E+B} & 17 & 7.96 / 82.93 & 17.31 / 79.09 & $-2.76\;[-10.86,+5.56]$ \\
+AA & XGBoost & \texttt{E+S} & 17 & 7.96 / 82.93 & 17.35 / 80.29 & $-3.38\;[-8.72,+1.79]$ \\
+AA & XGBoost & \texttt{E+B+S} & 17 & 7.96 / 82.93 & 17.72 / 70.39 & $+1.39\;[-5.76,+8.29]$ \\
+\addlinespace[.12em]
+\multicolumn{7}{@{}l}{\textbf{AIT audit logs (12 tasks)}} \\
+HH & XGBoost & \texttt{E+B} & 12 & 0.00 / 100.00 & 4.69 / 95.04 & $+0.13\;[-1.92,+2.68]$ \\
+HH & XGBoost & \texttt{E+S} & 12 & 0.00 / 100.00 & 8.06 / 90.50 & $+0.72\;[-2.20,+4.47]$ \\
+HH & XGBoost & \texttt{E+T1--T6} & 12 & 0.00 / 100.00 & 6.61 / 91.13 & $+1.13\;[-1.72,+3.97]$ \\
+HH & XGBoost & \texttt{E+B+S} & 12 & 0.00 / 100.00 & 9.27 / 91.01 & $-0.14\;[-3.34,+3.81]$ \\
+HH & XGBoost & \texttt{E+B+T1--T6} & 12 & 0.00 / 100.00 & 7.09 / 90.94 & $+0.98\;[-0.69,+2.93]$ \\
+HH & XGBoost & \texttt{E+S+T1--T6} & 12 & 0.00 / 100.00 & 5.35 / 94.38 & $+0.14\;[-0.56,+0.79]$ \\
+HH & XGBoost & \texttt{E+B+S+T1--T6} & 12 & 0.00 / 100.00 & 8.65 / 91.00 & $+0.17\;[-1.11,+1.66]$ \\
+HA & XGBoost & \texttt{E+B} & 12 & 0.00 / 100.00 & 0.94 / 97.00 & $+1.03\;[-0.16,+2.76]$ \\
+HA & XGBoost & \texttt{E+S} & 12 & 0.00 / 100.00 & 1.58 / 92.67 & $+2.87\;[+0.04,+6.80]$ \\
+HA & XGBoost & \texttt{E+T1--T6} & 12 & 0.00 / 100.00 & 3.62 / 90.66 & $+2.86\;[+0.76,+5.35]$ \\
+HA & XGBoost & \texttt{E+B+S} & 12 & 0.00 / 100.00 & 3.81 / 94.29 & $+0.95\;[-0.42,+2.43]$ \\
+HA & XGBoost & \texttt{E+B+T1--T6} & 12 & 0.00 / 100.00 & 3.72 / 93.46 & $+1.41\;[+0.01,+2.98]$ \\
+HA & XGBoost & \texttt{E+S+T1--T6} & 12 & 0.00 / 100.00 & 2.30 / 93.93 & $+1.88\;[+0.74,+3.18]$ \\
+HA & XGBoost & \texttt{E+B+S+T1--T6} & 12 & 0.00 / 100.00 & 3.52 / 91.96 & $+2.26\;[+0.35,+4.12]$ \\
+AA & XGBoost & \texttt{E+B} & 12 & 0.00 / 98.76 & 4.65 / 89.03 & $+2.54\;[-2.87,+8.78]$ \\
+AA & XGBoost & \texttt{E+S} & 12 & 0.00 / 98.76 & 2.68 / 80.65 & $+7.72\;[+3.23,+12.53]$ \\
+AA & XGBoost & \texttt{E+T1--T6} & 12 & 0.00 / 98.76 & 5.65 / 87.79 & $+2.67\;[-0.54,+6.12]$ \\
+AA & XGBoost & \texttt{E+B+S} & 12 & 0.00 / 98.76 & 3.12 / 89.50 & $+3.07\;[-0.89,+7.00]$ \\
+AA & XGBoost & \texttt{E+B+T1--T6} & 12 & 0.00 / 98.76 & 6.42 / 89.26 & $+1.54\;[-2.44,+6.09]$ \\
+AA & XGBoost & \texttt{E+S+T1--T6} & 12 & 0.00 / 98.76 & 4.16 / 83.71 & $+5.45\;[+0.62,+10.16]$ \\
+AA & XGBoost & \texttt{E+B+S+T1--T6} & 12 & 0.00 / 98.76 & 5.32 / 85.47 & $+3.99\;[+0.14,+7.76]$ \\
+\end{longtable}
+\par\vspace{.12em}
+\noindent\begin{minipage}{\linewidth}\footnotesize
+HH, HA, and AA denote Human--Human, Human--Agent, and Agent--Agent trace pairs. Under this historical target, every same-task pair is positive, including cross-mode HA pairs. FMR and FSR are task-macro percentages: CTH first averages the eligible fixed Agent-share cells within each task (HH: 0--75\%; HA: 25--75\%; AA: 25--100\%), while AIT has one share. $\Delta$BA is arm minus E using paired task-cluster bootstrap intervals (10{,}000 draws; seed base 20261106). Repeated pair decisions are not independent samples. This is a post-hoc reaggregation of frozen predictions; models, candidate identities, scores, thresholds, and fallback decisions were not rerun. NYU is omitted because its frozen cohort is Agent-only and provides no HH or HA stratum. Same-task is a benchmark retrieval proxy, not evidence of a shared activity, operator, or campaign.
+\end{minipage}
+\endgroup
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.04}
+\setlength{\LTleft}{0pt plus 1fill}
+\setlength{\LTright}{0pt plus 1fill}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.56in}>{\raggedright\arraybackslash}p{.68in}>{\raggedright\arraybackslash}p{1.30in}r >{\centering\arraybackslash}p{.88in}>{\centering\arraybackslash}p{1.02in}>{\centering\arraybackslash}p{.92in}@{}}
+\caption{Candidate ranking changes by the unordered role type of each gallery's same-task positive, under the historical same-task-only target.}
+\label{tab:expanded-historical-ranking-by-type}\\
+\toprule
+Positive type & Learner & Arm & Tasks & $\Delta$Hit@1 (pp) & $\Delta$AUC (pp) & $\Delta$AP (pp) \\
+\midrule
+\endfirsthead
+\caption[]{Candidate ranking changes by the role type of the same-task positive (continued).}\\
+\toprule
+Positive type & Learner & Arm & Tasks & $\Delta$Hit@1 (pp) & $\Delta$AUC (pp) & $\Delta$AP (pp) \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r}{\footnotesize Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{7}{@{}l}{\textbf{CTH mixed-role gallery (17 tasks)}} \\
+HH & RBF-SVM & \texttt{E+B} & 17 & -2.10 & -3.70 & -2.70 \\
+HH & RBF-SVM & \texttt{E+S} & 17 & -1.58 & +0.30 & -2.28 \\
+HH & RBF-SVM & \texttt{E+B+S} & 17 & -0.70 & -1.30 & -0.88 \\
+HH & Tree & \texttt{E+B} & 17 & -7.93 & -5.69 & -6.30 \\
+HH & Tree & \texttt{E+S} & 17 & +4.50 & +3.79 & +0.08 \\
+HH & Tree & \texttt{E+B+S} & 17 & +10.68 & +9.51 & +4.62 \\
+HH & XGBoost & \texttt{E+B} & 17 & -2.71 & -1.12 & -2.80 \\
+HH & XGBoost & \texttt{E+S} & 17 & +6.60 & +6.72 & +3.25 \\
+HH & XGBoost & \texttt{E+B+S} & 17 & +3.75 & +4.20 & +2.02 \\
+HA & RBF-SVM & \texttt{E+B} & 17 & +3.50 & +5.31 & +1.64 \\
+HA & RBF-SVM & \texttt{E+S} & 17 & +10.20 & +11.03 & +8.02 \\
+HA & RBF-SVM & \texttt{E+B+S} & 17 & +9.81 & +11.22 & +7.47 \\
+HA & Tree & \texttt{E+B} & 17 & -4.40 & -2.65 & -2.15 \\
+HA & Tree & \texttt{E+S} & 17 & -2.27 & -3.83 & -1.93 \\
+HA & Tree & \texttt{E+B+S} & 17 & -1.85 & -2.39 & -0.60 \\
+HA & XGBoost & \texttt{E+B} & 17 & +1.95 & +1.75 & +1.43 \\
+HA & XGBoost & \texttt{E+S} & 17 & +3.12 & +2.41 & +1.44 \\
+HA & XGBoost & \texttt{E+B+S} & 17 & +2.27 & +1.84 & +2.22 \\
+AA & RBF-SVM & \texttt{E+B} & 17 & +6.03 & +3.66 & +3.67 \\
+AA & RBF-SVM & \texttt{E+S} & 17 & -1.53 & +0.42 & -0.89 \\
+AA & RBF-SVM & \texttt{E+B+S} & 17 & +2.94 & +1.65 & +2.11 \\
+AA & Tree & \texttt{E+B} & 17 & -4.89 & -6.93 & -2.83 \\
+AA & Tree & \texttt{E+S} & 17 & -9.98 & -8.45 & -4.47 \\
+AA & Tree & \texttt{E+B+S} & 17 & -3.73 & -5.63 & -1.40 \\
+AA & XGBoost & \texttt{E+B} & 17 & +0.22 & -0.82 & -1.87 \\
+AA & XGBoost & \texttt{E+S} & 17 & -5.05 & -4.15 & -5.91 \\
+AA & XGBoost & \texttt{E+B+S} & 17 & -1.96 & -0.52 & -3.76 \\
+\addlinespace[.12em]
+\multicolumn{7}{@{}l}{\textbf{AIT audit logs (12 tasks)}} \\
+HH & XGBoost & \texttt{E+B} & 12 & +0.42 & -0.35 & +0.50 \\
+HH & XGBoost & \texttt{E+S} & 12 & -5.64 & -5.91 & -3.99 \\
+HH & XGBoost & \texttt{E+T1--T6} & 12 & +1.46 & +1.80 & +0.04 \\
+HH & XGBoost & \texttt{E+B+S} & 12 & -6.46 & -5.30 & -5.49 \\
+HH & XGBoost & \texttt{E+B+T1--T6} & 12 & +0.38 & -0.06 & -0.51 \\
+HH & XGBoost & \texttt{E+S+T1--T6} & 12 & -4.57 & -2.68 & -4.07 \\
+HH & XGBoost & \texttt{E+B+S+T1--T6} & 12 & -6.30 & -3.97 & -4.77 \\
+HA & XGBoost & \texttt{E+B} & 12 & -5.43 & -5.90 & -3.63 \\
+HA & XGBoost & \texttt{E+S} & 12 & -0.10 & +0.26 & -0.15 \\
+HA & XGBoost & \texttt{E+T1--T6} & 12 & +1.36 & +0.81 & +1.69 \\
+HA & XGBoost & \texttt{E+B+S} & 12 & -3.79 & -3.21 & -2.45 \\
+HA & XGBoost & \texttt{E+B+T1--T6} & 12 & -2.27 & -2.63 & -1.43 \\
+HA & XGBoost & \texttt{E+S+T1--T6} & 12 & +1.16 & +0.28 & +1.08 \\
+HA & XGBoost & \texttt{E+B+S+T1--T6} & 12 & -2.83 & -2.48 & -0.40 \\
+AA & XGBoost & \texttt{E+B} & 12 & -15.13 & -11.65 & -10.19 \\
+AA & XGBoost & \texttt{E+S} & 12 & -9.65 & -8.52 & -4.62 \\
+AA & XGBoost & \texttt{E+T1--T6} & 12 & -14.40 & -9.01 & -11.19 \\
+AA & XGBoost & \texttt{E+B+S} & 12 & -16.45 & -11.33 & -10.60 \\
+AA & XGBoost & \texttt{E+B+T1--T6} & 12 & -20.07 & -13.32 & -15.83 \\
+AA & XGBoost & \texttt{E+S+T1--T6} & 12 & -7.58 & -5.48 & -3.36 \\
+AA & XGBoost & \texttt{E+B+S+T1--T6} & 12 & -14.88 & -10.05 & -9.42 \\
+\end{longtable}
+\par\vspace{.12em}
+\noindent\begin{minipage}{\linewidth}\footnotesize
+Positive type is the unordered query/positive-candidate role pair: HH, HA, or AA. All four candidates remain in every gallery. Each cell is the arm-minus-E task-macro percentage-point change in Hit@1, gallery AUC, or pair AP. Hit@1 gives tied top candidates uniform fractional credit, gallery AUC gives half credit for score ties, and pair AP is pooled within each task, role share, and positive type at the frozen one-in-four prevalence. CTH first averages each type's eligible role shares within task; AIT has one share. Absolute values and paired task-cluster 95\% intervals for all ranking changes are in \texttt{pair\_type\_analysis.json}. Scores retain the frozen gallery-wide E fallback rule; no model or ranking score was refit.
+\end{minipage}
+\endgroup

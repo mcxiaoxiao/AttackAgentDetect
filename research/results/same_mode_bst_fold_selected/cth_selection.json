@@ -1,0 +1,152 @@
+{
+  "status": "retrospective exploratory; outer tasks previously examined",
+  "dataset": "cth",
+  "target": "task and mode",
+  "inner_repetitions": 20,
+  "outer_repetitions": 100,
+  "selection": [
+    {
+      "fold": 0,
+      "target": "task",
+      "inner_hit1": {
+        "": 0.48375,
+        "B": 0.44799999999999995,
+        "S": 0.524,
+        "BS": 0.47058333333333335
+      },
+      "selected": "S"
+    },
+    {
+      "fold": 0,
+      "target": "mode",
+      "inner_hit1": {
+        "": 0.2990277777777778,
+        "B": 0.3079166666666667,
+        "S": 0.33199999999999996,
+        "BS": 0.32975
+      },
+      "selected": "S"
+    },
+    {
+      "fold": 1,
+      "target": "task",
+      "inner_hit1": {
+        "": 0.5634444444444444,
+        "B": 0.5125555555555557,
+        "S": 0.4663888888888889,
+        "BS": 0.48205555555555557
+      },
+      "selected": "E"
+    },
+    {
+      "fold": 1,
+      "target": "mode",
+      "inner_hit1": {
+        "": 0.29899999999999993,
+        "B": 0.30436111111111114,
+        "S": 0.33302777777777776,
+        "BS": 0.3388611111111111
+      },
+      "selected": "BS"
+    },
+    {
+      "fold": 2,
+      "target": "task",
+      "inner_hit1": {
+        "": 0.63375,
+        "B": 0.665,
+        "S": 0.6595833333333334,
+        "BS": 0.6337499999999999
+      },
+      "selected": "B"
+    },
+    {
+      "fold": 2,
+      "target": "mode",
+      "inner_hit1": {
+        "": 0.51,
+        "B": 0.5994444444444444,
+        "S": 0.4694444444444444,
+        "BS": 0.5606944444444444
+      },
+      "selected": "B"
+    }
+  ],
+  "guarded_thresholds": [
+    {
+      "dataset": "cth",
+      "fold": 0,
+      "target": "task",
+      "selected": "S",
+      "threshold": 0.6826299428939819,
+      "feasible": true,
+      "baseline_no_match_accept": 0.27636363636363637,
+      "inner_fmr": 0.0832,
+      "inner_fsr": 0.8636363636363636,
+      "inner_no_match_accept": 0.26
+    },
+    {
+      "dataset": "cth",
+      "fold": 0,
+      "target": "mode",
+      "selected": "S",
+      "threshold": 0.6393543481826782,
+      "feasible": true,
+      "baseline_no_match_accept": 0.26999999999999996,
+      "inner_fmr": 0.07380607814761216,
+      "inner_fsr": 0.8636363636363636,
+      "inner_no_match_accept": 0.22363636363636363
+    },
+    {
+      "dataset": "cth",
+      "fold": 1,
+      "target": "task",
+      "selected": "E",
+      "threshold": 0.694439709186554,
+      "feasible": true,
+      "baseline_no_match_accept": 0.27181818181818185,
+      "inner_fmr": 0.0848,
+      "inner_fsr": 0.8454545454545455,
+      "inner_no_match_accept": 0.27181818181818185
+    },
+    {
+      "dataset": "cth",
+      "fold": 1,
+      "target": "mode",
+      "selected": "BS",
+      "threshold": Infinity,
+      "feasible": true,
+      "baseline_no_match_accept": 0.0,
+      "inner_fmr": 0.0,
+      "inner_fsr": 1.0,
+      "inner_no_match_accept": 0.0
+    },
+    {
+      "dataset": "cth",
+      "fold": 2,
+      "target": "task",
+      "selected": "B",
+      "threshold": 0.6598940491676331,
+      "feasible": true,
+      "baseline_no_match_accept": 0.32416666666666666,
+      "inner_fmr": 0.09866666666666667,
+      "inner_fsr": 0.8083333333333333,
+      "inner_no_match_accept": 0.31333333333333335
+    },
+    {
+      "dataset": "cth",
+      "fold": 2,
+      "target": "mode",
+      "selected": "B",
+      "threshold": 0.515188992023468,
+      "feasible": true,
+      "baseline_no_match_accept": 0.35416666666666674,
+      "inner_fmr": 0.09002433090024331,
+      "inner_fsr": 0.6041666666666667,
+      "inner_no_match_accept": 0.3066666666666667
+    }
+  ],
+  "runner_sha256": "442d2e60d9e87e3af954a7ea60fbd23411e2c2e1b1316c073c1769ad8a35f46f",
+  "base_runner_sha256": "4f4a1a8c8322765babe9f2b36d9e3335062854dc8d7cb13385d9d7c5e0de884b",
+  "fingerprint_sha256": "033727830e46ea755e49281851d642c2daede1023a243acbbd3e92a4a2f72c1d"
+}

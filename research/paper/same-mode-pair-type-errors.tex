@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Role-pair decision errors for the frozen same-task, same-mode S-gallery follow-up. E is the command/action baseline. Base is E+B on CTH and E+B+T on AIT; Full S appends S. Both profile rows use the gallery-guarded threshold.}
+\label{tab:pairtype-guarded-errors}
+\begin{tabularx}{\linewidth}{@{}p{.34in}p{.82in}r*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+Data & Pair type & Tasks & E: FA / FSR & Base: FA / FSR & Full S: FA / FSR & Base $\Delta$BA [95\% CI] & Full S $\Delta$BA [95\% CI] \\
+\midrule
+CTH & Human--Human & 17 & 6.26 / 88.24 & 23.15 / 76.47 & 24.82 / 76.47 & -2.56 [-12.09, +5.18] & -3.40 [-12.99, +4.32] \\
+ & Human--Agent & 17 & 6.36 / -- & 5.99 / -- & 4.16 / -- & -- & -- \\
+ & Agent--Agent & 17 & 6.94 / 90.27 & 8.06 / 90.41 & 7.45 / 88.55 & -0.63 [-6.71, +4.59] & +0.61 [-3.09, +4.43] \\
+\midrule
+AIT & Human--Human & 12 & 8.28 / 88.16 & 13.29 / 70.11 & 12.06 / 79.13 & +6.52 [+3.17, +9.85] & +2.63 [-1.19, +6.24] \\
+ & Human--Agent & 12 & 5.00 / -- & 4.34 / -- & 3.67 / -- & -- & -- \\
+ & Agent--Agent & 12 & 5.71 / 70.65 & 10.69 / 62.33 & 11.29 / 62.23 & +1.67 [-6.53, +9.82] & +1.42 [-5.43, +8.70] \\
+\bottomrule
+\end{tabularx}
+\par\vspace{.12em}
+\begin{minipage}{\linewidth}\footnotesize
+Cells are task-macro percentages. For HH and AA, FA is the within-mode false-merge rate and FSR is the missed-link rate. Under the same-mode label, every HA pair is negative, so its FA cell is the cross-mode false-link rate; FSR and BA are undefined and shown as --. $\Delta$BA is paired against E over task clusters, with 10,000 percentile bootstrap draws. Repeated gallery allocations are averaged within task and are not independent samples. These are retrospective diagnostics on previously inspected cohorts.
+\end{minipage}
+\end{table}

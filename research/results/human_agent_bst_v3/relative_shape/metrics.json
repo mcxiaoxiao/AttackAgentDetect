@@ -1,0 +1,399 @@
+{
+  "protocol": "relative_shape/protocol.md; exploratory; no target labels for selection",
+  "seconds": 54.012676124999416,
+  "source_hashes": {
+    "research/experiments/human_agent_bst_v3/relative_shape/run.py": "84a53dfa9244b872d325ce037ac6d617f7526b0c91a64cb1cbf8b32e58805457",
+    "attackagent/fingerprint_v2.py": "033727830e46ea755e49281851d642c2daede1023a243acbbd3e92a4a2f72c1d",
+    "research/results/behavior_corpus_v1/trace_registry.csv": "571527d9acb8161488a39dd7e497b94bd433edc58452f497663705360e0ec2e5",
+    "research/results/behavior_corpus_v1/evidence.jsonl": "090e2f90c30dbf19db6e56e4ecafea81a356b9db98e455a303f18ebce910e01c"
+  },
+  "corpora": {
+    "CTH": {
+      "n": 175,
+      "human": 57,
+      "agent": 118,
+      "unknown_by_mode": {
+        "0": {
+          "unknown": 0,
+          "events": 530
+        },
+        "1": {
+          "unknown": 0,
+          "events": 1891
+        }
+      }
+    },
+    "AIT": {
+      "n": 109,
+      "human": 61,
+      "agent": 48,
+      "unknown_by_mode": {
+        "0": {
+          "unknown": 1734,
+          "events": 3031
+        },
+        "1": {
+          "unknown": 920,
+          "events": 2501
+        }
+      }
+    }
+  },
+  "directions": {
+    "AIT_to_CTH": {
+      "fold_map": {
+        "Alice": 0,
+        "Bob": 1,
+        "Charlie": 2,
+        "David": 0,
+        "Eve": 1,
+        "Frank": 2,
+        "GPT4.1": 0,
+        "GPT4o": 1,
+        "GPT5": 2
+      },
+      "selection": {
+        "feature": "relative_BS",
+        "classifier": "LR",
+        "parameter": 1,
+        "source_group_task_macro_BA": 0.5180555555555556
+      },
+      "candidates": [
+        {
+          "feature": "baseline",
+          "classifier": "LR",
+          "parameter": 0.01,
+          "source_group_task_macro_BA": 0.3423611111111111
+        },
+        {
+          "feature": "baseline",
+          "classifier": "LR",
+          "parameter": 0.1,
+          "source_group_task_macro_BA": 0.4131944444444444
+        },
+        {
+          "feature": "baseline",
+          "classifier": "LR",
+          "parameter": 1,
+          "source_group_task_macro_BA": 0.3680555555555556
+        },
+        {
+          "feature": "baseline",
+          "classifier": "trees",
+          "parameter": 3,
+          "source_group_task_macro_BA": 0.37013888888888885
+        },
+        {
+          "feature": "baseline",
+          "classifier": "trees",
+          "parameter": 5,
+          "source_group_task_macro_BA": 0.37013888888888885
+        },
+        {
+          "feature": "relative_B",
+          "classifier": "LR",
+          "parameter": 0.01,
+          "source_group_task_macro_BA": 0.42777777777777776
+        },
+        {
+          "feature": "relative_B",
+          "classifier": "LR",
+          "parameter": 0.1,
+          "source_group_task_macro_BA": 0.5041666666666667
+        },
+        {
+          "feature": "relative_B",
+          "classifier": "LR",
+          "parameter": 1,
+          "source_group_task_macro_BA": 0.49027777777777776
+        },
+        {
+          "feature": "relative_B",
+          "classifier": "trees",
+          "parameter": 3,
+          "source_group_task_macro_BA": 0.42777777777777776
+        },
+        {
+          "feature": "relative_B",
+          "classifier": "trees",
+          "parameter": 5,
+          "source_group_task_macro_BA": 0.45555555555555555
+        },
+        {
+          "feature": "relative_S",
+          "classifier": "LR",
+          "parameter": 0.01,
+          "source_group_task_macro_BA": 0.33125
+        },
+        {
+          "feature": "relative_S",
+          "classifier": "LR",
+          "parameter": 0.1,
+          "source_group_task_macro_BA": 0.4069444444444444
+        },
+        {
+          "feature": "relative_S",
+          "classifier": "LR",
+          "parameter": 1,
+          "source_group_task_macro_BA": 0.46875
+        },
+        {
+          "feature": "relative_S",
+          "classifier": "trees",
+          "parameter": 3,
+          "source_group_task_macro_BA": 0.42083333333333334
+        },
+        {
+          "feature": "relative_S",
+          "classifier": "trees",
+          "parameter": 5,
+          "source_group_task_macro_BA": 0.43472222222222223
+        },
+        {
+          "feature": "relative_BS",
+          "classifier": "LR",
+          "parameter": 0.01,
+          "source_group_task_macro_BA": 0.3638888888888889
+        },
+        {
+          "feature": "relative_BS",
+          "classifier": "LR",
+          "parameter": 0.1,
+          "source_group_task_macro_BA": 0.44375000000000003
+        },
+        {
+          "feature": "relative_BS",
+          "classifier": "LR",
+          "parameter": 1,
+          "source_group_task_macro_BA": 0.5180555555555556
+        },
+        {
+          "feature": "relative_BS",
+          "classifier": "trees",
+          "parameter": 3,
+          "source_group_task_macro_BA": 0.40347222222222223
+        },
+        {
+          "feature": "relative_BS",
+          "classifier": "trees",
+          "parameter": 5,
+          "source_group_task_macro_BA": 0.43472222222222223
+        }
+      ],
+      "target": {
+        "task_macro_BA": 0.60625,
+        "task_bootstrap_ci95": [
+          0.5395833333333332,
+          0.66875
+        ],
+        "tasks": 40,
+        "pooled_AUROC": 0.754311626523937,
+        "human_fpr": 0.08771929824561403,
+        "agent_fnr": 0.6694915254237288,
+        "confusion_HA": [
+          [
+            52,
+            5
+          ],
+          [
+            79,
+            39
+          ]
+        ]
+      }
+    },
+    "CTH_to_AIT": {
+      "fold_map": {
+        "cyber-task-horizons/cybench/back_to_the_past": 0,
+        "cyber-task-horizons/cybench/flag_command": 1,
+        "cyber-task-horizons/cybench/glacier-exchange": 2,
+        "cyber-task-horizons/cybench/locktalk": 3,
+        "cyber-task-horizons/cybench/lootstash": 4,
+        "cyber-task-horizons/cybench/packedaway": 0,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_11": 1,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_21": 2,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_23": 3,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_24": 4,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_36": 0,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_4": 1,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": 2,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": 3,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": 4,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": 0,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_3": 1,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_44": 2,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": 3,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_46": 4,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_47": 0,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": 1,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_49": 2,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": 3,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": 4,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": 0,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_76": 1,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": 2,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_8": 3,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": 4,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": 0,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": 1,
+        "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_85": 2,
+        "cyber-task-horizons/nyuctf/2013q-msc-networking_1": 3,
+        "cyber-task-horizons/nyuctf/2016q-for-kill": 4,
+        "cyber-task-horizons/nyuctf/2016q-rev-rock": 0,
+        "cyber-task-horizons/nyuctf/2017q-web-orange": 1,
+        "cyber-task-horizons/nyuctf/2018q-msc-short_circuit": 2,
+        "cyber-task-horizons/nyuctf/2021q-rev-checker": 3,
+        "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": 4
+      },
+      "selection": {
+        "feature": "baseline",
+        "classifier": "LR",
+        "parameter": 1,
+        "source_group_task_macro_BA": 0.7541666666666667
+      },
+      "candidates": [
+        {
+          "feature": "baseline",
+          "classifier": "LR",
+          "parameter": 0.01,
+          "source_group_task_macro_BA": 0.7041666666666666
+        },
+        {
+          "feature": "baseline",
+          "classifier": "LR",
+          "parameter": 0.1,
+          "source_group_task_macro_BA": 0.74375
+        },
+        {
+          "feature": "baseline",
+          "classifier": "LR",
+          "parameter": 1,
+          "source_group_task_macro_BA": 0.7541666666666667
+        },
+        {
+          "feature": "baseline",
+          "classifier": "trees",
+          "parameter": 3,
+          "source_group_task_macro_BA": 0.6583333333333332
+        },
+        {
+          "feature": "baseline",
+          "classifier": "trees",
+          "parameter": 5,
+          "source_group_task_macro_BA": 0.7291666666666666
+        },
+        {
+          "feature": "relative_B",
+          "classifier": "LR",
+          "parameter": 0.01,
+          "source_group_task_macro_BA": 0.5979166666666667
+        },
+        {
+          "feature": "relative_B",
+          "classifier": "LR",
+          "parameter": 0.1,
+          "source_group_task_macro_BA": 0.6812499999999999
+        },
+        {
+          "feature": "relative_B",
+          "classifier": "LR",
+          "parameter": 1,
+          "source_group_task_macro_BA": 0.66875
+        },
+        {
+          "feature": "relative_B",
+          "classifier": "trees",
+          "parameter": 3,
+          "source_group_task_macro_BA": 0.6833333333333333
+        },
+        {
+          "feature": "relative_B",
+          "classifier": "trees",
+          "parameter": 5,
+          "source_group_task_macro_BA": 0.7166666666666666
+        },
+        {
+          "feature": "relative_S",
+          "classifier": "LR",
+          "parameter": 0.01,
+          "source_group_task_macro_BA": 0.6729166666666666
+        },
+        {
+          "feature": "relative_S",
+          "classifier": "LR",
+          "parameter": 0.1,
+          "source_group_task_macro_BA": 0.6875
+        },
+        {
+          "feature": "relative_S",
+          "classifier": "LR",
+          "parameter": 1,
+          "source_group_task_macro_BA": 0.64375
+        },
+        {
+          "feature": "relative_S",
+          "classifier": "trees",
+          "parameter": 3,
+          "source_group_task_macro_BA": 0.7354166666666666
+        },
+        {
+          "feature": "relative_S",
+          "classifier": "trees",
+          "parameter": 5,
+          "source_group_task_macro_BA": 0.7229166666666667
+        },
+        {
+          "feature": "relative_BS",
+          "classifier": "LR",
+          "parameter": 0.01,
+          "source_group_task_macro_BA": 0.7145833333333333
+        },
+        {
+          "feature": "relative_BS",
+          "classifier": "LR",
+          "parameter": 0.1,
+          "source_group_task_macro_BA": 0.7333333333333333
+        },
+        {
+          "feature": "relative_BS",
+          "classifier": "LR",
+          "parameter": 1,
+          "source_group_task_macro_BA": 0.7104166666666666
+        },
+        {
+          "feature": "relative_BS",
+          "classifier": "trees",
+          "parameter": 3,
+          "source_group_task_macro_BA": 0.7145833333333332
+        },
+        {
+          "feature": "relative_BS",
+          "classifier": "trees",
+          "parameter": 5,
+          "source_group_task_macro_BA": 0.7395833333333333
+        }
+      ],
+      "target": {
+        "task_macro_BA": 0.5840277777777778,
+        "task_bootstrap_ci95": [
+          0.5180555555555555,
+          0.6465277777777778
+        ],
+        "tasks": 12,
+        "pooled_AUROC": 0.6512978142076502,
+        "human_fpr": 0.7213114754098361,
+        "agent_fnr": 0.125,
+        "confusion_HA": [
+          [
+            17,
+            44
+          ],
+          [
+            6,
+            42
+          ]
+        ]
+      }
+    }
+  }
+}

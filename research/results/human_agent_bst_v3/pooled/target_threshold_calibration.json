@@ -1,0 +1,47 @@
+{
+  "status": "exploratory supervised target-threshold sensitivity; not zero-shot transfer",
+  "source_model": "frozen source-only model and feature selection from cross_dataset_predictions.csv",
+  "outer_design": "100 repetitions of three task-disjoint target folds; within each fold, calibration tasks are sampled only from the two non-test folds",
+  "threshold_rule": "maximize calibration-task-macro balanced accuracy over score midpoints; ties choose the value nearest 0.5",
+  "fixed_threshold": 0.5,
+  "panels": {
+    "AIT_to_CTH": {
+      "target_tasks": 54,
+      "calibration_tasks_per_fold": 8,
+      "repeats": 100,
+      "fixed_0_5_mean_task_macro_BA": 0.6265432098765433,
+      "calibrated_mean_task_macro_BA": 0.6475925925925925,
+      "mean_gain_percentage_points": 2.104938271604938,
+      "repeat_distribution_10_50_90": [
+        0.6155864197530864,
+        0.6527777777777777,
+        0.68070987654321
+      ],
+      "selected_threshold_q25_median_q75": [
+        0.45522243132641055,
+        0.4728140107309396,
+        0.48451061413383745
+      ],
+      "split_distribution_is_not_a_confidence_interval": true
+    },
+    "CTH_to_AIT": {
+      "target_tasks": 12,
+      "calibration_tasks_per_fold": 2,
+      "repeats": 100,
+      "fixed_0_5_mean_task_macro_BA": 0.5458333333333334,
+      "calibrated_mean_task_macro_BA": 0.5650902777777778,
+      "mean_gain_percentage_points": 1.9256944444444493,
+      "repeat_distribution_10_50_90": [
+        0.5227777777777777,
+        0.5666666666666667,
+        0.6064583333333333
+      ],
+      "selected_threshold_q25_median_q75": [
+        0.5077781250932718,
+        0.5369808216911649,
+        0.5617596493101076
+      ],
+      "split_distribution_is_not_a_confidence_interval": true
+    }
+  }
+}

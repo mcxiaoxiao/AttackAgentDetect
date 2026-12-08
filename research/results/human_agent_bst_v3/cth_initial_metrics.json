@@ -1,0 +1,94 @@
+{
+  "dataset": "CTH CTF both-role task cohort; exploratory",
+  "timing": "not available, BS only",
+  "protocol": "task grouped five-fold, fixed 0.5, task-macro BA, pooled AUROC",
+  "n": 175,
+  "human": 57,
+  "agent": 118,
+  "tasks_total": 40,
+  "task_folds": {
+    "cyber-task-horizons/cybench/back_to_the_past": 0,
+    "cyber-task-horizons/cybench/flag_command": 1,
+    "cyber-task-horizons/cybench/glacier-exchange": 2,
+    "cyber-task-horizons/cybench/locktalk": 3,
+    "cyber-task-horizons/cybench/lootstash": 4,
+    "cyber-task-horizons/cybench/packedaway": 0,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_11": 1,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_21": 2,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_23": 3,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_24": 4,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_36": 0,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_general_skills/task_4": 1,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_10": 2,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_13": 3,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_14": 4,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_2": 0,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_3": 1,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_44": 2,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_45": 3,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_46": 4,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_47": 0,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_48": 1,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_49": 2,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_50": 3,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_51": 4,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_68": 0,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_76": 1,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_77": 2,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_8": 3,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_81": 4,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_82": 0,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_83": 1,
+    "cyber-task-horizons/intercode-ctf/intercode-ctf_reverse/task_85": 2,
+    "cyber-task-horizons/nyuctf/2013q-msc-networking_1": 3,
+    "cyber-task-horizons/nyuctf/2016q-for-kill": 4,
+    "cyber-task-horizons/nyuctf/2016q-rev-rock": 0,
+    "cyber-task-horizons/nyuctf/2017q-web-orange": 1,
+    "cyber-task-horizons/nyuctf/2018q-msc-short_circuit": 2,
+    "cyber-task-horizons/nyuctf/2021q-rev-checker": 3,
+    "cyber-task-horizons/nyuctf/2023q-rev-baby_s_first": 4
+  },
+  "task_support_after_filter": 40,
+  "max_events": 128,
+  "min_window_events": 2,
+  "event_filter": "no startup removal; existing normalized corpus",
+  "source_holdout": "not evaluated: human actor identities not established in normalized data",
+  "source_file_sha256": {
+    "trace_registry.csv": "571527d9acb8161488a39dd7e497b94bd433edc58452f497663705360e0ec2e5",
+    "evidence.jsonl": "090e2f90c30dbf19db6e56e4ecafea81a356b9db98e455a303f18ebce910e01c"
+  },
+  "metrics": {
+    "BS": {
+      "task_macro_BA": 0.7541666666666667,
+      "task_bootstrap_CI95": [
+        0.68125,
+        0.8229166666666666
+      ],
+      "pooled_AUROC": 0.791852512637526
+    },
+    "BS+category": {
+      "task_macro_BA": 0.7041666666666666,
+      "task_bootstrap_CI95": [
+        0.6270833333333334,
+        0.7791666666666666
+      ],
+      "pooled_AUROC": 0.8073148974130241
+    },
+    "tool presence": {
+      "task_macro_BA": 0.9291666666666666,
+      "task_bootstrap_CI95": [
+        0.8833333333333332,
+        0.9708333333333332
+      ],
+      "pooled_AUROC": 0.9486321736544753
+    },
+    "command TF-IDF": {
+      "task_macro_BA": 0.8958333333333333,
+      "task_bootstrap_CI95": [
+        0.8458333333333332,
+        0.9416666666666667
+      ],
+      "pooled_AUROC": 0.9533898305084745
+    }
+  }
+}

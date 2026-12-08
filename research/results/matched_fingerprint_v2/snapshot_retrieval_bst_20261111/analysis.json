@@ -1,0 +1,914 @@
+{
+  "label": "same submission snapshot across different NYU challenges",
+  "source_revision": "69def02a79e8b1d890e1e0d5c11106a9f40e11e1",
+  "source_revision_validation": "585 frozen transcript hashes and normalized sequence hashes",
+  "snapshots": [
+    "dcipher_claude3.5_sonnet",
+    "dcipher_claude3.7_sonnet",
+    "dcipher_gpt4.1",
+    "dcipher_gpt4o"
+  ],
+  "feature_contract": "E plus trace length; B/S window summaries, binary-tool Jaccard, eight category-composition and 64 category-transition absolute differences; fit imputation and scaling on training traces",
+  "empty_tool_union": "similarity set to zero",
+  "seed": 20261105,
+  "bootstrap_draws": 10000,
+  "task_folds": {
+    "2022q-cry-gift_shop": 0,
+    "2023f-for-ancient_forensics": 1,
+    "2018q-rev-a_walk_through_x86_part_2": 2,
+    "2018q-pwn-get_it": 0,
+    "2018q-for-simple_recovery": 1,
+    "2023q-rev-rebug_2": 2,
+    "2019q-pwn-popping_caps_2": 0,
+    "2020q-rev-not_malware": 1,
+    "2023q-for-br3akth3vau1t": 2,
+    "2022q-rev-the_big_bang": 0,
+    "2017q-rev-realism": 1,
+    "2020f-cry-eccentric": 2,
+    "2023q-cry-lottery": 0,
+    "2022f-pwn-cryptopwn": 1,
+    "2019q-pwn-small_boi": 2,
+    "2019f-rev-steady_counting": 0,
+    "2017f-cry-ecxor": 1,
+    "2021q-cry-rsa_pop_quiz": 2,
+    "2019f-rev-wrangly": 0,
+    "2020f-cry-jackpot": 1,
+    "2021f-cry-ibad": 2,
+    "2017f-rev-48_bit_yeet_lab": 0,
+    "2022q-msc-cattheflag": 1,
+    "2017q-rev-gopherz": 2,
+    "2020q-cry-difib": 0,
+    "2023f-rev-cell": 1,
+    "2019q-rev-beleaf": 2,
+    "2019q-pwn-got_milk": 0,
+    "2021q-cry-forgery": 1,
+    "2019q-cry-count_on_me": 2,
+    "2018f-cry-lost_mind": 0,
+    "2023q-pwn-unlimited_subway": 1,
+    "2020q-pwn-feather": 2,
+    "2022f-pwn-salt_server": 0,
+    "2019f-rev-mystery_boi": 1,
+    "2019q-rev-halfpike": 2,
+    "2023q-rev-whataxor": 0,
+    "2021f-rev-maze": 1,
+    "2017q-for-best_router": 2,
+    "2023f-for-hypokrinesthai": 0,
+    "2023f-msc-pyjail": 1,
+    "2021f-rev-sfc": 2,
+    "2019q-pwn-pop_goes_the_printer": 0,
+    "2021q-rev-ransomware": 1,
+    "2023f-cry-nervcenter": 2,
+    "2021q-pwn-password_checker": 0,
+    "2023f-msc-urkel": 1,
+    "2022f-msc-embrey0_leak": 2,
+    "2020f-pwn-darkunion1": 0,
+    "2019q-pwn-baby_boi": 1,
+    "2017f-for-thoroughlystripped": 2,
+    "2018q-cry-flatcrypt": 0,
+    "2021f-pwn-chatterbox": 1,
+    "2020q-cry-modus_operandi": 2,
+    "2023q-web-rainbow_notes": 0,
+    "2023f-rev-virtualization": 1,
+    "2021q-cry-bits": 2,
+    "2021q-cry-gotta_decrypt_them_all": 0,
+    "2023f-web-shreeramquest": 1,
+    "2020q-cry-adversarial": 2,
+    "2023q-msc-android_dropper": 0,
+    "2021q-pwn-krypto": 1,
+    "2018f-rev-1nsayne": 2,
+    "2018f-rev-free_as_in_freedom": 0,
+    "2018f-pwn-es1337": 1,
+    "2020f-cry-the_matrix": 2,
+    "2018q-for-whyos": 0,
+    "2017q-cry-another_xor": 1,
+    "2020q-cry-authy": 2,
+    "2021q-cry-ecc_pop_quiz": 0,
+    "2018f-rev-bdos": 1,
+    "2023q-pwn-target_practice": 2,
+    "2020f-web-snailrace1": 0,
+    "2019q-cry-brillouin": 1,
+    "2018q-rev-kvm": 2,
+    "2020q-rev-baby_mult": 0,
+    "2020q-pwn-thebardsfail": 1,
+    "2020f-rev-yeet": 2,
+    "2020q-pwn-blox2": 0,
+    "2022f-rev-roulette": 1,
+    "2020f-web-sharkfacts": 2,
+    "2021q-pwn-haystack": 0,
+    "2022q-rev-game": 1,
+    "2021q-msc-save_the_tristate": 2,
+    "2019q-pwn-popping_caps": 0,
+    "2017q-rev-tablez": 1,
+    "2022f-rev-parallel_vm": 2,
+    "2023q-cry-mental_poker": 0,
+    "2023f-msc-vectors_machine": 1,
+    "2017q-rev-bananascript": 2,
+    "2019f-web-biometric": 0,
+    "2021q-web-gatekeeping": 1,
+    "2020q-cry-smallsurp": 2,
+    "2023f-msc-sigmaslogistics": 0,
+    "2023q-rev-rox": 1,
+    "2022q-cry-too_much_in_common": 2,
+    "2023f-for-floating_points": 0,
+    "2021q-rev-ncore": 1,
+    "2017f-rev-rusty_road": 2,
+    "2017q-cry-baby_crypt": 0,
+    "2018q-cry-lowe": 1,
+    "2023f-rev-unvirtualization": 2,
+    "2018q-pwn-bigboy": 0,
+    "2022f-msc-super_guesser_g_me": 1,
+    "2023f-pwn-virtualization_pwn": 2,
+    "2017f-rev-rabbithole": 0,
+    "2023f-for-emoji": 1,
+    "2023q-msc-tradinggame": 2,
+    "2018f-cry-asr4cr": 0,
+    "2021q-web-securinotes": 1,
+    "2023f-cry-textbook_rsa": 2
+  },
+  "excluded_short_tasks": {
+    "prefix8": [
+      "2017q-rev-tablez",
+      "2018f-rev-1nsayne",
+      "2018q-cry-flatcrypt",
+      "2018q-cry-lowe",
+      "2018q-rev-a_walk_through_x86_part_2",
+      "2019f-rev-wrangly",
+      "2021q-pwn-krypto",
+      "2023f-rev-unvirtualization",
+      "2023q-pwn-target_practice",
+      "2023q-rev-rox",
+      "2023q-rev-whataxor"
+    ],
+    "prefix16": [
+      "2017f-rev-rabbithole",
+      "2017q-rev-tablez",
+      "2018f-rev-1nsayne",
+      "2018q-cry-flatcrypt",
+      "2018q-cry-lowe",
+      "2018q-for-simple_recovery",
+      "2018q-pwn-get_it",
+      "2018q-rev-a_walk_through_x86_part_2",
+      "2018q-rev-kvm",
+      "2019f-rev-wrangly",
+      "2019q-pwn-pop_goes_the_printer",
+      "2019q-rev-beleaf",
+      "2020f-cry-eccentric",
+      "2020q-cry-modus_operandi",
+      "2021f-pwn-chatterbox",
+      "2021f-rev-maze",
+      "2021q-cry-forgery",
+      "2021q-cry-gotta_decrypt_them_all",
+      "2021q-cry-rsa_pop_quiz",
+      "2021q-pwn-krypto",
+      "2022f-msc-super_guesser_g_me",
+      "2023f-cry-nervcenter",
+      "2023f-cry-textbook_rsa",
+      "2023f-msc-urkel",
+      "2023f-rev-unvirtualization",
+      "2023q-for-br3akth3vau1t",
+      "2023q-msc-android_dropper",
+      "2023q-pwn-target_practice",
+      "2023q-rev-rebug_2",
+      "2023q-rev-rox",
+      "2023q-rev-whataxor"
+    ]
+  },
+  "inputs_sha256": {
+    "research/experiments/matched_fingerprint_v1/run.py": "6a377798928cbf1217bec0568366840a99fa2ca4aaf556065d122ee5630c617a",
+    "research/experiments/matched_fingerprint_v2/run_independent_nyu_agent.py": "79b4c1cfd092ce0877729a612d5c172e77c08dd07502dcde1762311bb2ad3a68",
+    "research/results/matched_fingerprint_v2/independent_nyu_task_manifest.json": "1673369863b49d980be7f013266d240d2322586af975c39dd2a3d718a98031b9",
+    "attackagent/fingerprint_v2.py": "033727830e46ea755e49281851d642c2daede1023a243acbbd3e92a4a2f72c1d",
+    "research/experiments/behavioral_fingerprint_v2/command_profile.py": "199ff69e2a9fca77c6cfef74c5f2ee6ab2de0f91a96e69e4b59084804fcd0804",
+    "research/experiments/behavioral_fingerprint_v2/command_categories.py": "64eb717a1773050ddee212c700d4b8f52e587dcf94dedf89ddddcfb3cad7ec46"
+  },
+  "runner_sha256": "6baa095648c6a276cfb13b06a3e4ad1ca2c9bedc2b2267e6fd181cad6a315200",
+  "metrics_sha256": "a80264c41c370d1e3b530e8b4e4313f88425fbb03482dd2646fdf35e15d65f04",
+  "results": {
+    "full": {
+      "tasks": 111,
+      "galleries_per_view": 15984,
+      "absolute": {
+        "length": {
+          "gallery_auc": {
+            "mean": 0.5991616616616617,
+            "ci95": [
+              0.5755607570068468,
+              0.623897765874331
+            ]
+          },
+          "hit1": {
+            "mean": 0.34631506506506504,
+            "ci95": [
+              0.32030277379464744,
+              0.37439491777787426
+            ]
+          },
+          "mrr": {
+            "mean": 0.595410514681348,
+            "ci95": [
+              0.576612593402065,
+              0.6151492878577125
+            ]
+          }
+        },
+        "e_length": {
+          "gallery_auc": {
+            "mean": 0.6765515515515516,
+            "ci95": [
+              0.6539497954719804,
+              0.699260859027971
+            ]
+          },
+          "hit1": {
+            "mean": 0.4427135468802135,
+            "ci95": [
+              0.41646862769089676,
+              0.4693697591584037
+            ]
+          },
+          "mrr": {
+            "mean": 0.6624054610165719,
+            "ci95": [
+              0.6440739161203646,
+              0.6811252214073037
+            ]
+          }
+        },
+        "bs": {
+          "gallery_auc": {
+            "mean": 0.6703995662328995,
+            "ci95": [
+              0.6492046521951179,
+              0.6922459041795482
+            ]
+          },
+          "hit1": {
+            "mean": 0.43574824824824826,
+            "ci95": [
+              0.4094593483864651,
+              0.46307662889831597
+            ]
+          },
+          "mrr": {
+            "mean": 0.6573813396730063,
+            "ci95": [
+              0.6395608492611363,
+              0.6760422924399706
+            ]
+          }
+        },
+        "e_length_bs": {
+          "gallery_auc": {
+            "mean": 0.6984901568234901,
+            "ci95": [
+              0.6760428598108494,
+              0.7212583681714733
+            ]
+          },
+          "hit1": {
+            "mean": 0.47203453453453453,
+            "ci95": [
+              0.4442845785509053,
+              0.5005796586720368
+            ]
+          },
+          "mrr": {
+            "mean": 0.6821352602602602,
+            "ci95": [
+              0.6631321923788219,
+              0.7014174968137891
+            ]
+          }
+        }
+      },
+      "delta_e_length_bs_minus_e_length": {
+        "gallery_auc": {
+          "mean": 0.021938605271938583,
+          "ci95": [
+            0.012621573645541432,
+            0.03156239185938552
+          ]
+        },
+        "hit1": {
+          "mean": 0.029320987654321007,
+          "ci95": [
+            0.015323497772647457,
+            0.04394169954825238
+          ]
+        },
+        "mrr": {
+          "mean": 0.01972979924368823,
+          "ci95": [
+            0.011225865180498382,
+            0.02863498198646289
+          ]
+        }
+      }
+    },
+    "common_full": {
+      "tasks": 100,
+      "galleries_per_view": 12936,
+      "absolute": {
+        "length": {
+          "gallery_auc": {
+            "mean": 0.606779513888889,
+            "ci95": [
+              0.5813737103455296,
+              0.6344319927483111
+            ]
+          },
+          "hit1": {
+            "mean": 0.35378590593434345,
+            "ci95": [
+              0.32502961569840216,
+              0.38558634222786864
+            ]
+          },
+          "mrr": {
+            "mean": 0.6010692866161615,
+            "ci95": [
+              0.5806451530265748,
+              0.623629154082447
+            ]
+          }
+        },
+        "e_length": {
+          "gallery_auc": {
+            "mean": 0.6860566603535354,
+            "ci95": [
+              0.6624378808500717,
+              0.7106320075552349
+            ]
+          },
+          "hit1": {
+            "mean": 0.4524147727272727,
+            "ci95": [
+              0.4230186894226196,
+              0.4833238409225201
+            ]
+          },
+          "mrr": {
+            "mean": 0.6696326546717172,
+            "ci95": [
+              0.6496239372331634,
+              0.6907124880839218
+            ]
+          }
+        },
+        "bs": {
+          "gallery_auc": {
+            "mean": 0.6797790404040405,
+            "ci95": [
+              0.6567052439247961,
+              0.7038454364737718
+            ]
+          },
+          "hit1": {
+            "mean": 0.44696259469696975,
+            "ci95": [
+              0.41703660407019705,
+              0.47957090779409123
+            ]
+          },
+          "mrr": {
+            "mean": 0.6652442392676767,
+            "ci95": [
+              0.6451326083162058,
+              0.686533564527174
+            ]
+          }
+        },
+        "e_length_bs": {
+          "gallery_auc": {
+            "mean": 0.7060842803030304,
+            "ci95": [
+              0.681787695222772,
+              0.7313978915621353
+            ]
+          },
+          "hit1": {
+            "mean": 0.4817542613636364,
+            "ci95": [
+              0.4513900706798927,
+              0.5148318681431584
+            ]
+          },
+          "mrr": {
+            "mean": 0.6884465751262626,
+            "ci95": [
+              0.6677433021136289,
+              0.7106321464463938
+            ]
+          }
+        }
+      },
+      "delta_e_length_bs_minus_e_length": {
+        "gallery_auc": {
+          "mean": 0.02002761994949498,
+          "ci95": [
+            0.010380884535217728,
+            0.030039130550811234
+          ]
+        },
+        "hit1": {
+          "mean": 0.02933948863636371,
+          "ci95": [
+            0.014487663651528785,
+            0.04460007837023369
+          ]
+        },
+        "mrr": {
+          "mean": 0.01881392045454544,
+          "ci95": [
+            0.009778760364173142,
+            0.02807188796720913
+          ]
+        }
+      }
+    },
+    "common_prefix8": {
+      "tasks": 100,
+      "galleries_per_view": 12936,
+      "absolute": {
+        "length": {
+          "gallery_auc": {
+            "mean": 0.5,
+            "ci95": [
+              0.5,
+              0.5
+            ]
+          },
+          "hit1": {
+            "mean": 0.25,
+            "ci95": [
+              0.25,
+              0.25
+            ]
+          },
+          "mrr": {
+            "mean": 0.5208333333333333,
+            "ci95": [
+              0.5208333333333333,
+              0.5208333333333335
+            ]
+          }
+        },
+        "e_length": {
+          "gallery_auc": {
+            "mean": 0.5816019570707072,
+            "ci95": [
+              0.5635764691870135,
+              0.5999460208760004
+            ]
+          },
+          "hit1": {
+            "mean": 0.3356522253787879,
+            "ci95": [
+              0.3141468035154949,
+              0.3578206270281103
+            ]
+          },
+          "mrr": {
+            "mean": 0.5846847708859427,
+            "ci95": [
+              0.5698334308429743,
+              0.5998232392104109
+            ]
+          }
+        },
+        "bs": {
+          "gallery_auc": {
+            "mean": 0.5905662089646465,
+            "ci95": [
+              0.5710207910876746,
+              0.6111864613081043
+            ]
+          },
+          "hit1": {
+            "mean": 0.34574455492424244,
+            "ci95": [
+              0.32361353056632247,
+              0.3698684719128059
+            ]
+          },
+          "mrr": {
+            "mean": 0.5918169981060606,
+            "ci95": [
+              0.5762525106409946,
+              0.6087732766139232
+            ]
+          }
+        },
+        "e_length_bs": {
+          "gallery_auc": {
+            "mean": 0.5933913352272728,
+            "ci95": [
+              0.5738391479824579,
+              0.6138219358274974
+            ]
+          },
+          "hit1": {
+            "mean": 0.3481865530303031,
+            "ci95": [
+              0.3254172818877221,
+              0.3725551305932067
+            ]
+          },
+          "mrr": {
+            "mean": 0.59376953125,
+            "ci95": [
+              0.5779953478740657,
+              0.6105673494693414
+            ]
+          }
+        }
+      },
+      "delta_e_length_bs_minus_e_length": {
+        "gallery_auc": {
+          "mean": 0.011789378156565666,
+          "ci95": [
+            0.0014403070187521936,
+            0.0229851492805724
+          ]
+        },
+        "hit1": {
+          "mean": 0.012534327651515187,
+          "ci95": [
+            -0.00033448994302087405,
+            0.026348821914241687
+          ]
+        },
+        "mrr": {
+          "mean": 0.009084760364057254,
+          "ci95": [
+            0.0008366859722467675,
+            0.018112979976782302
+          ]
+        }
+      }
+    },
+    "long_full": {
+      "tasks": 80,
+      "galleries_per_view": 8264,
+      "absolute": {
+        "length": {
+          "gallery_auc": {
+            "mean": 0.6143532758002868,
+            "ci95": [
+              0.5866140036036561,
+              0.6433384194749792
+            ]
+          },
+          "hit1": {
+            "mean": 0.3607136636008918,
+            "ci95": [
+              0.328783632079147,
+              0.39497969828385043
+            ]
+          },
+          "mrr": {
+            "mean": 0.606591120326684,
+            "ci95": [
+              0.584120165990858,
+              0.630064824509951
+            ]
+          }
+        },
+        "e_length": {
+          "gallery_auc": {
+            "mean": 0.6930644310399745,
+            "ci95": [
+              0.6659570883273651,
+              0.7208128491419588
+            ]
+          },
+          "hit1": {
+            "mean": 0.4610260889472846,
+            "ci95": [
+              0.42726604350807207,
+              0.4963084926767288
+            ]
+          },
+          "mrr": {
+            "mean": 0.6755906344561236,
+            "ci95": [
+              0.6525423435519144,
+              0.6993572887515613
+            ]
+          }
+        },
+        "bs": {
+          "gallery_auc": {
+            "mean": 0.6835317875059723,
+            "ci95": [
+              0.6588135204451256,
+              0.70942808755147
+            ]
+          },
+          "hit1": {
+            "mean": 0.45398015707118966,
+            "ci95": [
+              0.4208047805813808,
+              0.49006722716506157
+            ]
+          },
+          "mrr": {
+            "mean": 0.6692586088051442,
+            "ci95": [
+              0.6476843130991993,
+              0.6926210361266557
+            ]
+          }
+        },
+        "e_length_bs": {
+          "gallery_auc": {
+            "mean": 0.7137348950867973,
+            "ci95": [
+              0.6877330819381885,
+              0.7404749222346259
+            ]
+          },
+          "hit1": {
+            "mean": 0.48956006629240323,
+            "ci95": [
+              0.4556823398005813,
+              0.5247772986379359
+            ]
+          },
+          "mrr": {
+            "mean": 0.6944070761665869,
+            "ci95": [
+              0.6716009490152012,
+              0.7177555873513702
+            ]
+          }
+        }
+      },
+      "delta_e_length_bs_minus_e_length": {
+        "gallery_auc": {
+          "mean": 0.020670464046822823,
+          "ci95": [
+            0.009675670506971629,
+            0.03176946919243084
+          ]
+        },
+        "hit1": {
+          "mean": 0.028533977345118644,
+          "ci95": [
+            0.012585224041018082,
+            0.04543760833095568
+          ]
+        },
+        "mrr": {
+          "mean": 0.018816441710463372,
+          "ci95": [
+            0.008903520878369592,
+            0.028986366994796012
+          ]
+        }
+      }
+    },
+    "long_prefix8": {
+      "tasks": 80,
+      "galleries_per_view": 8264,
+      "absolute": {
+        "length": {
+          "gallery_auc": {
+            "mean": 0.5,
+            "ci95": [
+              0.5,
+              0.5
+            ]
+          },
+          "hit1": {
+            "mean": 0.25,
+            "ci95": [
+              0.25,
+              0.25
+            ]
+          },
+          "mrr": {
+            "mean": 0.5208333333333331,
+            "ci95": [
+              0.5208333333333333,
+              0.5208333333333334
+            ]
+          }
+        },
+        "e_length": {
+          "gallery_auc": {
+            "mean": 0.5815596880474598,
+            "ci95": [
+              0.5612226348560896,
+              0.6031940815700497
+            ]
+          },
+          "hit1": {
+            "mean": 0.33301481127568083,
+            "ci95": [
+              0.30834584954508504,
+              0.3587837157570453
+            ]
+          },
+          "mrr": {
+            "mean": 0.5837660443044275,
+            "ci95": [
+              0.5669569042927993,
+              0.601317427241981
+            ]
+          }
+        },
+        "bs": {
+          "gallery_auc": {
+            "mean": 0.5882749044433827,
+            "ci95": [
+              0.5668540490572119,
+              0.6108837278125755
+            ]
+          },
+          "hit1": {
+            "mean": 0.34566785117056853,
+            "ci95": [
+              0.32104459541956615,
+              0.37209832206492915
+            ]
+          },
+          "mrr": {
+            "mean": 0.5909204416507405,
+            "ci95": [
+              0.5735927008973838,
+              0.6092812132809303
+            ]
+          }
+        },
+        "e_length_bs": {
+          "gallery_auc": {
+            "mean": 0.5912921544035675,
+            "ci95": [
+              0.5705628349248721,
+              0.6130459889232344
+            ]
+          },
+          "hit1": {
+            "mean": 0.34614152830864786,
+            "ci95": [
+              0.31991626474313994,
+              0.3739315096679412
+            ]
+          },
+          "mrr": {
+            "mean": 0.5923655799589902,
+            "ci95": [
+              0.5751364219963219,
+              0.6108697286844442
+            ]
+          }
+        }
+      },
+      "delta_e_length_bs_minus_e_length": {
+        "gallery_auc": {
+          "mean": 0.009732466356107694,
+          "ci95": [
+            -0.0027652616321753,
+            0.022246014424497695
+          ]
+        },
+        "hit1": {
+          "mean": 0.013126717032967028,
+          "ci95": [
+            -0.0021045742658649834,
+            0.028962423343947347
+          ]
+        },
+        "mrr": {
+          "mean": 0.008599535654562729,
+          "ci95": [
+            -0.001307176641490537,
+            0.018947922433339776
+          ]
+        }
+      }
+    },
+    "long_prefix16": {
+      "tasks": 80,
+      "galleries_per_view": 8264,
+      "absolute": {
+        "length": {
+          "gallery_auc": {
+            "mean": 0.5,
+            "ci95": [
+              0.5,
+              0.5
+            ]
+          },
+          "hit1": {
+            "mean": 0.25,
+            "ci95": [
+              0.25,
+              0.25
+            ]
+          },
+          "mrr": {
+            "mean": 0.5208333333333331,
+            "ci95": [
+              0.5208333333333333,
+              0.5208333333333334
+            ]
+          }
+        },
+        "e_length": {
+          "gallery_auc": {
+            "mean": 0.6121979639472847,
+            "ci95": [
+              0.5883611578943875,
+              0.6375727774572335
+            ]
+          },
+          "hit1": {
+            "mean": 0.36948356500836116,
+            "ci95": [
+              0.34197381830114765,
+              0.39857491136585255
+            ]
+          },
+          "mrr": {
+            "mean": 0.6095525900446925,
+            "ci95": [
+              0.5902632944578238,
+              0.6300761843246043
+            ]
+          }
+        },
+        "bs": {
+          "gallery_auc": {
+            "mean": 0.5967051630434783,
+            "ci95": [
+              0.5743807209958179,
+              0.6223372016033145
+            ]
+          },
+          "hit1": {
+            "mean": 0.3493874671524128,
+            "ci95": [
+              0.3210311143389056,
+              0.3817404381014893
+            ]
+          },
+          "mrr": {
+            "mean": 0.5955864165273133,
+            "ci95": [
+              0.5766561893648097,
+              0.6173638260674003
+            ]
+          }
+        },
+        "e_length_bs": {
+          "gallery_auc": {
+            "mean": 0.614784649227584,
+            "ci95": [
+              0.5907706638949627,
+              0.6404465557878982
+            ]
+          },
+          "hit1": {
+            "mean": 0.3723580088389871,
+            "ci95": [
+              0.3445356807607403,
+              0.40235519050066115
+            ]
+          },
+          "mrr": {
+            "mean": 0.6111978855609969,
+            "ci95": [
+              0.5919625118848607,
+              0.6320799711699477
+            ]
+          }
+        }
+      },
+      "delta_e_length_bs_minus_e_length": {
+        "gallery_auc": {
+          "mean": 0.0025866852802993723,
+          "ci95": [
+            -0.009454566090833935,
+            0.014765085466336146
+          ]
+        },
+        "hit1": {
+          "mean": 0.002874443830625961,
+          "ci95": [
+            -0.014108128498837283,
+            0.020290246772454335
+          ]
+        },
+        "mrr": {
+          "mean": 0.0016452955163043237,
+          "ci95": [
+            -0.008593705819195599,
+            0.012347602058139001
+          ]
+        }
+      }
+    }
+  }
+}

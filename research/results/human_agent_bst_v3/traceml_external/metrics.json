@@ -1,0 +1,2133 @@
+{
+  "experiment": "TraceML cross-modal action-sequence external diagnostic",
+  "status": "exploratory; TraceML metadata and task composition were inspected before model evaluation",
+  "unit": "key_id trajectory; competition-held-out outer folds",
+  "label": "released is_agent record-source label",
+  "decision_threshold": 0.5,
+  "classifier": "standardized logistic regression, C=1, class_weight=balanced; fixed without tuning",
+  "protocols": [
+    "full trajectory",
+    "fixed 4-version prefix"
+  ],
+  "feature_arms": [
+    "length",
+    "B_composition",
+    "B",
+    "S",
+    "B_composition+S",
+    "B/S"
+  ],
+  "timing": "omitted; ctime is unavailable for Agent trajectories in this release",
+  "b_s_semantics": "B is fixed-vocabulary coarse action presence/frequency; S is adjacent-version action transitions and early/late shift; these are dataset annotations, not host process events",
+  "data": {
+    "path": "research/data/external/traceml-2026/action-paired.parquet",
+    "sha256": "d23a471ab1dcfbda16836827a763f829c9de12071b32bfcc88f69d4411a8d2e4",
+    "source": "https://huggingface.co/datasets/jerryyan/TraceML",
+    "revision": "76f52023eb3778c7ee393eadd154a6f4de4b0fce",
+    "license": "CC-BY-4.0 (dataset card)"
+  },
+  "code_sha256": "415a9468d89eac1c336b46ccafed04d17730b3d13461e49d91b0fbd76634d6ee",
+  "protocol_sha256": "e7f77e2dcbfd5002c167cefa458a87d8434a84cb17d336fc5474a2bfce60cdaa",
+  "paper_sha256": "6dd3676be7b54dbbf6052cb2610735d3e2248537606d8b410eea49aeebf46dea",
+  "audit": {
+    "raw_version_rows": 14576,
+    "raw_trajectories": 630,
+    "excluded_trajectories_with_any_missing_coarse_annotation": 4,
+    "excluded_missing_annotation_by_role": {
+      "0": 4
+    },
+    "eligible_trajectories": 626,
+    "eligible_by_role": {
+      "0": 426,
+      "1": 200
+    },
+    "agent_scaffold_counts": {
+      "mlevolve": 189,
+      "codex": 11
+    },
+    "competitions": [
+      "amex-default-prediction",
+      "commonlitreadabilityprize",
+      "equity-post-hct-survival-predictions",
+      "google-quest-challenge",
+      "hms-harmful-brain-activity-classification",
+      "learning-agency-lab-automated-essay-scoring-2",
+      "ranzcr-clip-catheter-line-classification"
+    ],
+    "support_by_competition_and_role": {
+      "amex-default-prediction": {
+        "human": 46,
+        "agent": 5
+      },
+      "commonlitreadabilityprize": {
+        "human": 101,
+        "agent": 7
+      },
+      "equity-post-hct-survival-predictions": {
+        "human": 98,
+        "agent": 6
+      },
+      "google-quest-challenge": {
+        "human": 37,
+        "agent": 105
+      },
+      "hms-harmful-brain-activity-classification": {
+        "human": 58,
+        "agent": 4
+      },
+      "learning-agency-lab-automated-essay-scoring-2": {
+        "human": 60,
+        "agent": 52
+      },
+      "ranzcr-clip-catheter-line-classification": {
+        "human": 26,
+        "agent": 21
+      }
+    },
+    "eligible_prefix4_by_competition_and_role": {
+      "amex-default-prediction": {
+        "human": 45,
+        "agent": 1
+      },
+      "commonlitreadabilityprize": {
+        "human": 101,
+        "agent": 7
+      },
+      "equity-post-hct-survival-predictions": {
+        "human": 98,
+        "agent": 5
+      },
+      "google-quest-challenge": {
+        "human": 37,
+        "agent": 71
+      },
+      "hms-harmful-brain-activity-classification": {
+        "human": 58,
+        "agent": 1
+      },
+      "learning-agency-lab-automated-essay-scoring-2": {
+        "human": 60,
+        "agent": 30
+      },
+      "ranzcr-clip-catheter-line-classification": {
+        "human": 26,
+        "agent": 5
+      }
+    },
+    "fixed_coarse_action_vocabulary": [
+      "augmentation",
+      "data",
+      "ensemble",
+      "features",
+      "housekeeping",
+      "inference",
+      "infra",
+      "model",
+      "training",
+      "validation"
+    ]
+  },
+  "summaries": [
+    {
+      "protocol": "full trajectory",
+      "arm": "length",
+      "competition": "amex-default-prediction",
+      "n": 51,
+      "human": 46,
+      "agent": 5,
+      "balanced_accuracy": 0.9347826086956521,
+      "auroc": 0.991304347826087,
+      "human_fpr": 0.13043478260869565,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "length",
+      "competition": "commonlitreadabilityprize",
+      "n": 108,
+      "human": 101,
+      "agent": 7,
+      "balanced_accuracy": 0.6598302687411598,
+      "auroc": 0.7369165487977369,
+      "human_fpr": 0.10891089108910891,
+      "agent_fnr": 0.5714285714285714
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "length",
+      "competition": "equity-post-hct-survival-predictions",
+      "n": 104,
+      "human": 98,
+      "agent": 6,
+      "balanced_accuracy": 0.7295918367346939,
+      "auroc": 0.8171768707482993,
+      "human_fpr": 0.04081632653061224,
+      "agent_fnr": 0.5
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "length",
+      "competition": "google-quest-challenge",
+      "n": 142,
+      "human": 37,
+      "agent": 105,
+      "balanced_accuracy": 0.9539253539253539,
+      "auroc": 0.9881595881595884,
+      "human_fpr": 0.05405405405405406,
+      "agent_fnr": 0.0380952380952381
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "length",
+      "competition": "hms-harmful-brain-activity-classification",
+      "n": 62,
+      "human": 58,
+      "agent": 4,
+      "balanced_accuracy": 0.8663793103448276,
+      "auroc": 0.8814655172413793,
+      "human_fpr": 0.017241379310344827,
+      "agent_fnr": 0.25
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "length",
+      "competition": "learning-agency-lab-automated-essay-scoring-2",
+      "n": 112,
+      "human": 60,
+      "agent": 52,
+      "balanced_accuracy": 0.9224358974358975,
+      "auroc": 0.9772435897435897,
+      "human_fpr": 0.11666666666666667,
+      "agent_fnr": 0.038461538461538464
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "length",
+      "competition": "ranzcr-clip-catheter-line-classification",
+      "n": 47,
+      "human": 26,
+      "agent": 21,
+      "balanced_accuracy": 0.9523809523809523,
+      "auroc": 0.9349816849816851,
+      "human_fpr": 0.0,
+      "agent_fnr": 0.09523809523809523
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "length",
+      "competition": "macro",
+      "n": 626,
+      "human": 426,
+      "agent": 200,
+      "balanced_accuracy": 0.8599037468940767,
+      "balanced_accuracy_min_comp": 0.6598302687411598,
+      "balanced_accuracy_max_comp": 0.9539253539253539,
+      "auroc": 0.9038925924997665,
+      "human_fpr": 0.06687487146564033,
+      "agent_fnr": 0.2133176347462062,
+      "threshold": 0.5,
+      "n_competitions": 7
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition",
+      "competition": "amex-default-prediction",
+      "n": 51,
+      "human": 46,
+      "agent": 5,
+      "balanced_accuracy": 0.9021739130434783,
+      "auroc": 0.982608695652174,
+      "human_fpr": 0.1956521739130435,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition",
+      "competition": "commonlitreadabilityprize",
+      "n": 108,
+      "human": 101,
+      "agent": 7,
+      "balanced_accuracy": 0.9038189533239038,
+      "auroc": 0.9702970297029703,
+      "human_fpr": 0.04950495049504951,
+      "agent_fnr": 0.14285714285714285
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition",
+      "competition": "equity-post-hct-survival-predictions",
+      "n": 104,
+      "human": 98,
+      "agent": 6,
+      "balanced_accuracy": 0.9540816326530612,
+      "auroc": 0.9710884353741497,
+      "human_fpr": 0.09183673469387756,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition",
+      "competition": "google-quest-challenge",
+      "n": 142,
+      "human": 37,
+      "agent": 105,
+      "balanced_accuracy": 0.9301158301158301,
+      "auroc": 0.960875160875161,
+      "human_fpr": 0.05405405405405406,
+      "agent_fnr": 0.08571428571428572
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition",
+      "competition": "hms-harmful-brain-activity-classification",
+      "n": 62,
+      "human": 58,
+      "agent": 4,
+      "balanced_accuracy": 0.8060344827586207,
+      "auroc": 0.9267241379310345,
+      "human_fpr": 0.13793103448275862,
+      "agent_fnr": 0.25
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition",
+      "competition": "learning-agency-lab-automated-essay-scoring-2",
+      "n": 112,
+      "human": 60,
+      "agent": 52,
+      "balanced_accuracy": 0.8467948717948718,
+      "auroc": 0.919551282051282,
+      "human_fpr": 0.13333333333333333,
+      "agent_fnr": 0.17307692307692307
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition",
+      "competition": "ranzcr-clip-catheter-line-classification",
+      "n": 47,
+      "human": 26,
+      "agent": 21,
+      "balanced_accuracy": 0.8663003663003663,
+      "auroc": 0.9725274725274725,
+      "human_fpr": 0.07692307692307693,
+      "agent_fnr": 0.19047619047619047
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition",
+      "competition": "macro",
+      "n": 626,
+      "human": 426,
+      "agent": 200,
+      "balanced_accuracy": 0.8870457214271619,
+      "balanced_accuracy_min_comp": 0.8060344827586207,
+      "balanced_accuracy_max_comp": 0.9540816326530612,
+      "auroc": 0.9576674591591777,
+      "human_fpr": 0.10560505112788476,
+      "agent_fnr": 0.12030350601779172,
+      "threshold": 0.5,
+      "n_competitions": 7
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B",
+      "competition": "amex-default-prediction",
+      "n": 51,
+      "human": 46,
+      "agent": 5,
+      "balanced_accuracy": 0.9565217391304348,
+      "auroc": 0.9956521739130435,
+      "human_fpr": 0.08695652173913043,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B",
+      "competition": "commonlitreadabilityprize",
+      "n": 108,
+      "human": 101,
+      "agent": 7,
+      "balanced_accuracy": 0.8939179632248939,
+      "auroc": 0.9717114568599717,
+      "human_fpr": 0.06930693069306931,
+      "agent_fnr": 0.14285714285714285
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B",
+      "competition": "equity-post-hct-survival-predictions",
+      "n": 104,
+      "human": 98,
+      "agent": 6,
+      "balanced_accuracy": 0.8860544217687075,
+      "auroc": 0.9829931972789115,
+      "human_fpr": 0.061224489795918366,
+      "agent_fnr": 0.16666666666666666
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B",
+      "competition": "google-quest-challenge",
+      "n": 142,
+      "human": 37,
+      "agent": 105,
+      "balanced_accuracy": 0.9722007722007722,
+      "auroc": 0.9817245817245818,
+      "human_fpr": 0.02702702702702703,
+      "agent_fnr": 0.02857142857142857
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B",
+      "competition": "hms-harmful-brain-activity-classification",
+      "n": 62,
+      "human": 58,
+      "agent": 4,
+      "balanced_accuracy": 0.8491379310344828,
+      "auroc": 0.9612068965517242,
+      "human_fpr": 0.05172413793103448,
+      "agent_fnr": 0.25
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B",
+      "competition": "learning-agency-lab-automated-essay-scoring-2",
+      "n": 112,
+      "human": 60,
+      "agent": 52,
+      "balanced_accuracy": 0.9019230769230769,
+      "auroc": 0.9673076923076923,
+      "human_fpr": 0.1,
+      "agent_fnr": 0.09615384615384616
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B",
+      "competition": "ranzcr-clip-catheter-line-classification",
+      "n": 47,
+      "human": 26,
+      "agent": 21,
+      "balanced_accuracy": 0.9761904761904762,
+      "auroc": 0.9908424908424909,
+      "human_fpr": 0.0,
+      "agent_fnr": 0.047619047619047616
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B",
+      "competition": "macro",
+      "n": 626,
+      "human": 426,
+      "agent": 200,
+      "balanced_accuracy": 0.9194209114961207,
+      "balanced_accuracy_min_comp": 0.8491379310344828,
+      "balanced_accuracy_max_comp": 0.9761904761904762,
+      "auroc": 0.978776927068345,
+      "human_fpr": 0.0566055867408828,
+      "agent_fnr": 0.104552590266876,
+      "threshold": 0.5,
+      "n_competitions": 7
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "S",
+      "competition": "amex-default-prediction",
+      "n": 51,
+      "human": 46,
+      "agent": 5,
+      "balanced_accuracy": 0.9565217391304348,
+      "auroc": 1.0,
+      "human_fpr": 0.08695652173913043,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "S",
+      "competition": "commonlitreadabilityprize",
+      "n": 108,
+      "human": 101,
+      "agent": 7,
+      "balanced_accuracy": 0.9851485148514851,
+      "auroc": 0.9900990099009901,
+      "human_fpr": 0.0297029702970297,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "S",
+      "competition": "equity-post-hct-survival-predictions",
+      "n": 104,
+      "human": 98,
+      "agent": 6,
+      "balanced_accuracy": 0.9846938775510203,
+      "auroc": 0.9965986394557823,
+      "human_fpr": 0.030612244897959183,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "S",
+      "competition": "google-quest-challenge",
+      "n": 142,
+      "human": 37,
+      "agent": 105,
+      "balanced_accuracy": 0.9110682110682111,
+      "auroc": 0.9613899613899615,
+      "human_fpr": 0.05405405405405406,
+      "agent_fnr": 0.12380952380952381
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "S",
+      "competition": "hms-harmful-brain-activity-classification",
+      "n": 62,
+      "human": 58,
+      "agent": 4,
+      "balanced_accuracy": 0.9741379310344828,
+      "auroc": 0.9870689655172414,
+      "human_fpr": 0.05172413793103448,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "S",
+      "competition": "learning-agency-lab-automated-essay-scoring-2",
+      "n": 112,
+      "human": 60,
+      "agent": 52,
+      "balanced_accuracy": 0.9198717948717949,
+      "auroc": 0.9701923076923077,
+      "human_fpr": 0.08333333333333333,
+      "agent_fnr": 0.07692307692307693
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "S",
+      "competition": "ranzcr-clip-catheter-line-classification",
+      "n": 47,
+      "human": 26,
+      "agent": 21,
+      "balanced_accuracy": 0.9523809523809523,
+      "auroc": 0.9780219780219781,
+      "human_fpr": 0.0,
+      "agent_fnr": 0.09523809523809523
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "S",
+      "competition": "macro",
+      "n": 626,
+      "human": 426,
+      "agent": 200,
+      "balanced_accuracy": 0.9548318601269117,
+      "balanced_accuracy_min_comp": 0.9110682110682111,
+      "balanced_accuracy_max_comp": 0.9851485148514851,
+      "auroc": 0.983338694568323,
+      "human_fpr": 0.04805475175036302,
+      "agent_fnr": 0.04228152799581371,
+      "threshold": 0.5,
+      "n_competitions": 7
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition+S",
+      "competition": "amex-default-prediction",
+      "n": 51,
+      "human": 46,
+      "agent": 5,
+      "balanced_accuracy": 0.9673913043478262,
+      "auroc": 1.0,
+      "human_fpr": 0.06521739130434782,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition+S",
+      "competition": "commonlitreadabilityprize",
+      "n": 108,
+      "human": 101,
+      "agent": 7,
+      "balanced_accuracy": 0.9801980198019802,
+      "auroc": 0.9858557284299858,
+      "human_fpr": 0.039603960396039604,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition+S",
+      "competition": "equity-post-hct-survival-predictions",
+      "n": 104,
+      "human": 98,
+      "agent": 6,
+      "balanced_accuracy": 0.9846938775510203,
+      "auroc": 0.9965986394557823,
+      "human_fpr": 0.030612244897959183,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition+S",
+      "competition": "google-quest-challenge",
+      "n": 142,
+      "human": 37,
+      "agent": 105,
+      "balanced_accuracy": 0.9055341055341055,
+      "auroc": 0.9642213642213642,
+      "human_fpr": 0.02702702702702703,
+      "agent_fnr": 0.1619047619047619
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition+S",
+      "competition": "hms-harmful-brain-activity-classification",
+      "n": 62,
+      "human": 58,
+      "agent": 4,
+      "balanced_accuracy": 0.9741379310344828,
+      "auroc": 0.9870689655172414,
+      "human_fpr": 0.05172413793103448,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition+S",
+      "competition": "learning-agency-lab-automated-essay-scoring-2",
+      "n": 112,
+      "human": 60,
+      "agent": 52,
+      "balanced_accuracy": 0.9391025641025641,
+      "auroc": 0.971474358974359,
+      "human_fpr": 0.08333333333333333,
+      "agent_fnr": 0.038461538461538464
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition+S",
+      "competition": "ranzcr-clip-catheter-line-classification",
+      "n": 47,
+      "human": 26,
+      "agent": 21,
+      "balanced_accuracy": 0.9523809523809523,
+      "auroc": 0.9908424908424909,
+      "human_fpr": 0.0,
+      "agent_fnr": 0.09523809523809523
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B_composition+S",
+      "competition": "macro",
+      "n": 626,
+      "human": 426,
+      "agent": 200,
+      "balanced_accuracy": 0.9576341078218473,
+      "balanced_accuracy_min_comp": 0.9055341055341055,
+      "balanced_accuracy_max_comp": 0.9846938775510203,
+      "auroc": 0.9851516496344604,
+      "human_fpr": 0.04250258498424878,
+      "agent_fnr": 0.04222919937205651,
+      "threshold": 0.5,
+      "n_competitions": 7
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B/S",
+      "competition": "amex-default-prediction",
+      "n": 51,
+      "human": 46,
+      "agent": 5,
+      "balanced_accuracy": 0.9782608695652174,
+      "auroc": 1.0,
+      "human_fpr": 0.043478260869565216,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B/S",
+      "competition": "commonlitreadabilityprize",
+      "n": 108,
+      "human": 101,
+      "agent": 7,
+      "balanced_accuracy": 0.9900990099009901,
+      "auroc": 0.9886845827439886,
+      "human_fpr": 0.019801980198019802,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B/S",
+      "competition": "equity-post-hct-survival-predictions",
+      "n": 104,
+      "human": 98,
+      "agent": 6,
+      "balanced_accuracy": 0.9846938775510203,
+      "auroc": 0.9965986394557823,
+      "human_fpr": 0.030612244897959183,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B/S",
+      "competition": "google-quest-challenge",
+      "n": 142,
+      "human": 37,
+      "agent": 105,
+      "balanced_accuracy": 0.9158301158301159,
+      "auroc": 0.9716859716859716,
+      "human_fpr": 0.05405405405405406,
+      "agent_fnr": 0.11428571428571428
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B/S",
+      "competition": "hms-harmful-brain-activity-classification",
+      "n": 62,
+      "human": 58,
+      "agent": 4,
+      "balanced_accuracy": 0.9741379310344828,
+      "auroc": 0.9870689655172414,
+      "human_fpr": 0.05172413793103448,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B/S",
+      "competition": "learning-agency-lab-automated-essay-scoring-2",
+      "n": 112,
+      "human": 60,
+      "agent": 52,
+      "balanced_accuracy": 0.9391025641025641,
+      "auroc": 0.9724358974358975,
+      "human_fpr": 0.08333333333333333,
+      "agent_fnr": 0.038461538461538464
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B/S",
+      "competition": "ranzcr-clip-catheter-line-classification",
+      "n": 47,
+      "human": 26,
+      "agent": 21,
+      "balanced_accuracy": 0.9761904761904762,
+      "auroc": 1.0,
+      "human_fpr": 0.0,
+      "agent_fnr": 0.047619047619047616
+    },
+    {
+      "protocol": "full trajectory",
+      "arm": "B/S",
+      "competition": "macro",
+      "n": 626,
+      "human": 426,
+      "agent": 200,
+      "balanced_accuracy": 0.965473549167838,
+      "balanced_accuracy_min_comp": 0.9158301158301159,
+      "balanced_accuracy_max_comp": 0.9900990099009901,
+      "auroc": 0.9880677224055544,
+      "human_fpr": 0.04042914446913801,
+      "agent_fnr": 0.028623757195185767,
+      "threshold": 0.5,
+      "n_competitions": 7
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "length",
+      "competition": "amex-default-prediction",
+      "n": 46,
+      "human": 45,
+      "agent": 1,
+      "balanced_accuracy": 0.5,
+      "auroc": 0.5,
+      "human_fpr": 1.0,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "length",
+      "competition": "commonlitreadabilityprize",
+      "n": 108,
+      "human": 101,
+      "agent": 7,
+      "balanced_accuracy": 0.5,
+      "auroc": 0.5,
+      "human_fpr": 0.0,
+      "agent_fnr": 1.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "length",
+      "competition": "equity-post-hct-survival-predictions",
+      "n": 103,
+      "human": 98,
+      "agent": 5,
+      "balanced_accuracy": 0.5,
+      "auroc": 0.5,
+      "human_fpr": 1.0,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "length",
+      "competition": "google-quest-challenge",
+      "n": 108,
+      "human": 37,
+      "agent": 71,
+      "balanced_accuracy": 0.5,
+      "auroc": 0.5,
+      "human_fpr": 1.0,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "length",
+      "competition": "hms-harmful-brain-activity-classification",
+      "n": 59,
+      "human": 58,
+      "agent": 1,
+      "balanced_accuracy": 0.5,
+      "auroc": 0.5,
+      "human_fpr": 0.0,
+      "agent_fnr": 1.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "length",
+      "competition": "learning-agency-lab-automated-essay-scoring-2",
+      "n": 90,
+      "human": 60,
+      "agent": 30,
+      "balanced_accuracy": 0.5,
+      "auroc": 0.5,
+      "human_fpr": 1.0,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "length",
+      "competition": "ranzcr-clip-catheter-line-classification",
+      "n": 31,
+      "human": 26,
+      "agent": 5,
+      "balanced_accuracy": 0.5,
+      "auroc": 0.5,
+      "human_fpr": 1.0,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "length",
+      "competition": "macro",
+      "n": 545,
+      "human": 425,
+      "agent": 120,
+      "balanced_accuracy": 0.5,
+      "balanced_accuracy_min_comp": 0.5,
+      "balanced_accuracy_max_comp": 0.5,
+      "auroc": 0.5,
+      "human_fpr": 0.7142857142857143,
+      "agent_fnr": 0.2857142857142857,
+      "threshold": 0.5,
+      "n_competitions": 7
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition",
+      "competition": "amex-default-prediction",
+      "n": 46,
+      "human": 45,
+      "agent": 1,
+      "balanced_accuracy": 1.0,
+      "auroc": 1.0,
+      "human_fpr": 0.0,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition",
+      "competition": "commonlitreadabilityprize",
+      "n": 108,
+      "human": 101,
+      "agent": 7,
+      "balanced_accuracy": 0.9455445544554455,
+      "auroc": 0.958981612446959,
+      "human_fpr": 0.10891089108910891,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition",
+      "competition": "equity-post-hct-survival-predictions",
+      "n": 103,
+      "human": 98,
+      "agent": 5,
+      "balanced_accuracy": 0.9234693877551021,
+      "auroc": 0.9877551020408164,
+      "human_fpr": 0.15306122448979592,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition",
+      "competition": "google-quest-challenge",
+      "n": 108,
+      "human": 37,
+      "agent": 71,
+      "balanced_accuracy": 0.8783783783783784,
+      "auroc": 0.9406166730110392,
+      "human_fpr": 0.24324324324324326,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition",
+      "competition": "hms-harmful-brain-activity-classification",
+      "n": 59,
+      "human": 58,
+      "agent": 1,
+      "balanced_accuracy": 0.45689655172413796,
+      "auroc": 0.8620689655172413,
+      "human_fpr": 0.08620689655172414,
+      "agent_fnr": 1.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition",
+      "competition": "learning-agency-lab-automated-essay-scoring-2",
+      "n": 90,
+      "human": 60,
+      "agent": 30,
+      "balanced_accuracy": 0.8083333333333333,
+      "auroc": 0.9027777777777778,
+      "human_fpr": 0.15,
+      "agent_fnr": 0.23333333333333334
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition",
+      "competition": "ranzcr-clip-catheter-line-classification",
+      "n": 31,
+      "human": 26,
+      "agent": 5,
+      "balanced_accuracy": 0.6615384615384616,
+      "auroc": 0.7923076923076923,
+      "human_fpr": 0.07692307692307693,
+      "agent_fnr": 0.6
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition",
+      "competition": "macro",
+      "n": 545,
+      "human": 425,
+      "agent": 120,
+      "balanced_accuracy": 0.8105943810264086,
+      "balanced_accuracy_min_comp": 0.45689655172413796,
+      "balanced_accuracy_max_comp": 1.0,
+      "auroc": 0.9206439747287893,
+      "human_fpr": 0.11690647604242131,
+      "agent_fnr": 0.2619047619047619,
+      "threshold": 0.5,
+      "n_competitions": 7
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B",
+      "competition": "amex-default-prediction",
+      "n": 46,
+      "human": 45,
+      "agent": 1,
+      "balanced_accuracy": 1.0,
+      "auroc": 1.0,
+      "human_fpr": 0.0,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B",
+      "competition": "commonlitreadabilityprize",
+      "n": 108,
+      "human": 101,
+      "agent": 7,
+      "balanced_accuracy": 0.9455445544554455,
+      "auroc": 0.958981612446959,
+      "human_fpr": 0.10891089108910891,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B",
+      "competition": "equity-post-hct-survival-predictions",
+      "n": 103,
+      "human": 98,
+      "agent": 5,
+      "balanced_accuracy": 0.9234693877551021,
+      "auroc": 0.9877551020408164,
+      "human_fpr": 0.15306122448979592,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B",
+      "competition": "google-quest-challenge",
+      "n": 108,
+      "human": 37,
+      "agent": 71,
+      "balanced_accuracy": 0.8783783783783784,
+      "auroc": 0.9406166730110392,
+      "human_fpr": 0.24324324324324326,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B",
+      "competition": "hms-harmful-brain-activity-classification",
+      "n": 59,
+      "human": 58,
+      "agent": 1,
+      "balanced_accuracy": 0.45689655172413796,
+      "auroc": 0.8620689655172413,
+      "human_fpr": 0.08620689655172414,
+      "agent_fnr": 1.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B",
+      "competition": "learning-agency-lab-automated-essay-scoring-2",
+      "n": 90,
+      "human": 60,
+      "agent": 30,
+      "balanced_accuracy": 0.8083333333333333,
+      "auroc": 0.9027777777777778,
+      "human_fpr": 0.15,
+      "agent_fnr": 0.23333333333333334
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B",
+      "competition": "ranzcr-clip-catheter-line-classification",
+      "n": 31,
+      "human": 26,
+      "agent": 5,
+      "balanced_accuracy": 0.6615384615384616,
+      "auroc": 0.7923076923076923,
+      "human_fpr": 0.07692307692307693,
+      "agent_fnr": 0.6
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B",
+      "competition": "macro",
+      "n": 545,
+      "human": 425,
+      "agent": 120,
+      "balanced_accuracy": 0.8105943810264086,
+      "balanced_accuracy_min_comp": 0.45689655172413796,
+      "balanced_accuracy_max_comp": 1.0,
+      "auroc": 0.9206439747287893,
+      "human_fpr": 0.11690647604242131,
+      "agent_fnr": 0.2619047619047619,
+      "threshold": 0.5,
+      "n_competitions": 7
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "S",
+      "competition": "amex-default-prediction",
+      "n": 46,
+      "human": 45,
+      "agent": 1,
+      "balanced_accuracy": 0.9555555555555555,
+      "auroc": 0.9777777777777777,
+      "human_fpr": 0.08888888888888889,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "S",
+      "competition": "commonlitreadabilityprize",
+      "n": 108,
+      "human": 101,
+      "agent": 7,
+      "balanced_accuracy": 0.8175388967468176,
+      "auroc": 0.9405940594059405,
+      "human_fpr": 0.07920792079207921,
+      "agent_fnr": 0.2857142857142857
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "S",
+      "competition": "equity-post-hct-survival-predictions",
+      "n": 103,
+      "human": 98,
+      "agent": 5,
+      "balanced_accuracy": 0.9438775510204082,
+      "auroc": 0.9448979591836735,
+      "human_fpr": 0.11224489795918367,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "S",
+      "competition": "google-quest-challenge",
+      "n": 108,
+      "human": 37,
+      "agent": 71,
+      "balanced_accuracy": 0.8625808907499048,
+      "auroc": 0.9265321659687856,
+      "human_fpr": 0.16216216216216217,
+      "agent_fnr": 0.11267605633802817
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "S",
+      "competition": "hms-harmful-brain-activity-classification",
+      "n": 59,
+      "human": 58,
+      "agent": 1,
+      "balanced_accuracy": 0.4396551724137931,
+      "auroc": 0.8103448275862069,
+      "human_fpr": 0.1206896551724138,
+      "agent_fnr": 1.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "S",
+      "competition": "learning-agency-lab-automated-essay-scoring-2",
+      "n": 90,
+      "human": 60,
+      "agent": 30,
+      "balanced_accuracy": 0.7833333333333333,
+      "auroc": 0.9005555555555556,
+      "human_fpr": 0.13333333333333333,
+      "agent_fnr": 0.3
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "S",
+      "competition": "ranzcr-clip-catheter-line-classification",
+      "n": 31,
+      "human": 26,
+      "agent": 5,
+      "balanced_accuracy": 0.5807692307692308,
+      "auroc": 0.5692307692307692,
+      "human_fpr": 0.038461538461538464,
+      "agent_fnr": 0.8
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "S",
+      "competition": "macro",
+      "n": 545,
+      "human": 425,
+      "agent": 120,
+      "balanced_accuracy": 0.7690443757984348,
+      "balanced_accuracy_min_comp": 0.4396551724137931,
+      "balanced_accuracy_max_comp": 0.9555555555555555,
+      "auroc": 0.8671333021012442,
+      "human_fpr": 0.10499834239565707,
+      "agent_fnr": 0.35691290600747344,
+      "threshold": 0.5,
+      "n_competitions": 7
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition+S",
+      "competition": "amex-default-prediction",
+      "n": 46,
+      "human": 45,
+      "agent": 1,
+      "balanced_accuracy": 0.9666666666666667,
+      "auroc": 0.9777777777777777,
+      "human_fpr": 0.06666666666666667,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition+S",
+      "competition": "commonlitreadabilityprize",
+      "n": 108,
+      "human": 101,
+      "agent": 7,
+      "balanced_accuracy": 0.8274398868458275,
+      "auroc": 0.9575671852899575,
+      "human_fpr": 0.0594059405940594,
+      "agent_fnr": 0.2857142857142857
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition+S",
+      "competition": "equity-post-hct-survival-predictions",
+      "n": 103,
+      "human": 98,
+      "agent": 5,
+      "balanced_accuracy": 0.9387755102040816,
+      "auroc": 0.9673469387755103,
+      "human_fpr": 0.12244897959183673,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition+S",
+      "competition": "google-quest-challenge",
+      "n": 108,
+      "human": 37,
+      "agent": 71,
+      "balanced_accuracy": 0.8690521507422916,
+      "auroc": 0.9094023601065855,
+      "human_fpr": 0.13513513513513514,
+      "agent_fnr": 0.1267605633802817
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition+S",
+      "competition": "hms-harmful-brain-activity-classification",
+      "n": 59,
+      "human": 58,
+      "agent": 1,
+      "balanced_accuracy": 0.4396551724137931,
+      "auroc": 0.8275862068965518,
+      "human_fpr": 0.1206896551724138,
+      "agent_fnr": 1.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition+S",
+      "competition": "learning-agency-lab-automated-essay-scoring-2",
+      "n": 90,
+      "human": 60,
+      "agent": 30,
+      "balanced_accuracy": 0.8083333333333333,
+      "auroc": 0.915,
+      "human_fpr": 0.11666666666666667,
+      "agent_fnr": 0.26666666666666666
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition+S",
+      "competition": "ranzcr-clip-catheter-line-classification",
+      "n": 31,
+      "human": 26,
+      "agent": 5,
+      "balanced_accuracy": 0.5615384615384615,
+      "auroc": 0.6461538461538461,
+      "human_fpr": 0.07692307692307693,
+      "agent_fnr": 0.8
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B_composition+S",
+      "competition": "macro",
+      "n": 545,
+      "human": 425,
+      "agent": 120,
+      "balanced_accuracy": 0.7730658831063507,
+      "balanced_accuracy_min_comp": 0.4396551724137931,
+      "balanced_accuracy_max_comp": 0.9666666666666667,
+      "auroc": 0.8858334735714612,
+      "human_fpr": 0.09970516010712219,
+      "agent_fnr": 0.3541630736801763,
+      "threshold": 0.5,
+      "n_competitions": 7
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B/S",
+      "competition": "amex-default-prediction",
+      "n": 46,
+      "human": 45,
+      "agent": 1,
+      "balanced_accuracy": 0.9666666666666667,
+      "auroc": 0.9777777777777777,
+      "human_fpr": 0.06666666666666667,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B/S",
+      "competition": "commonlitreadabilityprize",
+      "n": 108,
+      "human": 101,
+      "agent": 7,
+      "balanced_accuracy": 0.8274398868458275,
+      "auroc": 0.9575671852899575,
+      "human_fpr": 0.0594059405940594,
+      "agent_fnr": 0.2857142857142857
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B/S",
+      "competition": "equity-post-hct-survival-predictions",
+      "n": 103,
+      "human": 98,
+      "agent": 5,
+      "balanced_accuracy": 0.9387755102040816,
+      "auroc": 0.9673469387755103,
+      "human_fpr": 0.12244897959183673,
+      "agent_fnr": 0.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B/S",
+      "competition": "google-quest-challenge",
+      "n": 108,
+      "human": 37,
+      "agent": 71,
+      "balanced_accuracy": 0.8690521507422916,
+      "auroc": 0.9094023601065855,
+      "human_fpr": 0.13513513513513514,
+      "agent_fnr": 0.1267605633802817
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B/S",
+      "competition": "hms-harmful-brain-activity-classification",
+      "n": 59,
+      "human": 58,
+      "agent": 1,
+      "balanced_accuracy": 0.4396551724137931,
+      "auroc": 0.8275862068965518,
+      "human_fpr": 0.1206896551724138,
+      "agent_fnr": 1.0
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B/S",
+      "competition": "learning-agency-lab-automated-essay-scoring-2",
+      "n": 90,
+      "human": 60,
+      "agent": 30,
+      "balanced_accuracy": 0.8083333333333333,
+      "auroc": 0.915,
+      "human_fpr": 0.11666666666666667,
+      "agent_fnr": 0.26666666666666666
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B/S",
+      "competition": "ranzcr-clip-catheter-line-classification",
+      "n": 31,
+      "human": 26,
+      "agent": 5,
+      "balanced_accuracy": 0.5615384615384615,
+      "auroc": 0.6461538461538461,
+      "human_fpr": 0.07692307692307693,
+      "agent_fnr": 0.8
+    },
+    {
+      "protocol": "fixed 4-version prefix",
+      "arm": "B/S",
+      "competition": "macro",
+      "n": 545,
+      "human": 425,
+      "agent": 120,
+      "balanced_accuracy": 0.7730658831063507,
+      "balanced_accuracy_min_comp": 0.4396551724137931,
+      "balanced_accuracy_max_comp": 0.9666666666666667,
+      "auroc": 0.8858334735714612,
+      "human_fpr": 0.09970516010712219,
+      "agent_fnr": 0.3541630736801763,
+      "threshold": 0.5,
+      "n_competitions": 7
+    }
+  ],
+  "scaffold_holdout_sensitivity": [
+    {
+      "heldout_agent_scaffold": "codex",
+      "arm": "length",
+      "condition": "known competitions; Human test records split by stable key hash",
+      "n_train_human": 346,
+      "n_train_agent": 189,
+      "n_test_human": 80,
+      "n_test_agent": 11,
+      "active_competitions": [
+        "amex-default-prediction",
+        "commonlitreadabilityprize",
+        "equity-post-hct-survival-predictions",
+        "google-quest-challenge",
+        "hms-harmful-brain-activity-classification",
+        "learning-agency-lab-automated-essay-scoring-2",
+        "ranzcr-clip-catheter-line-classification"
+      ],
+      "human_fpr_comp_macro": 0.007936507936507936,
+      "agent_fnr_comp_macro": 0.6666666666666667,
+      "balanced_accuracy_comp_macro": 0.6626984126984127,
+      "per_competition": {
+        "amex-default-prediction": {
+          "human_test": 11,
+          "agent_test": 1,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.0
+        },
+        "commonlitreadabilityprize": {
+          "human_test": 19,
+          "agent_test": 1,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        },
+        "equity-post-hct-survival-predictions": {
+          "human_test": 18,
+          "agent_test": 1,
+          "human_fpr": 0.05555555555555555,
+          "agent_fnr": 1.0
+        },
+        "google-quest-challenge": {
+          "human_test": 6,
+          "agent_test": 2,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.5
+        },
+        "hms-harmful-brain-activity-classification": {
+          "human_test": 11,
+          "agent_test": 1,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        },
+        "learning-agency-lab-automated-essay-scoring-2": {
+          "human_test": 12,
+          "agent_test": 2,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.5
+        },
+        "ranzcr-clip-catheter-line-classification": {
+          "human_test": 3,
+          "agent_test": 3,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.6666666666666666
+        }
+      },
+      "threshold": 0.5
+    },
+    {
+      "heldout_agent_scaffold": "codex",
+      "arm": "B_composition",
+      "condition": "known competitions; Human test records split by stable key hash",
+      "n_train_human": 346,
+      "n_train_agent": 189,
+      "n_test_human": 80,
+      "n_test_agent": 11,
+      "active_competitions": [
+        "amex-default-prediction",
+        "commonlitreadabilityprize",
+        "equity-post-hct-survival-predictions",
+        "google-quest-challenge",
+        "hms-harmful-brain-activity-classification",
+        "learning-agency-lab-automated-essay-scoring-2",
+        "ranzcr-clip-catheter-line-classification"
+      ],
+      "human_fpr_comp_macro": 0.08640920483025746,
+      "agent_fnr_comp_macro": 0.5,
+      "balanced_accuracy_comp_macro": 0.7067953975848713,
+      "per_competition": {
+        "amex-default-prediction": {
+          "human_test": 11,
+          "agent_test": 1,
+          "human_fpr": 0.2727272727272727,
+          "agent_fnr": 0.0
+        },
+        "commonlitreadabilityprize": {
+          "human_test": 19,
+          "agent_test": 1,
+          "human_fpr": 0.15789473684210525,
+          "agent_fnr": 0.0
+        },
+        "equity-post-hct-survival-predictions": {
+          "human_test": 18,
+          "agent_test": 1,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.0
+        },
+        "google-quest-challenge": {
+          "human_test": 6,
+          "agent_test": 2,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        },
+        "hms-harmful-brain-activity-classification": {
+          "human_test": 11,
+          "agent_test": 1,
+          "human_fpr": 0.09090909090909091,
+          "agent_fnr": 1.0
+        },
+        "learning-agency-lab-automated-essay-scoring-2": {
+          "human_test": 12,
+          "agent_test": 2,
+          "human_fpr": 0.08333333333333333,
+          "agent_fnr": 0.5
+        },
+        "ranzcr-clip-catheter-line-classification": {
+          "human_test": 3,
+          "agent_test": 3,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        }
+      },
+      "threshold": 0.5
+    },
+    {
+      "heldout_agent_scaffold": "codex",
+      "arm": "B",
+      "condition": "known competitions; Human test records split by stable key hash",
+      "n_train_human": 346,
+      "n_train_agent": 189,
+      "n_test_human": 80,
+      "n_test_agent": 11,
+      "active_competitions": [
+        "amex-default-prediction",
+        "commonlitreadabilityprize",
+        "equity-post-hct-survival-predictions",
+        "google-quest-challenge",
+        "hms-harmful-brain-activity-classification",
+        "learning-agency-lab-automated-essay-scoring-2",
+        "ranzcr-clip-catheter-line-classification"
+      ],
+      "human_fpr_comp_macro": 0.0324105718842561,
+      "agent_fnr_comp_macro": 0.7380952380952381,
+      "balanced_accuracy_comp_macro": 0.6147470950102529,
+      "per_competition": {
+        "amex-default-prediction": {
+          "human_test": 11,
+          "agent_test": 1,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.0
+        },
+        "commonlitreadabilityprize": {
+          "human_test": 19,
+          "agent_test": 1,
+          "human_fpr": 0.05263157894736842,
+          "agent_fnr": 1.0
+        },
+        "equity-post-hct-survival-predictions": {
+          "human_test": 18,
+          "agent_test": 1,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        },
+        "google-quest-challenge": {
+          "human_test": 6,
+          "agent_test": 2,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        },
+        "hms-harmful-brain-activity-classification": {
+          "human_test": 11,
+          "agent_test": 1,
+          "human_fpr": 0.09090909090909091,
+          "agent_fnr": 1.0
+        },
+        "learning-agency-lab-automated-essay-scoring-2": {
+          "human_test": 12,
+          "agent_test": 2,
+          "human_fpr": 0.08333333333333333,
+          "agent_fnr": 0.5
+        },
+        "ranzcr-clip-catheter-line-classification": {
+          "human_test": 3,
+          "agent_test": 3,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.6666666666666666
+        }
+      },
+      "threshold": 0.5
+    },
+    {
+      "heldout_agent_scaffold": "codex",
+      "arm": "S",
+      "condition": "known competitions; Human test records split by stable key hash",
+      "n_train_human": 346,
+      "n_train_agent": 189,
+      "n_test_human": 80,
+      "n_test_agent": 11,
+      "active_competitions": [
+        "amex-default-prediction",
+        "commonlitreadabilityprize",
+        "equity-post-hct-survival-predictions",
+        "google-quest-challenge",
+        "hms-harmful-brain-activity-classification",
+        "learning-agency-lab-automated-essay-scoring-2",
+        "ranzcr-clip-catheter-line-classification"
+      ],
+      "human_fpr_comp_macro": 0.03926482873851295,
+      "agent_fnr_comp_macro": 0.4523809523809524,
+      "balanced_accuracy_comp_macro": 0.7541771094402674,
+      "per_competition": {
+        "amex-default-prediction": {
+          "human_test": 11,
+          "agent_test": 1,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.0
+        },
+        "commonlitreadabilityprize": {
+          "human_test": 19,
+          "agent_test": 1,
+          "human_fpr": 0.05263157894736842,
+          "agent_fnr": 0.0
+        },
+        "equity-post-hct-survival-predictions": {
+          "human_test": 18,
+          "agent_test": 1,
+          "human_fpr": 0.05555555555555555,
+          "agent_fnr": 0.0
+        },
+        "google-quest-challenge": {
+          "human_test": 6,
+          "agent_test": 2,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        },
+        "hms-harmful-brain-activity-classification": {
+          "human_test": 11,
+          "agent_test": 1,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        },
+        "learning-agency-lab-automated-essay-scoring-2": {
+          "human_test": 12,
+          "agent_test": 2,
+          "human_fpr": 0.16666666666666666,
+          "agent_fnr": 0.5
+        },
+        "ranzcr-clip-catheter-line-classification": {
+          "human_test": 3,
+          "agent_test": 3,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.6666666666666666
+        }
+      },
+      "threshold": 0.5
+    },
+    {
+      "heldout_agent_scaffold": "codex",
+      "arm": "B_composition+S",
+      "condition": "known competitions; Human test records split by stable key hash",
+      "n_train_human": 346,
+      "n_train_agent": 189,
+      "n_test_human": 80,
+      "n_test_agent": 11,
+      "active_competitions": [
+        "amex-default-prediction",
+        "commonlitreadabilityprize",
+        "equity-post-hct-survival-predictions",
+        "google-quest-challenge",
+        "hms-harmful-brain-activity-classification",
+        "learning-agency-lab-automated-essay-scoring-2",
+        "ranzcr-clip-catheter-line-classification"
+      ],
+      "human_fpr_comp_macro": 0.03926482873851295,
+      "agent_fnr_comp_macro": 0.4523809523809524,
+      "balanced_accuracy_comp_macro": 0.7541771094402674,
+      "per_competition": {
+        "amex-default-prediction": {
+          "human_test": 11,
+          "agent_test": 1,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.0
+        },
+        "commonlitreadabilityprize": {
+          "human_test": 19,
+          "agent_test": 1,
+          "human_fpr": 0.05263157894736842,
+          "agent_fnr": 0.0
+        },
+        "equity-post-hct-survival-predictions": {
+          "human_test": 18,
+          "agent_test": 1,
+          "human_fpr": 0.05555555555555555,
+          "agent_fnr": 0.0
+        },
+        "google-quest-challenge": {
+          "human_test": 6,
+          "agent_test": 2,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        },
+        "hms-harmful-brain-activity-classification": {
+          "human_test": 11,
+          "agent_test": 1,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        },
+        "learning-agency-lab-automated-essay-scoring-2": {
+          "human_test": 12,
+          "agent_test": 2,
+          "human_fpr": 0.16666666666666666,
+          "agent_fnr": 0.5
+        },
+        "ranzcr-clip-catheter-line-classification": {
+          "human_test": 3,
+          "agent_test": 3,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.6666666666666666
+        }
+      },
+      "threshold": 0.5
+    },
+    {
+      "heldout_agent_scaffold": "codex",
+      "arm": "B/S",
+      "condition": "known competitions; Human test records split by stable key hash",
+      "n_train_human": 346,
+      "n_train_agent": 189,
+      "n_test_human": 80,
+      "n_test_agent": 11,
+      "active_competitions": [
+        "amex-default-prediction",
+        "commonlitreadabilityprize",
+        "equity-post-hct-survival-predictions",
+        "google-quest-challenge",
+        "hms-harmful-brain-activity-classification",
+        "learning-agency-lab-automated-essay-scoring-2",
+        "ranzcr-clip-catheter-line-classification"
+      ],
+      "human_fpr_comp_macro": 0.03926482873851295,
+      "agent_fnr_comp_macro": 0.5952380952380952,
+      "balanced_accuracy_comp_macro": 0.6827485380116959,
+      "per_competition": {
+        "amex-default-prediction": {
+          "human_test": 11,
+          "agent_test": 1,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.0
+        },
+        "commonlitreadabilityprize": {
+          "human_test": 19,
+          "agent_test": 1,
+          "human_fpr": 0.05263157894736842,
+          "agent_fnr": 0.0
+        },
+        "equity-post-hct-survival-predictions": {
+          "human_test": 18,
+          "agent_test": 1,
+          "human_fpr": 0.05555555555555555,
+          "agent_fnr": 1.0
+        },
+        "google-quest-challenge": {
+          "human_test": 6,
+          "agent_test": 2,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        },
+        "hms-harmful-brain-activity-classification": {
+          "human_test": 11,
+          "agent_test": 1,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        },
+        "learning-agency-lab-automated-essay-scoring-2": {
+          "human_test": 12,
+          "agent_test": 2,
+          "human_fpr": 0.16666666666666666,
+          "agent_fnr": 0.5
+        },
+        "ranzcr-clip-catheter-line-classification": {
+          "human_test": 3,
+          "agent_test": 3,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.6666666666666666
+        }
+      },
+      "threshold": 0.5
+    },
+    {
+      "heldout_agent_scaffold": "mlevolve",
+      "arm": "length",
+      "condition": "known competitions; Human test records split by stable key hash",
+      "n_train_human": 346,
+      "n_train_agent": 11,
+      "n_test_human": 80,
+      "n_test_agent": 189,
+      "active_competitions": [
+        "amex-default-prediction",
+        "commonlitreadabilityprize",
+        "equity-post-hct-survival-predictions",
+        "google-quest-challenge",
+        "hms-harmful-brain-activity-classification",
+        "learning-agency-lab-automated-essay-scoring-2",
+        "ranzcr-clip-catheter-line-classification"
+      ],
+      "human_fpr_comp_macro": 0.5398344345712768,
+      "agent_fnr_comp_macro": 0.023809523809523808,
+      "balanced_accuracy_comp_macro": 0.7181780208095997,
+      "per_competition": {
+        "amex-default-prediction": {
+          "human_test": 11,
+          "agent_test": 4,
+          "human_fpr": 0.7272727272727273,
+          "agent_fnr": 0.0
+        },
+        "commonlitreadabilityprize": {
+          "human_test": 19,
+          "agent_test": 6,
+          "human_fpr": 0.5263157894736842,
+          "agent_fnr": 0.16666666666666666
+        },
+        "equity-post-hct-survival-predictions": {
+          "human_test": 18,
+          "agent_test": 5,
+          "human_fpr": 0.5555555555555556,
+          "agent_fnr": 0.0
+        },
+        "google-quest-challenge": {
+          "human_test": 6,
+          "agent_test": 103,
+          "human_fpr": 0.6666666666666666,
+          "agent_fnr": 0.0
+        },
+        "hms-harmful-brain-activity-classification": {
+          "human_test": 11,
+          "agent_test": 3,
+          "human_fpr": 0.6363636363636364,
+          "agent_fnr": 0.0
+        },
+        "learning-agency-lab-automated-essay-scoring-2": {
+          "human_test": 12,
+          "agent_test": 50,
+          "human_fpr": 0.3333333333333333,
+          "agent_fnr": 0.0
+        },
+        "ranzcr-clip-catheter-line-classification": {
+          "human_test": 3,
+          "agent_test": 18,
+          "human_fpr": 0.3333333333333333,
+          "agent_fnr": 0.0
+        }
+      },
+      "threshold": 0.5
+    },
+    {
+      "heldout_agent_scaffold": "mlevolve",
+      "arm": "B_composition",
+      "condition": "known competitions; Human test records split by stable key hash",
+      "n_train_human": 346,
+      "n_train_agent": 11,
+      "n_test_human": 80,
+      "n_test_agent": 189,
+      "active_competitions": [
+        "amex-default-prediction",
+        "commonlitreadabilityprize",
+        "equity-post-hct-survival-predictions",
+        "google-quest-challenge",
+        "hms-harmful-brain-activity-classification",
+        "learning-agency-lab-automated-essay-scoring-2",
+        "ranzcr-clip-catheter-line-classification"
+      ],
+      "human_fpr_comp_macro": 0.08027644869750132,
+      "agent_fnr_comp_macro": 0.6889921405455386,
+      "balanced_accuracy_comp_macro": 0.61536570537848,
+      "per_competition": {
+        "amex-default-prediction": {
+          "human_test": 11,
+          "agent_test": 4,
+          "human_fpr": 0.18181818181818182,
+          "agent_fnr": 0.75
+        },
+        "commonlitreadabilityprize": {
+          "human_test": 19,
+          "agent_test": 6,
+          "human_fpr": 0.15789473684210525,
+          "agent_fnr": 0.8333333333333334
+        },
+        "equity-post-hct-survival-predictions": {
+          "human_test": 18,
+          "agent_test": 5,
+          "human_fpr": 0.2222222222222222,
+          "agent_fnr": 0.8
+        },
+        "google-quest-challenge": {
+          "human_test": 6,
+          "agent_test": 103,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.6796116504854369
+        },
+        "hms-harmful-brain-activity-classification": {
+          "human_test": 11,
+          "agent_test": 3,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.6666666666666666
+        },
+        "learning-agency-lab-automated-essay-scoring-2": {
+          "human_test": 12,
+          "agent_test": 50,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.76
+        },
+        "ranzcr-clip-catheter-line-classification": {
+          "human_test": 3,
+          "agent_test": 18,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.3333333333333333
+        }
+      },
+      "threshold": 0.5
+    },
+    {
+      "heldout_agent_scaffold": "mlevolve",
+      "arm": "B",
+      "condition": "known competitions; Human test records split by stable key hash",
+      "n_train_human": 346,
+      "n_train_agent": 11,
+      "n_test_human": 80,
+      "n_test_agent": 189,
+      "active_competitions": [
+        "amex-default-prediction",
+        "commonlitreadabilityprize",
+        "equity-post-hct-survival-predictions",
+        "google-quest-challenge",
+        "hms-harmful-brain-activity-classification",
+        "learning-agency-lab-automated-essay-scoring-2",
+        "ranzcr-clip-catheter-line-classification"
+      ],
+      "human_fpr_comp_macro": 0.08821295663400927,
+      "agent_fnr_comp_macro": 0.6552057327785483,
+      "balanced_accuracy_comp_macro": 0.6282906552937212,
+      "per_competition": {
+        "amex-default-prediction": {
+          "human_test": 11,
+          "agent_test": 4,
+          "human_fpr": 0.18181818181818182,
+          "agent_fnr": 0.75
+        },
+        "commonlitreadabilityprize": {
+          "human_test": 19,
+          "agent_test": 6,
+          "human_fpr": 0.15789473684210525,
+          "agent_fnr": 0.8333333333333334
+        },
+        "equity-post-hct-survival-predictions": {
+          "human_test": 18,
+          "agent_test": 5,
+          "human_fpr": 0.2777777777777778,
+          "agent_fnr": 0.8
+        },
+        "google-quest-challenge": {
+          "human_test": 6,
+          "agent_test": 103,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.5631067961165048
+        },
+        "hms-harmful-brain-activity-classification": {
+          "human_test": 11,
+          "agent_test": 3,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.6666666666666666
+        },
+        "learning-agency-lab-automated-essay-scoring-2": {
+          "human_test": 12,
+          "agent_test": 50,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.64
+        },
+        "ranzcr-clip-catheter-line-classification": {
+          "human_test": 3,
+          "agent_test": 18,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.3333333333333333
+        }
+      },
+      "threshold": 0.5
+    },
+    {
+      "heldout_agent_scaffold": "mlevolve",
+      "arm": "S",
+      "condition": "known competitions; Human test records split by stable key hash",
+      "n_train_human": 346,
+      "n_train_agent": 11,
+      "n_test_human": 80,
+      "n_test_agent": 189,
+      "active_competitions": [
+        "amex-default-prediction",
+        "commonlitreadabilityprize",
+        "equity-post-hct-survival-predictions",
+        "google-quest-challenge",
+        "hms-harmful-brain-activity-classification",
+        "learning-agency-lab-automated-essay-scoring-2",
+        "ranzcr-clip-catheter-line-classification"
+      ],
+      "human_fpr_comp_macro": 0.08249791144527986,
+      "agent_fnr_comp_macro": 0.6617136692864848,
+      "balanced_accuracy_comp_macro": 0.6278942096341177,
+      "per_competition": {
+        "amex-default-prediction": {
+          "human_test": 11,
+          "agent_test": 4,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        },
+        "commonlitreadabilityprize": {
+          "human_test": 19,
+          "agent_test": 6,
+          "human_fpr": 0.10526315789473684,
+          "agent_fnr": 0.8333333333333334
+        },
+        "equity-post-hct-survival-predictions": {
+          "human_test": 18,
+          "agent_test": 5,
+          "human_fpr": 0.05555555555555555,
+          "agent_fnr": 0.4
+        },
+        "google-quest-challenge": {
+          "human_test": 6,
+          "agent_test": 103,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.5631067961165048
+        },
+        "hms-harmful-brain-activity-classification": {
+          "human_test": 11,
+          "agent_test": 3,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.3333333333333333
+        },
+        "learning-agency-lab-automated-essay-scoring-2": {
+          "human_test": 12,
+          "agent_test": 50,
+          "human_fpr": 0.08333333333333333,
+          "agent_fnr": 0.78
+        },
+        "ranzcr-clip-catheter-line-classification": {
+          "human_test": 3,
+          "agent_test": 18,
+          "human_fpr": 0.3333333333333333,
+          "agent_fnr": 0.7222222222222222
+        }
+      },
+      "threshold": 0.5
+    },
+    {
+      "heldout_agent_scaffold": "mlevolve",
+      "arm": "B_composition+S",
+      "condition": "known competitions; Human test records split by stable key hash",
+      "n_train_human": 346,
+      "n_train_agent": 11,
+      "n_test_human": 80,
+      "n_test_agent": 189,
+      "active_competitions": [
+        "amex-default-prediction",
+        "commonlitreadabilityprize",
+        "equity-post-hct-survival-predictions",
+        "google-quest-challenge",
+        "hms-harmful-brain-activity-classification",
+        "learning-agency-lab-automated-essay-scoring-2",
+        "ranzcr-clip-catheter-line-classification"
+      ],
+      "human_fpr_comp_macro": 0.07497911445279867,
+      "agent_fnr_comp_macro": 0.5581383880413008,
+      "balanced_accuracy_comp_macro": 0.6834412487529502,
+      "per_competition": {
+        "amex-default-prediction": {
+          "human_test": 11,
+          "agent_test": 4,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        },
+        "commonlitreadabilityprize": {
+          "human_test": 19,
+          "agent_test": 6,
+          "human_fpr": 0.05263157894736842,
+          "agent_fnr": 0.8333333333333334
+        },
+        "equity-post-hct-survival-predictions": {
+          "human_test": 18,
+          "agent_test": 5,
+          "human_fpr": 0.05555555555555555,
+          "agent_fnr": 0.2
+        },
+        "google-quest-challenge": {
+          "human_test": 6,
+          "agent_test": 103,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.5825242718446602
+        },
+        "hms-harmful-brain-activity-classification": {
+          "human_test": 11,
+          "agent_test": 3,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.3333333333333333
+        },
+        "learning-agency-lab-automated-essay-scoring-2": {
+          "human_test": 12,
+          "agent_test": 50,
+          "human_fpr": 0.08333333333333333,
+          "agent_fnr": 0.68
+        },
+        "ranzcr-clip-catheter-line-classification": {
+          "human_test": 3,
+          "agent_test": 18,
+          "human_fpr": 0.3333333333333333,
+          "agent_fnr": 0.2777777777777778
+        }
+      },
+      "threshold": 0.5
+    },
+    {
+      "heldout_agent_scaffold": "mlevolve",
+      "arm": "B/S",
+      "condition": "known competitions; Human test records split by stable key hash",
+      "n_train_human": 346,
+      "n_train_agent": 11,
+      "n_test_human": 80,
+      "n_test_agent": 189,
+      "active_competitions": [
+        "amex-default-prediction",
+        "commonlitreadabilityprize",
+        "equity-post-hct-survival-predictions",
+        "google-quest-challenge",
+        "hms-harmful-brain-activity-classification",
+        "learning-agency-lab-automated-essay-scoring-2",
+        "ranzcr-clip-catheter-line-classification"
+      ],
+      "human_fpr_comp_macro": 0.07497911445279867,
+      "agent_fnr_comp_macro": 0.5581383880413008,
+      "balanced_accuracy_comp_macro": 0.6834412487529502,
+      "per_competition": {
+        "amex-default-prediction": {
+          "human_test": 11,
+          "agent_test": 4,
+          "human_fpr": 0.0,
+          "agent_fnr": 1.0
+        },
+        "commonlitreadabilityprize": {
+          "human_test": 19,
+          "agent_test": 6,
+          "human_fpr": 0.05263157894736842,
+          "agent_fnr": 0.8333333333333334
+        },
+        "equity-post-hct-survival-predictions": {
+          "human_test": 18,
+          "agent_test": 5,
+          "human_fpr": 0.05555555555555555,
+          "agent_fnr": 0.2
+        },
+        "google-quest-challenge": {
+          "human_test": 6,
+          "agent_test": 103,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.5825242718446602
+        },
+        "hms-harmful-brain-activity-classification": {
+          "human_test": 11,
+          "agent_test": 3,
+          "human_fpr": 0.0,
+          "agent_fnr": 0.3333333333333333
+        },
+        "learning-agency-lab-automated-essay-scoring-2": {
+          "human_test": 12,
+          "agent_test": 50,
+          "human_fpr": 0.08333333333333333,
+          "agent_fnr": 0.68
+        },
+        "ranzcr-clip-catheter-line-classification": {
+          "human_test": 3,
+          "agent_test": 18,
+          "human_fpr": 0.3333333333333333,
+          "agent_fnr": 0.2777777777777778
+        }
+      },
+      "threshold": 0.5
+    }
+  ],
+  "output_hashes": {
+    "competition_metrics.csv": "80d975e5951ce612d938d6316a753f541a97cafe918f883c706bc77be1c337c9",
+    "oof_predictions.csv": "24fdc995f3861a8c52950bdc68582db18a4d843dbd3e38d2d56894aa8cb784a4",
+    "figure.pdf": "980c15fee474cec3067109738cc02a87e82de71b6f4d312490d234562d578c7e",
+    "figure.svg": "c71304b0524257e735dbe620624ad02dabd05ab0610c1d524a1845c9991bee67",
+    "paper/traceml-cross-competition-ha-v1.pdf": "980c15fee474cec3067109738cc02a87e82de71b6f4d312490d234562d578c7e"
+  }
+}

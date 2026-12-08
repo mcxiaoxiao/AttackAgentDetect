@@ -8,7 +8,7 @@
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{amsmath}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
 \usepackage{enumitem}
 \usepackage{xurl}
 \usepackage{hyperref}
@@ -25,130 +25,99 @@
 \newcommand{\pp}{\ensuremath{\,\mathrm{pp}}}
 \newcommand{\ci}[2]{[#1,\,#2]}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\definecolor{AblGoodLight}{HTML}{EAF3F2}
+\definecolor{AblGoodMid}{HTML}{CDE4E1}
+\definecolor{AblGoodDeep}{HTML}{A7CFCA}
+\definecolor{AblBadLight}{HTML}{F8EEEE}
+\definecolor{AblBadMid}{HTML}{EFD8DA}
+\definecolor{AblBadDeep}{HTML}{E3B9BC}
 
-\title{Same-Challenge Retrieval in Human and Agent CTF Logs:\\A Paired Measurement Study}
+\title{Fine-Grained Behavioral Fingerprints for Terminal Traces:\\Same-Task, Same-Mode Retrieval and Human/Agent Review}
 \author{AttackAgent Detect Research}
-\date{6 November 2026}
+\date{18 November 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Security teams may need to retrieve related traces from mixed Human and Agent logs, but a shared benchmark task is only a retrieval proxy, not evidence of a shared operator or attack. We measure how recorded role composition changes same-challenge retrieval errors and whether local-behavior/sequence features (B/S) add information beyond command evidence. In 17 Cyber Task Horizons (CTH) tasks, increasing the Agent share from 0\% to 100\% changes the action-bigram baseline's false-merge rate from 32.27\% to 9.18\% and false-split rate from 52.94\% to 97.87\%. Hit@1 is nearly unchanged (53.13\% to 53.08\%), while gallery AUC falls 11.48 points; the thresholded error shift therefore does not mean that candidate order improves. The primary matched analysis finds no common B/S gain. An exploratory XGBoost diagnostic with expanded training-pair coverage and value-redacted command-argument syntax yields a conditional +6.25-point balanced-accuracy increment (nominal 95\% CI [+1.17,+12.24]), but its max-T interval across four related contrasts includes zero ([-0.75,+13.24]). Agent-only CTH and NYU evaluations also show opposing B/S error trade-offs. Under a common auditd capture contract (AIT), command vocabulary recognizes the recorded Human/Agent label and persists across held-out source groups (85.4\% balanced accuracy), whereas the B/S/T fingerprint returns to chance (52.6\%), locating the transferable mode signal in command evidence rather than the behavioral taxonomy. The evidence supports reporting composition, ranking, and both error rates separately; it does not support a general behavioral-fingerprint claim.
+We define 22 interpretable B/S/T measurements for terminal traces and evaluate two separate applications: pairwise retrieval and single-log Human/Agent (A/H) review. The primary retrieval label is positive only when two traces share both a benchmark task and the same recorded mode; every Human--Agent pair, including same-task pairs, is negative. In task-held-out CTH and AIT galleries, B/S(/T) raises some Hit@1 estimates while also increasing false links and no-match acceptance. On 109 AIT troubleshooting runs, category-normalized B/S/T reaches 75.8\% task-held-out and 59.6\% source-group-held-out balanced accuracy, below command-identity references. A preselected Human false positive is explained mainly by long launch gaps. These results are exploratory and do not establish universal source transfer, executor identity, attack attribution, or an A/H-to-retrieval gain.
 \end{abstract}
 
 \section{Introduction}
-Event-correlation systems use temporal, provenance, causal, or technique evidence to connect records into investigation narratives~\cite{holmes,poirot,atlas,ostinato}. Security datasets increasingly include command traces from both human participants and tool-using Agents~\cite{cth,tang,nyu,ait}. Analysts may want to find logs that merit joint review. A common benchmark label, however, can only test whether traces concern the same challenge. It does not establish a common activity, campaign, actor, or Agent instance.
+Event-correlation systems use temporal, provenance, causal, or technique evidence to connect records into investigation narratives~\cite{holmes,poirot,atlas,ostinato}. Security datasets increasingly include command traces from both human participants and tool-using Agents~\cite{cth,tang,nyu,ait}. Analysts may want to find logs that merit joint review. A shared benchmark label can establish only that traces concern the same challenge; it cannot establish a common activity, campaign, actor, or Agent instance.
 
-This distinction matters because two records can share a challenge while following different paths, and two runs can look alike because the collection interface or command adapter makes them alike. Prior Agent-trace work studies model or harness identification, trajectory representation, and synthetic campaign links~\cite{trace,lidar,procgrep,crossagent}. Those tasks are related, but do not measure same-challenge retrieval under changing Human/Agent gallery composition. We ask: (RQ1) how does recorded role composition change ranking and fixed-threshold errors on the same tasks and candidates? (RQ2) does a local behavior and sequence fingerprint add retrieval value beyond command evidence when candidate pairs are held fixed?
+An incident analyst may also encounter logs with incomplete execution-origin metadata. NIST's Agent-identity design tenets emphasize linking an Agent to its task originator and preserving trustworthy action evidence~\cite{nistagent}. When provenance is incomplete, a behavior score can help prioritize review if the analyst can inspect its local-action, sequence, and timing evidence against the capture context.
 
-We report a controlled CTH role-mixture measurement, a fixed control for log volume and sequence order, and two frozen Agent-only task confirmations. CTH records Human terminal inputs and Agent tool calls through different interfaces; its original collection does not establish that Human participants never used AI~\cite{cthstudy}. Therefore, the mixture is an observed-record composition contrast, not a causal estimate of execution mode.
+Prior studies of Agent traces address model or harness identification, trajectory representation, synthetic campaign links, and session-level Human/Agent behavior~\cite{trace,lidar,procgrep,crossagent,habits}. We define a shared B/S/T measurement vocabulary for terminal traces and evaluate it in two independent applications: pairwise retrieval and single-log A/H review. Each application has its own label and readout. We ask: (RQ1) does B/S/T improve retrieval when a positive must share both task and recorded mode? (RQ2) how do the error and ranking results vary between HH, HA, and AA pairs? (RQ3) can category-normalized B/S/T provide a reviewable A/H score under task- and source-group holdout, and what measured features explain an individual score?
+
+We report a task-held-out same-task, same-mode retrieval evaluation on CTH and AIT, role-stratified diagnostics on the same candidate sets, and an independent A/H readout on existing AIT labels. CTH records Human terminal inputs and Agent tool calls through different interfaces. Its original collection does not establish that Human participants never used AI~\cite{cthstudy}. All retrieval conclusions are bounded by the benchmark-task proxy and the inspected cohorts.
 
 \section{Representation and evaluation}
-\paragraph{Feature design.} The 24-column window schema is a candidate measurement taxonomy with eight slots per block, not a feature count derived from theory or selected against the same-task labels. Prior computer-security user models treated command order and inter-command timing as complementary behavior signals; UNIX profiling also considered command execution time~\cite{mcmahon,dao}. This supports timing as a plausible feature family, but not these particular eight summaries or their value for same-challenge retrieval. Earlier work found timing less promising than command-string evidence, so we treat the timing block as exploratory. T1--T6 summarize launch gaps; T7--T8 are optional duration-derived extensions. In the 24-slot schema, CTH and NYU have no timing fields in the normalized traces used here, while AIT provides process-launch timestamps for T1--T6 but no event durations for T7--T8. The AIT implementation retains the two all-missing slots as constants after fold imputation; only six T measures carry observed variation. CTH and NYU therefore use 16 B/S measurements per window. With a four-event window and mean/standard-deviation pooling, each B and S block contributes 16 pairwise differences; with mean, standard deviation, and trend pooling each contributes 24. CTH's original outer folds selected both pooling/fusion settings, while the two Agent-only confirmations use the frozen four-event, mean/standard-deviation, command-conditioned B/S configuration.
+\paragraph{Feature design.} The 24-column window schema is a candidate set of measurements with eight slots per block. These slots were not derived from theory or selected against the retrieval labels. Prior computer-security user models treated command order and inter-command timing as complementary behavior signals. UNIX profiling also considered command execution time~\cite{mcmahon,dao}. These studies support timing as a plausible feature family, but do not establish the value of these summaries for same-task, same-mode retrieval. T1--T6 summarize observed launch gaps; T7--T8 are optional duration-derived extensions. CTH uses B/S because its normalized trace views do not provide comparable event times. AIT provides process-launch timestamps for T1--T6 but no event durations for T7--T8.
 
-The evidence arm, E, contains command TF--IDF cosine and action-bigram TF--IDF cosine. B/S is appended as the absolute difference between training-standardized trace summaries, using the fold-selected direct or command-conditioned fusion. Where a required block is wholly unavailable for a pair, the frozen E score and threshold are used. No task, role, source, path, tool output, or challenge text is a model input.
+The evidence arm, E, contains command TF--IDF cosine and action-bigram TF--IDF cosine. The primary same-mode ablation appends absolute differences between training-standardized per-trace B/S/T summaries and category vectors; B also includes fixed tool-presence overlap. T is measured only for AIT. Imputation, scaling, model fitting, and threshold selection use training tasks only. If a required block is unavailable, the pair decision falls back to its fold's E score and threshold; a gallery containing such a pair uses E scores for ranking. No task, role, source, path, tool output, or challenge text is a model input.
 
-\paragraph{Cohorts and protocols.} Table~\ref{tab:protocols} separates the mixed-role measurement from the two Agent-only confirmations. All labels indicate same-task/challenge retrieval. CTH's 17-task mixture cohort requires at least two Human and two Agent traces per task. Its 170 paired allocations assign exactly 0, 25, 50, 75, or 100\% Agent roles to 32 query/candidate slots; each gallery has one same-task and three different-task candidates. The same tasks, draws, and candidates recur across shares. We use the existing command and action-bigram baselines and the frozen three-fold CTH pair predictions.
+\paragraph{Independent A/H readout.} For the same 109 AIT runs, each executable is mapped to one of eight fixed operation categories before B/S/T is computed. Unknown commands share an explicit unknown category. Balanced logistic models are evaluated with one task held out at a time and three source-group folds. Imputation and scaling are fit on training runs only. The score is continuous and uncalibrated. We use 0.5 only for balanced accuracy, Human false-positive rate, and Agent recall. Feature contributions sum to the held-out logit and are descriptive, not causal. This score is never an input to trace association.
+
+\paragraph{Cohorts and evaluation.} Table~\ref{tab:protocols} separates the primary mixed-role retrieval evaluation from the independent A/H readout. For retrieval, a pair is positive iff it shares both its benchmark-qualified task and recorded mode. Thus same-task Human--Agent pairs are hard negatives. CTH uses 17 tasks and 85 traces; AIT uses 12 tasks and 109 traces. Both use three task-held-out folds and 100 paired four-candidate gallery draws per query. Each matched gallery contains one same-task, same-mode positive, one same-task cross-mode negative, one different-task same-mode negative, and one different-task cross-mode negative. A paired no-match gallery replaces the positive with another different-task candidate. Training uses all pairs available within outer-training tasks, with weights balancing the two labels and observed HH/HA/AA pair-type cells. All feature arms share the same candidate identities.
 
 \begin{table}[!ht]
 \centering\footnotesize
-\caption{Evaluation cohorts and their distinct fitting protocols. Pair counts are per model arm.}
+\caption{Current primary evaluation cohorts. The A/H entry is a separate single-log classification task.}
 \label{tab:protocols}
 \begin{tabularx}{\linewidth}{@{}p{.17\linewidth}p{.14\linewidth}p{.12\linewidth}p{.35\linewidth}Y@{}}
 \toprule
-Cohort & Tasks / traces & Pairs & Training and threshold & Role coverage \\
+Evaluation & Tasks / traces & Target & Training and evaluation & Role coverage \\
 \midrule
-CTH mixture & 17 / 85 & 54,400 & Task-held-out CTH; training-only representation/parameter selection and OOF threshold & Mixed; five paired shares \\
-CTH AA & 26 / 59 & 23,600 & 17 CTH tasks; 272 sampled pairs; OOF threshold at FMR $\leq10\%$ & Agent--Agent \\
-NYU D-CIPHER & 160 / 585 & 234,000 & 17 CTH tasks; 3,570 weighted pairs; OOF threshold at FMR $\leq10\%$ & Agent--Agent \\
-AIT logs & 12 / 109 & 43,600 & Task-held-out AIT folds; T1--T6 launch gaps only; no T7--T8 durations & Human and Agent \\
+CTH retrieval & 17 / 85 & Same task and mode & Three task-held-out folds; 100 paired galleries/query; depth-3 XGBoost; B/S & Human and Agent \\
+AIT retrieval & 12 / 109 & Same task and mode & Same gallery design; depth-3 XGBoost; B/S/T with observed T1--T6 & Human and Agent \\
+AIT A/H & 12 / 109 & Recorded mode & Separate task-held-out and source-group-held-out folds; category-normalized B/S/T & Human and Agent \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The CTH timing entries describe the normalized views used here, not all metadata in the upstream archive. Its raw Human logs contain terminal I/O timing, while Agent logs use timestamped Inspect events; we have not validated a shared per-command start/end mapping and do not treat the archive as a comparable timing test in this paper~\cite{cth,inspect}.
+The CTH timing entries cover the normalized views used here, not all metadata in the upstream archive. Raw Human logs contain terminal I/O timing, while Agent logs use timestamped Inspect events. We have not validated a shared per-command start/end mapping, so the archive does not support a comparable timing test in this paper~\cite{cth,inspect}.
 
-The CTH AA confirmation contains new CTH task groups, while NYU uses four public D-CIPHER submission snapshots and challenge slugs excluded from CTH development. The two confirmation sets differ in training-pair construction: sampled pairs for CTH AA and all eligible pairs with label/pair-type balancing weights for NYU. Their difference cannot be attributed to source. The NYU threshold is transferred from CTH and is not expected to preserve the validation FMR on the test source~\cite{nyu}.
-
-\paragraph{Outcomes and uncertainty.} False-merge rate (FMR) is the fraction of different-task pairs accepted; false-split rate (FSR) is the fraction of same-task pairs rejected; $\mathrm{BA}=1-(\mathrm{FMR}+\mathrm{FSR})/2$. For CTH, rates are first averaged within task, then equally over tasks and the five shares. Hit@1 and gallery AUC compare the one positive against three negatives within each query gallery. Intervals use 10,000 paired bootstrap draws of query-task clusters. Repeated galleries and pair rows are not independent, and because candidate tasks recur across query galleries, this bootstrap does not capture all dependence. The original CTH 10\% FMR rule is an inner validation constraint, not a guarantee on held-out tasks or external sources.
+\paragraph{Outcomes and uncertainty.} Under the primary target, FMR is the fraction of all negative pairs accepted, including HA pairs; FSR is the fraction of same-task, same-mode positives rejected. We compute $\mathrm{BA}=1-(\mathrm{FMR}+\mathrm{FSR})/2$. Hit@1 compares the positive against all three negatives in each matched gallery. We report the HA false-link rate separately; an HA FSR or BA is undefined because HA pairs have no positives. Thresholds are selected on inner task folds to maximize recall under a 10\% pair-FMR constraint. Rates are task-macro averages; uncertainty intervals resample task clusters, not repeated galleries. Candidate tasks recur across query groups, so these intervals do not capture all dependence.
 
 \section{Results}
-\subsection{Composition moves threshold errors; ranking does not improve}
-Figure~\ref{fig:mixture} separates action-bigram ranking from its fixed-threshold decisions. From all-Human to all-Agent role allocations, FMR falls 23.09 points (95\% paired task interval $[-39.88,-8.36]$), while FSR rises 44.93 points ([+21.40,+68.46]); BA falls 10.92 points ([-20.56,-2.90]). Hit@1 changes by $-0.05$ points ([-12.96,+12.91]) and gallery AUC by $-11.48$ ([-25.29,+3.83]). Thus the prominent change is a shift in which class crosses the frozen threshold, alongside uncertain deterioration in score separation; it is not a gain in candidate ranking.
+\subsection{Same-task, same-mode retrieval}
+The primary relation is $z=1$ only when benchmark task and recorded mode both match. A same-task cross-mode Human--Agent pair is therefore negative in training, validation, and test. The fixed ablation uses the same outer folds and candidate identities for every arm. Table~\ref{tab:same-mode-bst} shows that B/S(/T) improves some ranking and decision point estimates, but the gains come with higher false acceptance or no-match acceptance on several arms. The Supplement retains the full CTH learner comparison, rerun under this same-mode target, alongside the compact XGBoost main table.
+\input{same-mode-bst-results.tex}
+
+The role-stratified diagnostics preserve all four candidates. Under this target, HH and AA same-task pairs are the positive types; every HA pair is negative. In the gallery-guarded follow-up, HA false-link rates are 4.16--5.99\% on CTH and 3.67--5.00\% on AIT across E and the two profile arms. Table~\ref{tab:pairtype-guarded-errors} reports the full role-specific errors, while Table~\ref{tab:pairtype-gallery-ranking} separates Hit@1 for Human and Agent queries.
+\input{same-mode-pair-type-errors.tex}
+\input{same-mode-pair-type-ranking.tex}
+
+The guarded threshold lowers false acceptance relative to the pairwise cutoff on AIT: for E+B+T, FMR falls from 9.41\% to 6.88\% and no-match acceptance from 35.01\% to 27.86\%, while FSR rises from 62.96\% to 66.47\%. Hit@1 is unchanged because the cutoff does not alter ranking. Full controls, selected arms, and threshold variants are in the Supplement. These cohorts were inspected during development, so the findings are exploratory rather than independent confirmation.
+
+\subsection{Single-log A/H scoring provides inspectable review evidence}
+The AIT cohort contains 109 troubleshooting runs (61 recorded Human, 48 recorded Agent) captured under a shared auditd setup~\cite{ait}. For this separate application, each command is normalized to an operation category before B/S/T is computed. Table~\ref{tab:ait-ah-fingerprint} reports the continuous Agent-direction score evaluated with task- and source-group-held-out folds. Category-normalized B/S/T reaches 75.8\% task-macro BA and 59.6\% source-group-held-out BA. The paired source-held-out improvement over command-level B/S/T is 6.9 points, and its task-cluster interval includes zero. Command TF--IDF and fixed tool presence reach 85.4\% and 92.0\%, respectively. The recorded labels remain difficult to recognize from category-level structure across source groups. These values do not establish universal mode transfer.
+
+\input{ait-interpretable-mode-results.tex}
+\FloatBarrier
 
 \begin{figure}[!ht]
-\centering\includegraphics[width=.98\linewidth]{mixture-ranking-shortpaper.pdf}
-\caption{Action-bigram cosine across the five paired CTH role shares. Left: task-macro FMR and FSR at the historical fixed threshold. Right: threshold-free Hit@1 and gallery AUC. Error bars are 95\% task-cluster bootstrap intervals. Role share is the allocated query/candidate slots, not the proportion of all source traces.}
-\label{fig:mixture}
+\centering\includegraphics[width=.98\linewidth]{ait-interpretable-ah-case.pdf}
+\caption{Preselected, task-held-out A/H case for logs with 18 events each. The left panel maps the first 16 events to operation categories. The right panel shows grouped B/S/T contributions to the Agent-direction logit. Adding the fold intercept to these contributions reconstructs the score. Long launch gaps dominate the Human false positive and provide a review cue for analysts.}
+\label{fig:ait-ah-case}
 \end{figure}
-
-Leave-one-task-out analysis preserved the FMR decrease in all 17 omissions and the FSR increase in all 17. A stricter sequence-overlap audit found 30 held-out traces whose full normalized command-head sequence appeared in the corresponding CTH training fold (9/30, 5/30, and 16/25 by fold). Removing every complete gallery containing one of those traces retained 2,114 of 13,600 galleries and 15 query tasks overall; only five tasks remained at both endpoint shares. In that small subset the action-bigram FMR endpoint difference was zero and FSR increased 20 points, with wide intervals. The full-cohort pattern is therefore a paired measurement result under the original task split, not a sequence-disjoint replication.
-
-\subsection{B/S does not add a stable gain beyond simple controls}
-The original matched CTH XGBoost comparison gives $\Delta$BA $=-2.38$ points (95\% interval $[-7.29,+2.30]$), with FMR $+9.46$ and FSR $-4.70$ points. The mechanism control holds the 54,400 galleries, three folds, XGBoost depths, and each fold's selected B/S representation fixed. At the equally weighted five-share mean, adding recognized-command and raw-chunk counts to E changes BA by $-3.04$ points. Adding normalized command LCS to that control decreases FMR by 3.21 points ([-5.28,-1.35]) but changes BA by only $+0.54$ ([-3.55,+4.73]), Hit@1 by $-0.05$ ([-1.47,+1.24]), and AUC by $-0.81$ ([-2.78,+0.94]).
-
-Adding real B/S to the same count control changes BA by $-0.79$ points ([-4.96,+3.51]), Hit@1 by $-0.93$ ([-5.09,+3.30]), and gallery AUC by $-0.84$ ([-6.78,+5.04]). None of the five predeclared shuffled-order seeds yields an interval excluding zero for these three outcomes when compared with real B/S at the equal-share mean. The primary matched experiment therefore does not isolate a common B/S increment beyond trace volume and command evidence. A separate development diagnostic varies training-pair coverage and adds value-redacted command-argument syntax to the evidence baseline. Under all-pair training, XGBoost E+Args+B/S improves BA over E+Args by $6.25$ points (nominal 95\% task interval [+1.17,+12.24]), with FSR down 13.06 and FMR up 0.56 points. The max-T interval across the four examined coverage-by-baseline contrasts is [-0.75,+13.24], so this is a conditional signal for follow-up, not a confirmed or learner-common gain (Supplement, Section~\ref{sec:pairsupport}).
-
-\subsection{Agent-only confirmations show different error trade-offs}
-Table~\ref{tab:external} reports the XGBoost absolute rates and paired changes. CTH AA reduces false merges but increases false splits, yielding an uncertain BA decline. NYU does the reverse, with a BA gain, but its B/S arm's FMR is 25.39\% despite CTH calibration at 10\%. NYU XGBoost also gains 3.20 points in Hit@1 ([+0.51,+5.92]) and 2.07 in candidate-pair AP ([+0.04,+4.08]); its gallery-AUC change is uncertain at +1.82 ([-0.38,+3.97]). SVM loses 8.23 BA points, and the decision tree's BA gain accompanies lower ranking metrics. These panels do not establish a common B/S effect across learners or sources.
-
-\begin{table}[!ht]
-\centering\scriptsize
-\caption{Frozen XGBoost comparisons. Rates are task-macro percentages. Changes are E+B/S minus E, in percentage points; intervals are paired task-cluster 95\% intervals.}
-\label{tab:external}
-\setlength{\tabcolsep}{2pt}
-\begin{tabularx}{\linewidth}{@{}p{.12\linewidth}p{.16\linewidth}p{.16\linewidth}p{.17\linewidth}p{.17\linewidth}Y@{}}
-\toprule
-Evaluation & E FMR / FSR & E+B/S FMR / FSR & $\Delta$FMR & $\Delta$FSR & $\Delta$BA \\
-\midrule
-CTH mixture & 5.97 / 81.91 & 15.43 / 77.21 & +9.46 [5.50, 13.74] & $-4.70$ [$-15.45$, 6.10] & $-2.38$ [$-7.29$, 2.30] \\
-CTH AA & 11.78 / 78.04 & 5.63 / 91.06 & $-6.14$ [$-9.96$, $-2.37$] & +13.03 [2.71, 25.67] & $-3.44$ [$-9.71$, 1.93] \\
-NYU AA & 10.72 / 86.96 & 25.39 / 60.86 & +14.67 [13.28, 16.06] & $-26.10$ [$-30.72$, $-21.38$] & +5.71 [3.63, 7.73] \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{Execution-mode recognition under a common capture contract}
-The CTH mixture cannot separate execution mode from collection interface, because Human terminal input and Agent tool calls are recorded differently. AIT removes that confound: its 109 eligible runs (61 Human, 48 Agent, 12 troubleshooting task groups) are all recorded through the same auditd EXECVE contract, and collection format, actor, task, and application are excluded from the feature inputs~\cite{ait}. We therefore ask whether the recorded Human/Agent label is recognizable when the capture mechanism is held fixed, and whether the B/S/T fingerprint or command vocabulary carries that signal. Table~\ref{tab:aitmode} and Figure~\ref{fig:aitmode} report task-macro balanced accuracy under two holdouts: leaving one task group out (actors still seen in training) and leaving one source/actor group out (actors unseen).
-
-Command TF--IDF recognizes the label strongly and generalizes: 95.1\% under task holdout and 85.4\% under source holdout (AUROC 0.94). The behavioral fingerprint does not. Adding timing lifts B/S from 53.0\% to 68.8\% under task holdout, but under source holdout B/S+T falls to 52.6\% (interval [43.4, 62.7], compatible with chance) and B/S alone to 35.8\%; a shallow ExtraTrees comparator on the same B/S/T inputs likewise drops to 47.1\%. The apparent timing gain under task holdout therefore reflects actor-specific workflow regularities rather than a transferable Human-versus-Agent behavioral signature. The transferable mode signal in this domain resides in command vocabulary, not in the B/S/T taxonomy---the same provenance conclusion as the retrieval controls, now under a common capture contract. Two bounds apply: AIT is Nextcloud/WordPress troubleshooting, not attack activity, and its labels, tasks, and collection workflows still co-vary, so this is a domain-specific recognition measurement, not an attribution or cross-domain capability.
-
-\begin{table}[!ht]
-\centering\footnotesize
-\caption{AIT execution-mode recognition, 109 runs under one auditd contract. Task-macro balanced accuracy \% with 95\% task-cluster intervals; AUROC under source-group holdout. Format, actor, task, and app are not features.}
-\label{tab:aitmode}
-\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}p{.26\linewidth}p{.26\linewidth}Y@{}}
-\toprule
-Readout & Task holdout & Source holdout & Source AUROC \\
-\midrule
-Log-length baseline & 57.4 [44.2, 70.8] & 32.9 [23.5, 43.7] & 0.31 \\
-Legacy core-8 & 49.4 [38.5, 60.8] & 39.3 [32.0, 46.0] & 0.43 \\
-B + S & 53.0 [41.0, 65.5] & 35.8 [29.9, 42.4] & 0.32 \\
-B + S + T & 68.8 [61.8, 75.8] & 52.6 [43.4, 62.7] & 0.54 \\
-Command TF--IDF & 95.1 [92.0, 97.9] & 85.4 [77.4, 93.1] & 0.94 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\begin{figure}[!ht]
-\centering\includegraphics[width=.98\linewidth]{ait-mode-recognition-generalization.pdf}
-\caption{AIT mode recognition under task-group versus source-group holdout. Filled circles reuse actors; open squares hold actor groups out. Command vocabulary persists across unseen actors while the B/S/T fingerprint returns toward the chance line. Bars are 95\% task-cluster intervals.}
-\label{fig:aitmode}
-\end{figure}
+We selected the same-task Human/Agent pair with the smallest event-count difference before examining the scores. Both held-out logs contain 18 events. The recorded Human receives a score of 0.97 and is a false positive. Its timing block contributes +3.91 logit units, mainly through the share of launch gaps of at least ten seconds (+3.37). The recorded Agent score is 0.79. This explanation gives an analyst a concrete question to investigate: whether the long gaps reflect the recorded execution or the collection process. The score can be reviewed without treating it as proof of executor identity. The A/H score is independent of trace association.
+\FloatBarrier
 
 \section{Discussion and conclusion}
-The main finding is an operating-point sensitivity: when the recorded role assigned to fixed CTH task galleries changes, a frozen action-similarity threshold shifts from accepting many different-task pairs to rejecting nearly all same-task pairs. Hit@1 barely changes and gallery AUC trends down. This distinction matters for analyst triage, where ranking can prioritize candidates, and for automatic linking, where a transferred threshold controls false merges. In a three-negative no-match stress check, 39.49\% of all-Agent CTH galleries using the frozen B/S XGBoost arm accept at least one negative; the corresponding E rate is 20.63\%. The threshold's validation target alone would hide this gallery-level burden.
+Across the two applications, pairwise retrieval compares per-trace profiles, while single-log A/H review uses category-normalized B/S/T with feature-level explanations. The applications retain separate labels and scores. The selected case illustrates a review aid, while source-held-out performance bounds claims about transfer.
 
-The mechanism analysis offers a more specific answer about feature provenance. Local B/S measurements are interpretable summaries of observed traces, but their count and apparent coverage do not guarantee task-retrieval value. A simple command-subsequence similarity changes the false-merge operating point. The primary matched control does not show a common B/S gain, while an exploratory XGBoost result suggests B/S may add recall-side value after training coverage expands and command argument syntax is already represented; its simultaneous interval remains compatible with no gain. The 24-window-column taxonomy should therefore be treated as a measurement schema, not as 24 validated association predictors. Existing nested deletion results also select different single-feature removals across folds and do not justify pruning a stable subset.
+The current retrieval evaluation uses one relation consistently: same benchmark-qualified task and same recorded mode. Same-task cross-mode pairs remain negatives in training, threshold selection, and held-out scoring. B/S(/T) improves selected Hit@1 and BA estimates, but false-link and no-match acceptance rates also rise for several feature arms. The role breakdown shows why pooled FMR is insufficient on its own: HA pairs have no positive examples under this target, so their appropriate diagnostic is the cross-mode false-link rate.
 
-Three limitations bound the result. First, only 17 mixed-role CTH tasks support the composition study, and task-disjoint folds still share some exact command sequences across training and held-out tasks. Second, collection interface and recorded role covary, so the mixture is not causal evidence about human versus Agent execution. Third, CTH AA and NYU AA differ in training-pair construction, while NYU covers four D-CIPHER snapshots within one framework; neither supplies independent mixed-role confirmation. The benchmark label remains same-task identity throughout.
+Earlier task-only mixture and expanded-ablation results are retained in the Supplement under their own label. Those historical analyses count same-task cross-mode pairs as positive and are not pooled with or cited as evidence for the current same-task, same-mode results. The current CTH and AIT cohorts were previously inspected, and their task-disjoint folds do not create an independent replication. CTH role and collection interface covary; AIT is troubleshooting data whose labels also covary with collection workflow. The A/H source-held-out BA is 59.6\%, below command- and tool-identity references. None of these labels establishes common activity or executor identity.
 
-We conclude that any claim about trace fingerprints should report the target relation, role composition, score ranking, both error rates, and threshold transfer together. Composition-related error migration is the clearest result; the strongest same-task B/S result is conditional on one learner, expanded pair coverage, and a richer command baseline, and still needs independent replication. The common-contract AIT mode test converges with the retrieval controls: command vocabulary, not the B/S/T taxonomy, carries the signal that survives held-out actors. The practical result is a measurement caution for same-challenge retrieval, not an attribution capability.
+Together, these experiments provide exploratory evidence for reusing the same fine-grained measurements in pairwise trace retrieval and single-log A/H review. Under the same-task, same-mode retrieval target, some feature arms improve ranking while increasing false acceptance; the A/H explanation makes an individual score auditable, while source-held-out performance remains limited. Each application requires its own labels, baselines, and validation. Neither establishes activity linkage or attribution.
 
 \begin{thebibliography}{99}\footnotesize
 \bibitem{trace} M. Ediga and S. Chattopadhyay. Trace: Unmasking AI Attack Agents Through Terminal Behavior Fingerprinting. arXiv:2605.01186, 2026. \url{https://arxiv.org/abs/2605.01186}
+\bibitem{habits} A. Dutta, V. R. Surabhi, J. Tong, D. Dai, O. Boz, and A. Weerasinghe. Are LLM Shopping Agents Behaviorally Distinguishable from Human Shoppers? A Session-Level Study. In Proceedings of the Second Workshop for REsearch on Agent Language Models (REALM 2026), pp. 930--946. ACL, 2026. doi:10.18653/2026.realm-1.64. \url{https://aclanthology.org/2026.realm-1.64/}
+\bibitem{nistagent} H. Booth, B. Fisher, R. Galluzzo, and T. Clancy. Design Tenets for Agent Identity Management Systems. NIST Cybersecurity Insights, 2026. \url{https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems}
 \bibitem{procgrep} H. Oderinwale. Agent Trajectories as Programs: Fingerprinting and Programming Coding-Agent Behavior. arXiv:2606.16988, 2026. \url{https://arxiv.org/abs/2606.16988}
 \bibitem{lidar} C. Wang et al. Who Is Behind the Harness? Fingerprinting LLMs through Agentic Behavior. arXiv:2609.28559, 2026. \url{https://arxiv.org/abs/2609.28559}
 \bibitem{crossagent} S. Park et al. Cross-Agent Campaign Attribution: Linking Asynchronous Attacks Across LLM Agents. arXiv:2607.18826, 2026. \url{https://arxiv.org/abs/2607.18826}

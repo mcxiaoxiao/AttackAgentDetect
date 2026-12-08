@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2640" height="1440" viewBox="0 0 1100 600">
+<title>Comparison of model identification and behavioral profiling</title>
+<desc>Two stacked research routes compare objectives, evidence, outputs, strengths and limitations.</desc>
+<defs>
+ <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#315f7d"/></marker>
+</defs>
+<rect width="1100" height="600" fill="#ffffff"/>
+
+<text x="44" y="34" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#315f7d" text-anchor="start" dominant-baseline="middle">A</text>
+<text x="74" y="34" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#202b36" text-anchor="start" dominant-baseline="middle">PRIOR WORK: MODEL IDENTIFICATION</text>
+<text x="1048" y="34" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#5d6872" text-anchor="end" dominant-baseline="middle">Trace  ·  LIDAR</text>
+<rect x="54" y="64" width="470" height="76" rx="4" fill="#ffffff" stroke="#b9c2ca" stroke-width="1.0"/>
+<text x="68" y="89" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#202b36" text-anchor="start" dominant-baseline="middle">Labeled references or controlled probes</text>
+<text x="68" y="117" font-family="Arial,Helvetica,sans-serif" font-size="12.8" font-weight="400" fill="#5d6872" text-anchor="start" dominant-baseline="middle">known model / harness data + target execution trace</text>
+<rect x="576" y="64" width="470" height="76" rx="4" fill="#ffffff" stroke="#b9c2ca" stroke-width="1.0"/>
+<text x="590" y="89" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#202b36" text-anchor="start" dominant-baseline="middle">Model-family identification</text>
+<text x="590" y="117" font-family="Arial,Helvetica,sans-serif" font-size="12.8" font-weight="400" fill="#5d6872" text-anchor="start" dominant-baseline="middle">match target within covered model labels</text>
+<line x1="530" y1="102" x2="566" y2="102" stroke="#315f7d" stroke-width="1.8"/>
+<path d="M566,102 L558,98 L558,106 Z" fill="#315f7d"/>
+<text x="70" y="167" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#28764b" text-anchor="start" dominant-baseline="middle">✓</text>
+<text x="95" y="167" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#202b36" text-anchor="start" dominant-baseline="middle">Identifies families within its evaluated label coverage</text>
+<text x="570" y="167" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#a65337" text-anchor="start" dominant-baseline="middle">×</text>
+<text x="596" y="167" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#202b36" text-anchor="start" dominant-baseline="middle">An unseen family needs a new label and validated references</text>
+<line x1="40" y1="203" x2="1060" y2="203" stroke="#b9c2ca" stroke-width="1"/>
+<text x="44" y="228" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#315f7d" text-anchor="start" dominant-baseline="middle">B</text>
+<text x="74" y="228" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#202b36" text-anchor="start" dominant-baseline="middle">OUR PROPOSED ROUTE: BEHAVIORAL PROFILING</text>
+<text x="1048" y="228" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#5d6872" text-anchor="end" dominant-baseline="middle">AttackAgent Detect</text>
+<rect x="54" y="258" width="250" height="76" rx="4" fill="#ffffff" stroke="#b9c2ca" stroke-width="1.0"/>
+<text x="68" y="283" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#202b36" text-anchor="start" dominant-baseline="middle">Execution-event log</text>
+<text x="68" y="311" font-family="Arial,Helvetica,sans-serif" font-size="12.8" font-weight="400" fill="#5d6872" text-anchor="start" dominant-baseline="middle">ordered executable events</text>
+<rect x="353" y="250" width="378" height="132" rx="4" fill="#f5f7f8" stroke="#315f7d" stroke-width="1.3"/>
+<text x="368" y="270" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#202b36" text-anchor="start" dominant-baseline="middle">B/S/T profile</text>
+<text x="368" y="293" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#5d6872" text-anchor="start" dominant-baseline="middle">one row per consecutive event window</text>
+<text x="510" y="306" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#5d6872" text-anchor="middle" dominant-baseline="middle">B</text>
+<rect x="486" y="313" width="17" height="10" rx="0.4" fill="#a8c9ef" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="508" y="313" width="17" height="10" rx="0.4" fill="#c4dcf6" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="486" y="330" width="17" height="10" rx="0.4" fill="#c4dcf6" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="508" y="330" width="17" height="10" rx="0.4" fill="#deebfa" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="486" y="347" width="17" height="10" rx="0.4" fill="#deebfa" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="508" y="347" width="17" height="10" rx="0.4" fill="#a8c9ef" stroke="#b9c2ca" stroke-width="1.2"/>
+<text x="585" y="306" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#5d6872" text-anchor="middle" dominant-baseline="middle">S</text>
+<rect x="561" y="313" width="17" height="10" rx="0.4" fill="#9fd2b8" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="583" y="313" width="17" height="10" rx="0.4" fill="#bfe3d0" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="561" y="330" width="17" height="10" rx="0.4" fill="#bfe3d0" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="583" y="330" width="17" height="10" rx="0.4" fill="#ddf0e5" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="561" y="347" width="17" height="10" rx="0.4" fill="#ddf0e5" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="583" y="347" width="17" height="10" rx="0.4" fill="#9fd2b8" stroke="#b9c2ca" stroke-width="1.2"/>
+<text x="660" y="306" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#5d6872" text-anchor="middle" dominant-baseline="middle">T</text>
+<rect x="636" y="313" width="17" height="10" rx="0.4" fill="#b9bdc4" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="658" y="313" width="17" height="10" rx="0.4" fill="#d1d4d8" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="636" y="330" width="17" height="10" rx="0.4" fill="#d1d4d8" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="658" y="330" width="17" height="10" rx="0.4" fill="#e6e8eb" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="636" y="347" width="17" height="10" rx="0.4" fill="#e6e8eb" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="658" y="347" width="17" height="10" rx="0.4" fill="#b9bdc4" stroke="#b9c2ca" stroke-width="1.2"/>
+<rect x="808" y="254" width="238" height="54" rx="4" fill="#ffffff" stroke="#b9c2ca" stroke-width="1.0"/>
+<text x="822" y="273" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#202b36" text-anchor="start" dominant-baseline="middle">Recorded-mode estimation</text>
+<text x="822" y="294" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="400" fill="#5d6872" text-anchor="start" dominant-baseline="middle">single-trace Human / Agent score</text>
+<rect x="808" y="319" width="238" height="54" rx="4" fill="#ffffff" stroke="#b9c2ca" stroke-width="1.0"/>
+<text x="822" y="338" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#202b36" text-anchor="start" dominant-baseline="middle">Trace-relation scoring</text>
+<text x="822" y="359" font-family="Arial,Helvetica,sans-serif" font-size="13.5" font-weight="400" fill="#5d6872" text-anchor="start" dominant-baseline="middle">pairwise score for a defined relation</text>
+<line x1="310" y1="320" x2="343" y2="320" stroke="#315f7d" stroke-width="1.8"/>
+<path d="M343,320 L335,316 L335,324 Z" fill="#315f7d"/>
+<line x1="735" y1="316" x2="780" y2="316" stroke="#315f7d" stroke-width="1.8"/>
+<path d="M780,316 L772,312 L772,320 Z" fill="#315f7d"/>
+<line x1="790" y1="280" x2="790" y2="346" stroke="#315f7d" stroke-width="1.5"/>
+<line x1="790" y1="280" x2="800" y2="280" stroke="#315f7d" stroke-width="1.8"/>
+<path d="M800,280 L792,276 L792,284 Z" fill="#315f7d"/>
+<line x1="790" y1="346" x2="800" y2="346" stroke="#315f7d" stroke-width="1.8"/>
+<path d="M800,346 L792,342 L792,350 Z" fill="#315f7d"/>
+<text x="70" y="417" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#28764b" text-anchor="start" dominant-baseline="middle">✓</text>
+<text x="95" y="417" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#202b36" text-anchor="start" dominant-baseline="middle">Compatible unseen Agents need no feature-definition change</text>
+<text x="70" y="449" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#28764b" text-anchor="start" dominant-baseline="middle">✓</text>
+<text x="95" y="449" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#202b36" text-anchor="start" dominant-baseline="middle">Feature extraction needs no model-name registry</text>
+<text x="570" y="417" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#a65337" text-anchor="start" dominant-baseline="middle">×</text>
+<text x="596" y="417" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#202b36" text-anchor="start" dominant-baseline="middle">Score transfer across versions needs held-out validation</text>
+<text x="570" y="449" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#a65337" text-anchor="start" dominant-baseline="middle">×</text>
+<text x="596" y="449" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#202b36" text-anchor="start" dominant-baseline="middle">Mode and trace-relation readouts use observed B/S/T evidence</text>
+<line x1="40" y1="478" x2="1060" y2="478" stroke="#b9c2ca" stroke-width="1"/>
+<text x="54" y="511" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#315f7d" text-anchor="start" dominant-baseline="middle">A target</text>
+<text x="220" y="511" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#202b36" text-anchor="start" dominant-baseline="middle">Identify the generating model</text>
+<text x="54" y="537" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#315f7d" text-anchor="start" dominant-baseline="middle">B target</text>
+<text x="220" y="537" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#202b36" text-anchor="start" dominant-baseline="middle">Characterize recorded mode and score trace relations</text>
+<text x="54" y="563" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#5d6872" text-anchor="start" dominant-baseline="middle">Scope</text>
+<text x="220" y="563" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#5d6872" text-anchor="start" dominant-baseline="middle">Different tasks; check marks describe design properties, not relative accuracy.</text>
+</svg>

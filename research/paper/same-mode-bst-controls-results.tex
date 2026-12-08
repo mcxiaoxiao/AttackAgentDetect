@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Length/presence and tool-overlap controls for same-task, same-mode retrieval. Same-task cross-mode HA pairs are negative. Rates are task-macro percentages; colors compare with E. B$^{-}$ omits tool-presence overlap.}
+\label{tab:same-mode-controls}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Data & Features & Hit@1 & BA & FMR & FSR & No-match \\
+\midrule
+CTH & E & 44.40 & 52.04 & 6.47 & 89.46 & 18.45 \\
+ & E+length+presence & \cellcolor{AblGoodMid}48.71 & \cellcolor{AblGoodMid}57.47 & \cellcolor{AblGoodLight}3.88 & \cellcolor{AblGoodDeep}81.18 & \cellcolor{AblGoodMid}14.40 \\
+ & E+length+presence+B+S & \cellcolor{AblGoodLight}46.79 & \cellcolor{AblGoodMid}56.61 & \cellcolor{AblBadLight}7.87 & \cellcolor{AblGoodDeep}78.91 & \cellcolor{AblBadMid}25.38 \\
+ & E+B$^{-}$+S & \cellcolor{AblGoodMid}47.43 & 52.80 & \cellcolor{AblBadMid}10.79 & \cellcolor{AblGoodMid}83.61 & \cellcolor{AblBadMid}26.39 \\
+\midrule
+AIT & E & 49.50 & 57.05 & 5.69 & 80.22 & 21.90 \\
+ & E+length+presence & 50.10 & \cellcolor{AblGoodMid}61.22 & \cellcolor{AblBadLight}7.57 & \cellcolor{AblGoodDeep}69.98 & \cellcolor{AblBadMid}27.21 \\
+ & E+length+presence+B+S+T & \cellcolor{AblGoodMid}55.66 & \cellcolor{AblGoodMid}62.95 & \cellcolor{AblBadLight}8.68 & \cellcolor{AblGoodDeep}65.42 & \cellcolor{AblBadDeep}31.64 \\
+ & E+B$^{-}$+S+T & 50.13 & \cellcolor{AblGoodLight}58.93 & \cellcolor{AblBadLight}7.45 & \cellcolor{AblGoodMid}74.69 & \cellcolor{AblBadMid}27.87 \\
+\bottomrule
+\end{tabular}
+\end{table}
