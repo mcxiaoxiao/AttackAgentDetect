@@ -28,6 +28,7 @@
 \AtBeginEnvironment{longtable}{\compacttableformat}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcommand{\tableheadercell}[1]{\textbf{#1}}
+\newcommand{\effectcell}[3]{\cellcolor{#1}{\shortstack{#2\\[-.3ex]{\scriptsize #3}}}}
 \definecolor{TableHeader}{HTML}{E8EFF2}
 \definecolor{TableStripe}{HTML}{F6F8F9}
 \definecolor{TableSection}{HTML}{EEF2F4}
@@ -37,17 +38,17 @@
 \definecolor{HumanBlue}{HTML}{1760D5}
 \definecolor{AblNeutral}{HTML}{F2F4F5}
 \definecolor{AblGoodLight}{HTML}{EAF3F2}
-\definecolor{AblGoodMid}{HTML}{CDE4E1}
+\definecolor{AblGoodMid}{HTML}{B3D0B8}
 \definecolor{AblGoodDeep}{HTML}{A7CFCA}
 \definecolor{AblBadLight}{HTML}{F8EEEE}
-\definecolor{AblBadMid}{HTML}{EFD8DA}
+\definecolor{AblBadMid}{HTML}{E7BEC2}
 \definecolor{AblBadDeep}{HTML}{E3B9BC}
-\definecolor{ScoreRedDeep}{HTML}{E4A5AA}
-\definecolor{ScoreRed}{HTML}{EFBCB4}
-\definecolor{ScoreYellow}{HTML}{F2E69B}
-\definecolor{ScoreYellowGreen}{HTML}{DDE7A0}
-\definecolor{ScoreGreenLight}{HTML}{BCDCA4}
-\definecolor{ScoreGreen}{HTML}{97C99F}
+\definecolor{ScoreRedDeep}{HTML}{EAC6C9}
+\definecolor{ScoreRed}{HTML}{F2D9D4}
+\definecolor{ScoreYellow}{HTML}{F4EAB8}
+\definecolor{ScoreYellowGreen}{HTML}{E8EBC2}
+\definecolor{ScoreGreenLight}{HTML}{D2E4C9}
+\definecolor{ScoreGreen}{HTML}{BDD8C1}
 \newcommand{\Human}{\textsc{Human}}
 \newcommand{\Agent}{\textsc{Agent}}
 \newcommand{\Unknown}{\textsc{Unknown}}
@@ -215,30 +216,30 @@ The selected 14-measurement fingerprint raises task-macro Hit@1/BA by 3.72/3.78 
 
 \begin{table}[!htbp]
 \centering\footnotesize
-\caption{Selected 14-measurement B/S/T retrieval ablation with training-fold regularization selection. Values are task-macro percentages.}
+\caption{Full B/S (CTH) and B/S/T (AIT) factorial ablation of the selected fingerprint. Cells show task-macro percentage and $\Delta$ from Baseline (pp).}
 \label{tab:compact-bst}
-\begin{tabularx}{\linewidth}{@{}ll*{6}{>{\raggedleft\arraybackslash}X}@{}}
+\begin{tabularx}{\linewidth}{@{}p{.07\linewidth}p{.21\linewidth}*{6}{>{\centering\arraybackslash}X}@{}}
 \toprule
 \rowcolor{TableHeader}
-\tableheadercell{Data} & \tableheadercell{Scorer} & \tableheadercell{Hit@1 $\uparrow$} & \tableheadercell{BA $\uparrow$} & \tableheadercell{FMR $\downarrow$} & \tableheadercell{FSR $\downarrow$} & \tableheadercell{No-match $\downarrow$} & \tableheadercell{\shortstack{HA outrank\\$\downarrow$}} \\
+\tableheadercell{Data} & \tableheadercell{Arm} & \tableheadercell{Hit@1} & \tableheadercell{BA} & \tableheadercell{FMR} & \tableheadercell{FSR} & \tableheadercell{No-match} & \tableheadercell{H/A rank} \\
 \midrule
 \rowcolors{2}{TableStripe}{white}
-CTH & Baseline & \cellcolor{ScoreRedDeep}{43.75} & \cellcolor{ScoreRedDeep}{52.41} & \cellcolor{ScoreRedDeep}{10.44} & \cellcolor{ScoreYellow}{84.74} & \cellcolor{ScoreRedDeep}{27.32} & \cellcolor{ScoreRedDeep}{33.38} \\
- & Baseline+B & \cellcolor{ScoreGreen}{47.28} & \cellcolor{ScoreYellow}{53.72} & \cellcolor{ScoreYellow}{7.86} & \cellcolor{ScoreYellow}{84.69} & \cellcolor{ScoreYellow}{21.00} & \cellcolor{ScoreGreen}{26.01} \\
- & Baseline+S & \cellcolor{ScoreYellow}{45.09} & \cellcolor{ScoreYellow}{53.72} & \cellcolor{ScoreGreen}{3.05} & \cellcolor{ScoreRedDeep}{89.51} & \cellcolor{ScoreGreen}{12.36} & \cellcolor{ScoreRed}{31.22} \\
- & Baseline+B+S & \textbf{\cellcolor{ScoreGreen}{47.47}} & \cellcolor{ScoreGreen}{56.19} & \cellcolor{ScoreRedDeep}{9.93} & \cellcolor{ScoreGreen}{77.68} & \cellcolor{ScoreRedDeep}{27.96} & \cellcolor{ScoreGreen}{25.41} \\
+CTH & Baseline & \effectcell{AblNeutral}{43.75}{ref.} & \effectcell{AblNeutral}{52.41}{ref.} & \effectcell{AblNeutral}{10.44}{ref.} & \effectcell{AblNeutral}{84.74}{ref.} & \effectcell{AblNeutral}{27.32}{ref.} & \effectcell{AblNeutral}{33.38}{ref.} \\
+ & Baseline+B & \effectcell{AblGoodMid}{47.28}{$\Delta$ +3.53} & \effectcell{AblGoodMid}{53.72}{$\Delta$ +1.31} & \effectcell{AblGoodMid}{7.86}{$\Delta$ -2.58} & \effectcell{AblGoodMid}{84.69}{$\Delta$ -0.05} & \effectcell{AblGoodMid}{21.00}{$\Delta$ -6.32} & \effectcell{AblGoodMid}{26.01}{$\Delta$ -7.37} \\
+ & Baseline+S & \effectcell{AblGoodMid}{45.09}{$\Delta$ +1.34} & \effectcell{AblGoodMid}{53.72}{$\Delta$ +1.31} & \effectcell{AblGoodMid}{3.05}{$\Delta$ -7.39} & \effectcell{AblBadMid}{89.51}{$\Delta$ +4.77} & \effectcell{AblGoodMid}{12.36}{$\Delta$ -14.96} & \effectcell{AblGoodMid}{31.22}{$\Delta$ -2.16} \\
+ & Baseline+B+S & \textbf{\effectcell{AblGoodMid}{47.47}{$\Delta$ +3.72}} & \textbf{\effectcell{AblGoodMid}{56.19}{$\Delta$ +3.78}} & \effectcell{AblGoodMid}{9.93}{$\Delta$ -0.51} & \effectcell{AblGoodMid}{77.68}{$\Delta$ -7.06} & \effectcell{AblBadMid}{27.96}{$\Delta$ +0.64} & \effectcell{AblGoodMid}{25.41}{$\Delta$ -7.97} \\
 \midrule
-AIT & Baseline & \cellcolor{ScoreRedDeep}{49.91} & \cellcolor{ScoreRedDeep}{57.13} & \cellcolor{ScoreRedDeep}{8.88} & \cellcolor{ScoreRedDeep}{76.85} & \cellcolor{ScoreRedDeep}{27.30} & \cellcolor{ScoreRedDeep}{31.12} \\
- & Baseline+B & \cellcolor{ScoreGreenLight}{54.67} & \cellcolor{ScoreGreen}{62.36} & \cellcolor{ScoreGreen}{4.14} & \cellcolor{ScoreGreenLight}{71.13} & \cellcolor{ScoreGreen}{18.41} & \cellcolor{ScoreRed}{29.05} \\
- & Baseline+S & \cellcolor{ScoreYellowGreen}{53.94} & \cellcolor{ScoreYellowGreen}{60.74} & \cellcolor{ScoreYellowGreen}{5.70} & \cellcolor{ScoreYellowGreen}{72.83} & \cellcolor{ScoreYellow}{23.87} & \cellcolor{ScoreYellow}{28.46} \\
- & Baseline+T & \cellcolor{ScoreYellowGreen}{54.29} & \cellcolor{ScoreYellow}{59.07} & \cellcolor{ScoreGreen}{3.98} & \cellcolor{ScoreRedDeep}{77.88} & \cellcolor{ScoreGreen}{17.76} & \cellcolor{ScoreYellow}{27.43} \\
- & Baseline+B+S & \cellcolor{ScoreGreen}{56.22} & \cellcolor{ScoreGreen}{62.59} & \cellcolor{ScoreGreenLight}{5.55} & \cellcolor{ScoreGreen}{69.28} & \cellcolor{ScoreYellow}{23.74} & \cellcolor{ScoreGreenLight}{25.65} \\
- & Baseline+B+T & \cellcolor{ScoreGreenLight}{55.47} & \cellcolor{ScoreGreen}{62.59} & \cellcolor{ScoreYellowGreen}{6.00} & \cellcolor{ScoreGreen}{68.82} & \cellcolor{ScoreRedDeep}{25.71} & \cellcolor{ScoreGreenLight}{25.45} \\
- & Baseline+S+T & \cellcolor{ScoreYellowGreen}{54.27} & \cellcolor{ScoreGreen}{61.73} & \cellcolor{ScoreGreenLight}{4.97} & \cellcolor{ScoreGreenLight}{71.57} & \cellcolor{ScoreYellowGreen}{22.08} & \cellcolor{ScoreYellowGreen}{27.04} \\
- & Baseline+B+S+T & \textbf{\cellcolor{ScoreGreen}{56.67}} & \cellcolor{ScoreGreenLight}{61.38} & \cellcolor{ScoreGreenLight}{5.38} & \cellcolor{ScoreYellowGreen}{71.86} & \cellcolor{ScoreYellow}{23.50} & \cellcolor{ScoreGreen}{23.57} \\
+AIT & Baseline & \effectcell{AblNeutral}{49.91}{ref.} & \effectcell{AblNeutral}{57.13}{ref.} & \effectcell{AblNeutral}{8.88}{ref.} & \effectcell{AblNeutral}{76.85}{ref.} & \effectcell{AblNeutral}{27.30}{ref.} & \effectcell{AblNeutral}{31.12}{ref.} \\
+ & Baseline+B & \effectcell{AblGoodMid}{54.67}{$\Delta$ +4.76} & \effectcell{AblGoodMid}{62.36}{$\Delta$ +5.23} & \effectcell{AblGoodMid}{4.14}{$\Delta$ -4.74} & \effectcell{AblGoodMid}{71.13}{$\Delta$ -5.72} & \effectcell{AblGoodMid}{18.41}{$\Delta$ -8.89} & \effectcell{AblGoodMid}{29.05}{$\Delta$ -2.07} \\
+ & Baseline+S & \effectcell{AblGoodMid}{53.94}{$\Delta$ +4.03} & \effectcell{AblGoodMid}{60.74}{$\Delta$ +3.61} & \effectcell{AblGoodMid}{5.70}{$\Delta$ -3.18} & \effectcell{AblGoodMid}{72.83}{$\Delta$ -4.02} & \effectcell{AblGoodMid}{23.87}{$\Delta$ -3.43} & \effectcell{AblGoodMid}{28.46}{$\Delta$ -2.66} \\
+ & Baseline+T & \effectcell{AblGoodMid}{54.29}{$\Delta$ +4.38} & \effectcell{AblGoodMid}{59.07}{$\Delta$ +1.94} & \effectcell{AblGoodMid}{3.98}{$\Delta$ -4.90} & \effectcell{AblBadMid}{77.88}{$\Delta$ +1.03} & \effectcell{AblGoodMid}{17.76}{$\Delta$ -9.54} & \effectcell{AblGoodMid}{27.43}{$\Delta$ -3.69} \\
+ & Baseline+B+S & \effectcell{AblGoodMid}{56.22}{$\Delta$ +6.31} & \effectcell{AblGoodMid}{62.59}{$\Delta$ +5.46} & \effectcell{AblGoodMid}{5.55}{$\Delta$ -3.33} & \effectcell{AblGoodMid}{69.28}{$\Delta$ -7.57} & \effectcell{AblGoodMid}{23.74}{$\Delta$ -3.56} & \effectcell{AblGoodMid}{25.65}{$\Delta$ -5.47} \\
+ & Baseline+B+T & \effectcell{AblGoodMid}{55.47}{$\Delta$ +5.56} & \effectcell{AblGoodMid}{62.59}{$\Delta$ +5.46} & \effectcell{AblGoodMid}{6.00}{$\Delta$ -2.88} & \effectcell{AblGoodMid}{68.82}{$\Delta$ -8.03} & \effectcell{AblGoodMid}{25.71}{$\Delta$ -1.59} & \effectcell{AblGoodMid}{25.45}{$\Delta$ -5.67} \\
+ & Baseline+S+T & \effectcell{AblGoodMid}{54.27}{$\Delta$ +4.36} & \effectcell{AblGoodMid}{61.73}{$\Delta$ +4.60} & \effectcell{AblGoodMid}{4.97}{$\Delta$ -3.91} & \effectcell{AblGoodMid}{71.57}{$\Delta$ -5.28} & \effectcell{AblGoodMid}{22.08}{$\Delta$ -5.22} & \effectcell{AblGoodMid}{27.04}{$\Delta$ -4.08} \\
+ & Baseline+B+S+T & \textbf{\effectcell{AblGoodMid}{56.67}{$\Delta$ +6.76}} & \textbf{\effectcell{AblGoodMid}{61.38}{$\Delta$ +4.25}} & \effectcell{AblGoodMid}{5.38}{$\Delta$ -3.50} & \effectcell{AblGoodMid}{71.86}{$\Delta$ -4.99} & \effectcell{AblGoodMid}{23.50}{$\Delta$ -3.80} & \textbf{\effectcell{AblGoodMid}{23.57}{$\Delta$ -7.55}} \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Baseline is the equal-weight command-unigram/action-bigram TF--IDF similarity. Every CTH and AIT arm improves Hit@1 and BA over Baseline. The minimum pair-over-single margins are +0.190 pp on CTH and -0.025 pp on AIT; one AIT Hit@1 comparison is effectively tied. The AIT full-versus-pair margin is -1.211 pp. AIT measures timing and CTH uses B/S. No-match is the fraction of positive-withheld galleries that receive a link. HA outrank counts same-task cross-mode negatives above the positive, with half-credit for ties. Within each dataset and metric column, red-to-yellow-to-green maps that dataset's observed value range; green is favorable for that metric's direction. Color scales are normalized separately for CTH and AIT, so colors compare rows within a dataset. The table values and Baseline rows preserve the measured changes relative to Baseline.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Baseline is equal-weight command-unigram/action-bigram TF--IDF cosine similarity. Cells show score (top) and $\Delta=$score minus the cohort's Baseline in percentage points (bottom); `ref.' marks the Baseline row. Green marks improvement and rose marks deterioration relative to Baseline; higher Hit@1/BA and lower FMR/FSR, No-match, and H/A rank are favorable. The full fingerprint improves Hit@1, BA, FMR, FSR, and H/A rank in both cohorts; CTH No-match acceptance rises by 0.64 pp, while AIT falls by 3.80 pp. No-match is the fraction of positive-withheld galleries that receive a link. H/A rank counts same-task cross-mode negatives above the positive, with half-credit for ties. The minimum pair-over-single margins are +0.190 pp on CTH and -0.025 pp on AIT; one AIT Hit@1 comparison is effectively tied. The AIT full-versus-pair margin is -1.211 pp. AIT measures timing and CTH uses B/S.\end{minipage}
 \end{table}
 
 \subsection{Retrieval and Association-Model Comparison}
@@ -279,9 +280,9 @@ AIT$\to$CTH transfer & \cellcolor{ScoreYellowGreen}{58.7} & \cellcolor{ScoreYell
 CTH$\to$AIT transfer & \cellcolor{ScoreYellowGreen}{58.8} & \cellcolor{ScoreYellow}{39.6} & \cellcolor{ScoreYellowGreen}{57.8} \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright The first group reports within-release holdouts; the second evaluates transfer from one release to the other. Transfer uses B/S with action-category summaries. Source selection and fixed readouts use threshold 0.5. All three BA columns use one absolute scale: below 30 deep red, 30--34.9 red, 35--39.9 yellow, 40--59.9 yellow-green, 60--74.9 light green, and 75 or above green.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright The first group reports within-release holdouts; the second evaluates transfer from one release to the other. Transfer uses B/S with action-category summaries. Source selection and fixed readouts use threshold 0.5. The shared BA color scale runs from light rose (below 30) through rose (30--34.9), yellow (35--39.9), yellow-green (40--59.9), pale green (60--74.9), to green (75 and above).\end{minipage}
 \end{table}
-Command TF--IDF exceeds the selected fingerprint in each within-release holdout shown. For cross-release transfer, B/S with action-category summaries exceeds command TF--IDF in both directions. Sequence-only Transformer controls and a B/S+Transformer extension are exploratory H/A comparisons; Appendix~\ref{app:exploratory-sequences} reports their results. The selected B/S fingerprint remains the main readout.\FloatBarrier
+Command TF--IDF exceeds the selected fingerprint in each within-release holdout shown. For cross-release transfer, B/S with action-category summaries exceeds command TF--IDF in both directions. The B/S+Transformer fusion improves on the sequence-only model in AIT task/source holdouts (81.8/78.3\% vs. 61.6/58.8\%), but remains below B/S alone (88.4/89.6\%); its cross-release transfer BA is 58.2/57.2\%, compared with 61.9/57.7\% for B/S. Transformer, BiGRU, CodeBERT, and fusion comparisons are in Appendix Section~\ref{app:exploratory-sequences}, Tables~\ref{tab:exploratory-recognition}--\ref{tab:bs-transformer-transfer}. The selected B/S fingerprint remains the main readout.\FloatBarrier
 
 \section{Discussion}
 The selected fingerprint ranks the designated match more often and lowers false-merge rates by 0.50 points on CTH and 3.50 points on AIT. No-match acceptance rises by 0.65 points on CTH and falls by 3.80 points on AIT. At the calibrated operating point, the missed-link rate falls by 7.06 points on CTH and 4.99 points on AIT. One CTH fold accepts only Baseline fallback links at the constrained operating point. The block removals test ranking independently of these acceptance cutoffs.
@@ -322,10 +323,14 @@ Learner controls & XGBoost, RBF-SVM, and depth-3 decision tree use the same matc
 \multicolumn{3}{@{}l}{\textbf{Recorded-source H/A classification}} \\
 \rowcolor{AblNeutral}
 Main method & Single-trace B/S summaries plus fixed command-presence features; the AIT timed arm also adds T. Training folds select class-balanced logistic regression or Extra Trees; threshold 0.5. & Task-held-out BA is 89.8\% on CTH and 88.1\% on AIT. Full holdouts and feature controls: Tables~\ref{tab:ha-classification} and~\ref{tab:ha-classification-features}. \\
-Exploratory Transformer & Sequence-only action-family Transformer and a B/S+Transformer neural extension; supplementary comparison only. & Fusion improves over sequence-only on AIT task/source holdouts (81.8/78.3\% vs. 61.6/58.8\%) but trails B/S alone (88.4/89.6\%) and does not improve transfer (58.2/57.2\% vs. 61.9/57.7\%). Tables~\ref{tab:bs-transformer-extension}--\ref{tab:bs-transformer-transfer}. \\
+\midrule
+\rowcolor{TableSection}
+\multicolumn{3}{@{}l}{\textbf{Appendix-only sequence-model exploration}} \\
+\rowcolor{white}
+Sequence models & Transformer, BiGRU, CodeBERT, and B/S+Transformer; supplementary H/A comparisons. & Fusion improves on sequence-only on AIT task/source holdouts (81.8/78.3\% vs. 61.6/58.8\%) but trails B/S alone (88.4/89.6\%) and on transfer (58.2/57.2\% vs. 61.9/57.7\%). Details: Section~\ref{app:exploratory-sequences}, Tables~\ref{tab:exploratory-recognition}--\ref{tab:bs-transformer-transfer}. \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.3em}\begin{minipage}{\linewidth}\footnotesize\raggedright Gray fill marks the primary methods and results discussed in the main text. Unshaded rows summarize matched learner controls or exploratory sequence experiments; full metrics and intervals remain in the cited tables. The neural extension rows use a separate five-fold task panel, so their B/S control estimates are not the main-table estimates.\end{minipage}
+\par\vspace{.3em}\begin{minipage}{\linewidth}\footnotesize\raggedright Gray fill marks the primary methods discussed in the main text. The blue-gray band labels appendix-only sequence-model exploration; full metrics and intervals remain in the cited tables. The neural extension uses a separate five-fold task panel, so its B/S control estimates are not the main-table estimates.\end{minipage}
 \end{table}
 
 \subsection{Full same-mode learner comparison}
@@ -337,7 +342,7 @@ Exploratory Transformer & Sequence-only action-family Transformer and a B/S+Tran
 \begin{tabularx}{\linewidth}{@{}llXrrrrrr@{}}
 \toprule
 \rowcolor{TableHeader}
-\tableheadercell{Data} & \tableheadercell{Learner} & \tableheadercell{Scorer} & \tableheadercell{Hit@1 $\uparrow$} & \tableheadercell{BA $\uparrow$} & \tableheadercell{FMR $\downarrow$} & \tableheadercell{FSR $\downarrow$} & \tableheadercell{No-match $\downarrow$} & \tableheadercell{\shortstack{HA outrank\\$\downarrow$}} \\
+\tableheadercell{Data} & \tableheadercell{Learner} & \tableheadercell{Scorer} & \tableheadercell{Hit@1 $\uparrow$} & \tableheadercell{BA $\uparrow$} & \tableheadercell{FMR $\downarrow$} & \tableheadercell{FSR $\downarrow$} & \tableheadercell{No-match $\downarrow$} & \tableheadercell{H/A rank} \\
 \midrule
 % main-comparison table uses explicit dataset bands and highlighted primary rows
 
@@ -399,7 +404,7 @@ AIT & TREE & Baseline+B+S+T & 26.79 & 50.00 & 0.00 & 100.00 & 0.00 & 47.22 \\
 \begin{tabularx}{\linewidth}{@{}ll*{6}{>{\raggedleft\arraybackslash}X}@{}}
 \toprule
 \rowcolor{TableHeader}
-\tableheadercell{Data} & \tableheadercell{Scorer} & \tableheadercell{Hit@1 $\uparrow$} & \tableheadercell{BA $\uparrow$} & \tableheadercell{FMR $\downarrow$} & \tableheadercell{FSR $\downarrow$} & \tableheadercell{No-match $\downarrow$} & \tableheadercell{\shortstack{HA outrank\\$\downarrow$}} \\
+\tableheadercell{Data} & \tableheadercell{Scorer} & \tableheadercell{Hit@1 $\uparrow$} & \tableheadercell{BA $\uparrow$} & \tableheadercell{FMR $\downarrow$} & \tableheadercell{FSR $\downarrow$} & \tableheadercell{No-match $\downarrow$} & \tableheadercell{H/A rank} \\
 \midrule
 \rowcolors{2}{TableStripe}{white}
 CTH & Baseline+L/P & \cellcolor{AblNeutral}{43.75} & \cellcolor{AblNeutral}{52.41} & \cellcolor{AblNeutral}{10.44} & \cellcolor{AblNeutral}{84.74} & \cellcolor{AblNeutral}{27.32} & \cellcolor{AblNeutral}{33.38} \\
@@ -417,7 +422,7 @@ AIT & Baseline+L/P & \cellcolor{AblNeutral}{49.91} & \cellcolor{AblNeutral}{57.1
  & Baseline+L/P+B+S+T & \textbf{\cellcolor{ScoreGreen}{54.33}} & \cellcolor{ScoreYellow}{56.78} & \cellcolor{ScoreGreen}{3.60} & \cellcolor{ScoreRedDeep}{82.84} & \cellcolor{ScoreGreen}{14.52} & \cellcolor{ScoreGreen}{24.01} \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Baseline+L/P adds log-length mean and difference, plus command-presence Jaccard. All B/S/T additions use the same task splits and gallery cutoff policy. Colors show direction-adjusted changes relative to Baseline+L/P: the reference row is neutral gray, yellow marks changes within +/-0.5 pp, red marks losses beyond 0.5 pp, and green marks gains beyond 0.5 pp, with stronger shades above 2 and 4 pp. Green is favorable for every metric. Colors describe effect size, not statistical significance.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Baseline+L/P adds log-length mean and difference, plus command-presence Jaccard. All B/S/T additions use the same task splits and gallery cutoff policy. Colors show direction-adjusted changes relative to Baseline+L/P: the reference row is neutral gray, yellow marks changes within +/-0.5 pp, rose marks losses beyond 0.5 pp, and green marks gains beyond 0.5 pp, with stronger shades above 2 and 4 pp. FSR rises for every B/S/T addition in both cohorts, so its rose cells denote higher false-split rates; lower FSR is favorable. Colors describe effect size, not statistical significance.\end{minipage}
 \end{table}
 
 \FloatBarrier
@@ -601,7 +606,7 @@ CTH$\to$AIT & 57.8 & 0.575 & 68.9 & 18.8 \\
 
 \subsection{Exploratory sequence controls and B/S-based neural extensions}
 \label{app:exploratory-sequences}
-We first treated command-head TF--IDF, a one-layer BiGRU and Transformer over generic action-family sequences~\cite{vaswani2017}, and frozen CodeBERT embeddings~\cite{codebert} as standalone controls. These comparisons ask whether other sequence representations carry signal; they are not proposed replacements for the B/S fingerprint. We then tested an actual B/S-based extension by concatenating a learned projection of the common B/S profile with the pooled action-family Transformer representation. The B/S-only neural MLP and sequence-only Transformer use the same folds, optimizer, epoch-selection procedure, and refit schedule as the fused model. All neural models use three fixed seeds; grouped validation selects the epoch count, then each model is reinitialized and refit on the full outer training fold. In the B/S branch, the 27 continuous summaries are median-imputed and standardized using training rows only, while fixed command-presence indicators are left unscaled. CodeBERT uses mean-pooled non-special-token embeddings, fold-fitted PCA to 16 dimensions, and a 512-token limit; one of 315 records was truncated. CTH contributes 206 traces across 54 tasks, and AIT contributes 109 runs across 12 tasks. Task-held-out results use five joint task folds. The AIT source holdout uses three folds over six Human participants and three Agent model families, training each fold on CTH plus the remaining AIT sources. Cross-release neural models select epochs using source-only validation and refit on all source records; target labels are reserved for final scoring.
+We first treated command-head TF--IDF, a one-layer BiGRU and Transformer over generic action-family sequences~\cite{vaswani2017}, and frozen CodeBERT embeddings~\cite{codebert} as standalone controls. These comparisons ask whether other sequence representations carry signal; they are not proposed replacements for the B/S fingerprint. We then tested a B/S-based extension by concatenating a learned projection of the B/S profile with the pooled Transformer representation. The B/S MLP and Transformer use the same folds, optimizer, epoch-selection procedure, and refit schedule as the fused model. All neural models use three fixed seeds; grouped validation selects the epoch count, then each model is reinitialized and refit on the full outer training fold. In the B/S branch, the 27 continuous summaries are median-imputed and standardized using training rows only, while fixed command-presence indicators are left unscaled. CodeBERT uses mean-pooled non-special-token embeddings, fold-fitted PCA to 16 dimensions, and a 512-token limit; one of 315 records was truncated. CTH contributes 206 traces across 54 tasks, and AIT contributes 109 runs across 12 tasks. Task-held-out results use five joint task folds. The AIT source holdout uses three folds over six Human participants and three Agent model families, training each fold on CTH plus the remaining AIT sources. Cross-release neural models select epochs using source-only validation and refit on all source records; target labels are reserved for final scoring.
 
 \begin{table}[!htbp]
 \centering\footnotesize
@@ -613,11 +618,11 @@ We first treated command-head TF--IDF, a one-layer BiGRU and Transformer over ge
 \tableheadercell{Method} & \tableheadercell{CTH task holdout} & \tableheadercell{AIT task holdout} & \tableheadercell{AIT source holdout} \\
 \midrule
 \rowcolor{AblNeutral}
-Common B/S profile & 90.4 [86.0, 94.8] & 88.4 [81.3, 94.4] & 89.6 [84.4, 94.8] \\
+B/S profile & 90.4 [86.0, 94.8] & 88.4 [81.3, 94.4] & 89.6 [84.4, 94.8] \\
 Command TF--IDF & 94.3 [89.8, 97.8] & 93.6 [88.8, 97.8] & 85.3 [77.8, 92.4] \\
 Frozen CodeBERT & 84.7 [78.1, 90.6] & 72.1 [62.5, 81.1] & 66.2 [53.3, 77.3] \\
 BiGRU & 85.0 [78.6, 90.7] & 61.0 [54.0, 67.9] & 59.7 [50.4, 69.4] \\
-Action-family Transformer (sequence-only) & 86.3 [80.2, 91.4] & 65.0 [54.9, 75.1] & 58.3 [47.0, 69.7] \\
+Transformer & 86.3 [80.2, 91.4] & 65.0 [54.9, 75.1] & 58.3 [47.0, 69.7] \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -632,14 +637,14 @@ Action-family Transformer (sequence-only) & 86.3 [80.2, 91.4] & 65.0 [54.9, 75.1
 \tableheadercell{Method} & \tableheadercell{AIT$\to$CTH} & \tableheadercell{CTH$\to$AIT} \\
 \midrule
 \rowcolor{AblNeutral}
-Common B/S profile & 61.9 [56.2, 67.4] & 57.7 [47.3, 68.4] \\
+B/S profile & 61.9 [56.2, 67.4] & 57.7 [47.3, 68.4] \\
 Command TF--IDF & 47.7 [45.1, 50.8] & 50.0 [50.0, 50.0] \\
 Frozen CodeBERT & 43.2 [37.0, 49.7] & 49.2 [44.0, 54.4] \\
 BiGRU & 53.9 [50.0, 57.7] & 59.9 [53.1, 66.3] \\
-Action-family Transformer (sequence-only) & 74.7 [67.8, 80.9] & 63.1 [52.4, 72.1] \\
+Transformer & 74.7 [67.8, 80.9] & 63.1 [52.4, 72.1] \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright The Transformer improves over the common B/S profile by 12.8 pp on AIT$\to$CTH (paired task-cluster 95\% interval +4.2 to +20.8); its 5.4 pp gain on CTH$\to$AIT has interval $-12.2$ to +22.8. The BiGRU is directional: its paired change is $-8.0$ pp ($-14.5$ to $-1.2$) on AIT$\to$CTH and +2.2 pp ($-13.4$ to +17.7) on CTH$\to$AIT. The intervals resample tasks, not traces. The main-text source classifier jointly searches a broader feature set; these exploratory comparisons select each representation within training data and their within-release point estimates use a different selection scope.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright The Transformer improves over the B/S profile by 12.8 pp on AIT$\to$CTH (paired task-cluster 95\% interval +4.2 to +20.8); its 5.4 pp gain on CTH$\to$AIT has interval $-12.2$ to +22.8. The BiGRU is directional: its paired change is $-8.0$ pp ($-14.5$ to $-1.2$) on AIT$\to$CTH and +2.2 pp ($-13.4$ to +17.7) on CTH$\to$AIT. The intervals resample tasks, not traces. The main-text source classifier jointly searches a broader feature set; these exploratory comparisons select each representation within training data and their within-release point estimates use a different selection scope.\end{minipage}
 \end{table}
 
 The standalone Transformer has an exploratory AIT$\to$CTH transfer signal, but it is only a sequence-only control. The following matched fusion ablation directly tests whether that signal improves the B/S-based method.
@@ -654,10 +659,10 @@ The standalone Transformer has an exploratory AIT$\to$CTH transfer signal, but i
 \tableheadercell{Method} & \tableheadercell{CTH task holdout} & \tableheadercell{AIT task holdout} & \tableheadercell{AIT source holdout} \\
 \midrule
 \rowcolor{AblNeutral}
-Common B/S profile & 90.4 [86.0, 94.8] & 88.4 [81.3, 94.4] & 89.6 [84.4, 94.8] \\
-B/S-only MLP & 87.2 [81.5, 92.9] & 84.6 [75.6, 92.4] & 85.6 [76.1, 93.3] \\
-Action-family Transformer (sequence-only) & 86.6 [80.4, 92.0] & 61.6 [54.3, 69.2] & 58.8 [48.3, 68.5] \\
-B/S + action-family Transformer & 90.4 [85.5, 94.8] & 81.8 [71.7, 90.8] & 78.3 [65.0, 89.2] \\
+B/S profile & 90.4 [86.0, 94.8] & 88.4 [81.3, 94.4] & 89.6 [84.4, 94.8] \\
+B/S MLP & 87.2 [81.5, 92.9] & 84.6 [75.6, 92.4] & 85.6 [76.1, 93.3] \\
+Transformer & 86.6 [80.4, 92.0] & 61.6 [54.3, 69.2] & 58.8 [48.3, 68.5] \\
+B/S+Transformer & 90.4 [85.5, 94.8] & 81.8 [71.7, 90.8] & 78.3 [65.0, 89.2] \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -672,13 +677,13 @@ B/S + action-family Transformer & 90.4 [85.5, 94.8] & 81.8 [71.7, 90.8] & 78.3 [
 \tableheadercell{Method} & \tableheadercell{AIT$\to$CTH} & \tableheadercell{CTH$\to$AIT} \\
 \midrule
 \rowcolor{AblNeutral}
-Common B/S profile & 61.9 [56.2, 67.4] & 57.7 [47.3, 68.4] \\
-B/S-only MLP & 47.4 [41.7, 52.9] & 53.9 [47.2, 61.2] \\
-Action-family Transformer (sequence-only) & 80.3 [72.7, 86.9] & 62.3 [52.4, 71.4] \\
-B/S + action-family Transformer & 58.2 [52.0, 64.5] & 57.2 [49.3, 65.1] \\
+B/S profile & 61.9 [56.2, 67.4] & 57.7 [47.3, 68.4] \\
+B/S MLP & 47.4 [41.7, 52.9] & 53.9 [47.2, 61.2] \\
+Transformer & 80.3 [72.7, 86.9] & 62.3 [52.4, 71.4] \\
+B/S+Transformer & 58.2 [52.0, 64.5] & 57.2 [49.3, 65.1] \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Paired task-cluster changes for fusion versus the sequence-only Transformer are +3.9 pp (95\% interval $-1.5$ to +9.3) on CTH task holdout, +20.2 (+6.6 to +31.5) on AIT task holdout, and +19.6 (+10.9 to +27.2) on AIT source holdout. The transfer changes are $-22.1$ ($-31.5$ to $-12.4$) for AIT$\to$CTH and $-5.1$ ($-12.5$ to +2.2) for CTH$\to$AIT. Relative to the established common B/S profile, the fusion changes are 0.0 ($-4.8$ to +4.8), $-6.6$ ($-15.3$ to +1.4), $-11.3$ ($-23.8$ to 0.0), $-3.7$ ($-11.1$ to +3.6), and $-0.5$ ($-16.1$ to +15.3), respectively. The intervals resample tasks, not traces. Thus B/S adds measurable signal over sequence-only input on the two AIT holdouts, but this fusion does not reliably improve on the common B/S classifier or transfer across releases.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Paired task-cluster changes for fusion versus the sequence-only Transformer are +3.9 pp (95\% interval $-1.5$ to +9.3) on CTH task holdout, +20.2 (+6.6 to +31.5) on AIT task holdout, and +19.6 (+10.9 to +27.2) on AIT source holdout. The transfer changes are $-22.1$ ($-31.5$ to $-12.4$) for AIT$\to$CTH and $-5.1$ ($-12.5$ to +2.2) for CTH$\to$AIT. Relative to the B/S profile, the fusion changes are 0.0 ($-4.8$ to +4.8), $-6.6$ ($-15.3$ to +1.4), $-11.3$ ($-23.8$ to 0.0), $-3.7$ ($-11.1$ to +3.6), and $-0.5$ ($-16.1$ to +15.3), respectively. The intervals resample tasks, not traces. Thus B/S adds measurable signal over sequence-only input on the two AIT holdouts, but this fusion does not reliably improve on the B/S classifier or transfer across releases.\end{minipage}
 \end{table}
 
 \FloatBarrier
@@ -692,7 +697,7 @@ B/S + action-family Transformer & 58.2 [52.0, 64.5] & 57.2 [49.3, 65.1] \\
 \begin{tabularx}{\linewidth}{@{}lXrrrrrr@{}}
 \toprule
 \rowcolor{TableHeader}
-\tableheadercell{Data} & \tableheadercell{Scorer} & \tableheadercell{Hit@1 $\uparrow$} & \tableheadercell{BA $\uparrow$} & \tableheadercell{FMR $\downarrow$} & \tableheadercell{FSR $\downarrow$} & \tableheadercell{No-match $\downarrow$} & \tableheadercell{\shortstack{HA outrank\\$\downarrow$}} \\
+\tableheadercell{Data} & \tableheadercell{Scorer} & \tableheadercell{Hit@1 $\uparrow$} & \tableheadercell{BA $\uparrow$} & \tableheadercell{FMR $\downarrow$} & \tableheadercell{FSR $\downarrow$} & \tableheadercell{No-match $\downarrow$} & \tableheadercell{H/A rank} \\
 \midrule
 \rowcolors{2}{TableStripe}{white}
 CTH & Full & 51.32 & 52.04 & 2.94 & 92.98 & 11.48 & 27.35 \\
@@ -860,15 +865,15 @@ The follow-up tested AIT-leaning masks, timing additions, cutoff calibration, co
 
 \begin{table}[!htbp]
 \centering\small
-\caption{100-draw factorial margins for the selected profile and follow-up readouts.}
+\caption{100-draw factorial margins (pp) for the selected profile and follow-up readouts.}
 \label{tab:ait-final-refinements}
-\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}X>{\centering\arraybackslash}p{.12\linewidth}>{\centering\arraybackslash}p{.12\linewidth}>{\centering\arraybackslash}p{.10\linewidth}@{}}
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}X>{\centering\arraybackslash}p{.10\linewidth}>{\centering\arraybackslash}p{.10\linewidth}>{\centering\arraybackslash}p{.08\linewidth}@{}}
 \toprule
 \rowcolor{TableHeader}
-\tableheadercell{Readout} & \tableheadercell{Selection procedure} & \tableheadercell{CTH (pp)} & \tableheadercell{AIT (pp)} & \tableheadercell{Shared gate} \\
+\tableheadercell{Readout} & \tableheadercell{Selection procedure} & \tableheadercell{CTH} & \tableheadercell{AIT} & \tableheadercell{Gate} \\
 \midrule
 \rowcolors{2}{TableStripe}{white}
-Selected 14-dim profile & 315 13D masks; top-10 pair-margin beam; 100-draw confirmation & +0.19 & -1.21 & Fail \\
+Selected 14D profile & 315 13D masks; top-10 pair-margin beam; 100-draw confirmation & +0.19 & -1.21 & Fail \\
 Prior 10-dim anchor & Fixed-profile 100-draw control & +0.30 & -0.18 & Fail \\
 AIT-leaning profile & B4/B7; S4/S6/S7/S8/S9/S11; T3/T9 & -1.26 & -0.22 & Fail \\
 BA cutoff & Maximize task-macro BA under the same error ceilings & -0.37 & -0.40 & Fail \\
