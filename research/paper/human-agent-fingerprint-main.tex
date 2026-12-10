@@ -28,7 +28,7 @@
 \AtBeginEnvironment{longtable}{\compacttableformat}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcommand{\tableheadercell}[1]{\textbf{#1}}
-\newcommand{\effectcell}[3]{\cellcolor{#1}{\shortstack{#2\\[-.3ex]{\scriptsize #3}}}}
+\newcommand{\heatcell}[2]{\cellcolor{#1}{#2}}
 \definecolor{TableHeader}{HTML}{E8EFF2}
 \definecolor{TableStripe}{HTML}{F6F8F9}
 \definecolor{TableSection}{HTML}{EEF2F4}
@@ -39,7 +39,7 @@
 \definecolor{AblNeutral}{HTML}{F2F4F5}
 \definecolor{AblGoodLight}{HTML}{EAF3F2}
 \definecolor{AblGoodMid}{HTML}{B3D0B8}
-\definecolor{AblGoodDeep}{HTML}{A7CFCA}
+\definecolor{AblGoodDeep}{HTML}{A4C7A8}
 \definecolor{AblBadLight}{HTML}{F8EEEE}
 \definecolor{AblBadMid}{HTML}{E7BEC2}
 \definecolor{AblBadDeep}{HTML}{E3B9BC}
@@ -130,24 +130,32 @@ Agent security research examines attack preferences, emulated adversary behavior
 
 
 \section{Method}
-\subsection{Feature Representation}
-We describe an execution using three kinds of observable measurements: local behavior (B), sequence organization (S), and launch-gap timing (T). Earlier UNIX user-model work characterized commands, their order, and inter-command timing~\cite{mcmahon}; it motivates testing these signal families but does not determine which measurements are retained. We extract the measurements from consecutive eight-event windows over the first 128 events and pool each measurement using its mean, standard deviation, and normalized-position trend. B represents local command diversity and action repetition. S represents novelty, returns, and command-fragment reuse. The selected T measurements capture launch-gap burstiness, median gap, and absolute and scale-relative repeat-versus-switch contrasts; other timing measurements remain available as opt-ins.
+\subsection{Design Rationale and Feature Representation}
+Earlier UNIX user profiling studies tested distinctive command use, command transitions, and sequence matching~\cite{schonlau2001}. McMahon and Sholl also modeled the intervals between command invocations~\cite{mcmahon}. These studies motivate examining which commands appear, how they are ordered, and how they are spaced in time. In our setting, runs of the same benchmark task can share commands even when their recorded modes differ. We therefore augment command and action similarity with a fingerprint that describes execution within each run. The primary association target requires both a shared task and the same recorded mode. Same-task pairs from different modes are hard negatives. A separate experiment reuses the fingerprint to classify the released Human/Agent label of a single trace.
 
-The input supplies ordered event symbols and session boundaries. T also requires a comparable launch clock. CTH supplies B and S, and AIT supplies all three. We fit median imputation and scaling on training traces. For pairwise retrieval we compute absolute differences between pooled measurements and add B's length and symbol-set overlap evidence; S11 contributes training-fitted TF--IDF signature similarities. The selected \texttt{bst-3} profile contains 13 scalar window measurements and one pairwise TF--IDF signature (public S6). Within-release source classification uses the nine selected B/S scalars with fixed command presence; the AIT timed arm also evaluates the four T scalars. Optional category vectors provide additional source-classification controls.
+\textbf{Local behavior (B)} measures the diversity of commands and the tendency to repeat or switch actions within a window. Candidate measurements include command entropy, action-bigram repetition, and uncertainty about the next action. \textbf{Sequence organization (S)} measures how activity develops across the run. It tracks when commands first appear, how ordered fragments recur, and how the mix of actions changes from one window to the next. It also includes candidates that compare ordered fragments directly between two traces.
+
+\textbf{Timing (T)} measures pace when comparable launch timestamps are available. The median launch gap describes typical pace. Interevent burstiness captures how uneven the gaps are~\cite{gohbarabasi2008}. To test whether pace depends on the type of transition, we also compare gaps between repeated actions with gaps at action switches, both directly and relative to the window's typical gap. Ordered events and session boundaries suffice for the common B/S representation. CTH supports B/S, and AIT also supports T.
+
+We compute the scalar measurements over consecutive eight-event windows in the first 128 events. The window mean, standard deviation, and normalized-position trend summarize a measurement's typical level, variation, and change over the run. We fit median imputation and scaling on training traces. The association scorer compares pooled measurements between two traces and combines those differences with the command and sequence similarities defined below. The literature motivates the three measurement families. The retrieval experiment determines which measurements enter the default.
 
 \subsection{Selecting the Default Measurements}
-Dimension selection is empirical rather than prescribed by measurement categories. The search began with 22 observed scalar candidates, then added action-order signatures and timing candidates; the value of each specific measurement is determined on matched-task retrieval. For a feature $f$ and task-macro metric $M_m$ (Hit@1 or balanced accuracy), we measure its contribution by changing only that feature against the current reference profile $P$:
+We first screened 22 observable scalar measurements, then considered additional order signatures and timing measurements. The screening criterion was performance on matched-task retrieval. For a measurement $f$ and task-macro metric $M_m$ (Hit@1 or balanced accuracy), we compare profiles that differ only in the inclusion of $f$. With $P$ denoting the reference profile, the addition and deletion contrasts are
 \begin{equation}
 \Delta^{\mathrm{add}}_{f,m}=M_m(P\cup\{f\})-M_m(P),\qquad
 \Delta^{\mathrm{drop}}_{f,m}=M_m(P)-M_m(P\setminus\{f\}).
 \end{equation}
-For these contrasts we hold task folds and gallery construction fixed and apply the same compact-logistic training-fold regularization and 75\% rejection-budget policy. The appendix reports 20-draw matched-gallery deltas; false merges and no-match acceptance are operating-point checks. One-feature contrasts screen candidates, not independent importance scores, so we test interactions with block factorials.
+The reported 20-draw contrasts use fixed task folds and candidate galleries, training-fold regularization for compact logistic regression, and the same 75\% rejection-budget policy. False merges and no-match acceptance check the operating point. Each contrast depends on the reference profile, so we also evaluate the blocks in combination. Appendix~\ref{app:feature-selection}, Table~\ref{tab:feature-schema}, reports the contribution of each observable measurement: deletion for default measurements and addition for optional measurements.
 
-Matched-task singleton, deletion, and block screens established a 10-measurement anchor comprising B2, B7, S1, S6, S7, S9, S11, T3, T9, and T1. We added one B, one S, and one T candidate to form 315 13-measurement masks. Each mask was assessed with B/S/T single-block, pair, and full-profile arms on CTH and AIT, using 20 gallery draws per query.
+Single-measurement, deletion, and block comparisons established a 10-measurement reference profile (legacy IDs B2, B7, S1, S6, S7, S9, S11, T3, T9, and T1). We added one candidate per block, using 7 B, 9 S, and 5 T candidates with the required coverage. This gave 315 distinct 13-measurement profiles. Each profile was evaluated with all available single-block, two-block, and full-profile combinations, using 20 gallery draws per query. We expanded the ten leading profiles at each size to screen 169 profiles of size 14 and 157 of size 15 (Appendix~\ref{app:feature-selection}).
 
-A top-10 pair-margin beam expanded the search to 169 14-measurement and 157 15-measurement candidates. We confirmed leading finalists with 100 draws on the same task folds. Among finalists whose every arm improved Hit@1 and BA over Baseline, we selected the profile with the strongest minimum pair-over-single margin across the two cohorts. It adds B4, B5, S8, and T10 to the anchor. Its margins are +0.190 pp on CTH and -0.025 pp on AIT, compared with -0.488 and -1.036 pp for the best 13- and 15-measurement finalists. The selected profile's combined full-profile BA gain is +8.03 pp; its AIT full-versus-pair margin is -1.211 pp. Thus, the selected profile is a cross-cohort compromise, not a uniformly dominant hierarchy. Confirmation reuses the task folds and measures gallery-sampling variation rather than independent validation. Table~\ref{tab:compact-bst} and Appendix Tables~\ref{tab:feature-schema},~\ref{tab:bst-expansion-selection}, and~\ref{tab:ait-screen-candidate} report the contrasts and factorial results.
+We evaluated the finalists with 100 draws on the same task folds. Eligibility required every augmented combination to improve both Hit@1 and BA over Baseline. For each two-block combination, we subtract each constituent block's score from the combined score, for Hit@1 and BA separately. We select the profile with the largest minimum difference across these comparisons and both cohorts. The sum of the full-profile BA gains breaks ties. This rule favors profiles whose blocks work well together across cohorts, even if a different profile gives a higher score for one full combination.
 
-The \texttt{bst-3} default maps legacy B2/B7/B4/B5, S1/S6/S7/S8/S9/S11, and T3/T9/T1/T10 to public IDs B1--B4, S1--S6, and T1--T4. S6 is a pairwise TF--IDF signature; the other 13 measurements are scalar window summaries. Appendix Table~\ref{tab:feature-schema} maps public IDs to the original measurements. Other measurements remain optional.
+The selected profile retains the ten reference measurements and adds adjacent action-switch share, next-action conditional entropy, change in the action distribution from the preceding window, and the relative repeat-versus-switch gap contrast (legacy B4, B5, S8, and T10). Its minimum pair-over-single margins are +0.190 pp on CTH and $-0.025$ pp on AIT. The minimum across cohorts is higher than for the 10-measurement reference ($-0.177$ pp) and the best 13- and 15-measurement finalists ($-0.488$ and $-1.036$ pp). The selected profile's combined BA gain is +8.03 pp. Its AIT full-profile score still falls short of a two-block arm by up to 1.211 pp across Hit@1 and BA. The 100 draws quantify gallery-sampling variation within the development task folds.
+
+Appendix~\ref{app:feature-selection} traces the decision from the one-measurement contrasts (Table~\ref{tab:feature-schema}) to the finalist comparison (Table~\ref{tab:bst-expansion-selection}). It also shows why the combination retains next-action entropy despite its negative leave-one-out contribution to full-profile BA. Appendix~\ref{app:ait-screen}, Tables~\ref{tab:ait-final-refinements} and~\ref{tab:ait-screen-candidate}, reports the follow-up profiles and the selected profile's full factorial.
+
+The main retrieval experiments use the resulting \texttt{bst-3} default.\footnote{We will release \texttt{attackagent-detect} on PyPI as open-source software under the MIT license. The package will expose all 33 B/S/T measurements in Table~\ref{tab:feature-schema} by versioned IDs, including the 14-measurement default and the optional measurements. Users will be able to select measurements for the fields available in their logs.} It maps legacy B2/B7/B4/B5, S1/S6/S7/S8/S9/S11, and T3/T9/T1/T10 to public IDs B1--B4, S1--S6, and T1--T4, respectively. Public S6 is a command-trigram TF--IDF pairwise signature. The other 13 measurements are scalar window summaries. Retrieval uses B/S on CTH and B/S/T on AIT (Table~\ref{tab:compact-bst}). Source classification reuses the nine selected B/S scalars with fixed command presence and evaluates the four T scalars in a separate AIT arm.
 
 \begin{figure}[!htbp]
 \centering
@@ -216,7 +224,7 @@ The selected 14-measurement fingerprint raises task-macro Hit@1/BA by 3.72/3.78 
 
 \begin{table}[!htbp]
 \centering\footnotesize
-\caption{Full B/S (CTH) and B/S/T (AIT) factorial ablation of the selected fingerprint. Cells show task-macro percentage and $\Delta$ from Baseline (pp).}
+\caption{Full B/S (CTH) and B/S/T (AIT) factorial ablation of the selected fingerprint. Cells show task-macro percentages.}
 \label{tab:compact-bst}
 \begin{tabularx}{\linewidth}{@{}p{.07\linewidth}p{.21\linewidth}*{6}{>{\centering\arraybackslash}X}@{}}
 \toprule
@@ -224,22 +232,22 @@ The selected 14-measurement fingerprint raises task-macro Hit@1/BA by 3.72/3.78 
 \tableheadercell{Data} & \tableheadercell{Arm} & \tableheadercell{Hit@1} & \tableheadercell{BA} & \tableheadercell{FMR} & \tableheadercell{FSR} & \tableheadercell{No-match} & \tableheadercell{H/A rank} \\
 \midrule
 \rowcolors{2}{TableStripe}{white}
-CTH & Baseline & \effectcell{AblNeutral}{43.75}{ref.} & \effectcell{AblNeutral}{52.41}{ref.} & \effectcell{AblNeutral}{10.44}{ref.} & \effectcell{AblNeutral}{84.74}{ref.} & \effectcell{AblNeutral}{27.32}{ref.} & \effectcell{AblNeutral}{33.38}{ref.} \\
- & Baseline+B & \effectcell{AblGoodMid}{47.28}{$\Delta$ +3.53} & \effectcell{AblGoodMid}{53.72}{$\Delta$ +1.31} & \effectcell{AblGoodMid}{7.86}{$\Delta$ -2.58} & \effectcell{AblGoodMid}{84.69}{$\Delta$ -0.05} & \effectcell{AblGoodMid}{21.00}{$\Delta$ -6.32} & \effectcell{AblGoodMid}{26.01}{$\Delta$ -7.37} \\
- & Baseline+S & \effectcell{AblGoodMid}{45.09}{$\Delta$ +1.34} & \effectcell{AblGoodMid}{53.72}{$\Delta$ +1.31} & \effectcell{AblGoodMid}{3.05}{$\Delta$ -7.39} & \effectcell{AblBadMid}{89.51}{$\Delta$ +4.77} & \effectcell{AblGoodMid}{12.36}{$\Delta$ -14.96} & \effectcell{AblGoodMid}{31.22}{$\Delta$ -2.16} \\
- & Baseline+B+S & \textbf{\effectcell{AblGoodMid}{47.47}{$\Delta$ +3.72}} & \textbf{\effectcell{AblGoodMid}{56.19}{$\Delta$ +3.78}} & \effectcell{AblGoodMid}{9.93}{$\Delta$ -0.51} & \effectcell{AblGoodMid}{77.68}{$\Delta$ -7.06} & \effectcell{AblBadMid}{27.96}{$\Delta$ +0.64} & \effectcell{AblGoodMid}{25.41}{$\Delta$ -7.97} \\
+CTH & Baseline & \heatcell{AblBadDeep}{43.75} & \heatcell{AblBadDeep}{52.41} & \heatcell{AblBadDeep}{10.44} & \heatcell{AblBadMid}{84.74} & \heatcell{AblBadMid}{27.32} & \heatcell{AblBadDeep}{33.38} \\
+ & Baseline+B & \heatcell{AblGoodMid}{47.28} & \heatcell{ScoreGreenLight}{53.72} & \heatcell{ScoreYellow}{7.86} & \heatcell{AblGoodMid}{84.69} & \heatcell{ScoreYellowGreen}{21.00} & \heatcell{ScoreGreenLight}{26.01} \\
+ & Baseline+S & \heatcell{ScoreYellow}{45.09} & \heatcell{ScoreGreenLight}{53.72} & \heatcell{AblGoodDeep}{3.05} & \heatcell{AblBadDeep}{89.51} & \heatcell{AblGoodDeep}{12.36} & \heatcell{ScoreYellow}{31.22} \\
+ & Baseline+B+S & \textbf{\heatcell{AblGoodDeep}{47.47}} & \textbf{\heatcell{AblGoodDeep}{56.19}} & \heatcell{AblBadMid}{9.93} & \heatcell{AblGoodDeep}{77.68} & \heatcell{AblBadDeep}{27.96} & \heatcell{AblGoodDeep}{25.41} \\
 \midrule
-AIT & Baseline & \effectcell{AblNeutral}{49.91}{ref.} & \effectcell{AblNeutral}{57.13}{ref.} & \effectcell{AblNeutral}{8.88}{ref.} & \effectcell{AblNeutral}{76.85}{ref.} & \effectcell{AblNeutral}{27.30}{ref.} & \effectcell{AblNeutral}{31.12}{ref.} \\
- & Baseline+B & \effectcell{AblGoodMid}{54.67}{$\Delta$ +4.76} & \effectcell{AblGoodMid}{62.36}{$\Delta$ +5.23} & \effectcell{AblGoodMid}{4.14}{$\Delta$ -4.74} & \effectcell{AblGoodMid}{71.13}{$\Delta$ -5.72} & \effectcell{AblGoodMid}{18.41}{$\Delta$ -8.89} & \effectcell{AblGoodMid}{29.05}{$\Delta$ -2.07} \\
- & Baseline+S & \effectcell{AblGoodMid}{53.94}{$\Delta$ +4.03} & \effectcell{AblGoodMid}{60.74}{$\Delta$ +3.61} & \effectcell{AblGoodMid}{5.70}{$\Delta$ -3.18} & \effectcell{AblGoodMid}{72.83}{$\Delta$ -4.02} & \effectcell{AblGoodMid}{23.87}{$\Delta$ -3.43} & \effectcell{AblGoodMid}{28.46}{$\Delta$ -2.66} \\
- & Baseline+T & \effectcell{AblGoodMid}{54.29}{$\Delta$ +4.38} & \effectcell{AblGoodMid}{59.07}{$\Delta$ +1.94} & \effectcell{AblGoodMid}{3.98}{$\Delta$ -4.90} & \effectcell{AblBadMid}{77.88}{$\Delta$ +1.03} & \effectcell{AblGoodMid}{17.76}{$\Delta$ -9.54} & \effectcell{AblGoodMid}{27.43}{$\Delta$ -3.69} \\
- & Baseline+B+S & \effectcell{AblGoodMid}{56.22}{$\Delta$ +6.31} & \effectcell{AblGoodMid}{62.59}{$\Delta$ +5.46} & \effectcell{AblGoodMid}{5.55}{$\Delta$ -3.33} & \effectcell{AblGoodMid}{69.28}{$\Delta$ -7.57} & \effectcell{AblGoodMid}{23.74}{$\Delta$ -3.56} & \effectcell{AblGoodMid}{25.65}{$\Delta$ -5.47} \\
- & Baseline+B+T & \effectcell{AblGoodMid}{55.47}{$\Delta$ +5.56} & \effectcell{AblGoodMid}{62.59}{$\Delta$ +5.46} & \effectcell{AblGoodMid}{6.00}{$\Delta$ -2.88} & \effectcell{AblGoodMid}{68.82}{$\Delta$ -8.03} & \effectcell{AblGoodMid}{25.71}{$\Delta$ -1.59} & \effectcell{AblGoodMid}{25.45}{$\Delta$ -5.67} \\
- & Baseline+S+T & \effectcell{AblGoodMid}{54.27}{$\Delta$ +4.36} & \effectcell{AblGoodMid}{61.73}{$\Delta$ +4.60} & \effectcell{AblGoodMid}{4.97}{$\Delta$ -3.91} & \effectcell{AblGoodMid}{71.57}{$\Delta$ -5.28} & \effectcell{AblGoodMid}{22.08}{$\Delta$ -5.22} & \effectcell{AblGoodMid}{27.04}{$\Delta$ -4.08} \\
- & Baseline+B+S+T & \textbf{\effectcell{AblGoodMid}{56.67}{$\Delta$ +6.76}} & \textbf{\effectcell{AblGoodMid}{61.38}{$\Delta$ +4.25}} & \effectcell{AblGoodMid}{5.38}{$\Delta$ -3.50} & \effectcell{AblGoodMid}{71.86}{$\Delta$ -4.99} & \effectcell{AblGoodMid}{23.50}{$\Delta$ -3.80} & \textbf{\effectcell{AblGoodMid}{23.57}{$\Delta$ -7.55}} \\
+AIT & Baseline & \heatcell{AblBadDeep}{49.91} & \heatcell{AblBadDeep}{57.13} & \heatcell{AblBadDeep}{8.88} & \heatcell{AblBadMid}{76.85} & \heatcell{AblBadDeep}{27.30} & \heatcell{AblBadDeep}{31.12} \\
+ & Baseline+B & \heatcell{ScoreYellowGreen}{54.67} & \heatcell{AblGoodMid}{62.36} & \heatcell{ScoreGreenLight}{4.14} & \heatcell{ScoreGreenLight}{71.13} & \heatcell{AblGoodMid}{18.41} & \heatcell{ScoreRed}{29.05} \\
+ & Baseline+S & \heatcell{ScoreRed}{53.94} & \heatcell{ScoreYellow}{60.74} & \heatcell{ScoreYellow}{5.70} & \heatcell{ScoreYellow}{72.83} & \heatcell{ScoreRed}{23.87} & \heatcell{ScoreYellow}{28.46} \\
+ & Baseline+T & \heatcell{ScoreYellowGreen}{54.29} & \heatcell{ScoreRed}{59.07} & \heatcell{AblGoodDeep}{3.98} & \heatcell{AblBadDeep}{77.88} & \heatcell{AblGoodDeep}{17.76} & \heatcell{ScoreYellowGreen}{27.43} \\
+ & Baseline+B+S & \heatcell{AblGoodMid}{56.22} & \heatcell{AblGoodDeep}{62.59} & \heatcell{ScoreYellowGreen}{5.55} & \heatcell{AblGoodMid}{69.28} & \heatcell{ScoreYellowGreen}{23.74} & \heatcell{ScoreGreenLight}{25.65} \\
+ & Baseline+B+T & \heatcell{ScoreGreenLight}{55.47} & \heatcell{AblGoodDeep}{62.59} & \heatcell{ScoreRed}{6.00} & \heatcell{AblGoodDeep}{68.82} & \heatcell{ScoreRed}{25.71} & \heatcell{AblGoodMid}{25.45} \\
+ & Baseline+S+T & \heatcell{ScoreYellow}{54.27} & \heatcell{ScoreGreenLight}{61.73} & \heatcell{ScoreGreenLight}{4.97} & \heatcell{ScoreYellowGreen}{71.57} & \heatcell{ScoreYellowGreen}{22.08} & \heatcell{ScoreYellowGreen}{27.04} \\
+ & Baseline+B+S+T & \textbf{\heatcell{AblGoodDeep}{56.67}} & \heatcell{ScoreYellowGreen}{61.38} & \heatcell{ScoreYellowGreen}{5.38} & \heatcell{ScoreYellowGreen}{71.86} & \heatcell{ScoreYellow}{23.50} & \textbf{\heatcell{AblGoodDeep}{23.57}} \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Baseline is equal-weight command-unigram/action-bigram TF--IDF cosine similarity. Cells show score (top) and $\Delta=$score minus the cohort's Baseline in percentage points (bottom); `ref.' marks the Baseline row. Green marks improvement and rose marks deterioration relative to Baseline; higher Hit@1/BA and lower FMR/FSR, No-match, and H/A rank are favorable. The full fingerprint improves Hit@1, BA, FMR, FSR, and H/A rank in both cohorts; CTH No-match acceptance rises by 0.64 pp, while AIT falls by 3.80 pp. No-match is the fraction of positive-withheld galleries that receive a link. H/A rank counts same-task cross-mode negatives above the positive, with half-credit for ties. The minimum pair-over-single margins are +0.190 pp on CTH and -0.025 pp on AIT; one AIT Hit@1 comparison is effectively tied. The AIT full-versus-pair margin is -1.211 pp. AIT measures timing and CTH uses B/S.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Baseline is equal-weight command-unigram/action-bigram TF--IDF cosine similarity. Within each cohort and metric column, rose-to-yellow-to-green shading ranks the observed arms from less to more favorable; Hit@1/BA higher and FMR/FSR/No-match/H/A rank lower are favorable. The color scale resets for each cohort and metric, so compare raw values across columns rather than colors. No-match is the fraction of positive-withheld galleries that receive a link. H/A rank counts same-task cross-mode negatives above the positive, with half-credit for ties. AIT measures timing and CTH uses B/S.\end{minipage}
 \end{table}
 
 \subsection{Retrieval and Association-Model Comparison}
@@ -262,25 +270,25 @@ Recorded-source classifiers use the nine selected B/S scalar summaries and fixed
 \begin{tabularx}{\linewidth}{@{}X*{3}{>{\centering\arraybackslash}p{.19\linewidth}}@{}}
 \toprule
 \rowcolor{TableHeader}
-\tableheadercell{Evaluation range} & \tableheadercell{Control} & \tableheadercell{TF--IDF} & \tableheadercell{Fingerprint} \\
+\tableheadercell{Evaluation range} & \tableheadercell{B/S summaries} & \tableheadercell{TF--IDF} & \tableheadercell{Fingerprint} \\
 \midrule
 \rowcolors{2}{TableStripe}{white}
 \textbf{Within-release evaluation} & & & \\
-CTH task holdout & \cellcolor{ScoreGreenLight}{69.9} & \cellcolor{ScoreGreen}{94.3} & \cellcolor{ScoreGreen}{89.8} \\
-CTH family holdout & \cellcolor{ScoreGreenLight}{67.1} & \cellcolor{ScoreGreen}{91.7} & \cellcolor{ScoreGreen}{82.7} \\
+CTH task holdout & \cellcolor{ScoreGreenLight}{69.9} & \cellcolor{ScoreGreenLight}{94.3} & \cellcolor{ScoreGreenLight}{89.8} \\
+CTH family holdout & \cellcolor{ScoreYellowGreen}{67.1} & \cellcolor{ScoreYellow}{91.7} & \cellcolor{ScoreYellow}{82.7} \\
 \midrule
-AIT task holdout & \cellcolor{ScoreGreenLight}{62.1} & \cellcolor{ScoreGreen}{93.6} & \cellcolor{ScoreGreen}{88.1} \\
+AIT task holdout & \cellcolor{ScoreYellow}{62.1} & \cellcolor{ScoreYellowGreen}{93.6} & \cellcolor{ScoreYellowGreen}{88.1} \\
 AIT timed task holdout & \cellcolor{ScoreGreen}{77.6} & \cellcolor{ScoreGreen}{96.2} & \cellcolor{ScoreGreen}{95.1} \\
-AIT timed participant/model holdout & \cellcolor{ScoreGreenLight}{66.9} & \cellcolor{ScoreGreen}{85.4} & \cellcolor{ScoreGreen}{76.9} \\
-AIT joint task/source holdout & \cellcolor{ScoreYellowGreen}{45.9} & \cellcolor{ScoreGreen}{94.4} & \cellcolor{ScoreGreen}{84.7} \\
-AIT participant/model holdout & \cellcolor{ScoreYellow}{39.3} & \cellcolor{ScoreGreen}{85.4} & \cellcolor{ScoreGreen}{84.4} \\
+AIT timed participant/model holdout & \cellcolor{ScoreYellow}{66.9} & \cellcolor{ScoreYellow}{85.4} & \cellcolor{ScoreYellow}{76.9} \\
+AIT joint task/source holdout & \cellcolor{ScoreRed}{45.9} & \cellcolor{ScoreGreenLight}{94.4} & \cellcolor{ScoreGreenLight}{84.7} \\
+AIT participant/model holdout & \cellcolor{ScoreRedDeep}{39.3} & \cellcolor{ScoreYellow}{85.4} & \cellcolor{ScoreYellowGreen}{84.4} \\
 \midrule
 \textbf{Cross-release transfer} & & & \\
-AIT$\to$CTH transfer & \cellcolor{ScoreYellowGreen}{58.7} & \cellcolor{ScoreYellowGreen}{50.0} & \cellcolor{ScoreGreenLight}{63.3} \\
-CTH$\to$AIT transfer & \cellcolor{ScoreYellowGreen}{58.8} & \cellcolor{ScoreYellow}{39.6} & \cellcolor{ScoreYellowGreen}{57.8} \\
+AIT$\to$CTH transfer & \cellcolor{ScoreRed}{58.7} & \cellcolor{ScoreRed}{50.0} & \cellcolor{ScoreRed}{63.3} \\
+CTH$\to$AIT transfer & \cellcolor{ScoreRed}{58.8} & \cellcolor{ScoreRedDeep}{39.6} & \cellcolor{ScoreRedDeep}{57.8} \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright The first group reports within-release holdouts; the second evaluates transfer from one release to the other. Transfer uses B/S with action-category summaries. Source selection and fixed readouts use threshold 0.5. The shared BA color scale runs from light rose (below 30) through rose (30--34.9), yellow (35--39.9), yellow-green (40--59.9), pale green (60--74.9), to green (75 and above).\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright The first group reports within-release holdouts; the second evaluates cross-release transfer. Transfer uses B/S with action-category summaries. Source selection and fixed readouts use threshold 0.5. Within each classifier column, color ranks the listed evaluations from lower (rose) to higher (green) BA; each column is scaled independently. Use the printed values to compare classifiers within a row. Colors are relative summaries, not significance tests.\end{minipage}
 \end{table}
 Command TF--IDF exceeds the selected fingerprint in each within-release holdout shown. For cross-release transfer, B/S with action-category summaries exceeds command TF--IDF in both directions. The B/S+Transformer fusion improves on the sequence-only model in AIT task/source holdouts (81.8/78.3\% vs. 61.6/58.8\%), but remains below B/S alone (88.4/89.6\%); its cross-release transfer BA is 58.2/57.2\%, compared with 61.9/57.7\% for B/S. Transformer, BiGRU, CodeBERT, and fusion comparisons are in Appendix Section~\ref{app:exploratory-sequences}, Tables~\ref{tab:exploratory-recognition}--\ref{tab:bs-transformer-transfer}. The selected B/S fingerprint remains the main readout.\FloatBarrier
 
@@ -407,22 +415,22 @@ AIT & TREE & Baseline+B+S+T & 26.79 & 50.00 & 0.00 & 100.00 & 0.00 & 47.22 \\
 \tableheadercell{Data} & \tableheadercell{Scorer} & \tableheadercell{Hit@1 $\uparrow$} & \tableheadercell{BA $\uparrow$} & \tableheadercell{FMR $\downarrow$} & \tableheadercell{FSR $\downarrow$} & \tableheadercell{No-match $\downarrow$} & \tableheadercell{H/A rank} \\
 \midrule
 \rowcolors{2}{TableStripe}{white}
-CTH & Baseline+L/P & \cellcolor{AblNeutral}{43.75} & \cellcolor{AblNeutral}{52.41} & \cellcolor{AblNeutral}{10.44} & \cellcolor{AblNeutral}{84.74} & \cellcolor{AblNeutral}{27.32} & \cellcolor{AblNeutral}{33.38} \\
- & Baseline+L/P+B & \cellcolor{ScoreGreen}{50.74} & \cellcolor{ScoreYellow}{52.86} & \cellcolor{ScoreGreen}{1.27} & \cellcolor{ScoreRedDeep}{93.00} & \cellcolor{ScoreGreen}{6.44} & \cellcolor{ScoreGreen}{28.22} \\
- & Baseline+L/P+S & \cellcolor{ScoreGreen}{48.80} & \cellcolor{ScoreYellow}{52.44} & \cellcolor{ScoreGreen}{3.44} & \cellcolor{ScoreRedDeep}{91.67} & \cellcolor{ScoreGreen}{13.27} & \cellcolor{ScoreGreenLight}{31.22} \\
- & Baseline+L/P+B+S & \textbf{\cellcolor{ScoreGreen}{50.87}} & \cellcolor{ScoreYellow}{52.34} & \cellcolor{ScoreGreen}{1.30} & \cellcolor{ScoreRedDeep}{94.02} & \cellcolor{ScoreGreen}{7.13} & \cellcolor{ScoreGreen}{27.36} \\
+CTH & Baseline+L/P & \cellcolor{ScoreRedDeep}{43.75} & \cellcolor{ScoreYellow}{52.41} & \cellcolor{ScoreRedDeep}{10.44} & \cellcolor{ScoreGreen}{84.74} & \cellcolor{ScoreRedDeep}{27.32} & \cellcolor{ScoreRedDeep}{33.38} \\
+ & Baseline+L/P+B & \cellcolor{ScoreGreenLight}{50.74} & \cellcolor{ScoreGreen}{52.86} & \cellcolor{ScoreGreen}{1.27} & \cellcolor{ScoreRed}{93.00} & \cellcolor{ScoreGreen}{6.44} & \cellcolor{ScoreGreenLight}{28.22} \\
+ & Baseline+L/P+S & \cellcolor{ScoreYellowGreen}{48.80} & \cellcolor{ScoreGreenLight}{52.44} & \cellcolor{ScoreYellowGreen}{3.44} & \cellcolor{ScoreYellowGreen}{91.67} & \cellcolor{ScoreYellow}{13.27} & \cellcolor{ScoreYellow}{31.22} \\
+ & Baseline+L/P+B+S & \textbf{\cellcolor{ScoreGreen}{50.87}} & \cellcolor{ScoreRedDeep}{52.34} & \cellcolor{ScoreGreenLight}{1.30} & \cellcolor{ScoreRedDeep}{94.02} & \cellcolor{ScoreGreenLight}{7.13} & \cellcolor{ScoreGreen}{27.36} \\
 \midrule
-AIT & Baseline+L/P & \cellcolor{AblNeutral}{49.91} & \cellcolor{AblNeutral}{57.13} & \cellcolor{AblNeutral}{8.88} & \cellcolor{AblNeutral}{76.85} & \cellcolor{AblNeutral}{27.30} & \cellcolor{AblNeutral}{31.12} \\
- & Baseline+L/P+B & \cellcolor{ScoreYellowGreen}{51.41} & \cellcolor{ScoreYellow}{57.18} & \cellcolor{ScoreGreen}{3.43} & \cellcolor{ScoreRedDeep}{82.21} & \cellcolor{ScoreGreen}{16.01} & \cellcolor{ScoreGreen}{26.79} \\
- & Baseline+L/P+S & \cellcolor{ScoreYellowGreen}{50.92} & \cellcolor{ScoreYellowGreen}{57.70} & \cellcolor{ScoreGreen}{4.30} & \cellcolor{ScoreRedDeep}{80.31} & \cellcolor{ScoreGreen}{17.06} & \cellcolor{ScoreYellowGreen}{29.43} \\
- & Baseline+L/P+T & \cellcolor{ScoreYellowGreen}{51.54} & \cellcolor{ScoreYellow}{56.89} & \cellcolor{ScoreGreen}{2.81} & \cellcolor{ScoreRedDeep}{83.41} & \cellcolor{ScoreGreen}{13.57} & \cellcolor{ScoreGreen}{26.45} \\
- & Baseline+L/P+B+S & \cellcolor{ScoreYellowGreen}{50.63} & \cellcolor{ScoreYellowGreen}{58.45} & \cellcolor{ScoreGreen}{3.10} & \cellcolor{ScoreRedDeep}{80.00} & \cellcolor{ScoreGreen}{12.06} & \cellcolor{ScoreGreenLight}{28.74} \\
- & Baseline+L/P+B+T & \cellcolor{ScoreGreenLight}{52.45} & \cellcolor{ScoreYellowGreen}{57.79} & \cellcolor{ScoreGreen}{3.51} & \cellcolor{ScoreRedDeep}{80.91} & \cellcolor{ScoreGreen}{15.58} & \cellcolor{ScoreGreen}{24.86} \\
- & Baseline+L/P+S+T & \cellcolor{ScoreGreen}{54.51} & \cellcolor{ScoreYellowGreen}{58.65} & \cellcolor{ScoreGreen}{3.95} & \cellcolor{ScoreRed}{78.75} & \cellcolor{ScoreGreen}{16.68} & \cellcolor{ScoreGreen}{24.90} \\
- & Baseline+L/P+B+S+T & \textbf{\cellcolor{ScoreGreen}{54.33}} & \cellcolor{ScoreYellow}{56.78} & \cellcolor{ScoreGreen}{3.60} & \cellcolor{ScoreRedDeep}{82.84} & \cellcolor{ScoreGreen}{14.52} & \cellcolor{ScoreGreen}{24.01} \\
+AIT & Baseline+L/P & \cellcolor{ScoreRedDeep}{49.91} & \cellcolor{ScoreRedDeep}{57.13} & \cellcolor{ScoreRedDeep}{8.88} & \cellcolor{ScoreGreen}{76.85} & \cellcolor{ScoreRedDeep}{27.30} & \cellcolor{ScoreRedDeep}{31.12} \\
+ & Baseline+L/P+B & \cellcolor{ScoreYellowGreen}{51.41} & \cellcolor{ScoreYellowGreen}{57.18} & \cellcolor{ScoreYellowGreen}{3.43} & \cellcolor{ScoreRed}{82.21} & \cellcolor{ScoreYellow}{16.01} & \cellcolor{ScoreYellow}{26.79} \\
+ & Baseline+L/P+S & \cellcolor{ScoreYellow}{50.92} & \cellcolor{ScoreGreenLight}{57.70} & \cellcolor{ScoreRed}{4.30} & \cellcolor{ScoreYellowGreen}{80.31} & \cellcolor{ScoreRed}{17.06} & \cellcolor{ScoreRed}{29.43} \\
+ & Baseline+L/P+T & \cellcolor{ScoreYellowGreen}{51.54} & \cellcolor{ScoreRed}{56.89} & \cellcolor{ScoreGreen}{2.81} & \cellcolor{ScoreRedDeep}{83.41} & \cellcolor{ScoreGreenLight}{13.57} & \cellcolor{ScoreYellowGreen}{26.45} \\
+ & Baseline+L/P+B+S & \cellcolor{ScoreRed}{50.63} & \cellcolor{ScoreGreen}{58.45} & \cellcolor{ScoreGreenLight}{3.10} & \cellcolor{ScoreYellowGreen}{80.00} & \cellcolor{ScoreGreen}{12.06} & \cellcolor{ScoreYellow}{28.74} \\
+ & Baseline+L/P+B+T & \cellcolor{ScoreGreenLight}{52.45} & \cellcolor{ScoreGreenLight}{57.79} & \cellcolor{ScoreYellowGreen}{3.51} & \cellcolor{ScoreYellow}{80.91} & \cellcolor{ScoreYellowGreen}{15.58} & \cellcolor{ScoreGreenLight}{24.86} \\
+ & Baseline+L/P+S+T & \cellcolor{ScoreGreen}{54.51} & \cellcolor{ScoreGreen}{58.65} & \cellcolor{ScoreYellow}{3.95} & \cellcolor{ScoreGreenLight}{78.75} & \cellcolor{ScoreYellow}{16.68} & \cellcolor{ScoreGreenLight}{24.90} \\
+ & Baseline+L/P+B+S+T & \textbf{\cellcolor{ScoreGreenLight}{54.33}} & \cellcolor{ScoreRedDeep}{56.78} & \cellcolor{ScoreYellow}{3.60} & \cellcolor{ScoreRed}{82.84} & \cellcolor{ScoreYellowGreen}{14.52} & \cellcolor{ScoreGreen}{24.01} \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Baseline+L/P adds log-length mean and difference, plus command-presence Jaccard. All B/S/T additions use the same task splits and gallery cutoff policy. Colors show direction-adjusted changes relative to Baseline+L/P: the reference row is neutral gray, yellow marks changes within +/-0.5 pp, rose marks losses beyond 0.5 pp, and green marks gains beyond 0.5 pp, with stronger shades above 2 and 4 pp. FSR rises for every B/S/T addition in both cohorts, so its rose cells denote higher false-split rates; lower FSR is favorable. Colors describe effect size, not statistical significance.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Baseline+L/P adds log-length mean and difference, plus command-presence Jaccard. Within each dataset block, every metric column is colored separately from less favorable (rose) to more favorable (green); higher Hit@1/BA and lower FMR/FSR/No-match/H/A rank are favorable. In the FSR column, every B/S/T addition raises the false-split rate over Baseline+L/P, so those cells are rose; a lower FSR would be green. Colors show relative rank within a column, not effect size or statistical significance.\end{minipage}
 \end{table}
 
 \FloatBarrier
@@ -523,12 +531,12 @@ HF AgentTrace NL2Bash & 338 & 0 & 338 & Short-command/fixture stress \\
 
 \begin{table}[!htbp]
 \centering\footnotesize
-\caption{Recorded-source classifier and statistical control across grouped holdouts.}
+\caption{Recorded-source classifier versus B/S-only (statistics-only) control across grouped holdouts. Values are task-macro balanced accuracy (\%).}
 \label{tab:ha-classification}
 \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
 \toprule
 \rowcolor{TableHeader}
-\tableheadercell{Evaluation} & \tableheadercell{Control BA} & \tableheadercell{Selected BA} & \tableheadercell{AUROC} & \tableheadercell{H-FPR / A-FNR} \\
+\tableheadercell{Evaluation} & \tableheadercell{B/S-only BA} & \tableheadercell{Selected BA} & \tableheadercell{AUROC} & \tableheadercell{H-FPR / A-FNR} \\
 \midrule
 \rowcolor{AblNeutral}
 CTH task holdout & 69.9 & 89.8 & 0.927 & 11.0 / 9.0 \\
@@ -736,8 +744,11 @@ B/S(/T) + rank-4 PSD metric & 45.70 & 52.51 & 38.60 & 52.83 \\
 
 \FloatBarrier
 
-\subsection{Feature and Collection Definitions}
-Table~\ref{tab:feature-schema} gives the package IDs, source measurements, and one-feature contribution contrasts. Tables~\ref{tab:bst-expansion-selection} and~\ref{tab:ait-screen-candidate} provide the finalist comparison and complete factorial behind the staged selection procedure described in Method. These analyses use the same task folds; the additional gallery draws quantify sampling variation rather than independent validation.
+\subsection{Feature Catalog and Selection Evidence}
+\label{app:feature-selection}
+Table~\ref{tab:feature-schema} links each public ID to its measurement and legacy ID. For a default measurement, the contrast is the selected profile's score minus the score after deleting that measurement. For an optional measurement, it is the score after adding the measurement minus the selected profile's score. The two duration-based options lack comparable inputs for these contrasts. Table~\ref{tab:bst-expansion-selection} compares the 100-draw finalists, and Appendix~\ref{app:ait-screen} reports the factorial readouts and follow-up alternatives. All stages reuse the same development task folds.
+
+\paragraph{Evidence for the four additions.} In the 20-draw deletion contrasts around the selected profile, retaining adjacent action-switch share (B3) adds 0.53 pp to CTH Hit@1 and 0.27 pp to AIT Hit@1. Retaining preceding-window action distribution divergence (S4) adds 2.11 pp to CTH BA and 0.47 pp to AIT Hit@1. The relative timing contrast (T4) adds 0.18 pp to AIT Hit@1 and 0.25 pp to AIT BA. Next-action conditional entropy (B4) costs 0.46 and 0.23 pp in full-profile BA on CTH and AIT, respectively. In the 20-draw factorial screen without B4, the weakest AIT comparison is B+T versus B for BA ($-0.923$ pp). With B4, the weakest comparison is S+T versus S for Hit@1 ($-0.387$ pp). This gain in the minimum margin explains why the selection criterion can favor a profile containing B4. These contrasts describe each measurement's contribution in the tested combination.
 
 \begin{table}[!htbp]
 \centering\small
@@ -786,25 +797,27 @@ T9 (T7, opt-in) & Median log event duration & -- & -- \\
 T10 (T8, opt-in) & Median log idle interval & -- & -- \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Each triplet reports $\Delta$Hit@1/$\Delta$FMR/$\Delta$no-match in percentage points. Default effects compare the selected profile with its leave-one-out variant; opt-in effects compare an addition with the selected profile. Values use matched 20-draw galleries at the 75\% rejection budget. T is unavailable on CTH. T7--T8 require event durations and remain package extensions.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Each triplet reports $\Delta$Hit@1/$\Delta$FMR/$\Delta$no-match in percentage points. Default effects compare the selected profile with its leave-one-out variant. Opt-in effects compare an addition with the selected profile. Values use matched 20-draw galleries at the 75\% rejection budget. T is unavailable on CTH. Public T9--T10 require event durations and remain package extensions.\end{minipage}
 \end{table}
 
 \begin{table}[!htbp]
 \centering\scriptsize
-\caption{100-draw comparison of the pair-margin finalists at 13, 14, and 15 dimensions.}
+\caption{100-draw comparison of the 10-measurement reference and the finalists at 13, 14, and 15 dimensions.}
 \label{tab:bst-expansion-selection}
-\begin{tabularx}{\linewidth}{@{}r>{\raggedright\arraybackslash}X*{6}{>{\centering\arraybackslash}p{.085\linewidth}}@{}}
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{@{}r>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{.07\linewidth}>{\centering\arraybackslash}p{.07\linewidth}>{\centering\arraybackslash}p{.09\linewidth}>{\centering\arraybackslash}p{.08\linewidth}>{\centering\arraybackslash}p{.08\linewidth}>{\centering\arraybackslash}p{.12\linewidth}@{}}
 \toprule
 \rowcolor{TableHeader}
-\tableheadercell{\shortstack{Dimensions}} & \tableheadercell{\shortstack{Added legacy\\measurements}} & \tableheadercell{\shortstack{CTH\\$\Delta$BA}} & \tableheadercell{\shortstack{AIT\\$\Delta$BA}} & \tableheadercell{\shortstack{Combined\\$\Delta$BA}} & \tableheadercell{\shortstack{CTH pair\\$\Delta$}} & \tableheadercell{\shortstack{AIT pair\\$\Delta$}} & \tableheadercell{\shortstack{AIT full--pair\\$\Delta$}} \\
+\tableheadercell{\shortstack{Dimensions}} & \tableheadercell{\shortstack{Added legacy\\measurements}} & \tableheadercell{\shortstack{CTH\\$\Delta$BA}} & \tableheadercell{\shortstack{AIT\\$\Delta$BA}} & \tableheadercell{\shortstack{Combined\\$\Delta$BA}} & \tableheadercell{\shortstack{CTH pair\\$\Delta$}} & \tableheadercell{\shortstack{AIT pair\\$\Delta$}} & \tableheadercell{\shortstack{AIT\\full--pair $\Delta$}} \\
 \midrule
 \rowcolors{2}{TableStripe}{white}
+10 & Reference & 2.45 & 5.06 & 7.51 & +0.298 & -0.177 & -0.181 \\
 13 & B6/S8/T5 & \cellcolor{ScoreRedDeep}{3.62} & \cellcolor{ScoreRed}{4.47} & \cellcolor{ScoreRedDeep}{8.10} & \cellcolor{ScoreRedDeep}{-0.106} & \cellcolor{ScoreYellowGreen}{-0.488} & \cellcolor{ScoreYellow}{-0.665} \\
 \textbf{14} & \textbf{B4, B5, S8, T10} & \cellcolor{ScoreRed}{\textbf{3.78}} & \cellcolor{ScoreRedDeep}{\textbf{4.25}} & \cellcolor{ScoreRedDeep}{\textbf{8.03}} & \cellcolor{ScoreRed}{\textbf{0.190}} & \cellcolor{ScoreGreen}{\textbf{-0.025}} & \cellcolor{ScoreRedDeep}{\textbf{-1.211}} \\
 15 & B5/B6/B9/S10/T10 & \cellcolor{ScoreGreen}{4.50} & \cellcolor{ScoreGreen}{5.50} & \cellcolor{ScoreGreen}{10.01} & \cellcolor{ScoreGreen}{0.859} & \cellcolor{ScoreRedDeep}{-1.036} & \cellcolor{ScoreGreen}{-0.007} \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Each listed candidate improved Hit@1 and BA over Baseline in every CTH and AIT arm. Selection maximizes the minimum pair-over-single margin across datasets among confirmed candidates, then uses combined full-profile BA gain as the tie-breaker. The selected 14-measurement profile has an AIT pair margin of -0.025 pp; its separate full-versus-pair margin is -1.21 pp. All gains and margins are in percentage points (pp). Margin colors rank lower to higher values; a green negative value still fails the strict gate.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Every listed profile improves Hit@1 and BA over Baseline in every augmented arm. Selection maximizes the minimum pair-over-single margin across datasets, with combined full-profile BA gain as the tie-breaker. The 15-measurement finalist gives the largest combined BA gain (10.01 pp). The selected 14-measurement profile gives the highest minimum pair margin ($-0.025$ pp). All gains and margins are in percentage points. Margin colors rank the finalists from lower to higher values. The strict gate requires a positive margin.\end{minipage}
 \end{table}
 
 \subsection{AIT-Specific Feature and Scorer Follow-Up}
@@ -1001,6 +1014,8 @@ Synthetic APTs~\cite{syntheticapt} & Behavioral profiles & Emulated TTPs; contro
 \section{Reproducibility}
 The data adapters, B/S/T extractor, feature-selection procedures, and evaluation code are versioned with the study. Input archives are pinned by source revision and SHA-256; the corpus registry records normalization and exclusions. The repository includes the selected-profile retrieval and source-classification results, fold assignments, and per-record scores. Separate result records document the supplementary path-signature, PSD-metric, Transformer, and CodeBERT comparisons. Model settings, split units, gallery sizes, and bootstrap procedures are stated in the relevant Methods and appendix sections.
 
+The one-measurement contrasts are archived in \path{research/results/bst_selected_paper/feature_contributions.json}. The candidate comparisons and finalist results are archived in \path{research/results/bst_table2_fullrerun_20261201/expansion_sweep_exhaustive/}. A follow-up evaluation will freeze the default profile and scoring protocol before testing them on new, matched traces. Additional measurements can be evaluated through the same block comparisons when the required log fields are available.
+
 \begin{thebibliography}{99}
 \setlength{\itemsep}{0pt}
 \setlength{\parskip}{0pt}
@@ -1034,6 +1049,8 @@ The data adapters, B/S/T extractor, feature-selection procedures, and evaluation
 \bibitem{sysmon} Microsoft Sysinternals. \emph{Sysmon: process creation and event documentation}. \url{https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon}. Accessed November 1, 2026.
 \bibitem{event4688} Microsoft. \emph{4688(S): A new process has been created}. Windows Security Auditing documentation. \url{https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4688}. Accessed November 1, 2026.
 \bibitem{mcmahon} M. M. McMahon and H. A. Sholl. Influence of State Size on User Models in a Network Security System. 13th International Conference on Parallel and Distributed Computing Systems, 2000. \url{https://www.researchgate.net/publication/282647993_Influence_of_State_Size_on_User_Models_in_a_Network_Security_System}
+\bibitem{schonlau2001} M. Schonlau, W. DuMouchel, W.-H. Ju, A. F. Karr, M. Theus, and Y. Vardi. ``Computer Intrusion: Detecting Masquerades.'' \emph{Statistical Science}, 16(1):58--74, 2001. \url{https://doi.org/10.1214/ss/998929476}.
+\bibitem{gohbarabasi2008} K.-I. Goh and A.-L. Barab\'asi. ``Burstiness and memory in complex systems.'' \emph{EPL}, 81(4):48002, 2008. \url{https://doi.org/10.1209/0295-5075/81/48002}.
 \bibitem{dao} V. N. P. Dao, R. Vemuri, and S. J. Templeton. Profiling Users in the UNIX OS Environment. Lawrence Livermore National Laboratory preprint UCRL-JC-141022, 2000. \url{https://www.osti.gov/servlets/purl/15004770}
 \bibitem{inspect} UK AI Safety Institute. Inspect AI: Event Reference. \url{https://inspect.aisi.org.uk/reference/inspect_ai.event.html}
 \bibitem{cth} Lyptus Research. \emph{Cyber Task Horizons public data}. Historical input snapshot \texttt{178c0da1800f9c07311e1b8d6c61dd8104e7b4ae}. \url{https://github.com/lyptus-research/cyber-task-horizons-data}.
