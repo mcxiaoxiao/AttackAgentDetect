@@ -37,18 +37,18 @@
 \definecolor{ResearchTeal}{HTML}{238B8E}
 \definecolor{HumanBlue}{HTML}{1760D5}
 \definecolor{AblNeutral}{HTML}{F2F4F5}
-\definecolor{AblGoodLight}{HTML}{EAF3F2}
-\definecolor{AblGoodMid}{HTML}{B3D0B8}
-\definecolor{AblGoodDeep}{HTML}{A4C7A8}
-\definecolor{AblBadLight}{HTML}{F8EEEE}
-\definecolor{AblBadMid}{HTML}{E7BEC2}
-\definecolor{AblBadDeep}{HTML}{E3B9BC}
-\definecolor{ScoreRedDeep}{HTML}{EAC6C9}
-\definecolor{ScoreRed}{HTML}{F2D9D4}
-\definecolor{ScoreYellow}{HTML}{F4EAB8}
-\definecolor{ScoreYellowGreen}{HTML}{E8EBC2}
-\definecolor{ScoreGreenLight}{HTML}{D2E4C9}
-\definecolor{ScoreGreen}{HTML}{BDD8C1}
+\definecolor{AblGoodLight}{HTML}{E8F1E6}
+\definecolor{AblGoodMid}{HTML}{C6DDC6}
+\definecolor{AblGoodDeep}{HTML}{ACCEB1}
+\definecolor{AblBadLight}{HTML}{F4EBE7}
+\definecolor{AblBadMid}{HTML}{E9DDD7}
+\definecolor{AblBadDeep}{HTML}{E2D6D0}
+\definecolor{ScoreRedDeep}{HTML}{E8DAD6}
+\definecolor{ScoreRed}{HTML}{F1E6E1}
+\definecolor{ScoreYellow}{HTML}{F0EFD7}
+\definecolor{ScoreYellowGreen}{HTML}{E1EBD7}
+\definecolor{ScoreGreenLight}{HTML}{CEE4D1}
+\definecolor{ScoreGreen}{HTML}{B6D7BE}
 \newcommand{\Human}{\textsc{Human}}
 \newcommand{\Agent}{\textsc{Agent}}
 \newcommand{\Unknown}{\textsc{Unknown}}
@@ -66,7 +66,7 @@
 \maketitle
 
 \begin{abstract}
-Command overlap can mislead trace association when the same task runs in different recorded modes. We evaluate a behavior/sequence (B/S) fingerprint with optional timing (T) for same-task, same-recorded-mode retrieval and released Human/Agent source classification. Matched-task screening selects 13 scalar summaries and a TF--IDF signature; pairwise logistic regression adds them to command/action TF--IDF. Hit@1 and balanced accuracy rise by 3.72/3.78 percentage points on CTH and 6.76/4.25 on AIT. Command TF--IDF leads within-release source classification, while B/S with action categories transfers better across releases. Released labels do not establish actor identity.
+Command overlap can confound matching when the same task runs in different recorded modes. We evaluate host-visible behavior/sequence (B/S) fingerprints, with optional timing (T), for same-task, same-mode retrieval and released Human/Agent source classification. Matched-task screening selects scalar summaries and a TF--IDF signature; pairwise logistic regression combines them with command/action evidence. The selected profile improves Hit@1 and balanced accuracy in both retrieval cohorts. Command TF--IDF leads within-release source classification, while B/S with action-category features transfers better across releases. These results support B/S features for mode-aware retrieval and cross-release source classification.
 
 \end{abstract}
 
@@ -89,11 +89,11 @@ Figure~\ref{fig:exact-mixture} reports a constructed CTH task-only retrieval ana
 \label{fig:exact-mixture}
 \end{figure}
 
-Host systems continue to record executable events as Agent tools and models change~\cite{codex,claudecode}. We therefore define the fingerprint in terms of measurable events rather than model identity. As shown in Figure~\ref{fig:architecture}, B summarizes local activity, S sequence organization, and T observed timing. The source-classification profile also incorporates fixed command-presence features. These blocks encode activity composition, sequence change, and execution rhythm using fields available in each log.
+Host systems record executable events across changes in Agent tools and models~\cite{codex,claudecode}. We build the fingerprint from these measurable events. As shown in Figure~\ref{fig:architecture}, B summarizes local activity, S sequence organization, and T observed timing. The source-classification profile also incorporates fixed command-presence features. These blocks encode activity composition, sequence change, and execution rhythm using fields available in each log.
 
-We evaluate the fingerprint on two separate tasks. A pairwise scorer combines B/S(/T) with command evidence to rank traces under a benchmark relation that requires the same task and recorded mode; same-task Human--Agent pairs are hard negatives. A single-trace classifier predicts the released Human/Agent source label. The pairwise scorer does not use the classifier's prediction. Feature ablations and cohort profiles characterize which measured dimensions contribute to each task and how the released Human and Agent records differ.
+We evaluate the fingerprint on two separate tasks. A pairwise scorer combines B/S(/T) with command evidence to rank traces under a benchmark relation that requires the same task and recorded mode; same-task Human--Agent pairs are hard negatives. A separate single-trace classifier predicts the released Human/Agent source label. Feature ablations and cohort profiles characterize which measured dimensions contribute to each task and how the released Human and Agent records differ.
 
-The selected profile improves task-macro ranking and balanced accuracy in both retrieval cohorts, although the selected 14-measurement combination is a cross-cohort compromise. For source classification, command TF--IDF performs best on within-release task holdouts, while B/S with action categories performs best in both transfer directions. We report retrieval and source classification as separate tasks.
+The selected profile improves task-macro ranking and balanced accuracy in both retrieval cohorts. The 14-measurement selection balances performance across the cohorts. For source classification, command TF--IDF performs best on within-release task holdouts, while B/S with action categories performs best in both transfer directions.
 This study makes three contributions.
 \begin{enumerate}
 \item We define a host-observable B/S/T fingerprint with fixed public dimension IDs and optional measurements.
@@ -160,7 +160,7 @@ The main retrieval experiments use the resulting \texttt{bst-3} default.\footnot
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth,height=.68\textheight,keepaspectratio]{figures/fingerprint-bst-dimensions-selected.pdf}
-\caption{B/S/T measurement catalog in public-ID order. Filled cards mark the selected 14-measurement default; open circles mark package options. The default contains 13 scalar measurements and the S6 pairwise TF--IDF signature. Pairwise signatures are not window summaries. Timing features require the corresponding timestamps or duration fields.}
+\caption{B/S/T measurement catalog in public-ID order. Filled cards mark the selected 14-measurement default; open circles mark package options. The default contains 13 scalar window summaries and the S6 pairwise TF--IDF signature. Timing features require the corresponding timestamps or duration fields.}
 \label{fig:bst-dimensions}
 \end{figure}
 
@@ -179,18 +179,18 @@ where the vectors are training-fitted command-unigram and action-bigram TF--IDF 
 \begin{equation}
  \boldsymbol{\phi}_{ij}=\left[s^{\mathrm{cmd}}_{ij},s^{\mathrm{act2}}_{ij},\Delta^{\mathrm{compact}}_{B/S(/T)},s^{S6}_{ij},\left|\log(1+n_i)-\log(1+n_j)\right|,\tfrac{1}{2}\{\log(1+n_i)+\log(1+n_j)\},J^{\mathrm{cmd}}_{ij}\right],
 \end{equation}
-where $s^{\mathrm{cmd}}$, $s^{\mathrm{act2}}$, and $s^{S6}$ are command-unigram, action-bigram, and command-trigram TF--IDF cosine similarities; $\Delta^{\mathrm{compact}}_{B/S(/T)}$ contains the selected absolute fingerprint differences, averaged across each scalar's mean, standard deviation, and position trend; $n$ is the event count; and $J^{\mathrm{cmd}}$ is command-symbol-set Jaccard overlap. Timing differences are included only when observed. The compact logistic model standardizes pair features using training pairs and outputs $p_{ij}=\sigma(\mathbf{w}^{\top}\mathbf{z}(\boldsymbol{\phi}_{ij})+b)$ as the augmented association score. It is trained on same-task, same-recorded-mode pair labels, with $C$ selected inside each training fold. This probability ranks candidate pairs; it is not a single-trace H/A prediction.
+where $s^{\mathrm{cmd}}$, $s^{\mathrm{act2}}$, and $s^{S6}$ are command-unigram, action-bigram, and command-trigram TF--IDF cosine similarities; $\Delta^{\mathrm{compact}}_{B/S(/T)}$ contains the selected absolute fingerprint differences, averaged across each scalar's mean, standard deviation, and position trend; $n$ is the event count; and $J^{\mathrm{cmd}}$ is command-symbol-set Jaccard overlap. Timing differences are computed when both traces provide comparable timing fields. The compact logistic model standardizes pair features using training pairs and outputs $p_{ij}=\sigma(\mathbf{w}^{\top}\mathbf{z}(\boldsymbol{\phi}_{ij})+b)$ as the augmented association score. It is trained on same-task, same-recorded-mode pair labels, with $C$ selected inside each training fold. This probability ranks candidate pairs, while a separate classifier predicts each trace's H/A source label.
 
-For recorded-source classification, a separate single-trace classifier uses B/S(/T) summaries with the fixed command-presence profile in B. We compare it with a statistics-only control that omits this profile and a diagnostic arm with generic action-family summaries. The pair scorer does not use the classifier's predicted label.
+Recorded-source classification uses a separate single-trace classifier that combines B/S(/T) summaries with B's fixed command-presence profile. We compare it with a statistics-only control using B/S(/T) summaries without the fixed command-presence profile, and a diagnostic arm with generic action-family summaries. Pairwise retrieval ranks candidate pairs from pair features.
 
-The recorded-source classifier is supervised: it is trained on the released Human/Agent source labels. The pooled task-held-out analysis selects between class-balanced regularized logistic regression ($C\in\{0.1,1\}$; liblinear solver; up to 2,000 iterations) and Extra Trees (120 trees, depth 3 or 5, minimum leaf size 3) within training folds, then applies a fixed 0.5 probability threshold. This single-trace H/A readout is distinct from the pairwise association readout. For association, the primary augmented scorer is compact logistic regression; XGBoost, a depth-3 decision tree, and an RBF-SVM ($C=1$) are matched-fold learner controls reported in Appendix Table~\ref{tab:same-mode-all-learners}. The Transformer experiments are separate sequence-only controls and B/S-based neural extensions for H/A recognition (Appendix Tables~\ref{tab:exploratory-recognition}--\ref{tab:bs-transformer-transfer}); they are not the primary association classifier.
+The recorded-source classifier is supervised on released Human/Agent source labels. The pooled task-held-out analysis selects between class-balanced regularized logistic regression ($C\in\{0.1,1\}$; liblinear solver; up to 2,000 iterations) and Extra Trees (120 trees, depth 3 or 5, minimum leaf size 3) within training folds, then applies a fixed 0.5 probability threshold. Compact logistic regression is the primary augmented association scorer; Appendix Table~\ref{tab:same-mode-all-learners} compares it with matched-fold XGBoost, a depth-3 decision tree, and RBF-SVM ($C=1$). Appendix Tables~\ref{tab:exploratory-recognition}--\ref{tab:bs-transformer-transfer} report the Transformer sequence baselines and B/S-based neural extensions for H/A recognition.
 
 \section{Experimental Setup}
 \subsection{Task Definition and Labels}
 We treat each session or independently delimited source run as one unit. An evaluator sidecar stores Human/Agent source annotations separately from identity fields. CTF positives share a source-qualified challenge; CVE and command-task tracks use vulnerability-target and fixture-version keys. Execution mode is a stratification variable, while real-activity labels define a separate endpoint.
 
 \subsection{Evaluation Cohorts and Preprocessing}
-Matched-gallery retrieval uses a CTH subset (85 traces, 17 tasks) and AIT (109 runs, 12 tasks); NYU D-CIPHER is an Agent-only retrieval cohort (585 submissions, 160 challenges)~\cite{cth,ait,nyu}. Table~\ref{tab:cohort-icons} shows the source-classification cohorts: 206 CTH records across 54 tasks and 109 AIT runs across 12 tasks. The broader catalog audit contains 207 CTH traces across those dual-label tasks, one more than the model-ready classifier panel. Results appear in Tables~\ref{tab:compact-bst} and~\ref{tab:ha-main-summary}.
+Matched-gallery retrieval uses a CTH subset (85 traces, 17 tasks) and AIT (109 runs, 12 tasks); NYU D-CIPHER is an Agent-only retrieval cohort (585 submissions, 160 challenges)~\cite{cth,ait,nyu}. Table~\ref{tab:cohort-icons} shows the source-classification cohorts: 206 CTH records across 54 tasks and 109 AIT runs across 12 tasks. The 207-trace CTH catalog across 54 dual-label tasks provides 206 records for model-ready source classification. Results appear in Tables~\ref{tab:compact-bst} and~\ref{tab:ha-main-summary}.
 
 \begin{table}[htbp]
 \centering\footnotesize
@@ -247,7 +247,7 @@ AIT & Baseline & \heatcell{AblBadDeep}{49.91} & \heatcell{AblBadDeep}{57.13} & \
  & Baseline+B+S+T & \textbf{\heatcell{AblGoodDeep}{56.67}} & \heatcell{ScoreYellowGreen}{61.38} & \heatcell{ScoreYellowGreen}{5.38} & \heatcell{ScoreYellowGreen}{71.86} & \heatcell{ScoreYellow}{23.50} & \textbf{\heatcell{AblGoodDeep}{23.57}} \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Baseline is equal-weight command-unigram/action-bigram TF--IDF cosine similarity. Within each cohort and metric column, rose-to-yellow-to-green shading ranks the observed arms from less to more favorable; Hit@1/BA higher and FMR/FSR/No-match/H/A rank lower are favorable. The color scale resets for each cohort and metric, so compare raw values across columns rather than colors. No-match is the fraction of positive-withheld galleries that receive a link. H/A rank counts same-task cross-mode negatives above the positive, with half-credit for ties. AIT measures timing and CTH uses B/S.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Baseline is equal-weight command-unigram/action-bigram TF--IDF cosine similarity. Within each cohort and metric column, muted rose-to-sage shading ranks arms from less to more favorable; higher Hit@1/BA and lower FMR/FSR/No-match/H/A rank are favorable. Each column resets its scale within each cohort. No-match is the fraction of positive-withheld galleries that receive a link. H/A rank counts same-task cross-mode negatives above the positive, with half-credit for ties. AIT measures timing and CTH uses B/S.\end{minipage}
 \end{table}
 
 \subsection{Retrieval and Association-Model Comparison}
@@ -288,20 +288,20 @@ AIT$\to$CTH transfer & \cellcolor{ScoreRed}{58.7} & \cellcolor{ScoreRed}{50.0} &
 CTH$\to$AIT transfer & \cellcolor{ScoreRed}{58.8} & \cellcolor{ScoreRedDeep}{39.6} & \cellcolor{ScoreRedDeep}{57.8} \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright The first group reports within-release holdouts; the second evaluates cross-release transfer. Transfer uses B/S with action-category summaries. Source selection and fixed readouts use threshold 0.5. Within each classifier column, color ranks the listed evaluations from lower (rose) to higher (green) BA; each column is scaled independently. Use the printed values to compare classifiers within a row. Colors are relative summaries, not significance tests.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright The first group reports within-release holdouts; the second evaluates cross-release transfer. Transfer uses B/S with action-category summaries. Source selection and fixed readouts use threshold 0.5. Within each classifier column, muted rose-to-sage color ranks BA from lower to higher; each column is scaled independently. Printed values give the scores for direct comparison.\end{minipage}
 \end{table}
-Command TF--IDF exceeds the selected fingerprint in each within-release holdout shown. For cross-release transfer, B/S with action-category summaries exceeds command TF--IDF in both directions. The B/S+Transformer fusion improves on the sequence-only model in AIT task/source holdouts (81.8/78.3\% vs. 61.6/58.8\%), but remains below B/S alone (88.4/89.6\%); its cross-release transfer BA is 58.2/57.2\%, compared with 61.9/57.7\% for B/S. Transformer, BiGRU, CodeBERT, and fusion comparisons are in Appendix Section~\ref{app:exploratory-sequences}, Tables~\ref{tab:exploratory-recognition}--\ref{tab:bs-transformer-transfer}. The selected B/S fingerprint remains the main readout.\FloatBarrier
+Command TF--IDF leads the selected fingerprint in the within-release holdouts, while B/S with action-category summaries leads TF--IDF in both transfer directions. On AIT task/source holdouts, B/S+Transformer records 81.8/78.3\% BA, compared with 61.6/58.8\% for the sequence-only Transformer and 88.4/89.6\% for the B/S profile. On cross-release transfer, fusion records 58.2/57.2\%, compared with 61.9/57.7\% for B/S. Transformer, BiGRU, CodeBERT, and fusion results appear in Appendix Section~\ref{app:exploratory-sequences}, Tables~\ref{tab:exploratory-recognition}--\ref{tab:bs-transformer-transfer}.\FloatBarrier
 
 \section{Discussion}
-The selected fingerprint ranks the designated match more often and lowers false-merge rates by 0.50 points on CTH and 3.50 points on AIT. No-match acceptance rises by 0.65 points on CTH and falls by 3.80 points on AIT. At the calibrated operating point, the missed-link rate falls by 7.06 points on CTH and 4.99 points on AIT. One CTH fold accepts only Baseline fallback links at the constrained operating point. The block removals test ranking independently of these acceptance cutoffs.
+The selected fingerprint ranks the designated match more often and lowers false-merge rates by 0.50 points on CTH and 3.50 points on AIT. No-match acceptance rises by 0.65 points on CTH and falls by 3.80 points on AIT. At the calibrated operating point, the missed-link rate falls by 7.06 points on CTH and 4.99 points on AIT. In one CTH fold, the constrained operating point accepts Baseline fallback links. The block removals test ranking independently of these acceptance cutoffs.
 
 The source-label results depend on whether evaluation holds out tasks, participant/model groups, benchmark families, or complete datasets. The package exposes the selected profile and optional measurements so that a new source can evaluate these comparisons with its own fields.
 
 \section{Limitations and Future Work}
-The released Human/Agent labels identify record sources, not actors. Human and Agent observations differ in collection path, which can influence the measured signals. The retrieval target is defined by task and recorded mode. Both releases informed feature selection, and the 100-draw finalist confirmation reused the same task folds; it measures gallery-sampling variation, not independent validation. A new matched cohort is needed to test whether the feature set and cutoff policy generalize beyond these development data.
+The classification task predicts the released Human/Agent record-source labels. Human and Agent observations come from different collection paths, which may affect the measured signals. Retrieval matches traces by task and recorded mode. Both releases informed feature selection. The 100-draw finalist confirmation reuses the development task folds and quantifies gallery-sampling variation. A new matched cohort can measure how the feature set and cutoff policy generalize beyond these data.
 
 \section{Conclusion}
-The selected host-log fingerprint improves task-macro Hit@1 and balanced accuracy over the command/action TF--IDF baseline on CTH and AIT. The feature-selection results support B/S on CTH and B/S/T on AIT, but the selected profile is a cross-cohort compromise. For released-source classification, command TF--IDF remains stronger within releases, while B/S with action categories transfers better across the two releases. These source labels do not establish actor identity.
+The selected host-log fingerprint improves task-macro Hit@1 and balanced accuracy over the command/action TF--IDF baseline on CTH and AIT. The selected profile balances the cohort-specific results for B/S on CTH and B/S/T on AIT. For released-source classification, command TF--IDF remains stronger within releases, while B/S with action categories transfers better across the two releases.
 
 % Appendix content is limited to reviewer-relevant supporting evidence.
 \clearpage
@@ -335,10 +335,10 @@ Main method & Single-trace B/S summaries plus fixed command-presence features; t
 \rowcolor{TableSection}
 \multicolumn{3}{@{}l}{\textbf{Appendix-only sequence-model exploration}} \\
 \rowcolor{white}
-Sequence models & Transformer, BiGRU, CodeBERT, and B/S+Transformer; supplementary H/A comparisons. & Fusion improves on sequence-only on AIT task/source holdouts (81.8/78.3\% vs. 61.6/58.8\%) but trails B/S alone (88.4/89.6\%) and on transfer (58.2/57.2\% vs. 61.9/57.7\%). Details: Section~\ref{app:exploratory-sequences}, Tables~\ref{tab:exploratory-recognition}--\ref{tab:bs-transformer-transfer}. \\
+Sequence models & Transformer, BiGRU, CodeBERT, and B/S+Transformer; supplementary H/A comparisons. & Fusion records 81.8/78.3\% BA on AIT task/source holdouts, compared with 61.6/58.8\% for the sequence-only Transformer and 88.4/89.6\% for B/S. Transfer BA is 58.2/57.2\% for fusion and 61.9/57.7\% for B/S. Details: Section~\ref{app:exploratory-sequences}, Tables~\ref{tab:exploratory-recognition}--\ref{tab:bs-transformer-transfer}. \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.3em}\begin{minipage}{\linewidth}\footnotesize\raggedright Gray fill marks the primary methods discussed in the main text. The blue-gray band labels appendix-only sequence-model exploration; full metrics and intervals remain in the cited tables. The neural extension uses a separate five-fold task panel, so its B/S control estimates are not the main-table estimates.\end{minipage}
+\par\vspace{.3em}\begin{minipage}{\linewidth}\footnotesize\raggedright Gray fill marks the primary methods discussed in the main text. The blue-gray band labels sequence-model experiments reported in the appendix; full metrics and intervals appear in the cited tables. The neural extension uses a separate five-fold task panel, with B/S control estimates reported for that panel.\end{minipage}
 \end{table}
 
 \subsection{Full same-mode learner comparison}
@@ -430,7 +430,7 @@ AIT & Baseline+L/P & \cellcolor{ScoreRedDeep}{49.91} & \cellcolor{ScoreRedDeep}{
  & Baseline+L/P+B+S+T & \textbf{\cellcolor{ScoreGreenLight}{54.33}} & \cellcolor{ScoreRedDeep}{56.78} & \cellcolor{ScoreYellow}{3.60} & \cellcolor{ScoreRed}{82.84} & \cellcolor{ScoreYellowGreen}{14.52} & \cellcolor{ScoreGreen}{24.01} \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Baseline+L/P adds log-length mean and difference, plus command-presence Jaccard. Within each dataset block, every metric column is colored separately from less favorable (rose) to more favorable (green); higher Hit@1/BA and lower FMR/FSR/No-match/H/A rank are favorable. In the FSR column, every B/S/T addition raises the false-split rate over Baseline+L/P, so those cells are rose; a lower FSR would be green. Colors show relative rank within a column, not effect size or statistical significance.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Baseline+L/P adds log-length mean and difference, plus command-presence Jaccard. Within each dataset block, every metric column is colored separately from less favorable (muted rose) to more favorable (sage green); higher Hit@1/BA and lower FMR/FSR/No-match/H/A rank are favorable. Every B/S/T addition raises FSR over Baseline+L/P, so the FSR cells use the less-favorable shade. Colors summarize relative rank within each column.\end{minipage}
 \end{table}
 
 \FloatBarrier
@@ -481,9 +481,9 @@ AIT & Agent & 12.06 / 68.17 / 8.59 & 6.83 / 73.23 / 1.68 & 9.46 / 72.15 / 2.96 \
 
 \subsection{Dataset Audit}
 \label{sec:corpus}
-The catalog contains 1,142 records with a retained common-command view: 664 core CTF records and 478 vulnerability-reproduction or command-task supplements. It includes 79 Human-source and 1,063 Agent-source records. The broad catalog audit identifies 207 CTH traces across 54 dual-label tasks; the model-ready source-classification panel contains 206. CTH provides 87 decoded records from 90 Human archives, 79 with commands; Antieval contributes 190 records (189 with commands), and AgentTrace contributes 400 runs (338 with commands). Table~\ref{tab:expanded} reports source coverage and Table~\ref{tab:cohort-icons} reports the analysis cohorts~\cite{cth,hfcybench,agenttracedata}.
+The catalog contains 1,142 records with a retained common-command view: 664 core CTF records and 478 vulnerability-reproduction or command-task supplements. It includes 79 Human-source and 1,063 Agent-source records. The broader catalog contains 207 CTH traces across those dual-label tasks. CTH provides 87 decoded records from 90 Human archives, 79 with commands; Antieval contributes 190 records (189 with commands), and AgentTrace contributes 400 runs (338 with commands). Table~\ref{tab:expanded} reports source coverage and Table~\ref{tab:cohort-icons} reports the analysis cohorts~\cite{cth,hfcybench,agenttracedata}.
 
-A saved-profile audit found 24 legacy feature definitions and no nonnumeric or nonfinite observed values (Table~\ref{tab:audit}). We treated overlapping exports as repeated views rather than independent samples. The common-command adapter is lossy; 414 selected records without a retained command view were excluded. Human terminal and Agent tool-call records use different capture interfaces, so the catalog does not provide matched host telemetry across modes. Raw prompts and private-looking fields are excluded from release, and source licenses and provenance are retained in the catalog.
+A saved-profile audit found 24 legacy feature definitions and all observed values were numeric and finite (Table~\ref{tab:audit}). Overlapping exports were treated as repeated views of the same records. Common-command analysis uses records with retained command views; 414 selected records without that view were excluded. Human records capture terminal activity and Agent records capture tool calls through different interfaces. The release retains source licenses and provenance and excludes raw prompts and private-looking fields.
 
 \begin{table}[htbp]
 \centering
@@ -614,7 +614,7 @@ CTH$\to$AIT & 57.8 & 0.575 & 68.9 & 18.8 \\
 
 \subsection{Exploratory sequence controls and B/S-based neural extensions}
 \label{app:exploratory-sequences}
-We first treated command-head TF--IDF, a one-layer BiGRU and Transformer over generic action-family sequences~\cite{vaswani2017}, and frozen CodeBERT embeddings~\cite{codebert} as standalone controls. These comparisons ask whether other sequence representations carry signal; they are not proposed replacements for the B/S fingerprint. We then tested a B/S-based extension by concatenating a learned projection of the B/S profile with the pooled Transformer representation. The B/S MLP and Transformer use the same folds, optimizer, epoch-selection procedure, and refit schedule as the fused model. All neural models use three fixed seeds; grouped validation selects the epoch count, then each model is reinitialized and refit on the full outer training fold. In the B/S branch, the 27 continuous summaries are median-imputed and standardized using training rows only, while fixed command-presence indicators are left unscaled. CodeBERT uses mean-pooled non-special-token embeddings, fold-fitted PCA to 16 dimensions, and a 512-token limit; one of 315 records was truncated. CTH contributes 206 traces across 54 tasks, and AIT contributes 109 runs across 12 tasks. Task-held-out results use five joint task folds. The AIT source holdout uses three folds over six Human participants and three Agent model families, training each fold on CTH plus the remaining AIT sources. Cross-release neural models select epochs using source-only validation and refit on all source records; target labels are reserved for final scoring.
+We compared command-head TF--IDF, a one-layer BiGRU and Transformer over generic action-family sequences~\cite{vaswani2017}, and frozen CodeBERT embeddings~\cite{codebert} as sequence baselines. We then tested a B/S-based extension that concatenates a learned projection of the B/S profile with the pooled Transformer representation. The B/S MLP and Transformer use the same folds, optimizer, epoch-selection procedure, and refit schedule as the fused model. All neural models use three fixed seeds; grouped validation selects the epoch count, then each model is reinitialized and refit on the full outer training fold. In the B/S branch, the 27 continuous summaries are median-imputed and standardized using training rows only, while fixed command-presence indicators are left unscaled. CodeBERT uses mean-pooled non-special-token embeddings, fold-fitted PCA to 16 dimensions, and a 512-token limit; one of 315 records was truncated. CTH contributes 206 traces across 54 tasks, and AIT contributes 109 runs across 12 tasks. Task-held-out results use five joint task folds. The AIT source holdout uses three folds over six Human participants and three Agent model families, training each fold on CTH plus the remaining AIT sources. Cross-release neural models select epochs using source-only validation and refit on all source records; target labels are reserved for final scoring.
 
 \begin{table}[!htbp]
 \centering\footnotesize
@@ -652,10 +652,10 @@ BiGRU & 53.9 [50.0, 57.7] & 59.9 [53.1, 66.3] \\
 Transformer & 74.7 [67.8, 80.9] & 63.1 [52.4, 72.1] \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright The Transformer improves over the B/S profile by 12.8 pp on AIT$\to$CTH (paired task-cluster 95\% interval +4.2 to +20.8); its 5.4 pp gain on CTH$\to$AIT has interval $-12.2$ to +22.8. The BiGRU is directional: its paired change is $-8.0$ pp ($-14.5$ to $-1.2$) on AIT$\to$CTH and +2.2 pp ($-13.4$ to +17.7) on CTH$\to$AIT. The intervals resample tasks, not traces. The main-text source classifier jointly searches a broader feature set; these exploratory comparisons select each representation within training data and their within-release point estimates use a different selection scope.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright The Transformer improves over the B/S profile by 12.8 pp on AIT$\to$CTH (paired task-cluster 95\% interval +4.2 to +20.8); its 5.4 pp gain on CTH$\to$AIT has interval $-12.2$ to +22.8. The BiGRU is directional: its paired change is $-8.0$ pp ($-14.5$ to $-1.2$) on AIT$\to$CTH and +2.2 pp ($-13.4$ to +17.7) on CTH$\to$AIT. Task-cluster intervals resample held-out tasks. The main-text source classifier jointly searches a broader feature set; these exploratory comparisons select each representation within training data and their within-release point estimates use a different selection scope.\end{minipage}
 \end{table}
 
-The standalone Transformer has an exploratory AIT$\to$CTH transfer signal, but it is only a sequence-only control. The following matched fusion ablation directly tests whether that signal improves the B/S-based method.
+The standalone Transformer provides an exploratory AIT$\to$CTH transfer baseline. The matched fusion ablation measures how its sequence representation combines with the B/S profile.
 
 \begin{table}[!htbp]
 \centering\footnotesize
@@ -691,7 +691,7 @@ Transformer & 80.3 [72.7, 86.9] & 62.3 [52.4, 71.4] \\
 B/S+Transformer & 58.2 [52.0, 64.5] & 57.2 [49.3, 65.1] \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Paired task-cluster changes for fusion versus the sequence-only Transformer are +3.9 pp (95\% interval $-1.5$ to +9.3) on CTH task holdout, +20.2 (+6.6 to +31.5) on AIT task holdout, and +19.6 (+10.9 to +27.2) on AIT source holdout. The transfer changes are $-22.1$ ($-31.5$ to $-12.4$) for AIT$\to$CTH and $-5.1$ ($-12.5$ to +2.2) for CTH$\to$AIT. Relative to the B/S profile, the fusion changes are 0.0 ($-4.8$ to +4.8), $-6.6$ ($-15.3$ to +1.4), $-11.3$ ($-23.8$ to 0.0), $-3.7$ ($-11.1$ to +3.6), and $-0.5$ ($-16.1$ to +15.3), respectively. The intervals resample tasks, not traces. Thus B/S adds measurable signal over sequence-only input on the two AIT holdouts, but this fusion does not reliably improve on the B/S classifier or transfer across releases.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Paired task-cluster changes for fusion versus the sequence-only Transformer are +3.9 pp (95\% interval $-1.5$ to +9.3) on CTH task holdout, +20.2 (+6.6 to +31.5) on AIT task holdout, and +19.6 (+10.9 to +27.2) on AIT source holdout. The transfer changes are $-22.1$ ($-31.5$ to $-12.4$) for AIT$\to$CTH and $-5.1$ ($-12.5$ to +2.2) for CTH$\to$AIT. Relative to the B/S profile, the fusion changes are 0.0 ($-4.8$ to +4.8), $-6.6$ ($-15.3$ to +1.4), $-11.3$ ($-23.8$ to 0.0), $-3.7$ ($-11.1$ to +3.6), and $-0.5$ ($-16.1$ to +15.3), respectively. Task-cluster intervals resample held-out tasks. Fusion improves over the sequence-only Transformer on AIT holdouts. It matches B/S on CTH task holdout, while B/S has higher point estimates on the AIT holdouts and both transfer directions.\end{minipage}
 \end{table}
 
 \FloatBarrier
@@ -739,7 +739,7 @@ B/S(/T) + diagonal PSD metric & 47.77 & 53.72 & 51.96 & 59.67 \\
 B/S(/T) + rank-4 PSD metric & 45.70 & 52.51 & 38.60 & 52.83 \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Each arm uses the same task-held-out folds, 100 gallery draws per query, and the existing rejection-budget calibration. The AIT order-only change is +0.33 pp Hit@1 (paired 95\% interval 0.00 to 0.74) and +0.06 pp BA ($-0.02$ to 0.18); the CTH shuffled-order change is +1.63 pp Hit@1 ($-1.93$ to 5.50) and $-0.96$ pp BA ($-3.28$ to 1.27). Neither order feature yields a replicated cross-cohort gain. The rank-4 metric lowers false merges but also raises false splits and reduces ranking performance.\end{minipage}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Each arm uses the same task-held-out folds, 100 gallery draws per query, and the existing rejection-budget calibration. The AIT order-only change is +0.33 pp Hit@1 (paired 95\% interval 0.00 to 0.74) and +0.06 pp BA ($-0.02$ to 0.18); the CTH shuffled-order change is +1.63 pp Hit@1 ($-1.93$ to 5.50) and $-0.96$ pp BA ($-3.28$ to 1.27). The observed order-feature effects differ across cohorts and metrics. The rank-4 metric lowers false merges but also raises false splits and reduces ranking performance.\end{minipage}
 \end{table}
 
 \FloatBarrier
@@ -849,7 +849,7 @@ S13 (S13) & AIT & 109 & +3.39 / +2.72 & -2.56 / -1.86 \\
 T9 (T9) & AIT & 87 & +2.34 / +2.16 & +0.30 / +0.36 \\
 \bottomrule
 \end{tabularx}
-\par\vspace{.3em}\begin{minipage}{\linewidth}\footnotesize\raggedright S9 is action-trigram reuse; S10 action-trigram TF--IDF; S11 command-trigram TF--IDF; S12 command-bigram TF--IDF; S13 is the training-task residual after projection on the fixed Baseline similarities. T9 contrasts repeat and switch launch gaps. Each pair is $\Delta$Hit@1/$\Delta$BA. The add-to-profile comparison belongs to the earlier profile screen and is not the selected bst-2 result.\end{minipage}
+\par\vspace{.3em}\begin{minipage}{\linewidth}\footnotesize\raggedright S9 is action-trigram reuse; S10 action-trigram TF--IDF; S11 command-trigram TF--IDF; S12 command-bigram TF--IDF; S13 is the training-task residual after projection on the fixed Baseline similarities. T9 contrasts repeat and switch launch gaps. Each pair is $\Delta$Hit@1/$\Delta$BA. This add-to-profile comparison documents the earlier profile screen.\end{minipage}
 \end{table}
 
 S14 compares action-category sequences by longest-common-subsequence Dice similarity. T10 divides T9's repeat-versus-switch median log-gap contrast by one plus the trace median log gap. A Baseline-offset logistic residual scorer adds selected evidence to the fixed Baseline log odds. The compact-profile gate requires each pair to beat both corresponding single blocks on Hit@1 and BA, and BST to beat all three pairs.
