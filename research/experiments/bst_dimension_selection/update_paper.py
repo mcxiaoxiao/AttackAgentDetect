@@ -830,7 +830,7 @@ The Baseline remains the equal-weight mean of command-unigram and action-bigram 
 \begin{tabularx}{\linewidth}{@{}llrXX@{}}
 \toprule
 \rowcolor{TableHeader}
-\tableheadercell{ID (legacy)} & \tableheadercell{Data} & \tableheadercell{Coverage} & \tableheadercell{Singleton vs Baseline} & \tableheadercell{Added to earlier 14-dimension profile} \\
+\tableheadercell{ID (legacy)} & \tableheadercell{Data} & \tableheadercell{Coverage} & \tableheadercell{Singleton vs Baseline} & \tableheadercell{Add to 14D profile} \\
 \midrule
 \rowcolors{2}{TableStripe}{white}
 B9 (B9) & CTH & 84 & +2.99 / -0.58 & +0.47 / -0.66 \\

@@ -2,6 +2,7 @@
 """Draw the package dimension atlas from its public-ID registry."""
 
 import sys
+import textwrap
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -80,7 +81,7 @@ SHORT_NAMES = {
     "S10": "Action-trigram TF–IDF",
     "S11": "Command-trigram TF–IDF",
     "S12": "Command-bigram TF–IDF",
-    "S13": "Residualized command TF–IDF",
+    "S13": "Residual command TF–IDF",
     "S14": "Action-order signature",
     "T1": "Median log launch gap",
     "T2": "Log-gap interquartile range",
@@ -90,8 +91,8 @@ SHORT_NAMES = {
     "T6": "Lag-one log-gap correlation",
     "T7": "Median log event duration",
     "T8": "Median log idle interval",
-    "T9": "Repeat/switch median gap contrast",
-    "T10": "Relative repeat/switch contrast",
+    "T9": "Repeat/switch gap contrast",
+    "T10": "Relative gap contrast",
 }
 
 
@@ -109,7 +110,8 @@ def draw_card(ax, dimension, color, fill):
             fontsize=6.5, weight="bold", color=color)
     ax.text(.18, .69, short_name, ha="left", va="center",
             fontsize=6.1, weight="medium", color=INK)
-    ax.text(.045, .28, DEFINITIONS[dimension.legacy_id], ha="left", va="center",
+    description = textwrap.fill(DEFINITIONS[dimension.legacy_id], width=32)
+    ax.text(.045, .28, description, ha="left", va="center",
             fontsize=5.7, color=MUTED, wrap=True)
 
     if dimension.enabled_by_default:
@@ -131,26 +133,37 @@ def main():
     if len(defaults) != 14 or {dimension.id[0] for dimension in defaults} != set("BST"):
         raise ValueError("The dimension atlas expects the confirmed 14-dimension B/S/T profile.")
 
-    fig, axes = plt.subplots(14, 3, figsize=(PAGE_WIDTH, 7.1), squeeze=False)
+    fig, axes = plt.subplots(10, 4, figsize=(PAGE_WIDTH, 5.25), squeeze=False)
     fig.subplots_adjust(left=.012, right=.995, bottom=.025, top=.925,
-                        hspace=.075, wspace=.085)
-    for column, block in enumerate("BST"):
-        heading, color, fill = BLOCKS[block]
-        position = axes[0, column].get_position()
-        fig.text(position.x0 + .008, .965, f"{block}   {heading}",
+                        hspace=.075, wspace=.065)
+
+    for block, first_column, last_column in (("B", 0, 1), ("S", 1, 3), ("T", 3, 4)):
+        heading, color, _ = BLOCKS[block]
+        left = axes[0, first_column].get_position().x0
+        right = axes[0, last_column - 1].get_position().x1
+        center = (left + right) / 2
+        fig.text(center if block == "S" else left + .008, .965,
+                 f"{block}   {heading}", ha="center" if block == "S" else "left",
                  fontsize=8.2, weight="bold", color=color)
-        dimensions = grouped[block]
-        for row in range(14):
+
+    for row in range(10):
+        for column, block in ((0, "B"), (3, "T")):
+            dimensions = grouped[block]
+            _, color, fill = BLOCKS[block]
             ax = axes[row, column]
             if row < len(dimensions):
                 draw_card(ax, dimensions[row], color, fill)
             else:
                 ax.axis("off")
 
-    fig.text(.02, .005,
-             "Filled cards are enabled by default; open circles are package opt-ins. "
-             "Scalar summaries require ordered events; T measurements require the corresponding timing fields.",
-             fontsize=5.8, color=MUTED, ha="left", va="bottom")
+        _, color, fill = BLOCKS["S"]
+        for offset in range(2):
+            index = row + offset * 10
+            ax = axes[row, 1 + offset]
+            if index < len(grouped["S"]):
+                draw_card(ax, grouped["S"][index], color, fill)
+            else:
+                ax.axis("off")
     name = "fingerprint-bst-dimensions-selected" if PAPER_OUT else "fingerprint-bst-dimensions"
     save(fig, name, (ROOT / "research/paper/figures",))
 
