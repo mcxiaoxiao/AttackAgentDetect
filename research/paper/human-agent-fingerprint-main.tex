@@ -137,7 +137,7 @@ Earlier UNIX user profiling studies tested distinctive command use, command tran
 
 \textbf{Timing (T)} measures pace when comparable launch timestamps are available. The median launch gap describes typical pace. Interevent burstiness captures how uneven the gaps are~\cite{gohbarabasi2008}. To test whether pace depends on the type of transition, we also compare gaps between repeated actions with gaps at action switches, both directly and relative to the window's typical gap. Ordered events and session boundaries suffice for the common B/S representation. CTH supports B/S, and AIT also supports T.
 
-We compute the scalar measurements over consecutive eight-event windows in the first 128 events. The window mean, standard deviation, and normalized-position trend summarize a measurement's typical level, variation, and change over the run. We fit median imputation and scaling on training traces. The association scorer compares pooled measurements between two traces and combines those differences with the command and sequence similarities defined below. The literature motivates the three measurement families. The retrieval experiment determines which measurements enter the default.
+We compute the scalar measurements over consecutive eight-event windows in the first 128 events. The window mean, standard deviation, and normalized-position trend summarize a measurement's typical level, variation, and change over the run. We fit median imputation and scaling on training traces. The association scorer compares pooled measurements between two traces and combines those differences with the command and sequence similarities defined below. HABITS~\cite{habits} motivates comparing behavioral families both separately and in combination; we apply this principle to the B/S/T measurements available in execution logs. The retrieval experiment determines which measurements enter the default.
 
 \subsection{Selecting the Default Measurements}
 We first screened 22 observable scalar measurements, then considered additional order signatures and timing measurements. The screening criterion was performance on matched-task retrieval. For a measurement $f$ and task-macro metric $M_m$ (Hit@1 or balanced accuracy), we compare profiles that differ only in the inclusion of $f$. With $P$ denoting the reference profile, the addition and deletion contrasts are
@@ -220,7 +220,7 @@ For source classification, we group model selection by training task, source, or
 
 \section{Results}
 \subsection{Retrieval Baseline and B/S/T Ablation}
-The selected 14-measurement fingerprint raises task-macro Hit@1/BA by 3.72/3.78 percentage points on CTH and 6.76/4.25 points on AIT. False merges fall by 0.50/3.50 points; no-match acceptance rises by 0.65 points on CTH and falls by 3.80 points on AIT. Removing B or S changes CTH Hit@1 by 2.38 or 0.19 points. On AIT, removing B, S, or T changes Hit@1 by 2.40, 1.20, or 0.45 points; the full profile raises BA by 4.25 points.
+The selected 14-measurement fingerprint raises task-macro Hit@1/BA by 3.72/3.78 percentage points on CTH and 6.76/4.25 points on AIT. False merges fall by 0.50/3.50 points; no-match acceptance rises by 0.65 points on CTH and falls by 3.80 points on AIT. Each single-block arm adds B, S, or T to the fixed command/action Baseline; the full arm combines all available blocks.
 
 \begin{table}[!htbp]
 \centering\footnotesize
@@ -250,11 +250,38 @@ AIT & Baseline & \heatcell{AblBadDeep}{49.91} & \heatcell{AblBadDeep}{57.13} & \
 \par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Baseline is equal-weight command-unigram/action-bigram TF--IDF cosine similarity. Within each cohort and metric column, muted rose-to-sage shading ranks arms from less to more favorable; higher Hit@1/BA and lower FMR/FSR/No-match/H/A rank are favorable. Each column resets its scale within each cohort. No-match is the fraction of positive-withheld galleries that receive a link. H/A rank counts same-task cross-mode negatives above the positive, with half-credit for ties. AIT measures timing and CTH uses B/S.\end{minipage}
 \end{table}
 
+The block comparisons in Table~\ref{tab:compact-bst} show how the contribution of a family depends on the other available signals. On AIT, adding T to Baseline improves Hit@1 by 4.38 points and BA by 1.94 points. Adding T to Baseline+B+S changes Hit@1 by +0.45 points and BA by $-1.21$ points, while FMR falls by 0.17 points, FSR rises by 2.58 points, and H/A rank improves by 2.08 points. On CTH, adding S to Baseline+B changes Hit@1 by +0.19 points and BA by +2.47 points. The smaller added gain from T on AIT may reflect information shared with B/S; model fitting and calibration also affect these comparisons.
+\FloatBarrier
+
 \subsection{Retrieval and Association-Model Comparison}
 The same-task Human--Agent candidate is a hard negative for the primary relation. The selected full fingerprint lowers HA outranking in both cohorts. Compact logistic regression is the primary pair classifier because it gives the strongest overall two-cohort balance among tested learners; detailed values and matched-fold comparisons with XGBoost, RBF-SVM, and a depth-3 tree are grouped in Appendix Table~\ref{tab:same-mode-all-learners}.
 
 \subsection{Recorded-Source Human/Agent Classification}
-Recorded-source classifiers use the nine selected B/S scalar summaries and fixed command-presence profile. The separate AIT timing arm also evaluates T. In Figure~\ref{fig:ait-cohort-mean-bst}(c), launch gaps tend to be more uneven in Human runs (T1) and longer in Agent runs (T3). The mix of actions also tends to change more between successive windows in Human runs (S4), with more overlap between cohorts than for either timing feature. Table~\ref{tab:ha-main-summary} compares within-release holdouts and cross-dataset transfer. Full feature and classifier comparisons are in Appendix~\ref{app:ha-results}.
+Recorded-source classifiers use the nine selected B/S scalar summaries and fixed command-presence profile. The separate AIT timing arm also evaluates T. Table~\ref{tab:ha-method-comparison} compares this fingerprint with command and neural sequence methods on shared held-out records. The B/S fingerprint reaches 90.4\% and 88.4\% task-macro BA on CTH and AIT, and 89.6\% on the AIT source holdout. Command TF--IDF leads the task holdouts, while the B/S fingerprint leads the AIT source holdout among these methods. We use the B/S fingerprint as the basis for the feature and holdout comparisons that follow.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Recorded-source classification methods on shared held-out records. Values are task-macro balanced accuracy (\%).}
+\label{tab:ha-method-comparison}
+\begin{tabularx}{\linewidth}{@{}Y*{3}{>{\centering\arraybackslash}p{.20\linewidth}}@{}}
+\toprule
+\rowcolor{TableHeader}
+\tableheadercell{Method} & \tableheadercell{CTH task} & \tableheadercell{AIT task} & \tableheadercell{AIT source} \\
+\midrule
+\rowcolor{AblGoodLight}
+\textbf{B/S fingerprint} & \heatcell{ScoreGreenLight}{90.4} & \heatcell{ScoreGreenLight}{88.4} & \heatcell{ScoreGreen}{89.6} \\
+Command TF--IDF & \heatcell{ScoreGreen}{94.3} & \heatcell{ScoreGreen}{93.6} & \heatcell{ScoreGreenLight}{85.3} \\
+Frozen CodeBERT & \heatcell{ScoreRed}{84.7} & \heatcell{ScoreYellow}{72.1} & \heatcell{ScoreYellow}{66.2} \\
+BiGRU & \heatcell{ScoreYellow}{85.0} & \heatcell{ScoreRedDeep}{61.0} & \heatcell{ScoreRed}{59.7} \\
+Transformer & \heatcell{ScoreYellowGreen}{86.6} & \heatcell{ScoreRed}{61.6} & \heatcell{ScoreRedDeep}{58.8} \\
+B/S + Transformer & \heatcell{ScoreGreenLight}{90.4} & \heatcell{ScoreYellowGreen}{81.8} & \heatcell{ScoreYellowGreen}{78.3} \\
+\bottomrule
+\end{tabularx}
+\par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright Methods use the same outer task or participant/model-source folds. Task-fold training pools CTH and AIT; AIT source-fold training uses CTH and the remaining AIT sources. B/S uses selected scalar summaries and command presence; Transformer and BiGRU use action-family sequences. B/S + Transformer combines both. The B/S, TF--IDF, and CodeBERT readouts select logistic regression or Extra Trees within training folds; neural models use three seeds. Color ranks methods within each column. Table~\ref{tab:ha-main-summary} uses a broader training-fold feature selection, so B/S scores differ. Intervals and transfer results appear in Appendix Tables~\ref{tab:exploratory-recognition}--\ref{tab:bs-transformer-transfer}.\end{minipage}
+\end{table}
+\FloatBarrier
+
+In Figure~\ref{fig:ait-cohort-mean-bst}(c), launch gaps tend to be more uneven in Human runs (T1) and longer in Agent runs (T3). The mix of actions also tends to change more between successive windows in Human runs (S4), with more overlap between cohorts than for either timing feature. Table~\ref{tab:ha-main-summary} compares within-release holdouts and cross-dataset transfer. Full feature and classifier comparisons are in Appendix~\ref{app:ha-results}.
 
 \begin{figure}[!htbp]
 \centering
@@ -290,7 +317,11 @@ CTH$\to$AIT transfer & \cellcolor{ScoreRed}{58.8} & \cellcolor{ScoreRedDeep}{39.
 \end{tabularx}
 \par\vspace{.35em}\begin{minipage}{\linewidth}\footnotesize\raggedright The first group reports within-release holdouts; the second evaluates cross-release transfer. Transfer uses B/S with action-category summaries. Source selection and fixed readouts use threshold 0.5. Within each classifier column, muted rose-to-sage color ranks BA from lower to higher; each column is scaled independently. Printed values give the scores for direct comparison.\end{minipage}
 \end{table}
-Command TF--IDF leads the selected fingerprint in the within-release holdouts, while B/S with action-category summaries leads TF--IDF in both transfer directions. On AIT task/source holdouts, B/S+Transformer records 81.8/78.3\% BA, compared with 61.6/58.8\% for the sequence-only Transformer and 88.4/89.6\% for the B/S profile. On cross-release transfer, fusion records 58.2/57.2\%, compared with 61.9/57.7\% for B/S. Transformer, BiGRU, CodeBERT, and fusion results appear in Appendix Section~\ref{app:exploratory-sequences}, Tables~\ref{tab:exploratory-recognition}--\ref{tab:bs-transformer-transfer}.\FloatBarrier
+\FloatBarrier
+\begin{samepage}
+Command TF--IDF leads the selected fingerprint in the within-release holdouts, while B/S with action-category summaries leads TF--IDF in both transfer directions. In the matched neural comparison, the sequence-only Transformer reaches 80.3\% BA for AIT$\to$CTH transfer, compared with 61.9\% for the B/S profile and 58.2\% for B/S+Transformer. Appendix Section~\ref{app:exploratory-sequences} reports both transfer directions and paired intervals.\par
+\end{samepage}
+\FloatBarrier
 
 \section{Discussion}
 The selected fingerprint ranks the designated match more often and lowers false-merge rates by 0.50 points on CTH and 3.50 points on AIT. No-match acceptance rises by 0.65 points on CTH and falls by 3.80 points on AIT. At the calibrated operating point, the missed-link rate falls by 7.06 points on CTH and 4.99 points on AIT. In one CTH fold, the constrained operating point accepts Baseline fallback links. The block removals test ranking independently of these acceptance cutoffs.
