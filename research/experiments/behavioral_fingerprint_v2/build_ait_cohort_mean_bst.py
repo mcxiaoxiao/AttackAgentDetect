@@ -43,12 +43,12 @@ if PAPER_OUT:
     FIGURE_NAME = "ait-cohort-mean-bst-selected"
     RESULTS = output_path(RESULTS, "ait_cohort_mean")
 
-# The scalar with the largest absolute rank-biserial effect in each B/S/T
-# block of the selected profile, using one mean per run in the frozen AIT cohort.
+# The three scalars discussed with Figure 5. These have the largest absolute
+# rank-biserial effects when comparing per-run means in the frozen AIT cohort.
 DENSITY_FEATURES = (
-    ("B3", "Adjacent action-switch share", 0.0, 1.0),
-    ("S4", "Action distribution divergence", 0.0, 1.0),
     ("T1", "Launch-gap burstiness", -1.0, 1.0),
+    ("T3", "Median log launch gap", 0.0, np.inf),
+    ("S4", "Action distribution divergence", 0.0, 1.0),
 )
 
 
@@ -148,7 +148,9 @@ def reflected_density(grid, sample, bandwidth, lower, upper):
         offsets = (grid[:, None] - centers) / bandwidth
         return np.exp(-0.5 * offsets**2)
 
-    weights = kernels(sample) + kernels(2 * lower - sample) + kernels(2 * upper - sample)
+    weights = kernels(sample) + kernels(2 * lower - sample)
+    if np.isfinite(upper):
+        weights += kernels(2 * upper - sample)
     return weights.mean(axis=1) / (bandwidth * np.sqrt(2 * np.pi))
 
 
