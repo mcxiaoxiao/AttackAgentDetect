@@ -67,12 +67,13 @@ box(1194,448,104,33,'#e7f1fd','#8ab8d2',2,16);txt(1246,470,'Human',17,700,'#315b
 box(1312,448,104,33,'#e2f4ec','#94c6b3',2,16);txt(1364,470,'Agent',17,700,'#438675','middle')
 box(988,511,482,130,'#fff');txt(1007,545,'G2  ·  trace association',20,700)
 nodes = [(1292,543,'A'), (1374,543,'B'), (1450,543,'C'), (1292,609,'D'), (1374,609,'E'), (1450,609,'F')]
+query_x, query_y = 1216, 576
 for x, y, _ in nodes:
- p.append(f'<line x1="1216" y1="556" x2="{x}" y2="{y}" stroke="#86b9ad" stroke-width="2"/>')
+ p.append(f'<line x1="{query_x}" y1="{query_y}" x2="{x}" y2="{y}" stroke="#86b9ad" stroke-width="2"/>')
 for x, y, label in nodes:
  p.append(f'<circle cx="{x}" cy="{y}" r="10" fill="#a4d3c3" stroke="{INK}" stroke-width="1.3"/>')
  txt(x,y+5,label,12,700,INK,'middle')
-p.append(f'<circle cx="1216" cy="576" r="12" fill="#e0effa" stroke="{INK}" stroke-width="1.5"/>');txt(1216,581,'q',13,700,INK,'middle')
+p.append(f'<circle cx="{query_x}" cy="{query_y}" r="12" fill="#e0effa" stroke="{INK}" stroke-width="1.5"/>');txt(query_x,query_y+5,'q',13,700,INK,'middle')
 p.append('</svg>'); SVG.write_text('\n'.join(p),encoding='utf-8')
 subprocess.run(['sips','-s','format','png',str(SVG),'--out',str(PNG)],check=True,capture_output=True)
 subprocess.run(['sips','-s','format','pdf',str(SVG),'--out',str(PDF)],check=True,capture_output=True)
