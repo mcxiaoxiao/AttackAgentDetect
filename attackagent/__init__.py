@@ -10,7 +10,7 @@ from .evidence import LabeledEvidence, ModeScore, RankedCandidate, TraceEvidence
 
 from .pairwise import BSTPairScorer, BSTTrace, SIX_FEATURE_NAMES
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 __all__ = [
     "BST_DIMENSIONS",

@@ -1,4 +1,4 @@
-# Release 0.2.0
+# Release guide
 
 The distribution name is `attackagent-detect`. The import package is `attackagent` and the executable is `attackagent`. Python 3.10 or later is required.
 

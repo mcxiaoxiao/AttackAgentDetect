@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Make Jensen–Shannon divergence summation deterministic across Python hash seeds. This can change the last floating-point bits of S4 and raw matrix hashes.
+- Add a cross-process reproducibility regression test.
+
 ## 0.2.0
 
 - Expose the 33-measurement B/S/T catalog with the default 14-measurement bst-3 profile and preserved bst-1/bst-2 mappings.
