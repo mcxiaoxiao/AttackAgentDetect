@@ -5,6 +5,9 @@ on:
   pull_request:
     paths: ['attackagent/**', 'tests/**', 'research/scripts/**', 'pyproject.toml', 'MANIFEST.in', '.github/workflows/python-package.yml']
   workflow_dispatch:
+concurrency:
+  group: python-package-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

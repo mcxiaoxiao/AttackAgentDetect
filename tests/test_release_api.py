@@ -117,12 +117,12 @@ class ReleaseApiTests(unittest.TestCase):
             np.testing.assert_array_equal(a, b[:, :6])
             np.testing.assert_array_equal(ma, mb)
             self.assertEqual(b.shape[1], 19 if timing else 15)
-            original = six.vocabularies_[0].vocabulary_.copy()
+            original = full.vocabularies_[0].vocabulary_.copy()
             heldout = [BSTTrace(("newtool",) * 4), *traces]
             self.assertTrue(
                 np.isfinite(full.predict_pairs(heldout, [(0, 1), (0, 2)])).all()
             )
-            self.assertEqual(original, six.vocabularies_[0].vocabulary_)
+            self.assertEqual(original, full.vocabularies_[0].vocabulary_)
             ranked = full.rank(traces[0], traces[1:])
             self.assertEqual(len(ranked), 3)
             self.assertGreaterEqual(ranked[0][1], ranked[-1][1])
