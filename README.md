@@ -18,7 +18,7 @@ The tools analyze records as data. Mode scores estimate the recorded Human/Agent
 
 ### Install from this repository
 
-Python 3.10 or later is required. Release 0.2.0 provides the versioned B/S/T extractor, a command-line interface, and trainable pair scorers. See the [release guide](docs/releasing.md) for distribution and publishing details.
+Python 3.10 or later is required. Release 0.2.1 provides the versioned B/S/T extractor, a command-line interface, and trainable pair scorers. See the [release guide](docs/releasing.md) for distribution and publishing details.
 
 ~~~bash
 python3 -m venv .venv

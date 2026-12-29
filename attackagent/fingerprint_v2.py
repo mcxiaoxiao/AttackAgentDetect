@@ -87,7 +87,9 @@ def _entropy(values: Sequence[str]) -> float:
 
 
 def _jsd(left: Counter, right: Counter) -> float:
-    keys = set(left) | set(right)
+    # Stable summation order keeps the final floating-point bits independent
+    # of Python's randomized string hash seed.
+    keys = sorted(set(left) | set(right))
     nl, nr = sum(left.values()), sum(right.values())
     if not nl or not nr:
         return float("nan")
@@ -95,7 +97,8 @@ def _jsd(left: Counter, right: Counter) -> float:
     q = {k: right[k] / nr for k in keys}
     m = {k: (p[k] + q[k]) / 2 for k in keys}
     def kl(a):
-        return sum(a[k] * math.log2(a[k] / m[k]) for k in keys if a[k] > 0 and m[k] > 0)
+        return math.fsum(a[k] * math.log2(a[k] / m[k])
+                         for k in keys if a[k] > 0 and m[k] > 0)
     return float((kl(p) + kl(q)) / 2)
 
 

@@ -12,7 +12,7 @@ if "--installed" in sys.argv:
 else:
     sys.path.insert(0, str(ROOT))
 NAMES = ("auditd", "behavior_profiles", "bst_package", "fingerprint_v2",
-         "jsonl_cli", "prototype", "public_api", "release_api")
+         "jsonl_cli", "prototype", "public_api", "release_api", "reproducibility")
 suite = unittest.TestSuite()
 for name in NAMES:
     suite.addTests(unittest.defaultTestLoader.discover(str(ROOT / "tests"), pattern=f"test_{name}.py"))
