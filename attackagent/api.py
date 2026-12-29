@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import math
 import pathlib
 import sys
-from collections import Counter
 from dataclasses import dataclass
 from typing import Iterable
 
@@ -13,6 +11,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics.pairwise import cosine_similarity
 
 from .auditd import load_auditd
 from .evidence import LabeledEvidence, ModeScore, RankedCandidate, TraceEvidence
@@ -34,7 +33,9 @@ def _feature_text(record: TraceEvidence) -> str:
     return " ".join(tokens)
 
 
-def fit_detector(training_records: Iterable[LabeledEvidence], *, seed: int = 20261030) -> ModeDetector:
+def fit_detector(
+    training_records: Iterable[LabeledEvidence], *, seed: int = 20261030
+) -> ModeDetector:
     """Fit a local binary detector from caller-provided, format-matched labels."""
     rows = list(training_records)
     if len(rows) < 8:
@@ -48,9 +49,13 @@ def fit_detector(training_records: Iterable[LabeledEvidence], *, seed: int = 202
     texts = [_feature_text(row.evidence) for row in rows]
     if not any(text.strip() for text in texts):
         raise ValueError("training evidence has no command or action features")
-    vectorizer = TfidfVectorizer(token_pattern=r"(?u)\b\w+\b", ngram_range=(1, 2), min_df=1)
+    vectorizer = TfidfVectorizer(
+        token_pattern=r"(?u)\b\w+\b", ngram_range=(1, 2), min_df=1
+    )
     features = vectorizer.fit_transform(texts)
-    classifier = LogisticRegression(C=1.0, class_weight="balanced", max_iter=3000, random_state=seed)
+    classifier = LogisticRegression(
+        C=1.0, class_weight="balanced", max_iter=3000, random_state=seed
+    )
     classifier.fit(features, np.asarray([int(label == "agent") for label in labels]))
     return ModeDetector(
         source_format=next(iter(profiles)),
@@ -60,7 +65,9 @@ def fit_detector(training_records: Iterable[LabeledEvidence], *, seed: int = 202
     )
 
 
-def predict_modes(detector: ModeDetector, records: Iterable[TraceEvidence]) -> list[ModeScore]:
+def predict_modes(
+    detector: ModeDetector, records: Iterable[TraceEvidence]
+) -> list[ModeScore]:
     """Score evidence only; annotations cannot be supplied to this interface."""
     rows = list(records)
     if not rows:
@@ -78,16 +85,20 @@ def predict_modes(detector: ModeDetector, records: Iterable[TraceEvidence]) -> l
             reason = "empty_or_out_of_vocabulary_evidence"
         available = reason is None
         value = float(score) if available else None
-        output.append(ModeScore(
-            trace_id=row.trace_id,
-            prediction=("agent" if score >= 0.5 else "human") if available else "unknown",
-            agent_like_score=value,
-            calibrated=bool(detector.calibrated),
-            available=available,
-            reason=reason,
-            evidence_count=int(evidence_count),
-            source_format=row.source_format,
-        ))
+        output.append(
+            ModeScore(
+                trace_id=row.trace_id,
+                prediction=("agent" if score >= 0.5 else "human")
+                if available
+                else "unknown",
+                agent_like_score=value,
+                calibrated=bool(detector.calibrated),
+                available=available,
+                reason=reason,
+                evidence_count=int(evidence_count),
+                source_format=row.source_format,
+            )
+        )
     return output
 
 
@@ -96,11 +107,16 @@ def _representations(records: list[TraceEvidence], method: str):
         values = [" ".join(row.commands) for row in records]
         ngrams = (1, 1)
     elif method == "action_bigram":
-        values = [" ".join(f"{a}__{b}" for a, b in zip(row.actions, row.actions[1:])) for row in records]
+        values = [
+            " ".join(f"{a}__{b}" for a, b in zip(row.actions, row.actions[1:]))
+            for row in records
+        ]
         ngrams = (1, 1)
     else:
         raise ValueError(f"unsupported behavior method: {method}")
-    vectorizer = CountVectorizer(token_pattern=r"(?u)\b\w+\b", ngram_range=ngrams, binary=True)
+    vectorizer = CountVectorizer(
+        token_pattern=r"(?u)\b\w+\b", ngram_range=ngrams, binary=True
+    )
     try:
         return vectorizer.fit_transform(values)
     except ValueError as exc:
@@ -126,13 +142,19 @@ def _procgrep_similarity(records: list[TraceEvidence]) -> np.ndarray:
         return np.zeros((len(records), len(records)), dtype=float)
     vocab_size = len(alphabet) + min(32, max(0, 128 - len(alphabet)))
     vocab = fit_bpe(atoms, vocab_size=vocab_size, seed=20261030, min_pair_frequency=2)
-    traces = [Trace(trace_id=row.trace_id, agent="unknown", atoms=atoms[i], group=row.trace_id)
-              for i, row in enumerate(records)]
+    traces = [
+        Trace(
+            trace_id=row.trace_id, agent="unknown", atoms=atoms[i], group=row.trace_id
+        )
+        for i, row in enumerate(records)
+    ]
     fingerprints = encode(traces, vocab=vocab)
     similarity = np.eye(len(records), dtype=float)
     for i in range(len(records)):
         for j in range(i + 1, len(records)):
-            value = 1.0 - jsd(fingerprints[i].distribution(), fingerprints[j].distribution())
+            value = 1.0 - jsd(
+                fingerprints[i].distribution(), fingerprints[j].distribution()
+            )
             similarity[i, j] = similarity[j, i] = float(value)
     return similarity
 
@@ -170,7 +192,11 @@ def rank_candidates(
         baseline = matrix[0, 1:]
     else:
         matrix = _representations(corpus, behavior_method)
-        baseline = np.asarray(matrix[0].multiply(matrix[1:]).sum(axis=1)).ravel()
+        baseline = (
+            cosine_similarity(matrix[0], matrix[1:]).ravel()
+            if matrix.shape[1] and rows
+            else np.zeros(len(rows))
+        )
     method_used = behavior_method
     semantics = "label-free cosine/Jensen-Shannon similarity"
     scores = np.asarray(baseline, dtype=float)
@@ -179,25 +205,52 @@ def rank_candidates(
             semantics += "; detector unavailable, behavior-only fallback"
         else:
             modes = predict_modes(detector, corpus)
-            if all(score.available and score.agent_like_score is not None for score in modes):
-                probs = np.asarray([score.agent_like_score for score in modes], dtype=float)
+            if all(
+                score.available and score.agent_like_score is not None
+                for score in modes
+            ):
+                probs = np.asarray(
+                    [score.agent_like_score for score in modes], dtype=float
+                )
                 query_p = probs[0]
                 candidate_p = probs[1:]
-                same_mode = query_p * candidate_p + (1.0 - query_p) * (1.0 - candidate_p)
+                same_mode = query_p * candidate_p + (1.0 - query_p) * (
+                    1.0 - candidate_p
+                )
                 scores = (1.0 - mode_weight) * scores + mode_weight * same_mode
-                semantics = "exploratory weighted behavior/mode similarity; not a probability"
+                semantics = (
+                    "exploratory weighted behavior/mode similarity; not a probability"
+                )
                 method_used = "mode_adjusted"
             else:
-                reasons = sorted({score.reason for score in modes if not score.available})
-                semantics += "; detector unavailable for this query, behavior-only fallback (" + ", ".join(reasons) + ")"
-    order = sorted(range(len(rows)), key=lambda index: (-float(scores[index]), rows[index].trace_id))
-    return [RankedCandidate(
-        trace_id=rows[index].trace_id,
-        rank=rank,
-        score=float(scores[index]),
-        method=method_used,
-        score_semantics=semantics,
-    ) for rank, index in enumerate(order, start=1)]
+                reasons = sorted(
+                    {score.reason for score in modes if not score.available}
+                )
+                semantics += (
+                    "; detector unavailable for this query, behavior-only fallback ("
+                    + ", ".join(reasons)
+                    + ")"
+                )
+    order = sorted(
+        range(len(rows)),
+        key=lambda index: (-float(scores[index]), rows[index].trace_id),
+    )
+    return [
+        RankedCandidate(
+            trace_id=rows[index].trace_id,
+            rank=rank,
+            score=float(scores[index]),
+            method=method_used,
+            score_semantics=semantics,
+        )
+        for rank, index in enumerate(order, start=1)
+    ]
 
 
-__all__ = ["fit_detector", "list_methods", "load_auditd", "predict_modes", "rank_candidates"]
+__all__ = [
+    "fit_detector",
+    "list_methods",
+    "load_auditd",
+    "predict_modes",
+    "rank_candidates",
+]

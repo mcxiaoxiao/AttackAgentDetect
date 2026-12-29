@@ -26,7 +26,7 @@ _X86_64_SYSCALLS = {
     "0": "read", "1": "write", "2": "open", "3": "close", "41": "socket",
     "42": "connect", "43": "accept", "44": "sendto", "45": "recvfrom",
     "59": "execve", "82": "rename", "87": "unlink", "257": "openat",
-    "263": "unlinkat", "257": "openat", "322": "execveat",
+    "263": "unlinkat", "322": "execveat",
 }
 _COMMAND_ACTIONS = {
     **{name: "discovery" for name in ("ls", "pwd", "find", "which", "file", "stat", "id", "whoami", "ps", "uname")},

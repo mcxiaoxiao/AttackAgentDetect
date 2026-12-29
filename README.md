@@ -1,10 +1,10 @@
 <h1 align="center">
-  <img src="site/assets/attackagent-detect-logo.png" width="500" alt="AttackAgent Detect" />
+  <img src="https://raw.githubusercontent.com/mcxiaoxiao/AttackAgentDetect/main/site/assets/attackagent-detect-logo.png" width="500" alt="AttackAgent Detect" />
 </h1>
 
 <p align="center"><a href="README.zh-CN.md">简体中文</a> · English</p>
 
-AttackAgent Detect is a Python toolkit for turning security logs into consistent traces and comparing their behavior. The repository also contains a separate research workspace for evaluating these methods on public CTF data.
+**Agent behavior profiles for security trace analysis.** AttackAgent Detect is an open-source toolkit and research workspace for normalizing execution logs, comparing candidate traces, and studying how Human and Agent execution appears in collected data. The current studies use public security-task traces and report the limits of their labels and collection paths.
 
 ## Use the toolkit
 
@@ -14,11 +14,11 @@ The library can:
 - Rank candidate traces using command and action evidence.
 - Run an experimental Human / Agent detector when labeled training traces use the same source format.
 
-The tools analyze records. They do not execute logged commands. Human / Agent scores are not proof of who performed an action or whether traces belong to the same attack.
+The tools analyze records as data. Mode scores estimate the recorded Human/Agent label under the training collection conditions. Retrieval models compare caller-defined matches between traces.
 
 ### Install from this repository
 
-Python 3.10 or later is required. The package is not published on PyPI yet.
+Python 3.10 or later is required. Release 0.2.0 provides the versioned B/S/T extractor, a command-line interface, and trainable pair scorers. See the [release guide](docs/releasing.md) for distribution and publishing details.
 
 ~~~bash
 python3 -m venv .venv
@@ -39,9 +39,45 @@ Rank candidate traces:
 
 Run .venv/bin/python -m attackagent.jsonl_cli methods to see the available ranking methods. More input examples are in [examples/](examples/).
 
+### Extract B/S/T window measurements
+
+~~~python
+from attackagent import BST_DIMENSIONS, extract_bst
+
+commands = ["ls", "cat", "pwd", "ls"]
+profile = extract_bst(commands)
+summary = profile.summary()
+json_object = profile.to_dict()
+full_profile = extract_bst(commands, extra_dimensions="all")
+~~~
+
+The `bst-3` default uses B1–B4, S1–S6, and T1–T4. Pass public IDs such as
+`extra_dimensions=["B5", "S7", "T5"]` to add specific measurements.
+`BST_DIMENSIONS` maps those IDs to the current selected measurements, and
+`profile.columns` gives the scalar IDs in each output matrix. Timing fields are
+missing when timestamps or required durations are unavailable.
+
+The selected 14-measurement `bst-3` profile maps to legacy measurements
+B2/B7/B4/B5, S1/S6/S7/S8/S9/S11, and T3/T9/T1/T10. S6 is a pairwise
+command-trigram TF–IDF signature; the other 13 defaults are scalar window
+measurements.
+The `bst-2` and `bst-1` profiles remain available by setting
+`schema_version="bst-2"` or `schema_version="bst-1"` for reproducibility.
+
+Optional dimensions cover additional command/action diversity, revisits, order,
+and timing measurements. S10–S14 are returned as signature tokens; the
+pairwise scorer computes their similarities. The S13 tokens are the input to a training-pair residual projection in the research evaluator. The library extractor returns tokens. Its compact pair scorer implements the default S6 signature.
+
+```bash
+attackagent dimensions
+attackagent extract --input examples/bst/traces.jsonl --extra all --output /tmp/bst.jsonl
+```
+
+[API and schema reference](docs/api.md) covers all 33 measurements, missing values, windows, and the three trainable scoring configurations. [Runnable Python example](examples/bst/train_pairs.py) fits six-feature and full LR using synthetic training traces. Their shared six inputs and availability flags are checked in the release tests.
+
 ## Research, kept separate
 
-The research workspace evaluates behavior-based trace association on 97 public CTF traces from 40 task groups. The current score combines command similarity with distinctive artifact-name overlap. A shared task means the same challenge; it does not establish a shared operator, campaign, or real-world attack. See the [research index](research/README.md) for the method, data, and scope.
+The current manuscript evaluates same-task, same-mode retrieval on 85 CTH traces from 17 tasks and 109 AIT runs from 12 tasks. Two LR controls separate learned weighting and conventional length/overlap/order features from the window statistics. The research archive retains historical task-only analyses and separate Human/Agent classification experiments. The [research index](research/README.md) documents the methods, data, and scope.
 
 The [project website](https://mcxiaoxiao.github.io/AttackAgentDetect/) presents the main findings and dataset provenance.
 
