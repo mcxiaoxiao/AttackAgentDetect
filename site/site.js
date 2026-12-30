@@ -20,7 +20,22 @@ if ("IntersectionObserver" in window) {
 
 }
 
+document.addEventListener("pagelanguagechange", () => {
+  const toast = document.getElementById("copy-toast");
+  if (toast) toast.hidden = true;
+});
+
 for (const button of document.querySelectorAll("[data-copy]")) {
+  let label = button.textContent;
+  let reset;
+  document.addEventListener("pagelanguagechange", () => {
+    clearTimeout(reset);
+    label = button.textContent;
+  });
+  const restoreLabel = delay => {
+    clearTimeout(reset);
+    reset = setTimeout(() => { button.textContent = label; }, delay);
+  };
   button.addEventListener("click", async () => {
     const target = document.getElementById(button.dataset.copy);
     const text = target?.textContent?.trim().replace(/^\$\s*/, "");
@@ -36,10 +51,12 @@ for (const button of document.querySelectorAll("[data-copy]")) {
         field.style.opacity = "0";
         document.body.append(field);
         field.select();
-        document.execCommand("copy");
-        field.remove();
+        try {
+          if (!document.execCommand("copy")) throw new Error("Clipboard copy failed");
+        } finally {
+          field.remove();
+        }
       }
-      const original = button.textContent;
       const english = () => document.documentElement.lang === "en";
       const toast = document.getElementById("copy-toast");
       if (toast && button.dataset.copy !== "ai-brief-markdown") {
@@ -53,7 +70,7 @@ for (const button of document.querySelectorAll("[data-copy]")) {
       button.textContent = button.dataset.copy === "ai-brief-markdown"
         ? (english() ? button.dataset.copySuccessEn : button.dataset.copySuccess)
         : (english() ? "Copied" : "已复制");
-      window.setTimeout(() => { button.textContent = original; }, 1400);
+      restoreLabel(1400);
     } catch {
       const english = document.documentElement.lang === "en";
       const toast = document.getElementById("copy-toast");
@@ -64,7 +81,7 @@ for (const button of document.querySelectorAll("[data-copy]")) {
         toast.hideTimer = window.setTimeout(() => { toast.hidden = true; }, 3000);
       }
       button.textContent = english ? "Select and copy" : "请手动复制";
-      window.setTimeout(() => { button.textContent = button.dataset.en || (english ? "Copy" : "复制"); }, 1600);
+      restoreLabel(1600);
     }
   });
 }

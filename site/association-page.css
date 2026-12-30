@@ -20,8 +20,7 @@
 }
 
 .fingerprint-association-page .docs-page-header,
-.fingerprint-association-page .association-section,
-.fingerprint-association-page .association-section-nav {
+.fingerprint-association-page .association-section {
   width: 100%;
   max-width: var(--association-shell);
   margin-inline: auto;
@@ -36,25 +35,23 @@
   width: calc(100% - 2 * var(--gutter));
 }
 
-.fingerprint-association-page .docs-breadcrumb { color: var(--muted); }
 .association-legacy-anchor { display: block; position: relative; top: -92px; visibility: hidden; height: 0; scroll-margin-top: 92px; }
 
 .association-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(290px, .55fr);
-  align-items: end;
+  align-items: center;
   gap: clamp(40px, 7vw, 112px);
 }
 
 .association-hero-copy { min-width: 0; }
 .fingerprint-association-page .association-hero-copy h1 {
   max-width: none;
-  font-size: clamp(52px, 6.2vw, 92px);
+  font-size: clamp(46px, 4.8vw, 72px);
   line-height: 1.02;
   text-wrap: balance;
   letter-spacing: -.052em;
 }
-.association-title-line { display: block; }
 html[lang="en"] .fingerprint-association-page .association-hero-copy h1 {
   font-size: clamp(46px, 4.6vw, 68px);
   letter-spacing: -.045em;
@@ -67,25 +64,6 @@ html[lang="en"] .fingerprint-association-page .association-hero-copy h1 {
   font-size: clamp(17px, 1.55vw, 20px);
   line-height: 1.75;
 }
-
-.association-anchor-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  margin-top: 32px;
-}
-
-.association-anchor-nav a,
-.association-section-nav a {
-  color: var(--blue-deep);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 4px;
-}
-
-.association-anchor-nav a:hover,
-.association-section-nav a:hover { text-decoration-thickness: 2px; }
 
 .association-hero-index {
   border-top: 1px solid var(--line-strong);
@@ -109,10 +87,8 @@ html[lang="en"] .fingerprint-association-page .association-hero-copy h1 {
 .association-section-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 32px;
-  margin: 0 auto;
-  padding: 20px var(--gutter);
-  border-bottom: 1px solid var(--line);
+  gap: 8px 24px;
+  margin-block: 0 24px;
 }
 
 .fingerprint-association-page .section > * {
@@ -321,6 +297,7 @@ html[lang="en"] .fingerprint-association-page .association-hero-copy h1 {
 .association-compact-table th { width: 48px; font-family: var(--font-body); }
 
 .association-results-section { background: transparent; }
+.association-section-nav + .association-result-block { margin-top: 0; }
 .association-result-block { margin-top: 68px; padding-top: 36px; border-top: 1px solid var(--line-strong); scroll-margin-top: 104px; }
 .association-results-section > .association-result-block#candidate-baseline { margin-top: 0; padding-top: 0; border-top: 0; }
 .association-result-block > h3 { max-width: none; }

@@ -31,16 +31,16 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="style.css?v=20261101-readable-research-v2" rel="stylesheet"/>
-<link href="dataset.css?v=dataset-v2-20261102" rel="stylesheet"/>
-<link href="research.css?v=20261103-compact-v3" rel="stylesheet"/>
-<link href="dataset-layout.css?v=20261103-structured-v1" rel="stylesheet"/>
+<link href="style.css?v=20261230-titles" rel="stylesheet"/>
+<link href="dataset.css?v=20261230-titles" rel="stylesheet"/>
+<link href="research.css?v=20261230-titles" rel="stylesheet"/>
+<link href="dataset-layout.css?v=20261230-titles" rel="stylesheet"/>
 <link href="scientific-figures.css?v=20261103-v3" rel="stylesheet"/>
 <script defer="" src="i18n.js?v=20261101-global-header-v1"></script>
-<script defer="" src="site.js?v=20261101-global-header-v1"></script>
+<script defer="" src="site.js?v=20261230-titles"></script>
 <script defer="" src="dataset.js?v=20261101-trace-workflows-v1"></script>
 <script defer="" src="corpus.js?v=dataset-v2-20261102"></script>
-<link href="library-ui.css?v=1" rel="stylesheet"/>
+<link href="library-ui.css?v=20261230-titles" rel="stylesheet"/>
 </head>
 <body class="research-page execution-dataset-page">
 <a class="skip" data-en="Skip to content" href="#main">跳转到正文</a>
@@ -56,21 +56,25 @@
 </aside>
 <main class="dataset-main" id="main">
 <div class="dataset-wrap">
-<nav aria-label="面包屑" class="dataset-breadcrumb" data-en-aria-label="Breadcrumb"><a data-en="Home" href="index.html">首页</a><span aria-hidden="true">/</span><a data-en="Research" href="research.html">研究</a><span aria-hidden="true">/</span><span aria-current="page" data-en="Dataset">数据集</span></nav>
 
 <header class="dataset-header">
 <div class="dataset-hero-copy">
-<h1 data-en="Multi-source execution behavior trace set">多来源执行行为轨迹集</h1>
-<p class="dataset-lead" data-en="Download and explore source-qualified Human and Agent command traces, with evaluation records and analysis in one package.">一套可下载、可检索的 Human 与 Agent 命令轨迹，附来源信息、评估记录和实验分析。</p>
+<h1 data-en="Execution trace dataset">执行轨迹数据集</h1>
+<p class="dataset-lead" data-en="Explore human and agent command sequences across multiple sources. Each record keeps its source and task ID.">按来源和任务检索人和 Agent 的命令序列。每条记录都保留来源和任务标识。</p>
 <div class="dataset-hero-actions"><a class="dataset-action" download="behavior-trace-dataset-v2.zip" href="data/behavior-trace-dataset-v2.zip" data-en="Download dataset bundle">下载完整数据包</a><a class="dataset-action dataset-action-secondary" href="#corpusBrowser" data-en="Browse traces">浏览轨迹</a></div>
+<nav class="library-page-nav" aria-label="本页内容" data-en-aria-label="On this page">
+  <a href="#sources" data-en="Sources">数据来源</a>
+  <a href="#downloads" data-en="Files and terms">文件与许可</a>
+  <a href="#analysis" data-en="Cohorts">实验队列</a>
+  <a href="#browser" data-en="Retrieval pairs">检索配对</a>
+  <a href="#citation" data-en="Citation">引用</a>
+</nav>
 </div>
 <aside class="dataset-hero-index" aria-label="数据集构成" data-en-aria-label="Dataset composition">
 <p class="dataset-record-number"><strong>1,407</strong><span data-en="trace and task records">条轨迹与任务记录</span></p>
 <dl><div><dt data-en="Core command-view catalog">主命令视图目录</dt><dd>1,142</dd></div><div><dt data-en="Human task supplement">Human 任务补充</dt><dd>265</dd></div></dl>
-<p data-en="All entries retain source-qualified task keys.">每条记录保留来源限定的任务键。</p>
 </aside>
 </header>
-<nav class="library-page-nav" aria-label="本页内容" data-en-aria-label="On this page"><a href="#sources" data-en="Sources">来源</a><a href="#downloads" data-en="Downloads">下载</a><a href="#corpusBrowser" data-en="Browse">浏览</a><a href="#citation" data-en="Citation">引用</a></nav>
 
 <section class="dataset-section" id="sources">
 <div class="dataset-section-head"><h2 data-en="Sources and task coverage">来源与任务覆盖</h2><p data-en="Different task settings share a command-view schema. Their task identities stay source-qualified so unrelated same-name tasks are not merged.">不同任务场景统一到命令视图，但任务身份仍按来源区分，避免把不同来源的同名任务误并为同一任务。</p></div>

@@ -25,13 +25,13 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="style.css?v=20261101-readable-research-v2" rel="stylesheet"/>
+<link href="style.css?v=20261230-titles" rel="stylesheet"/>
 <link href="docs.css?v=20261101-readable-research-v1" rel="stylesheet"/>
-<link href="research.css?v=20261103-compact-v3" rel="stylesheet"/>
+<link href="research.css?v=20261230-titles" rel="stylesheet"/>
 <script defer="" src="i18n.js?v=20261101-global-header-v1"></script>
-<script defer="" src="site.js?v=20261101-global-header-v1"></script>
+<script defer="" src="site.js?v=20261230-titles"></script>
 <script defer="" src="deployment.js"></script>
-<link href="library-ui.css?v=1" rel="stylesheet"/>
+<link href="library-ui.css?v=20261230-titles" rel="stylesheet"/>
 </head>
 <body class="research-page related-work-page">
 <a class="skip" data-en="Skip to content" href="#main">跳转到正文</a>
@@ -46,15 +46,19 @@
 </div></aside>
 <main id="main">
 <header class="docs-page-header research-page-header">
-<div class="docs-breadcrumb"><a data-en="Home" href="index.html">首页</a><span>/</span><a data-en="Research" href="research.html">研究</a><span>/</span><span aria-current="page" data-en="Related work">相关工作</span></div>
 <h1 data-en="Related work">相关工作</h1>
-<p data-en="Research on Agent behavior, trace association, and public datasets.">Agent 行为、轨迹关联与公开数据的研究与来源。</p>
+<p data-en="Compare how studies identify agent systems, link traces and evaluate their methods on public data.">对比不同研究如何识别 Agent 系统、关联执行轨迹，以及使用哪些公开数据进行评估。</p>
+<nav class="library-page-nav" aria-label="本页内容" data-en-aria-label="On this page">
+  <a href="#comparison-matrix" data-en="Study comparison">研究对照</a>
+  <a href="#data-checks" data-en="Data availability">数据可用性</a>
+  <a href="#additional-data" data-en="Other datasets">补充数据集</a>
+  <a href="#round-results" data-en="Findings">研究结果</a>
+</nav>
 </header>
-<nav class="library-page-nav" aria-label="本页内容" data-en-aria-label="On this page"><a href="#comparison-matrix" data-en="Comparison">研究对照</a><a href="#data-checks" data-en="Data checks">数据核实</a><a href="#additional-data" data-en="Additional data">补充数据</a><a href="#round-results" data-en="Study findings">研究观察</a></nav>
 
 <section class="section docs-content related-work-comparison" id="comparison-matrix">
 <div class="docs-prose">
-<h2 data-en="From system identity to association utility">从系统身份识别到关联效用</h2>
+<h2 data-en="System identification and trace association">系统识别与轨迹关联</h2>
 <p data-en="Identity readouts in Trace, LIDAR, and Known By Their Actions use labelled or enrolled candidate systems; LIDAR additionally executes controlled probes. Known By Their Actions also evaluates open-set detection. Their goals differ from using behavior directly to judge a relation between retained traces.">Trace、LIDAR 和 Known By Their Actions 的身份识别读出使用已标注或已登记的候选系统；LIDAR 还执行受控探针，Known By Their Actions 也评估开放集检测。它们着眼于识别系统身份，我们关注行为证据怎样直接帮助两条留存轨迹的关联判断。</p>
 <div class="related-work-table-scroll" tabindex="0" role="region" aria-label="相关工作对照" data-en-aria-label="Related work comparison"><table class="related-work-table"><thead><tr><th scope="col" data-en="Study">研究</th><th scope="col" data-en="Objective">目标</th><th scope="col" data-en="Evaluated scope">评估范围</th><th scope="col" data-en="Observation">观测数据</th><th scope="col" data-en="Intervention">干预方式</th></tr></thead><tbody><tr class="table-group"><th colspan="5" scope="colgroup" data-en="System identity and workflow">系统身份与工作流</th></tr>
 <tr><th scope="row"><a href="https://arxiv.org/abs/2605.01186">Trace</a></th><td data-en="Model family">模型家族</td><td data-en="7 families; 3 scaffolds">7 个家族；3 种框架</td><td data-en="Terminal commands">终端命令</td><td data-en="Passive; active follow-on">被动；后续主动探测</td></tr>

@@ -369,12 +369,11 @@
     const panel = node('div', undefined, 'task-browser-detail-inner');
     const head = node('header', undefined, 'task-browser-detail-head');
     const heading = node('div');
-    heading.append(node('span', pair.pair_id, 'tensor-kicker'));
     const taskLabel = pair.query_task_for_evaluation_only === pair.candidate_task_for_evaluation_only
       ? pair.query_task_for_evaluation_only
       : `${pair.query_task_for_evaluation_only} → ${pair.candidate_task_for_evaluation_only}`;
     heading.append(node('h4', `${taskLabel} · ${pair.pair_type_for_evaluation_only}`));
-    heading.append(node('p', `${text.query}: ${pair.query_trace_id} → ${text.candidate}: ${pair.candidate_trace_id}`));
+    heading.append(node('p', `${text.pair} ${pair.pair_id} · ${text.query}: ${pair.query_trace_id} → ${text.candidate}: ${pair.candidate_trace_id}`));
     const verdict = node('div', undefined, 'task-browser-verdict');
     verdict.append(outcomeBadge(currentPrediction.outcome));
     verdict.append(node('small', `${pair.same_task_proxy_for_evaluation_only ? text.positive : text.negative} · ${currentPrediction.accepted ? text.accepted : text.rejected}`));

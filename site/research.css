@@ -14,10 +14,6 @@
   padding-block: clamp(38px, 5vw, 62px) 34px;
 }
 
-.research-page .docs-breadcrumb {
-  margin-bottom: 22px;
-}
-
 .research-page .docs-page-header h1,
 .research-page .dataset-header h1 {
   max-width: 22ch;
@@ -134,12 +130,12 @@
 }
 
 .research-page .dataset-boundary h2,
-.research-page .dataset-boundary > p:not(.dataset-kicker):not(.dataset-terms),
+.research-page .dataset-boundary > p:not(.dataset-terms),
 .research-page .dataset-terms {
   grid-column: 1;
 }
 
-.research-page .dataset-boundary > p:not(.dataset-kicker):not(.dataset-terms) {
+.research-page .dataset-boundary > p:not(.dataset-terms) {
   max-width: none;
 }
 
@@ -152,12 +148,6 @@
   width: 100%;
   max-width: var(--content);
   margin-inline: auto;
-}
-
-.research-page .dataset-kicker,
-.research-page .profile-result-head > .tensor-kicker,
-.research-page .tensor-demo-copy > .tensor-kicker {
-  display: none;
 }
 
 .research-page .dataset-download-card,
@@ -348,7 +338,6 @@
 .research-page .mode-source-matrix,
 .research-page .mode-matrix { background: transparent; }
 .mode-matrix-heading { max-width: var(--content); margin: 34px auto 0; font-size: 20px; font-weight: 600; }
-.mode-protocol { max-width: 76ch; margin: 14px auto 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .mode-source-matrix,
 .mode-matrix { width: 100%; max-width: var(--content); margin: 18px auto 0; overflow-x: auto; }
 .mode-source-matrix table { min-width: 620px; }

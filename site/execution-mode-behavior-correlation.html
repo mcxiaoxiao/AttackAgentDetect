@@ -31,13 +31,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="style.css?v=20261101-readable-research-v2" rel="stylesheet"/>
+<link href="style.css?v=20261230-titles" rel="stylesheet"/>
 <link href="docs.css?v=20261101-readable-research-v1" rel="stylesheet"/>
-<link href="research.css?v=20261101-research-width-v2" rel="stylesheet"/>
+<link href="research.css?v=20261230-titles" rel="stylesheet"/>
 <script defer src="i18n.js?v=20261101-global-header-v1"></script>
-<script defer src="site.js?v=20261101-global-header-v1"></script>
+<script defer src="site.js?v=20261230-titles"></script>
 <script defer src="deployment.js"></script>
-<link href="library-ui.css?v=1" rel="stylesheet"/>
+<link href="library-ui.css?v=20261230-titles" rel="stylesheet"/>
 </head>
 <body class="research-page">
 <a class="skip" href="#main" data-en="Skip to content">跳转到正文</a>
@@ -52,11 +52,14 @@
 </aside>
 <main id="main">
 <header class="docs-page-header">
-<div class="docs-breadcrumb"><a href="index.html" data-en="Home">首页</a><span>/</span><a href="research.html" data-en="Research">研究</a><span>/</span><span aria-current="page" data-en="Trace association">轨迹关联</span></div>
-<h1 data-en="Trace association">轨迹关联</h1>
-<p data-en="A task-held-out evaluation of command and artifact evidence on 97 Human and Agent traces from public CTF tasks.">在 97 条公开 CTF Human 与 Agent 轨迹上，以整题留出的方式评估命令与产物证据。</p>
+<h1 data-en="Trace association using commands and artifacts">用命令和产物关联轨迹</h1>
+<p data-en="This baseline study compares 97 human and agent traces from public CTF challenges. Each test fold holds out entire challenges.">基线实验使用人和 Agent 在公开 CTF 任务中留下的 97 条轨迹，按题目划分训练集和测试集。</p>
+<nav class="library-page-nav" aria-label="本页内容" data-en-aria-label="On this page">
+  <a href="#method" data-en="Method">方法</a>
+  <a href="#results" data-en="Results">评估结果</a>
+  <a href="#scope" data-en="Data and scope">数据与范围</a>
+</nav>
 </header>
-<nav class="library-page-nav" aria-label="本页内容" data-en-aria-label="On this page"><a href="#method" data-en="Method">方法</a><a href="#results" data-en="Results">结果</a><a href="#scope" data-en="Data and scope">数据与范围</a></nav>
 
 <section class="section docs-content" id="method">
 <div class="docs-prose">
