@@ -32,9 +32,9 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="style.css?v=20261101-method-map-v1" rel="stylesheet"/>
-<script defer="True" src="i18n.js?v=20261101-global-header-v1"></script><script defer="" src="site.js?v=20261101-global-header-v1"></script><script defer="" src="trace-field.js?v=20261101-auto-loop-v1"></script>
-<link href="demo.css?v=20261101-readable-layout-v2" rel="stylesheet"/><script defer="" src="demo.js?v=20261101-auto-loop-v1"></script><script defer="" src="deployment.js"></script><link href="docs.css?v=20261101-remove-method-overview-v1" rel="stylesheet"/><link href="library-ui.css?v=1" rel="stylesheet"/>
+<link href="style.css?v=20261230-titles" rel="stylesheet"/>
+<script defer="True" src="i18n.js?v=20261101-global-header-v1"></script><script defer="" src="site.js?v=20261230-titles"></script><script defer="" src="trace-field.js?v=20261101-auto-loop-v1"></script>
+<link href="demo.css?v=20261101-readable-layout-v2" rel="stylesheet"/><script defer="" src="demo.js?v=20261101-auto-loop-v1"></script><script defer="" src="deployment.js"></script><link href="docs.css?v=20261101-remove-method-overview-v1" rel="stylesheet"/><link href="library-ui.css?v=20261230-titles" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip" data-en="Skip to content" href="#main">跳转到正文</a>
@@ -85,37 +85,64 @@ Scores describe similarity for caller-defined pairs. Mode scoring requires forma
 </section>
 
 <section class="library-start" id="quickstart" aria-labelledby="quickstart-title">
-<div class="library-start-copy">
-<p class="library-kicker">QUICK START</p>
-<h2 id="quickstart-title" data-en="From commands to a profile">从命令序列生成画像</h2>
-<p data-en="Install the package and extract a versioned B/S/T profile from an ordered command sequence. The example runs without a dataset.">安装工具库后，从按顺序记录的命令中提取带版本的 B/S/T 行为画像。这个示例无需准备数据集。</p>
-<div class="library-install"><code id="library-install-command">python -m pip install attackagent-detect</code><button type="button" data-copy="library-install-command" data-en="Copy">复制</button></div>
-<a class="library-text-link" href="https://pypi.org/project/attackagent-detect/" data-en="View package on PyPI ↗">在 PyPI 查看软件包 ↗</a>
-</div>
-<figure class="library-code">
-<div class="library-code-head"><span>Python</span><button type="button" data-copy="library-python" data-en="Copy">复制</button></div>
-<pre id="library-python"><code>from attackagent import extract_bst
+  <div class="library-start-copy">
+    <h2 id="quickstart-title" data-en="Quick start">快速开始</h2>
+    <p data-en="Install the package and run the Python example to build a behavioral profile from four command names. No log files required.">安装后，运行这段 Python 代码就能从四个命令名生成行为画像，无需准备日志。</p>
+    <div class="library-install">
+      <code id="library-install-command">python -m pip install attackagent-detect</code>
+      <button type="button" data-copy="library-install-command" data-en="Copy" aria-label="复制安装命令" data-en-aria-label="Copy installation command">复制</button>
+    </div>
+    <a class="library-text-link" href="https://pypi.org/project/attackagent-detect/" data-en="Package on PyPI ↗">在 PyPI 查看软件包 ↗</a>
+  </div>
+  <figure class="library-code">
+    <div class="library-code-head"><span>Python</span><button type="button" data-copy="library-python" data-en="Copy" aria-label="复制 Python 示例" data-en-aria-label="Copy Python example">复制</button></div>
+    <pre id="library-python"><code><span class="syntax-keyword">from</span> attackagent <span class="syntax-keyword">import</span> extract_bst
 
-profile = extract_bst([
-    "ls", "cat", "pwd", "ls"
-])
-print(profile.columns)
-print(profile.summary())</code></pre>
-<figcaption data-en="The default schema is bst-3. Missing timing values remain unavailable.">默认使用 bst-3；缺少时间数据时，相关测量值标为不可用。</figcaption>
-</figure>
+commands = [<span class="syntax-string">"ls"</span>, <span class="syntax-string">"cat"</span>, <span class="syntax-string">"pwd"</span>, <span class="syntax-string">"ls"</span>]
+profile = extract_bst(commands)
+print(profile.summary()[<span class="syntax-string">"B1.mean"</span>])  <span class="syntax-output"># 1.5</span></code></pre>
+    <figcaption data-en="In bst-3, B1 measures command-name entropy. This window gives 1.5 bits.">在 bst-3 中，B1 表示命令名的熵。这个窗口的结果为 1.5 比特。</figcaption>
+  </figure>
 </section>
+
 <section class="library-methods" id="method" aria-labelledby="method-title">
-<div class="library-section-heading"><div><p class="library-kicker">TOOLKIT</p><h2 id="method-title" data-en="Explore the interfaces">浏览工具与接口</h2></div><a class="library-text-link" href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/docs/api.md" data-en="Full API reference ↗">完整 API 参考 ↗</a></div>
-<div class="library-cards">
-<article><code>normalize</code><h3 data-en="Normalize auditd">标准化 auditd</h3><p data-en="Join audit records into trace JSONL while retaining event references.">将审计记录合并为轨迹 JSONL，并保留事件引用。</p><a href="https://github.com/mcxiaoxiao/AttackAgentDetect/tree/main/examples/auditd" data-en="Input example ↗">查看输入示例 ↗</a></article>
-<article><code>extract</code><h3 data-en="Extract B/S/T">提取 B/S/T</h3><p data-en="Inspect versioned window measurements and optional signatures.">查看带版本的窗口测量值和可选签名。</p><a href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/docs/api.md#extraction" data-en="Extraction guide ↗">提取指南 ↗</a></article>
-<article><code>BSTPairScorer</code><h3 data-en="Compare traces">比较轨迹</h3><p data-en="Fit two-, six-, or full-feature pair scorers on labeled training pairs.">用标注配对训练二维、六维或完整特征评分器。</p><a href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/examples/bst/train_pairs.py" data-en="Training example ↗">训练示例 ↗</a></article>
-</div>
-<div id="python-api" class="library-api-note"><div><h3>Python API &amp; CLI</h3><p data-en="Use the Python API in your application, or run attackagent dimensions to inspect the measurement catalog. The reference covers input formats, missing values and scoring.">在 Python 中调用接口，或运行 attackagent dimensions 查看测量目录。参考文档包含输入格式、缺失值和评分说明。</p></div><a class="library-text-link" href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/docs/api.md" data-en="Read the reference ↗">阅读参考文档 ↗</a></div>
+  <div class="library-section-heading" id="python-api">
+    <h2 id="method-title" data-en="Tools and APIs">工具与接口</h2>
+    <a class="library-text-link" href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/docs/api.md" data-en="Python API reference ↗">Python API 参考 ↗</a>
+  </div>
+  <div class="library-tools">
+    <article>
+      <h3 data-en="Normalize audit logs">整理审计日志</h3>
+      <p data-en-html="Use &lt;code&gt;normalize&lt;/code&gt; to turn auditd records into JSONL traces that link back to the original events.">用 <code>normalize</code> 将 auditd 记录整理为 JSONL 轨迹，保留原始事件引用。</p>
+      <a href="https://github.com/mcxiaoxiao/AttackAgentDetect/tree/main/examples/auditd" data-en="Sample logs ↗">日志样例 ↗</a>
+    </article>
+    <article>
+      <h3 data-en="Extract fingerprints">提取行为指纹</h3>
+      <p data-en-html="Use &lt;code&gt;extract&lt;/code&gt; to measure command use, sequence patterns and timing in each window.">用 <code>extract</code> 按窗口提取命令使用、操作顺序和时间节奏特征。</p>
+      <a href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/docs/api.md#extraction" data-en="Extraction guide ↗">提取指南 ↗</a>
+    </article>
+    <article>
+      <h3 data-en="Compare traces">比较轨迹</h3>
+      <p data-en-html="Train &lt;code&gt;BSTPairScorer&lt;/code&gt; on labeled pairs using two, six or the full set of features.">用标注配对训练 <code>BSTPairScorer</code>，比较二维、六维和完整特征的评分结果。</p>
+      <a href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/examples/bst/train_pairs.py" data-en="Training example ↗">训练示例 ↗</a>
+    </article>
+  </div>
+  <div class="library-catalog">
+    <p data-en="List all 33 measurements from the command line.">在命令行查看全部 33 项指标。</p>
+    <div class="library-install">
+      <code id="library-dimensions">attackagent dimensions</code>
+      <button type="button" data-copy="library-dimensions" data-en="Copy" aria-label="复制指标查询命令" data-en-aria-label="Copy measurement catalog command">复制</button>
+    </div>
+  </div>
 </section>
+
 <section class="library-research" aria-labelledby="library-research-title">
-<div><p class="library-kicker">RESEARCH</p><h2 id="library-research-title" data-en="Methods and datasets">研究与数据</h2><p data-en="Explore the evaluation methods, source-linked traces and evidence limits.">查看评估方法、带来源的轨迹以及证据适用范围。</p></div>
-<div class="library-resource-links"><a href="research.html" data-en="Research overview →">研究总览 →</a><a href="dataset.html" data-en="Dataset →">数据集 →</a><a href="behavior-based-trace-association.html" data-en="Trace association →">轨迹关联 →</a></div>
+  <h2 id="library-research-title" data-en="Research and data">研究与数据</h2>
+  <div class="library-resource-links">
+    <a href="research.html" data-en="Research overview →">研究概览 →</a>
+    <a href="behavior-based-trace-association.html" data-en="Trace association →">轨迹关联 →</a>
+    <a href="dataset.html" data-en="Trace dataset →">轨迹数据集 →</a>
+  </div>
 </section>
 <footer>
 <nav class="library-footer-links" aria-label="项目资源" data-en-aria-label="Project resources">

@@ -31,16 +31,16 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="style.css?v=20261101-readable-research-v2" rel="stylesheet"/>
+<link href="style.css?v=20261230-titles" rel="stylesheet"/>
 <link href="docs.css?v=20261101-readable-research-v1" rel="stylesheet"/>
-<link href="research.css?v=20261103-compact-v3" rel="stylesheet"/>
-<link href="association-page.css?v=20261103-paper-v4" rel="stylesheet"/>
+<link href="research.css?v=20261230-titles" rel="stylesheet"/>
+<link href="association-page.css?v=20261230-titles" rel="stylesheet"/>
 <link href="scientific-figures.css?v=20261103-story-v5" rel="stylesheet"/>
 <script defer="" src="i18n.js?v=20261101-global-header-v1"></script>
-<script defer="" src="site.js?v=20261101-global-header-v1"></script>
+<script defer="" src="site.js?v=20261230-titles"></script>
 <script defer="" src="fingerprint-comparison.js?v=20261103-v1"></script>
 <script defer="" src="deployment.js"></script>
-<link href="library-ui.css?v=1" rel="stylesheet"/>
+<link href="library-ui.css?v=20261230-titles" rel="stylesheet"/>
 </head>
 <body class="research-page fingerprint-association-page">
 <a class="skip" data-en="Skip to content" href="#main">跳转到正文</a>
@@ -56,16 +56,16 @@
 </aside>
 <main id="main">
 <header class="docs-page-header association-hero">
-<div class="docs-breadcrumb"><a data-en="Home" href="index.html">首页</a><span>/</span><a data-en="Research" href="research.html">研究</a><span>/</span><span aria-current="page" data-en="Fingerprint-guided trace association">行为指纹引导的轨迹关联</span></div>
 <div class="association-hero-grid">
 <div class="association-hero-copy">
-<h1 class="association-title"><span class="association-title-line" data-en="Behavioral fingerprints">行为指纹</span><span class="association-title-line" data-en="for trace association">引导的轨迹关联</span></h1>
-<p class="association-lede" data-en="Cyber Task Horizons (CTH) records Human and Agent runs on capture-the-flag (CTF) challenges. We use those traces to test how Agent participation changes association errors and whether behavioral fingerprints help.">Cyber Task Horizons（CTH）记录了人和 Agent 解夺旗赛（CTF）题时的操作轨迹。我们用这些轨迹检验 Agent 参与后关联错误如何变化，以及行为指纹能否帮上忙。</p>
-<nav aria-label="页面内容" class="association-anchor-nav" data-en-aria-label="Page contents">
-<a data-en="Association task" href="#association-task">关联任务</a>
-<a data-en="Fingerprint matrix" href="#fingerprint-matrix">行为指纹</a>
-<a data-en="Experiments" href="#association-results">实验结果</a>
-<a data-en="Evidence boundaries" href="#evidence-boundaries">证据边界</a>
+<h1 class="association-title" data-en="Trace association with behavioral fingerprints">用行为指纹关联轨迹</h1>
+<p class="association-lede" data-en="Cyber Task Horizons (CTH) records people and agents solving capture-the-flag challenges. We use these traces to study when matching fails and what behavioral fingerprints contribute.">Cyber Task Horizons（CTH）记录了人和 Agent 在夺旗赛（CTF）中的解题过程。通过这些轨迹，可以检验哪些操作容易被误关联，以及行为指纹能带来多少改善。</p>
+<nav class="library-page-nav" aria-label="本页内容" data-en-aria-label="On this page">
+  <a href="#association-task" data-en="Task">关联任务</a>
+  <a href="#fingerprint-matrix" data-en="Fingerprint">行为指纹</a>
+  <a href="#association-results" data-en="Experiments">实验结果</a>
+  <a href="#ranking-results" data-en="Ranking">排序对照</a>
+  <a href="#evidence-boundaries" data-en="Scope">适用范围</a>
 </nav>
 </div>
 <aside aria-label="评估范围" class="association-hero-index" data-en-aria-label="Evaluation scope"><dl>
@@ -75,14 +75,6 @@
 </dl></aside>
 </div>
 </header>
-
-<nav aria-label="实验导航" class="association-section-nav library-association-nav" data-en-aria-label="Experiment navigation">
-<a data-en="Command and artifact baseline" href="#candidate-baseline">命令与产物基线</a>
-<a data-en="Human/Agent mixture" href="#role-mixture">Human / Agent 配比</a>
-<a data-en="Association gain" href="#association-ba-v3">关联增益</a>
-<a data-en="Matched evaluation" href="#matched-v2-results">匹配评估</a>
-<a data-en="Mode recognition" href="#mode-recognition">执行方式识别</a>
-</nav>
 
 <section class="section association-section" id="association-task">
 <div class="association-section-head">
@@ -163,6 +155,13 @@
 <h2 data-en="How fingerprints improve association decisions">指纹如何改善关联判断</h2>
 <p data-en="Role mixtures, conditioned association, block ablation, and source holdouts test the fingerprint contribution from complementary angles.">从精确配比、条件化关联、逐块消融到来源迁移，分别检验行为指纹的作用。</p>
 </div>
+<nav aria-label="实验导航" class="association-section-nav library-association-nav" data-en-aria-label="Experiment navigation">
+<a data-en="Command and artifact baseline" href="#candidate-baseline">命令与产物基线</a>
+<a data-en="Human/Agent mixture" href="#role-mixture">Human / Agent 配比</a>
+<a data-en="Association gain" href="#association-ba-v3">关联增益</a>
+<a data-en="Matched evaluation" href="#matched-v2-results">匹配评估</a>
+<a data-en="Mode recognition" href="#mode-recognition">执行方式识别</a>
+</nav>
 <div class="association-result-block" id="role-mixture"><h3 data-en="Exact mixtures: how the original baselines change">精确配比：原有关联基线如何变化</h3><p data-en="On the original 17-task CTH cohort, each of 170 paired draws uses 16 tasks and 32 query/gallery roles. The target Agent shares are exactly 0%, 25%, 50%, 75%, and 100%; task exclusion and eligible records rotate across draws. Under the original train-side FMR threshold, command BA falls from 53.6% to 46.5% and action-bigram BA from 57.4% to 46.5%. The endpoint changes are −7.10 pp [−15.45, +0.06] and −10.92 pp [−20.61, −3.06], respectively.">沿用原 CTH 17 题队列，每次从中轮换使用 16 题，共 32 个查询／候选角色，并在 170 次配对抽样中精确设置五档 Agent 比例。原训练侧阈值下，命令基线 BA 从 53.6% 降至 46.5%，动作二元组从 57.4% 降至 46.5%；端点变化分别为 −7.10 个百分点 [−15.45, +0.06] 与 −10.92 个百分点 [−20.61, −3.06]。</p><p data-en="At the same training-selected threshold, both types of accepted links become less frequent: false merges decrease and missed same-task links increase. The measured effect concerns operating-point transfer across role compositions; task and collection differences have not been isolated from execution mode.">在同一训练侧阈值下，系统更少接受关联：异题误合并减少，同题漏关联增加。这里观察到的是工作点随角色组成变化；任务差异和采集方式尚未与执行方式作因果分离。</p><figure class="association-wide-figure"><div class="scientific-figure-viewport"><a class="scientific-figure-source" href="assets/association-fingerprint-v3/exact-mixture-v3.svg"><img src="assets/association-fingerprint-v3/exact-mixture-v3.png" alt="五档 Agent 角色占比下，命令和动作二元组基线的误合并、漏关联和平衡准确率三图。" data-en-alt="Three panels show false merges, missed links, and balanced accuracy for command and action-bigram baselines across five exact Agent-role shares." loading="lazy"/></a></div><figcaption data-en="Bands show task-cluster intervals after averaging coupled draws within each task. Same-task labels are benchmark proxies; the original 97-trace panel uses a different protocol.">先在每题内汇总配对抽样，再按任务簇估计区间；同题为基准代理标签。原有 97 条轨迹的配对分析使用不同协议。</figcaption><a class="scientific-figure-open" href="assets/association-fingerprint-v3/exact-mixture-v3.svg" data-en="Open vector original">打开矢量原图</a></figure></div>
 <div class="association-result-block" id="association-ba-v3"><h3 data-en="Conditioned fingerprints improve held-out association">条件化指纹提升留出关联表现</h3><p data-en="With the same shallow-tree learner and candidate galleries, command-conditioned B/S raises BA from 65.07% to 68.00% on held-out CTH tasks and from 55.83% to 60.08% on held-out KYPO participants. Antieval changes from 70.24% to 70.38%. Windows and depth are selected on training folds. These are same-task association decisions at training-selected thresholds.">在相同浅层树和候选集上，命令条件化 B／S 将 CTH 任务留出的 BA 从 65.07% 提高到 68.00%，KYPO 参与者留出从 55.83% 提高到 60.08%；Antieval 从 70.24% 到 70.38%。窗口和树深度由训练侧选择，结果对应训练侧阈值下的同题关联判断。</p><figure class="association-wide-figure scientific-evidence-figure"><div class="scientific-figure-viewport" tabindex="0" role="region" aria-label="CTH、KYPO、Antieval 的关联 BA 前后对比，列出配对变化及 95% 区间。" data-en-aria-label="Association BA before and after B/S on CTH, KYPO, and Antieval, with paired changes and 95% intervals."><a class="scientific-figure-source" href="assets/behavioral-fingerprint-v2/fingerprint-association-comparison.svg"><img src="assets/behavioral-fingerprint-v2/fingerprint-association-comparison.png?v=20261103-paper-v4" alt="CTH、KYPO、Antieval 的关联 BA 前后对比，列出配对变化及 95% 区间。" data-en-alt="Association BA before and after B/S on CTH, KYPO, and Antieval, with paired changes and 95% intervals." loading="lazy"/></a></div><figcaption data-en="Left: matched BA comparisons on all three within-source cohorts. Right: paired BA increments and 95% cluster intervals. CTH and Antieval hold out tasks; KYPO holds out participants. Windows are selected inside training folds; intervals are exploratory and unadjusted.">左侧为三个来源内的 BA 配对比较，右侧为增量及 95% 簇区间。CTH 与 Antieval 留出任务，KYPO 留出参与者；窗口由训练侧选择，区间为探索性且未作多重比较调整。</figcaption><a class="scientific-figure-open" href="assets/behavioral-fingerprint-v2/fingerprint-association-comparison.svg" data-en="Open vector original">打开矢量原图</a></figure><p data-en="With the entire CTH source held out, BA increases by 4.71 points: FSR falls from 85.8% to 72.9%, while FMR rises from 10.3% to 13.7%. Source-held-out Antieval decreases by 3.27 points. The complete transfer table identifies where the representation helps and where it loses accuracy.">整来源留出的 CTH 中，BA 提高 4.71 个百分点：FSR 从 85.8% 降至 72.9%，FMR 从 10.3% 升至 13.7%。同一协议下 Antieval 的 BA 下降 3.27 个百分点。<a href="#transfer">完整迁移表</a>展示各来源的增量及适用条件。</p></div>
 <div class="association-result-block" id="fingerprint-ablation">

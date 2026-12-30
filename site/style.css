@@ -212,8 +212,6 @@ html:not(.has-field) .hero-copy { background: var(--paper); box-shadow: 0 0 48px
 
 /* Research documentation */
 .docs-page-header { display: grid; max-width: var(--content); grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr); align-items: end; gap: 20px clamp(28px, 5vw, 64px); margin: 0 auto; padding: clamp(48px, 6vw, 76px) var(--gutter) 42px; border-bottom: 1px solid var(--line); }
-.docs-breadcrumb { display: flex; grid-column: 1 / -1; align-items: center; gap: 10px; margin-bottom: 16px; color: var(--soft); font: 11px var(--mono); }
-.docs-breadcrumb a { color: var(--blue-deep); }
 .docs-page-header h1 { grid-column: 1; max-width: none; font-size: clamp(44px, 4.8vw, 72px); font-weight: 600; }
 .docs-page-header > p { grid-column: 2; margin-bottom: 5px; color: var(--muted); font-size: 17px; line-height: 1.65; }
 .question .split, .method .split { max-width: var(--content); margin-inline: auto; }
@@ -424,7 +422,6 @@ footer { position: relative; display: flex; min-height: 0; max-width: none; flex
   .docs-prose pre, .jsonl-preview { padding: 14px 12px; font-size: 10px; }
   .docs-table table { min-width: 620px; }
   .docs-page-header { padding-block: 44px 34px; }
-  .docs-breadcrumb { font-size: 9px; }
   .docs-page-header h1 { font-size: 42px; }
   .docs-page-header > p { font-size: 15px; }
   .result-intro h2 { font-size: 38px; }
