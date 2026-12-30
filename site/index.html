@@ -34,7 +34,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="style.css?v=20261101-method-map-v1" rel="stylesheet"/>
 <script defer="True" src="i18n.js?v=20261101-global-header-v1"></script><script defer="" src="site.js?v=20261101-global-header-v1"></script><script defer="" src="trace-field.js?v=20261101-auto-loop-v1"></script>
-<link href="demo.css?v=20261101-readable-layout-v2" rel="stylesheet"/><script defer="" src="demo.js?v=20261101-auto-loop-v1"></script><script defer="" src="deployment.js"></script><link href="docs.css?v=20261101-remove-method-overview-v1" rel="stylesheet"/></head>
+<link href="demo.css?v=20261101-readable-layout-v2" rel="stylesheet"/><script defer="" src="demo.js?v=20261101-auto-loop-v1"></script><script defer="" src="deployment.js"></script><link href="docs.css?v=20261101-remove-method-overview-v1" rel="stylesheet"/><link href="library-ui.css?v=1" rel="stylesheet"/>
+</head>
 <body>
 <a class="skip" data-en="Skip to content" href="#main">跳转到正文</a>
 <div class="layout">
@@ -43,7 +44,7 @@
 <nav aria-label="文档导航" data-en-aria-label="Documentation navigation"><a data-en="Get started" href="index.html#quickstart">快速开始</a><a data-en="Methods" href="index.html#method">分析方法</a><a data-en="Research" href="research.html">研究</a></nav>
 <div class="rail-bottom">
 <a aria-label="GitHub" class="repo-icon" data-en-aria-label="GitHub" data-en-title="GitHub repository" href="https://github.com/mcxiaoxiao/AttackAgentDetect" title="GitHub 仓库"><svg aria-hidden="true" class="github-icon" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.997.108-.776.42-1.305.763-1.605-2.665-.305-5.467-1.334-5.467-5.932 0-1.31.468-2.38 1.235-3.22-.124-.304-.535-1.525.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 6.005 0c2.29-1.552 3.297-1.23 3.297-1.23.653 1.651.242 2.872.12 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.624-5.479 5.921.43.372.814 1.102.814 2.222 0 1.604-.015 2.896-.015 3.291 0 .322.216.694.825.576A12.005 12.005 0 0 0 24 12.297c0-6.627-5.373-12-12-12z" fill="currentColor"></path></svg><span aria-hidden="true" class="repo-label">GitHub</span></a>
-<a aria-label="PyPI 发布计划，2027 年" class="pypi-link repo-icon" data-en-aria-label="PyPI release planned for 2027" data-en-title="PyPI release planned for 2027" href="index.html#quickstart" title="计划于 2027 年发布"><img alt="" aria-hidden="true" height="21" src="assets/pypi-logo.png" width="21"/><span aria-hidden="true" class="repo-label">PyPI</span></a>
+<a aria-label="PyPI 软件包" class="pypi-link repo-icon" data-en-aria-label="PyPI package" data-en-title="PyPI package" href="https://pypi.org/project/attackagent-detect/" title="PyPI 软件包"><img alt="" aria-hidden="true" height="21" src="assets/pypi-logo.png" width="21"/><span aria-hidden="true" class="repo-label">PyPI</span></a>
 <div aria-label="页面语言" class="language-switch" data-en-aria-label="Page language" role="group"><button aria-pressed="true" data-language="zh" lang="zh-CN" type="button">中</button><span aria-hidden="true">/</span><button aria-pressed="false" data-language="en" lang="en" type="button">ENG</button></div>
 </div>
 </aside>
@@ -54,10 +55,9 @@
 <div class="hero-copy">
 <h1 data-en-html="Unmask<br/>Attacks in the AI Era" id="hero-title">让 AI 时代的攻击，<br/>显露行为指纹</h1>
 <p class="hero-desc" data-en="AttackAgent Detect is an open-source research project and toolkit for security execution traces: it normalizes Linux auditd logs into standard traces, ranks candidate traces with multiple behavioral methods to surface leads, and evaluates Human / AI Agent execution modes when format-matched labeled data is available. Similarity points to leads; attribution still requires corroborating evidence.">AttackAgent Detect 是一项开源的安全执行轨迹研究工作与工具库：将 Linux auditd 日志规范化为标准轨迹，用多种行为方法对候选轨迹排序、发现关联线索，并在有格式匹配的标注数据时评估 Human / AI Agent 执行方式。相似度指向线索，归属结论仍需其他证据佐证。</p>
-<div aria-label="计划于 2027 年发布到 PyPI，当前请从源码运行" class="install-preview" data-en-aria-label="PyPI release planned for 2027. Run the current version from source.">
-<span class="install-status" data-en="PyPI release planned for 2027">PyPI 计划于 2027 年发布</span>
+<div aria-label="PyPI 安装命令" class="install-preview" data-en-aria-label="PyPI installation command">
 <code id="install-command"><span aria-hidden="true">$</span> pip install attackagent-detect</code>
-<button aria-label="复制计划中的安装命令" class="install-copy" data-copy="install-command" data-en="Copy" data-en-aria-label="Copy the planned installation command" type="button">复制</button>
+<button aria-label="复制安装命令" class="install-copy" data-copy="install-command" data-en="Copy" data-en-aria-label="Copy installation command" type="button">复制</button>
 </div>
 <div class="hero-links">
 <a class="button primary" href="#method"><span data-en="Explore methods">浏览方法</span></a>
@@ -65,79 +65,66 @@
 </div>
 <pre class="copy-source" hidden="" id="ai-brief-markdown"># AttackAgent Detect
 
-An open-source research work and toolkit for analyzing security execution traces: auditd log normalization, behavioral trace comparison, and Human / AI Agent execution-mode evaluation.
+Python toolkit for normalizing auditd logs, extracting B/S/T behavior profiles and comparing execution traces.
 
-## Implemented library methods
-- Normalize Linux auditd SYSCALL / EXECVE records into trace JSONL while retaining event references.
-- Rank candidate traces with command-token cosine, action-bigram cosine, or the ProcGrep procedure-frequency adapter. These scores describe behavior similarity and do not confirm a shared activity.
-- Score Human / Agent execution mode with a local experimental detector when labeled training records use a matching capture format. Scores are not calibrated actor-identity probabilities.
+## Install
+pip install attackagent-detect
 
-## Separate research work
-- Public CTF trace-association studies evaluate command and distinctive-artifact evidence. A same-task label is a retrieval proxy, not proof of the same operator, attack, campaign, or APT group.
-- A mode-aware pair ranker remains a research prototype. Mode findings are limited by differences in how Human and Agent traces were collected.
+## Start
+from attackagent import extract_bst
+profile = extract_bst(["ls", "cat", "pwd", "ls"])
+print(profile.summary())
 
-Start with the repository examples. Check each method's status and evidence limits before applying it to other data.</pre>
-<p class="hero-terms" data-en="PyPI release planned for 2027; install from source today. The animated field illustrates the path from log streams to multidimensional behavior profiles.">PyPI 计划于 2027 年发布；当前支持从源码安装。动态背景展示日志流到多维行为画像的分析路径。</p>
+## Reference
+https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/docs/api.md
+https://pypi.org/project/attackagent-detect/
+
+Scores describe similarity for caller-defined pairs. Mode scoring requires format-matched labeled training data. See the research pages for evaluation and evidence limits.</pre>
+<p class="hero-terms" data-en="Python 3.10+ · MIT licensed · The animated field visualizes logs becoming behavior profiles.">Python 3.10+ · MIT 许可 · 动态背景展示日志流到多维行为画像的分析路径。</p>
 </div>
 </section>
 
-<section aria-labelledby="quickstart-title" class="quickstart-band" id="quickstart">
-<div class="quickstart-band-copy"><h2 data-en-html="Load auditd logs.&lt;br/&gt;Get a normalized trace." id="quickstart-title">载入 auditd 日志，<br/>得到标准轨迹。</h2>
-<p class="quickstart-band-lead" data-en="The source CLI joins Linux audit SYSCALL and EXECVE records, extracts commands, and preserves event references and parse quality.">源码命令行工具合并 Linux audit 的 SYSCALL 与 EXECVE 记录，提取命令，并保留事件引用和解析质量。</p>
-<div class="api-install"><code id="quickstart-run">.venv/bin/python -m attackagent.jsonl_cli normalize --input examples/auditd/minimal.audit</code><button data-copy="quickstart-run" data-en="Copy" type="button">复制</button></div>
-<p class="quickstart-plan"><span data-en="Source package today; PyPI planned for 2027.">当前可从源码运行，PyPI 计划于 2027 年发布。</span><br/><a class="source-link" data-en="See the input and output example" href="index.html#method">查看输入与输出示例</a></p></div>
-<figure class="api-pane"><div class="api-file"><code>normalize</code><span data-en="Fixture output · minimal.audit">格式样例输出 · minimal.audit</span><button data-copy="quickstart-usage" data-en="Copy" type="button">复制</button></div>
-<pre id="quickstart-usage"><code>{
-  <span class="syntax-keyword">"schema_version"</span>: 1,
-  <span class="syntax-keyword">"stats"</span>: {
-    <span class="syntax-keyword">"lines"</span>: 5,
-    <span class="syntax-keyword">"malformed_lines"</span>: 0,
-    <span class="syntax-keyword">"duplicate_lines"</span>: 0,
-    <span class="syntax-keyword">"parsed_records"</span>: 4,
-    <span class="syntax-keyword">"joined_events"</span>: 2,
-    <span class="syntax-keyword">"normalized_traces"</span>: 1
-  },
-  <span class="syntax-keyword">"traces"</span>: [{
-    <span class="syntax-keyword">"schema_version"</span>: 1,
-    <span class="syntax-keyword">"trace_id"</span>: <span class="syntax-string">"auditd-42daa052e385a843"</span>,
-    <span class="syntax-keyword">"source_format"</span>: <span class="syntax-string">"linux-auditd-v1"</span>,
-    <span class="syntax-keyword">"benchmark"</span>: <span class="syntax-string">"auditd"</span>,
-    <span class="syntax-keyword">"commands"</span>: [<span class="syntax-string">"curl"</span>, <span class="syntax-string">"grep"</span>],
-    <span class="syntax-keyword">"actions"</span>: [<span class="syntax-string">"network"</span>, <span class="syntax-string">"search"</span>],
-    <span class="syntax-keyword">"event_refs"</span>: [
-      <span class="syntax-string">"host-unknown/audit(1700000000.125:410)"</span>,
-      <span class="syntax-string">"host-unknown/audit(1700000002.250:411)"</span>
-    ],
-    <span class="syntax-keyword">"quality"</span>: {
-      <span class="syntax-keyword">"events"</span>: 2,
-      <span class="syntax-keyword">"exec_events"</span>: 2,
-      <span class="syntax-keyword">"missing_syscall"</span>: 0,
-      <span class="syntax-keyword">"duplicate_lines"</span>: 0,
-      <span class="syntax-keyword">"incomplete_events"</span>: 0
-    }
-  }]
-}</code></pre>
-<figcaption class="api-note" data-en="A hand-written format fixture, not research data. The example commands are parsed as text and never executed; see examples/auditd/minimal.audit.">手写的格式 fixture，不是研究数据。示例命令只作为文本解析，不会执行；输入见 examples/auditd/minimal.audit。</figcaption></figure>
+<section class="library-start" id="quickstart" aria-labelledby="quickstart-title">
+<div class="library-start-copy">
+<p class="library-kicker">QUICK START</p>
+<h2 id="quickstart-title" data-en="From commands to a profile">从命令序列生成画像</h2>
+<p data-en="Install the package and extract a versioned B/S/T profile from an ordered command sequence. The example runs without a dataset.">安装工具库后，从按顺序记录的命令中提取带版本的 B/S/T 行为画像。这个示例无需准备数据集。</p>
+<div class="library-install"><code id="library-install-command">python -m pip install attackagent-detect</code><button type="button" data-copy="library-install-command" data-en="Copy">复制</button></div>
+<a class="library-text-link" href="https://pypi.org/project/attackagent-detect/" data-en="View package on PyPI ↗">在 PyPI 查看软件包 ↗</a>
+</div>
+<figure class="library-code">
+<div class="library-code-head"><span>Python</span><button type="button" data-copy="library-python" data-en="Copy">复制</button></div>
+<pre id="library-python"><code>from attackagent import extract_bst
+
+profile = extract_bst([
+    "ls", "cat", "pwd", "ls"
+])
+print(profile.columns)
+print(profile.summary())</code></pre>
+<figcaption data-en="The default schema is bst-3. Missing timing values remain unavailable.">默认使用 bst-3；缺少时间数据时，相关测量值标为不可用。</figcaption>
+</figure>
 </section>
-<section class="section docs-content" id="method"><div class="docs-prose"><h2 data-en="Library and interfaces">工具库与接口</h2><p data-en="The library exposes independent normalization, behavior-ranking, and mode-scoring functions. Similarity ranks candidates; it does not confirm that traces belong to the same activity.">工具库提供彼此独立的日志标准化、行为排序和执行方式评分功能。相似度用于排列候选，不能确认轨迹来自同一活动。</p><h3 data-en="Install from source">从源码安装</h3><div class="quickstart-terminal docs-command-window"><div class="terminal-head"><span data-en="Install from source">从源码安装</span><span class="terminal-language">bash</span><button class="copy-button" data-copy="source-install-command" data-en="Copy" data-en-aria-label="Copy source installation commands" aria-label="复制源码安装命令" type="button">复制</button></div><pre id="source-install-command"><code><span class="code-line"><span class="shell-command">git clone</span> <span class="shell-url">https://github.com/mcxiaoxiao/AttackAgentDetect.git</span></span>
-<span class="code-line"><span class="shell-command">cd</span> <span class="shell-path">AttackAgentDetect</span></span>
-<span class="code-line"><span class="shell-command">python3 -m venv</span> <span class="shell-path">.venv</span></span>
-<span class="code-line"><span class="shell-path">.venv/bin/python</span> <span class="shell-command">-m pip install</span> <span class="shell-path">.</span></span></code></pre></div><p data-en="The package is available from source. PyPI publication is planned for 2027.">当前可从源码安装；计划于 2027 年发布至 PyPI。</p><h3 data-en="Command line">命令行</h3><div class="quickstart-terminal docs-command-window"><div class="terminal-head"><span data-en="Normalize, rank, inspect">标准化、排序、查看方法</span><span class="terminal-language">bash</span><button class="copy-button" data-copy="source-cli-command" data-en="Copy" data-en-aria-label="Copy command-line examples" aria-label="复制命令行示例" type="button">复制</button></div><pre id="source-cli-command"><code><span class="code-line"><span class="shell-path">.venv/bin/python</span> <span class="shell-command">-m attackagent.jsonl_cli normalize</span> <span class="shell-flag">--input</span> <span class="shell-path">examples/auditd/minimal.audit</span></span>
-<span class="code-line"><span class="shell-path">.venv/bin/python</span> <span class="shell-command">-m attackagent.jsonl_cli rank</span> <span class="shell-flag">--query</span> <span class="shell-path">examples/jsonl/queries.jsonl</span> <span class="shell-flag">--candidates</span> <span class="shell-path">examples/jsonl/candidates.jsonl</span> <span class="shell-flag">--method</span> <span class="shell-value">command_cosine</span></span>
-<span class="code-line"><span class="shell-path">.venv/bin/python</span> <span class="shell-command">-m attackagent.jsonl_cli methods</span></span></code></pre></div><p data-en="Normalization parses commands as evidence and preserves event references. Ranking does not require Human or Agent labels.">标准化提取命令并保留事件引用；行为排序无需人类或 Agent 标签。</p><h3 data-en="Methods">方法目录</h3><div class="docs-table"><table><thead><tr><th data-en="Method">方法</th><th data-en="Role">用途</th><th data-en="Status">状态</th></tr></thead><tbody><tr><td><code>command_cosine</code></td><td data-en="Compare command-token vectors">比较命令词向量</td><td data-en="Available">可用</td></tr><tr><td><code>action_bigram</code></td><td data-en="Compare adjacent action pairs">比较相邻动作</td><td data-en="Available">可用</td></tr><tr><td><code>procgrep_jsd</code></td><td data-en="ProcGrep procedure-frequency adaptation">ProcGrep 过程频率方法适配</td><td data-en="Available">可用</td></tr><tr><td><a href="local-mode-detector.html"><code>local_mode_detector</code></a></td><td data-en="Human / Agent scoring with format-matched training labels">使用匹配格式标注数据进行 Human / Agent 评分</td><td><a data-en="Experimental · method and results" href="local-mode-detector.html#results">实验性 · 方法与结果</a></td></tr><tr><td><code>mode_aware_pair_ranker</code></td><td data-en="Explore mode-aware candidate ranking">探索模式感知候选排序</td><td data-en="Research prototype">研究原型</td></tr></tbody></table></div><h3 data-en="Python API" id="python-api">Python API</h3><div class="docs-code-window"><div class="api-file"><code>Python API</code><span data-en="Parse and rank">解析与排序</span><button aria-label="复制 Python API 示例" data-copy="python-api-example" data-en="Copy" data-en-aria-label="Copy Python API example" type="button">复制</button></div><pre id="python-api-example"><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">attackagent</span><span class="w"> </span><span class="kn">import</span> <span class="n">TraceEvidence</span><span class="p">,</span> <span class="n">load_auditd</span><span class="p">,</span> <span class="n">rank_candidates</span>
-
-<span class="c1"># 读取 auditd 日志（仓库中的格式示例）</span>
-<span class="n">traces</span> <span class="o">=</span> <span class="n">load_auditd</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="s2">"examples/auditd/minimal.audit"</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">traces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">commands</span><span class="p">)</span>  <span class="c1"># ("curl", "grep")</span>
-
-<span class="c1"># 对候选轨迹按命令相似度排序</span>
-<span class="n">query</span> <span class="o">=</span> <span class="n">TraceEvidence</span><span class="p">(</span><span class="s2">"query"</span><span class="p">,</span> <span class="s2">"example-v1"</span><span class="p">,</span> <span class="s2">"demo"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"curl"</span><span class="p">,</span> <span class="s2">"grep"</span><span class="p">),</span> <span class="p">())</span>
-<span class="n">candidate</span> <span class="o">=</span> <span class="n">TraceEvidence</span><span class="p">(</span><span class="s2">"candidate"</span><span class="p">,</span> <span class="s2">"example-v1"</span><span class="p">,</span> <span class="s2">"demo"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"curl"</span><span class="p">,</span> <span class="s2">"ls"</span><span class="p">),</span> <span class="p">())</span>
-<span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">rank_candidates</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="p">[</span><span class="n">candidate</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">"command_cosine"</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">trace_id</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">score</span><span class="p">)</span>
-</code></pre></div><p data-en="The example uses a hand-written auditd fixture and illustrative candidates. Scores represent behavior similarity.">示例使用手写的 auditd 格式样例和演示候选，输出的分数表示行为相似度。</p><p data-en="The local detector scores Human/Agent traces from format-matched labeled training data; behavior ranking can be called independently.">本地识别器使用采集格式匹配的 Human/Agent 标注数据生成执行模式评分；行为排序可以独立调用。</p>
-<div class="contribution-row"><h3 data-en="Contribute">参与贡献</h3><div aria-label="贡献入口" class="contribution-links" data-en-aria-label="Contribution links" role="group"><a class="contribution-button" href="https://github.com/mcxiaoxiao/AttackAgentDetect/issues"><span data-en="Suggest a method">提出方法建议</span><span aria-hidden="true">↗</span></a><a class="contribution-button" href="https://github.com/mcxiaoxiao/AttackAgentDetect/pulls"><span data-en="Contribute code">贡献代码</span><span aria-hidden="true">↗</span></a></div></div></div></section><footer>
+<section class="library-methods" id="method" aria-labelledby="method-title">
+<div class="library-section-heading"><div><p class="library-kicker">TOOLKIT</p><h2 id="method-title" data-en="Explore the interfaces">浏览工具与接口</h2></div><a class="library-text-link" href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/docs/api.md" data-en="Full API reference ↗">完整 API 参考 ↗</a></div>
+<div class="library-cards">
+<article><code>normalize</code><h3 data-en="Normalize auditd">标准化 auditd</h3><p data-en="Join audit records into trace JSONL while retaining event references.">将审计记录合并为轨迹 JSONL，并保留事件引用。</p><a href="https://github.com/mcxiaoxiao/AttackAgentDetect/tree/main/examples/auditd" data-en="Input example ↗">查看输入示例 ↗</a></article>
+<article><code>extract</code><h3 data-en="Extract B/S/T">提取 B/S/T</h3><p data-en="Inspect versioned window measurements and optional signatures.">查看带版本的窗口测量值和可选签名。</p><a href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/docs/api.md#extraction" data-en="Extraction guide ↗">提取指南 ↗</a></article>
+<article><code>BSTPairScorer</code><h3 data-en="Compare traces">比较轨迹</h3><p data-en="Fit two-, six-, or full-feature pair scorers on labeled training pairs.">用标注配对训练二维、六维或完整特征评分器。</p><a href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/examples/bst/train_pairs.py" data-en="Training example ↗">训练示例 ↗</a></article>
+</div>
+<div id="python-api" class="library-api-note"><div><h3>Python API &amp; CLI</h3><p data-en="Use the Python API in your application, or run attackagent dimensions to inspect the measurement catalog. The reference covers input formats, missing values and scoring.">在 Python 中调用接口，或运行 attackagent dimensions 查看测量目录。参考文档包含输入格式、缺失值和评分说明。</p></div><a class="library-text-link" href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/docs/api.md" data-en="Read the reference ↗">阅读参考文档 ↗</a></div>
+</section>
+<section class="library-research" aria-labelledby="library-research-title">
+<div><p class="library-kicker">RESEARCH</p><h2 id="library-research-title" data-en="Methods and datasets">研究与数据</h2><p data-en="Explore the evaluation methods, source-linked traces and evidence limits.">查看评估方法、带来源的轨迹以及证据适用范围。</p></div>
+<div class="library-resource-links"><a href="research.html" data-en="Research overview →">研究总览 →</a><a href="dataset.html" data-en="Dataset →">数据集 →</a><a href="behavior-based-trace-association.html" data-en="Trace association →">轨迹关联 →</a></div>
+</section>
+<footer>
+<nav class="library-footer-links" aria-label="项目资源" data-en-aria-label="Project resources">
+<a href="index.html#quickstart" data-en="Quick start">快速开始</a>
+<a href="index.html#python-api" data-en="Python API">Python API</a>
+<a href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/docs/api.md" data-en="API reference">接口参考</a>
+<a href="https://pypi.org/project/attackagent-detect/">PyPI</a>
+<a href="https://github.com/mcxiaoxiao/AttackAgentDetect/issues" data-en="Issues">问题反馈</a>
+</nav>
 <div aria-label="AttackAgent Detect" class="footer-signature"><strong class="signature-art">AttackAgent<br/>Detect</strong></div>
 <div aria-label="项目与学校标识" class="footer-logos" data-en-aria-label="Project and university marks"><a aria-label="AttackAgent Detect 首页" class="footer-owl" data-en-aria-label="AttackAgent Detect home" href="index.html#top"><img alt="" height="80" src="assets/openmoji-owl.png" width="80"/></a><span aria-hidden="true" class="footer-cross">×</span><a aria-label="哈尔滨工业大学" class="footer-hit" data-en-aria-label="Harbin Institute of Technology" href="https://www.hit.edu.cn/"><img alt="哈尔滨工业大学校徽" data-en-alt="Harbin Institute of Technology emblem" height="72" src="assets/hit-logo.png" width="72"/></a></div>
 <div class="footer-meta"><div class="footer-credits"><span data-en="Initiated by">项目发起</span><a href="https://github.com/sunyinggang">sunyinggang</a><span aria-hidden="true" class="credit-join">🤝</span><a href="https://mcxiaoxiao.github.io/">OrlosZiming</a></div><div class="footer-legal"><span>© 2026 AttackAgent Detect</span><a href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/LICENSE">MIT License</a><a href="https://openmoji.org/library/emoji-1F989/">Owl by Selina Bauder · OpenMoji · CC BY-SA 4.0</a><span class="deploy-meta"><span data-en="Source revision">源码版本</span> <a data-pages-commit="" href="https://github.com/mcxiaoxiao/AttackAgentDetect/commits/main" title="Source revision"><code>main</code></a></span></div></div>

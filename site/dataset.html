@@ -40,6 +40,7 @@
 <script defer="" src="site.js?v=20261101-global-header-v1"></script>
 <script defer="" src="dataset.js?v=20261101-trace-workflows-v1"></script>
 <script defer="" src="corpus.js?v=dataset-v2-20261102"></script>
+<link href="library-ui.css?v=1" rel="stylesheet"/>
 </head>
 <body class="research-page execution-dataset-page">
 <a class="skip" data-en="Skip to content" href="#main">跳转到正文</a>
@@ -49,7 +50,7 @@
 <nav aria-label="文档导航" data-en-aria-label="Documentation navigation"><a data-en="Get started" href="index.html#quickstart">快速开始</a><a data-en="Methods" href="index.html#method">分析方法</a><a aria-current="page" data-en="Research" href="research.html">研究</a></nav>
 <div class="rail-bottom">
 <a aria-label="GitHub" class="repo-icon" data-en-aria-label="GitHub" data-en-title="GitHub repository" href="https://github.com/mcxiaoxiao/AttackAgentDetect" title="GitHub 仓库"><svg aria-hidden="true" class="github-icon" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.997.108-.776.42-1.305.763-1.605-2.665-.305-5.467-1.334-5.467-5.932 0-1.31.468-2.38 1.235-3.22-.124-.304-.535-1.525.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 6.005 0c2.29-1.552 3.297-1.23 3.297-1.23.653 1.651.242 2.872.12 3.176.77.84 1.233 1.91 1.233 3.22 0 4.61-2.807 5.624-5.479 5.921.43.372.814 1.102.814 2.222 0 1.604-.015 2.896-.015 3.291 0 .322.216.694.825.576A12.005 12.005 0 0 0 24 12.297c0-6.627-5.373-12-12-12z" fill="currentColor"></path></svg><span aria-hidden="true" class="repo-label">GitHub</span></a>
-<a aria-label="PyPI 发布计划，2027 年" class="pypi-link repo-icon" data-en-aria-label="PyPI release planned for 2027" data-en-title="PyPI release planned for 2027" href="index.html#quickstart" title="计划于 2027 年发布"><img alt="" aria-hidden="true" height="21" src="assets/pypi-logo.png" width="21"/><span aria-hidden="true" class="repo-label">PyPI</span></a>
+<a aria-label="PyPI 软件包" class="pypi-link repo-icon" data-en-aria-label="PyPI package" data-en-title="PyPI package" href="https://pypi.org/project/attackagent-detect/" title="PyPI 软件包"><img alt="" aria-hidden="true" height="21" src="assets/pypi-logo.png" width="21"/><span aria-hidden="true" class="repo-label">PyPI</span></a>
 <div aria-label="页面语言" class="language-switch" data-en-aria-label="Page language" role="group"><button aria-pressed="true" data-language="zh" lang="zh-CN" type="button">中</button><span aria-hidden="true">/</span><button aria-pressed="false" data-language="en" lang="en" type="button">ENG</button></div>
 </div>
 </aside>
@@ -69,6 +70,7 @@
 <p data-en="All entries retain source-qualified task keys.">每条记录保留来源限定的任务键。</p>
 </aside>
 </header>
+<nav class="library-page-nav" aria-label="本页内容" data-en-aria-label="On this page"><a href="#sources" data-en="Sources">来源</a><a href="#downloads" data-en="Downloads">下载</a><a href="#corpusBrowser" data-en="Browse">浏览</a><a href="#citation" data-en="Citation">引用</a></nav>
 
 <section class="dataset-section" id="sources">
 <div class="dataset-section-head"><h2 data-en="Sources and task coverage">来源与任务覆盖</h2><p data-en="Different task settings share a command-view schema. Their task identities stay source-qualified so unrelated same-name tasks are not merged.">不同任务场景统一到命令视图，但任务身份仍按来源区分，避免把不同来源的同名任务误并为同一任务。</p></div>
@@ -155,6 +157,13 @@
 </div>
 
 <footer>
+<nav class="library-footer-links" aria-label="项目资源" data-en-aria-label="Project resources">
+<a href="index.html#quickstart" data-en="Quick start">快速开始</a>
+<a href="index.html#python-api" data-en="Python API">Python API</a>
+<a href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/docs/api.md" data-en="API reference">接口参考</a>
+<a href="https://pypi.org/project/attackagent-detect/">PyPI</a>
+<a href="https://github.com/mcxiaoxiao/AttackAgentDetect/issues" data-en="Issues">问题反馈</a>
+</nav>
 <div aria-label="AttackAgent Detect" class="footer-signature"><strong class="signature-art">AttackAgent<br/>Detect</strong></div>
 <div aria-label="项目与学校标识" class="footer-logos" data-en-aria-label="Project and university marks"><a aria-label="AttackAgent Detect 首页" class="footer-owl" data-en-aria-label="AttackAgent Detect home" href="index.html#top"><img alt="" height="80" src="assets/openmoji-owl.png" width="80"/></a><span aria-hidden="true" class="footer-cross">×</span><a aria-label="哈尔滨工业大学" class="footer-hit" data-en-aria-label="Harbin Institute of Technology" href="https://www.hit.edu.cn/"><img alt="哈尔滨工业大学校徽" data-en-alt="Harbin Institute of Technology emblem" height="72" src="assets/hit-logo.png" width="72"/></a></div>
 <div class="footer-meta"><div class="footer-credits"><span data-en="Initiated by">项目发起</span><a href="https://github.com/sunyinggang">sunyinggang</a><a href="https://mcxiaoxiao.github.io/">OrlosZiming</a></div><div class="footer-legal"><span>© 2026 AttackAgent Detect</span><a href="https://github.com/mcxiaoxiao/AttackAgentDetect/blob/main/LICENSE">MIT License</a><a href="https://openmoji.org/library/emoji-1F989/">Owl by Selina Bauder · OpenMoji · CC BY-SA 4.0</a><span class="deploy-meta"><span data-en="Source revision">源码版本</span> <a data-pages-commit="" href="https://github.com/mcxiaoxiao/AttackAgentDetect/commits/main" title="Source revision"><code>main</code></a></span></div></div>
